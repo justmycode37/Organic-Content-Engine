@@ -1,5 +1,6 @@
 // Publish a finished Mysteries of the Sky episode to its YouTube channel through Postiz.
-//   POSTIZ_API_KEY=... node scripts/mysteries-youtube-post.mjs <episode-doc-dir> <video.mp4> [thumbnail.png]
+//   POSTIZ_API_KEY=... [POST_AT=<ISO time>] node scripts/mysteries-youtube-post.mjs <episode-doc-dir> <video.mp4> [thumbnail.png]
+// POST_AT schedules the post instead of publishing now (e.g. after YouTube's daily upload limit).
 // The description is built from the episode's narration (opening) and source ledger.
 // A receipt is written next to the video; an existing receipt prevents a second post.
 import { existsSync, openAsBlob } from 'node:fs';
@@ -61,12 +62,13 @@ console.log('Uploading ' + basename(video));
 const media = await upload(video, 'video/mp4');
 const thumb = thumbnail ? await upload(thumbnail, thumbnail.endsWith('.png') ? 'image/png' : 'image/jpeg') : undefined;
 const created = new Date().toISOString();
+const at = process.env.POST_AT ? new Date(process.env.POST_AT).toISOString() : undefined;
 const result = await call('/posts', {
   method: 'POST',
   headers: { 'content-type': 'application/json' },
   body: JSON.stringify({
-    type: 'now',
-    date: created,
+    type: at ? 'schedule' : 'now',
+    date: at ?? created,
     shortLink: false,
     tags: [],
     posts: [
@@ -87,15 +89,19 @@ const result = await call('/posts', {
 });
 const postId = Array.isArray(result) ? result.find((x) => x.integration === target.id)?.postId : undefined;
 if (!postId) throw new Error('Postiz did not confirm a post ID: ' + JSON.stringify(result).slice(0, 300));
-const state = { title, postId, channel: target.profile, created, video: basename(video) };
+const state = { title, postId, channel: target.profile, created, video: basename(video), ...(at ? { scheduledFor: at, state: 'scheduled' } : {}) };
 await writeFile(receipt, JSON.stringify(state, null, 2));
+if (at) {
+  console.log(JSON.stringify(state));
+  process.exit(0);
+}
 
 // Follow the post until YouTube reports it published (or an error).
 for (let i = 0; i < 80; i++) {
   await new Promise((r) => setTimeout(r, 15000));
   const start = new Date(Date.parse(created) - 86400000).toISOString(),
     end = new Date(Date.now() + 86400000).toISOString();
-  const list = await call(`/posts?${new URLSearchParams({ startDate: start, endDate: end })}`);
+  const list = await call(`/posts?${new URLSearchParams({ startDate: start, endDate: end })}`).catch(() => ({}));
   const post = list.posts?.find((p) => p.id === postId);
   if (post?.state === 'ERROR' || post?.error) {
     Object.assign(state, { state: 'error', error: post.error ?? 'error' });
