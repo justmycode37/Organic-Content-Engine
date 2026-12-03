@@ -1,6 +1,10 @@
-"""Generate the existing Titan and Rowan voices and aligned word cues."""
+"""Generate the existing Titan and Rowan voices and aligned word cues.
+
+With ELEVENLABS_API_KEY set, Titan chapters go straight to the ElevenLabs API;
+otherwise every request runs through monid."""
 import concurrent.futures
 import json
+import os
 import re
 import subprocess
 import sys
@@ -50,7 +54,58 @@ def download(url, dest):
     temporary.replace(dest)
 
 
+def eleven(path, body=None, files=None):
+    """Call ElevenLabs directly when ELEVENLABS_API_KEY is set (no monid)."""
+    import urllib.request
+    key = os.environ["ELEVENLABS_API_KEY"].strip()
+    if files is not None:
+        boundary = "----mots" + str(int(time.time() * 1000))
+        parts = []
+        for k, v in body.items():
+            parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+        name, data = files
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{name}"\r\nContent-Type: audio/mpeg\r\n\r\n'.encode() + data + b"\r\n")
+        parts.append(f"--{boundary}--\r\n".encode())
+        req = urllib.request.Request("https://api.elevenlabs.io" + path, data=b"".join(parts), method="POST",
+                                     headers={"xi-api-key": key, "content-type": "multipart/form-data; boundary=" + boundary})
+    else:
+        req = urllib.request.Request("https://api.elevenlabs.io" + path, data=json.dumps(body).encode(), method="POST",
+                                     headers={"xi-api-key": key, "content-type": "application/json"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return r.read()
+        except Exception as error:
+            if attempt == 3:
+                raise RuntimeError(f"ElevenLabs {path} failed: {str(error)[:200]}")
+            time.sleep(2 ** attempt)
+
+
+def produce_direct(tag, narration):
+    narration = narration.strip()
+    if narration.startswith("Rowan\n\n"):
+        raise RuntimeError("Direct mode supports Titan chapters only")
+    audio = work / f"{tag}.mp3"
+    words = work / f"{tag}.words.json"
+    if not audio.exists():
+        data = eleven("/v1/text-to-speech/dtSEyYGNJqjrtBArPCVZ?output_format=mp3_44100_128", {
+            "model_id": "eleven_flash_v2_5", "text": narration,
+            "voice_settings": {"stability": 0.20, "similarity_boost": 0.20}})
+        temporary = audio.with_suffix(".mp3.partial")
+        temporary.write_bytes(data)
+        temporary.replace(audio)
+        print(tag, "voice complete", flush=True)
+    if not words.exists():
+        aligned = json.loads(eleven("/v1/speech-to-text", {"model_id": "scribe_v1", "language_code": "en",
+            "timestamps_granularity": "word", "tag_audio_events": "false"}, (audio.name, audio.read_bytes())))
+        assert aligned.get("words"), f"Missing word timings for {tag}"
+        words.write_text(json.dumps(aligned))
+        print(tag, "words complete", flush=True)
+
+
 def produce(tag, narration):
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        return produce_direct(tag, narration)
     narration = narration.strip()
     rowan = narration.startswith("Rowan\n\n")
     narration = narration.removeprefix("Rowan\n\n").strip()
