@@ -38,6 +38,7 @@ def retrieve(url, output, limit):
             if not ipaddress.ip_address(ip).is_global:
                 raise ValueError('Private addresses cannot be sources')
             result = subprocess.check_output(['curl', '-sS', '--fail', '--noproxy', '*', '--proto', '=https',
+                '--user-agent', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15',
                 '--connect-timeout', '15', '--max-time', '150', '--max-filesize', str(limit),
                 '--resolve', f'{u.hostname}:443:{ip}', '-D', str(headers), '-o', output,
                 '-w', '%{response_code}', '--', url], text=True)
