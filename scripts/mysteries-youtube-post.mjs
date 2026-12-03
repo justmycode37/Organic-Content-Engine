@@ -1,5 +1,7 @@
 // Publish a finished Mysteries of the Sky episode to its YouTube channel through Postiz.
 //   POSTIZ_API_KEY=... [POST_AT=<ISO time>] node scripts/mysteries-youtube-post.mjs <episode-doc-dir> <video.mp4> [thumbnail.png]
+//   POSTIZ_API_KEY=... [POST_AT=<ISO time>] node scripts/mysteries-youtube-post.mjs <short.json> <short.mp4>
+// A .json first argument (written by scripts/mysteries-shorts.py) supplies the Short's title and description.
 // POST_AT schedules the post instead of publishing now (e.g. after YouTube's daily upload limit).
 // The description is built from the episode's narration (opening) and source ledger.
 // A receipt is written next to the video; an existing receipt prevents a second post.
@@ -32,16 +34,17 @@ async function upload(file, type) {
   return { id: media.id, path: media.path };
 }
 
-const narration = await readFile(join(docDir, 'narration.md'), 'utf8');
-const sources = await readFile(join(docDir, 'sources.md'), 'utf8').catch(() => '');
-const title = narration.split('\n')[0].replace(/^#\s*/, '').trim();
+const short = docDir.endsWith('.json') ? JSON.parse(await readFile(docDir, 'utf8')) : undefined;
+const narration = short ? '' : await readFile(join(docDir, 'narration.md'), 'utf8');
+const sources = short ? '' : await readFile(join(docDir, 'sources.md'), 'utf8').catch(() => '');
+const title = short ? short.title : narration.split('\n')[0].replace(/^#\s*/, '').trim();
 // The hook: the first chapter's opening sentences.
 const firstChapter = narration.split(/\n## /)[1]?.split('\n').slice(1).join(' ').replace(/\*\*/g, '').trim() ?? '';
 const hook = firstChapter.split(/(?<=[.?!])\s+/).slice(0, 3).join(' ');
 const links = [];
 for (const [, label, url] of sources.matchAll(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g))
   if (!links.some((l) => l.url === url)) links.push({ label: label.replace(/\s+/g, ' ').trim(), url });
-const description = [
+const description = short ? short.description : [
   hook,
   '',
   'Narrated by Titan, with Professor Rowan Ellery, a fictional AI presenter. Diagrams are schematic illustrations of the measurements described.',
