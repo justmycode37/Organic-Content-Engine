@@ -9,10 +9,10 @@ def speech_loudness(pcm,sr):
     matches=re.findall(rb'I:\s+(-?[\d.]+) LUFS',meter.stderr)
     return float(matches[-1]) if matches else -70
 
-def match_interview(pcm,nearby,sr):
+def match_interview(pcm,nearby,sr,extra=0):
     # Match the actual surrounding native take, then retain headroom for the handheld microphone.
     source,target=speech_loudness(pcm,sr),speech_loudness(nearby,sr)
-    gain=max(-10,min(10,target-source)) if min(source,target)>-55 else 0
+    gain=(max(-10,min(10,target-source)) if min(source,target)>-55 else 0)+extra
     filt=f'volume={gain:.3f}dB,alimiter=limit=0.89:level=0:latency=1,afade=t=in:d=0.008,afade=t=out:st={max(0,len(pcm)/(sr*2)-.012):.6f}:d=0.012'
     return subprocess.check_output(['ffmpeg','-v','error','-f','s16le','-ar',str(sr),'-ac','1','-i','pipe:0','-af',filt,'-f','s16le','-'],input=pcm)
 
@@ -115,7 +115,7 @@ def assemble(root,plan,durations,pack):
                     n=round((a['end']-a['start'])*sr)
                     pcm=subprocess.check_output(['ffmpeg','-v','error','-ss',str(a['start']),'-i',root/f"clip-{a['clip']}.mp4",'-t',str(a['end']-a['start']),'-vn','-af','highpass=f=65','-ar',str(sr),'-ac','1','-f','s16le','-'])
                     if abs(len(pcm)//2-n)>.08*sr:raise ValueError('Original-sound selection exceeds available media')
-                    pcm=match_interview(pcm,narration[-sr*2*8:],sr)
+                    pcm=match_interview(pcm,narration[-sr*2*8:],sr,a.get('gainDb',0))
                     dest.writeframes(pcm[:n*2].ljust(n*2,b'\0'))
     edited={**plan,'beats':beats}
     return edited,times,voice
