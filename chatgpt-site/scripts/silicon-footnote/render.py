@@ -155,6 +155,10 @@ def render(root):
                 windows='+'.join(f'between(t,{a:.6f},{b:.6f})' for a,b in beat['trimFlashes'])
                 select=f",select='not({windows})',setpts=N/({FPS}*TB)"
             frame=source_frame_filter(beat.get('frame'), width, height)
+            if beat.get('leadFreeze'):
+                # Hold the first clean frame over a source transition that runs under the opening words.
+                lead=beat['leadFreeze']
+                select=f",trim=start={lead:.3f},setpts=PTS-STARTPTS,tpad=start_duration={lead:.3f}:start_mode=clone"+select
             graph=f'[0:v]fps={FPS}{select},{frame},setsar=1[v]'
             layer=['-framerate',str(FPS),'-loop','1','-i',overlay]
             if modern:
