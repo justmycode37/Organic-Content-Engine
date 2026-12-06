@@ -61,7 +61,8 @@ def avoid_source_text(beat, credit, boxes):
             best, least = candidate, overlap
         if not overlap:
             break
-    if least and not beat.get('originalSpeech'):
+    if least and not beat.get('originalSpeech') and not beat.get('keepTitle'):
+        # A disclosure label (such as a re-enactment) must stay even over source text.
         beat['clean'] = True
     else:
         beat[key] = best
