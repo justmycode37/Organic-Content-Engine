@@ -765,7 +765,7 @@ test('OAuth requests require password, use browser-bound state and reject replay
  assert.equal((await call('POST','/api/social/tiktok/connect',{headers:{...OWNER,cookie:''}})).status,401);
  const begin=await call('POST','/api/social/tiktok/connect');assert.equal(begin.status,200);const url=new URL(begin.body.url);
  assert.equal(url.origin,'https://www.tiktok.com');assert.match(url.searchParams.get('scope'),/video.publish/);
- const state=url.searchParams.get('state');const nonce=begin.headers.get('set-cookie').split(';')[0];
+ const state=url.searchParams.get('state');const nonce=begin.headers.getSetCookie().map(c=>c.split(';')[0]).find(c=>!c.startsWith('oce_access='));
  const response=await mf.dispatchFetch(`https://site.example/api/social/tiktok/callback?state=${state}&error=access_denied`,{headers:{...OWNER,cookie:`${COOKIE}; ${nonce}`,'sec-fetch-site':'cross-site'},redirect:'manual'});
  assert.equal(response.status,302);assert.match(response.headers.get('location'),/connectionError/);
  assert.equal(await db.prepare('SELECT state FROM oauth_pending WHERE state=?').bind(state).first(),null);

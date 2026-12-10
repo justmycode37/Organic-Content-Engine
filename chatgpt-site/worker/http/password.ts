@@ -3,11 +3,21 @@ import type {Context} from 'hono';
 import type {Db} from '../db/database.ts';
 import {digest,equal,passwordHash,randomHex,sign} from '../lib/crypto.ts';
 import {AppError} from '../errors.ts';
+// Stay signed in: the session lasts the browser maximum (400 days) and renews on use,
+// so it only ends on an explicit logout, a cleared cookie or a rotated SESSION_SECRET.
+export const SESSION_SECONDS=400*24*60*60;
+const RENEW_AFTER_SECONDS=24*60*60;
+async function issue(c:Context,env:Record<string,unknown>,userId:string){
+  const payload=`${Math.floor(Date.now()/1000)+SESSION_SECONDS}.${randomHex(24)}`;
+  setCookie(c,'oce_access',`${payload}.${await sign(`${userId}:${payload}`,String(env.SESSION_SECRET))}`,{httpOnly:true,secure:true,sameSite:'None',path:'/',maxAge:SESSION_SECONDS});
+}
 export async function unlocked(c:Context,env:Record<string,unknown>,userId:string){
   if(!env.APP_PASSWORD_HASH||!env.SESSION_SECRET)return false;
   const [expires,nonce,signature]=(getCookie(c,'oce_access')??'').split('.');
   if(!expires||!nonce||!signature||!/^\d+$/.test(expires)||Number(expires)<Date.now()/1000)return false;
-  return equal(signature,await sign(`${userId}:${expires}.${nonce}`,String(env.SESSION_SECRET??'')));
+  if(!await equal(signature,await sign(`${userId}:${expires}.${nonce}`,String(env.SESSION_SECRET??''))))return false;
+  if(Number(expires)-Date.now()/1000<SESSION_SECONDS-RENEW_AFTER_SECONDS)await issue(c,env,userId);
+  return true;
 }
 export async function login(c:Context,env:Record<string,unknown>,db:Db,userId:string,password:string){
   if(!env.APP_PASSWORD_HASH||!env.SESSION_SECRET)throw new AppError(503,'password_not_configured','Workspace password access is not configured');
@@ -19,8 +29,7 @@ export async function login(c:Context,env:Record<string,unknown>,db:Db,userId:st
   const [salt,expected]=String(env.APP_PASSWORD_HASH??'').split(':');
   if(!salt||!expected||!equal(await passwordHash(password,salt),expected))return c.json({message:'Incorrect password.'},401);
   await db.prepare('DELETE FROM login_limits WHERE key=?').bind(key).run();
-  const payload=`${Math.floor(now/1000)+604800}.${randomHex(24)}`;
-  setCookie(c,'oce_access',`${payload}.${await sign(`${userId}:${payload}`,String(env.SESSION_SECRET))}`,{httpOnly:true,secure:true,sameSite:'None',path:'/',maxAge:604800});
+  await issue(c,env,userId);
   return c.json({authRequired:true,authenticated:true});
 }
 export function logout(c:Context){deleteCookie(c,'oce_access',{path:'/'});return c.body(null,204);}
