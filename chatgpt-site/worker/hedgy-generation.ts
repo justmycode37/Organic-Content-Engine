@@ -60,6 +60,9 @@ export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unk
  // After a failed (possibly paid) request the run makes no further model calls: it never blindly pays again,
  // and finishes the reel deterministically from what was already approved. The client has already logged
  // the failure with its stage, reason, request ID and usage.
+ // Tally which models actually answered (priority Anthropic API credits vs normal routing).
+ const modelCalls:Record<string,number>={},tallied=onUsage;
+ onUsage=async(entry:unknown)=>{const e=entry as {model?:string;effort?:string;billing?:string;status?:string};if(e?.model&&!['started','failed'].includes(e.status??'')){const k=`${e.model}@${e.effort??'default'} ${e.billing??'api'}`;modelCalls[k]=(modelCalls[k]??0)+1;}await tallied?.(entry);};
  const strict=hedgyClient(key,onUsage,subscription);
  let degraded:{step:string;code?:string;message:string}|undefined;
  const ask:typeof strict=async(step,input,format)=>{
@@ -231,7 +234,7 @@ ${catalog}`,{name:'hedgy_reel',schema:hedgyReelSchema});
  }
  const copy=await reviewHedgyCopy(ask,editorial.narration,{title:result.spec.title,postCaption:result.spec.postCaption},review);
  const spec={...result.spec,...copy.copy};
- return {spec,provenance:{orchestrator:HEDGY_MODEL,effort:HEDGY_EFFORT,critic:astraReview?HEDGY_ASTRA_REVIEW:HEDGY_CRITIC_MODEL,ideaPick,specialist:HEDGY_MODEL,specialists:ROLES.length,idea:{...idea,conceptName:concept.name,topic:concept.topic,topicKey:concept.id,lane:concept.lane,source:concept.source,title:spec.title},topicResearch:{query:research.query,runId:research.runId,results:research.results},plan,contributions,editorial:{story:editorial.story,storyRounds:editorial.rounds,sceneRounds,unresolvedContinuity,storyboardDirection,storyboardFallback,ideaFallback,researchFallback,reservationConflict,modelFailure:degraded,storyUnresolved:'unresolved' in editorial?editorial.unresolved:false,copyUnresolved:'unresolved' in copy?copy.unresolved:false,copyRounds:copy.rounds}}};
+ return {spec,provenance:{modelCalls,orchestrator:HEDGY_MODEL,effort:HEDGY_EFFORT,critic:astraReview?HEDGY_ASTRA_REVIEW:HEDGY_CRITIC_MODEL,ideaPick,specialist:HEDGY_MODEL,specialists:ROLES.length,idea:{...idea,conceptName:concept.name,topic:concept.topic,topicKey:concept.id,lane:concept.lane,source:concept.source,title:spec.title},topicResearch:{query:research.query,runId:research.runId,results:research.results},plan,contributions,editorial:{story:editorial.story,storyRounds:editorial.rounds,sceneRounds,unresolvedContinuity,storyboardDirection,storyboardFallback,ideaFallback,researchFallback,reservationConflict,modelFailure:degraded,storyUnresolved:'unresolved' in editorial?editorial.unresolved:false,copyUnresolved:'unresolved' in copy?copy.unresolved:false,copyRounds:copy.rounds}}};
 }
 
 import {reviewRenderedHedgy,repairFromVisualReview} from './hedgy-visual-review.ts';

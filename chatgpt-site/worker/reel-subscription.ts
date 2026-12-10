@@ -26,7 +26,9 @@ export async function tryReelSubscription(subscription:ReelSubscription,request:
  let result;
  try{result=await subscription(request);}
  catch(error){
-  await onUsage?.({...base,status:'failed',seconds:(performance.now()-started)/1000});
+  // A failed priority API attempt carries its route, request ID and (possibly billed) usage.
+  const evidence=(error as {evidence?:Record<string,unknown>})?.evidence??{};
+  await onUsage?.({...base,...evidence,status:'failed',seconds:(performance.now()-started)/1000});
   throw Object.assign(new AppError(502,'subscription_failed',`${model} subscription request failed at ${step}`,{step}),{cause:error});
  }
  const {text,...usage}=result.status==='completed'?result:{...result,text:undefined};

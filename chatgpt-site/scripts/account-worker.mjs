@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {safeId as safe,jobEvidence,publicFailure,runAccountCommand,accountRedactor} from './account-worker-evidence.mjs';
 import {hedgyTopicResearch} from './hedgy-topic-research.mjs';
-import {createReelSubscription} from './reel-subscription.mjs';
+import {createReelModels} from './reel-subscription.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url)), CACHE=process.env.OCE_ACCOUNT_CACHE||join(ROOT,'.account-cache');
 /** Quriozity: Sol medium plans/reviews; Opus medium realizes/repairs visuals. */
@@ -62,7 +62,7 @@ export const FAILURE_REPORT_ATTEMPTS=30,FAILURE_REPORT_SPACING=30000;
 // (saved specs, reviews, repair budgets and audio are reused) before the job is reported as failed.
 export const REEL_ATTEMPTS=3,REEL_RETRY_SPACING=60000;
 const unrecoverable=error=>['api_key_missing'].includes(error?.code)||/Configure.*_API_KEY|Set (?:OPENAI|ELEVENLABS)_API_KEY/.test(String(error?.message));
-export async function runOnce(config=workerConfig(),{fetchSite=siteRequest,makeReel=make,cacheRoot=CACHE,env=process.env,log=console,subscription=createReelSubscription({env}),hedgyResearch=hedgyTopicResearch(env),keepAwake=keepAwakeDuringJob,sleep=ms=>new Promise(r=>setTimeout(r,ms))}={}){
+export async function runOnce(config=workerConfig(),{fetchSite=siteRequest,makeReel=make,cacheRoot=CACHE,env=process.env,log=console,subscription=createReelModels({env}),hedgyResearch=hedgyTopicResearch(env),keepAwake=keepAwakeDuringJob,sleep=ms=>new Promise(r=>setTimeout(r,ms))}={}){
  const {job}=await (await fetchSite(config,'/api/jobs/accounts/claim',{method:'POST'})).json();if(!job)return false;
  const release=keepAwake();
  const evidence=jobEvidence(cacheRoot,job,env,config),heartbeat=setInterval(()=>fetchSite(config,`/api/jobs/accounts/${job.id}/${job.lease}/heartbeat`,{method:'POST'}).catch(()=>{}),30000);
@@ -103,7 +103,7 @@ export async function runOnce(config=workerConfig(),{fetchSite=siteRequest,makeR
 }
 export async function tick(config=workerConfig()){await siteRequest(config,'/api/jobs/accounts/tick',{method:'POST'});}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const subscription=createReelSubscription(),redact=accountRedactor(process.env);
+ const subscription=createReelModels(),redact=accountRedactor(process.env);
  const reason=error=>redact(String(error?.cause?.code??error?.code??'')+' '+String(error?.message??error)).trim().slice(0,240);
  let stopping=false,ticking=false;
  const ticker=setInterval(async()=>{if(ticking)return;ticking=true;try{await tick();}catch(error){console.error(`[${stamp()}] Account scheduling tick unavailable: ${reason(error)}`);}finally{ticking=false;}},30000);
