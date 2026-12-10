@@ -9,7 +9,7 @@ import {hedgyTopicResearch} from './hedgy-topic-research.mjs';
 import {runOnce,REEL_ATTEMPTS} from './account-worker.mjs';
 import {runAccountCommand} from './account-worker-evidence.mjs';
 import {hedgyClient} from '../worker/hedgy-model-client.ts';
-import {createReelSubscription,waitForNetwork,anthropicApiFirst,API_FIRST_MODEL} from './reel-subscription.mjs';
+import {createReelSubscription,waitForNetwork,anthropicApiFirst,API_FIRST_MODEL,extractJson} from './reel-subscription.mjs';
 import Anthropic from '@anthropic-ai/sdk';
 
 const job={id:'test-job',lease:'private-lease',account:{id:'hedgy',topic:'finance'},scheduledAt:'2026-11-16T11:15:00.000Z'};
@@ -274,7 +274,8 @@ test('Hedgy/Quriozity requests use priority Anthropic API credits first and fall
  const client={messages:{stream:params=>{calls.push(params);return {finalMessage:async()=>{
   if(mode==='credits')throw new Anthropic.BadRequestError(400,{type:'error',error:{type:'invalid_request_error',message:'Your credit balance is too low to access the Anthropic API.'}},'Your credit balance is too low to access the Anthropic API.',new Headers());
   if(mode==='overloaded')throw new Anthropic.InternalServerError(529,{type:'error',error:{type:'overloaded_error',message:'Overloaded'}},'Overloaded',new Headers());
-  return {id:'msg_1',model:API_FIRST_MODEL,stop_reason:'end_turn',usage:{input_tokens:1,output_tokens:1},content:[{type:'text',text:'```json\n{"ok":true}\n```'}]};
+  if(mode==='maxtokens')return {id:'msg_2',model:API_FIRST_MODEL,stop_reason:'max_tokens',usage:{input_tokens:1,output_tokens:128000},content:[{type:'text',text:'{'}]};
+  return {id:'msg_1',model:API_FIRST_MODEL,stop_reason:'end_turn',usage:{input_tokens:1,output_tokens:1},content:[{type:'text',text:'Here it is:\n```json\n{"ok":true}\n```'}]};
  }};}}};
  const fallback=async request=>{fallbacks.push(request.model);return {status:'completed',text:'fallback'};};
  const ask=anthropicApiFirst(fallback,{client,now:()=>time,log:{error:()=>{}}});

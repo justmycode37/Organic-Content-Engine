@@ -238,7 +238,13 @@ export async function produce(workdir,{topic='',specFile=null,history=[],clients
  if(provenance.unapprovedTest&&provenance.modelRouting?.variant&&!allowUnapproved)throw new Error('Unapproved test cache requires the explicit private experiment override');
  if(provenance.reviewsDisabled===true||provenance.reviewMode==='raw-first-draft')throw new Error('Unreviewed experiment cache cannot be used for normal Quriozity production; use a fresh workdir with the full review pipeline');
  if(!clients)provenance.publicationPolicy='best-reviewed-after-limits';
- const save=()=>writeFile(join(workdir,'provenance.json'),JSON.stringify(provenance,null,1));
+ // Record which models actually answered (priority Anthropic API credits vs normal routing).
+ const save=async()=>{
+  const rows=(await readFile(join(workdir,'usage.jsonl'),'utf8').catch(()=>'')).split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch{return null;}});
+  const {modelCallSummary}=await import('../reel-subscription.mjs');
+  provenance.modelCalls=modelCallSummary(rows);
+  return writeFile(join(workdir,'provenance.json'),JSON.stringify(provenance,null,1));
+ };
  const styleReference=await measure('style reference preparation',()=>prepareStyleReference(workdir));
  provenance.styleReference={hash:styleReference.hash,sourceHash:styleReference.sourceHash,files:styleReference.files,standard:'Owner-approved perfect reference; required direct style comparison.'};await save();
  let cat=await measure('catalogue preparation',()=>loadCatalog());

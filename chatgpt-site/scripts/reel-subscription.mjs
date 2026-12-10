@@ -184,18 +184,37 @@ export function createReelSubscription({env=process.env,run=runCli,now=Date.now,
 }
 
 // Hedgy and Quriozity spend the personal Anthropic API org's credits first: every
-// text/review/visual request runs on Opus 5.5 medium. When the org is out of credits
-// (or the API call fails) the request continues on the normal routing unchanged.
+// text/review/visual request runs on Opus 5.5 medium. When the org is out of credits,
+// or the API rejects a request before any output was generated, the request continues
+// on the normal routing unchanged. A request that already generated (paid) output and
+// then failed is NOT re-sent elsewhere: it fails like any other model attempt, so repair
+// budgets and Hedgy's "never blindly pay again" rule still hold.
 export const API_FIRST_MODEL='claude-opus-5-5',API_FIRST_EFFORT='medium';
 const CREDIT_RECHECK_MS=60*60*1000;
-export const creditsExhausted=error=>error instanceof Anthropic.APIError&&(error.status===402||error.type==='billing_error'||
- error.status===400&&/credit balance is too low|purchase credits/i.test(String(error.message)));
-const cleanJson=text=>{
- const fenced=/^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$/.exec(text);
- return fenced?fenced[1]:text;
-};
+export const creditsExhausted=error=>error instanceof Anthropic.APIError&&([401,402,403].includes(error.status)||
+ ['billing_error','authentication_error','permission_error','enforced_spend_limit_reached'].includes(error.type??error.error?.error?.type)||
+ /credit balance is too low|purchase credits|usage limit|spend limit/i.test(String(error.message)));
 
-export function anthropicApiFirst(fallback,{env=process.env,client,now=Date.now,log=console}={}){
+/** First complete JSON value in a reply (tolerates a fence or a sentence around it). */
+export function extractJson(text){
+ const trimmed=text.trim();
+ try{JSON.parse(trimmed);return trimmed;}catch{}
+ for(let i=0;i<text.length;i++){
+  if(text[i]!=='{'&&text[i]!=='[')continue;
+  const close=text[i]==='{'?'}':']';
+  for(let j=text.lastIndexOf(close);j>i;j=text.lastIndexOf(close,j-1)){
+   const candidate=text.slice(i,j+1);
+   try{JSON.parse(candidate);return candidate;}catch{}
+  }
+ }
+ return undefined;
+}
+
+class PriorityAttemptFailed extends Error{
+ constructor(message,evidence){super(message);this.evidence=evidence;}
+}
+
+export function anthropicApiFirst(fallback,{env=process.env,client,now=Date.now,log=console,structuredFormat}={}){
  const apiKey=env.OCE_PRIORITY_ANTHROPIC_API_KEY?.trim();
  if(!apiKey&&!client)return fallback;
  const api=client??new Anthropic({apiKey,maxRetries:0,timeout:60*60*1000});
@@ -203,30 +222,55 @@ export function anthropicApiFirst(fallback,{env=process.env,client,now=Date.now,
  return async request=>{
   // Image generation and live web search stay on the normal (Codex) path.
   if(request.artwork||request.webSearch===true||now()-exhaustedAt<CREDIT_RECHECK_MS)return fallback(request);
-  const schema=request.format?`Return ONLY a valid JSON value matching this schema, with no Markdown or commentary: ${JSON.stringify(z.toJSONSchema(request.format.schema))}`:'';
+  const native=request.format?(structuredFormat??(await import('../worker/quriozity-model-client.ts')).opusOutputFormat)(request.format):null;
+  const schema=request.format&&!native?`Return ONLY a valid JSON value matching this schema, with no Markdown or commentary: ${JSON.stringify(z.toJSONSchema(request.format.schema))}`:'';
   const content=[{type:'text',text:[request.input,schema].filter(Boolean).join('\n\n')},...(request.images??[]).map(image=>({
    type:'image',source:{type:'base64',media_type:image.mime,data:image.base64}
   }))];
   const prefix=request.prefix?.trim();
+  const route={model:API_FIRST_MODEL,effort:API_FIRST_EFFORT,billing:'anthropic-api-priority',requestedModel:request.model,requestedEffort:request.effort};
+  let stream,connected=false;
   try{
-   const response=await api.messages.stream({model:API_FIRST_MODEL,max_tokens:128000,output_config:{effort:API_FIRST_EFFORT},
+   stream=api.messages.stream({model:API_FIRST_MODEL,max_tokens:128000,output_config:{effort:API_FIRST_EFFORT,...(native?{format:native}:{})},
     ...(prefix?{system:[{type:'text',text:prefix,cache_control:{type:'ephemeral',ttl:'1h'}}]}:{}),
-    messages:[{role:'user',content}]}).finalMessage();
+    messages:[{role:'user',content}]});
+   stream.on?.('connect',()=>{connected=true;});
+   const response=await stream.finalMessage();
+   connected=true;
+   const requestId=stream.request_id??response._request_id??null;
    const text=response.content.filter(b=>b.type==='text').map(b=>b.text).join('');
-   if(response.stop_reason!=='end_turn'||!text.trim())throw new Error(`stopped: ${response.stop_reason}`);
-   exhaustedAt=-Infinity;
-   return {status:'completed',text:request.format?cleanJson(text):text,usage:response.usage,requestId:response._request_id??response.id,
-    provider:'anthropic',model:response.model,effort:API_FIRST_EFFORT,billing:'anthropic-api-priority',requestedModel:request.model,requestedEffort:request.effort};
+   const evidence={...route,model:response.model,requestId,usage:response.usage,stopReason:response.stop_reason};
+   if(response.stop_reason!=='end_turn'||!text.trim())throw new PriorityAttemptFailed(`${API_FIRST_MODEL} ${request.step} stopped: ${response.stop_reason}`,evidence);
+   const json=request.format?extractJson(text):text;
+   if(json===undefined)throw new PriorityAttemptFailed(`${API_FIRST_MODEL} ${request.step} returned no JSON value`,evidence);
+   return {status:'completed',text:json,...evidence};
   }catch(error){
+   if(error instanceof PriorityAttemptFailed)throw error;
    if(creditsExhausted(error)){
-    exhaustedAt=now();
-    log.error(`[${new Date().toISOString()}] Priority Anthropic API credits are used up; using the normal model routing.`);
-   }else{
-    log.error(`[${new Date().toISOString()}] ${API_FIRST_MODEL} ${request.step}: priority API request failed, using the normal model routing: ${String(error?.message??error).slice(0,300)}`);
+    exhaustedAt=Math.max(exhaustedAt,now());
+    log.error(`[${new Date().toISOString()}] Priority Anthropic API unavailable (${error.status} ${String(error.message).slice(0,160)}); using the normal model routing.`);
+    return fallback(request);
    }
-   return fallback(request);
+   if(!connected){
+    log.error(`[${new Date().toISOString()}] ${API_FIRST_MODEL} ${request.step}: priority API rejected the request before generating, using the normal model routing: ${String(error?.message??error).slice(0,300)}`);
+    return fallback(request);
+   }
+   // Output may already have been generated and billed: fail this attempt instead of paying again elsewhere.
+   throw new PriorityAttemptFailed(`${API_FIRST_MODEL} ${request.step}: priority API stream failed: ${String(error?.message??error).slice(0,300)}`,
+    {...route,requestId:stream?.request_id??null,usage:stream?.currentMessage?.usage,stopReason:'stream-error'});
   }
  };
+}
+
+/** Per-model call tally for provenance, from usage rows. */
+export function modelCallSummary(rows){
+ const out={};
+ for(const row of rows){
+  if(!row?.model||['started','failed'].includes(row.status))continue;
+  const key=`${row.model}@${row.effort??'default'} ${row.billing??'api'}`;
+  out[key]=(out[key]??0)+1;
+ }
+ return out;
 }
 
 /** Hedgy/Quriozity routing: priority Anthropic API credits first, then the normal subscription/API path. */
