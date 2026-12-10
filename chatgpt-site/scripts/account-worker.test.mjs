@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {z} from 'zod';
 import {mkdtemp,mkdir,readFile,readdir,rm,stat,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -8,7 +9,8 @@ import {hedgyTopicResearch} from './hedgy-topic-research.mjs';
 import {runOnce,REEL_ATTEMPTS} from './account-worker.mjs';
 import {runAccountCommand} from './account-worker-evidence.mjs';
 import {hedgyClient} from '../worker/hedgy-model-client.ts';
-import {createReelSubscription,waitForNetwork} from './reel-subscription.mjs';
+import {createReelSubscription,waitForNetwork,anthropicApiFirst,API_FIRST_MODEL} from './reel-subscription.mjs';
+import Anthropic from '@anthropic-ai/sdk';
 
 const job={id:'test-job',lease:'private-lease',account:{id:'hedgy',topic:'finance'},scheduledAt:'2026-11-16T11:15:00.000Z'};
 const secret='private-key-with-"quotes"-and-\\slashes';
@@ -265,4 +267,29 @@ test('idle queue creates no cache; a completed cached reel uploads once without 
   assert.equal(calls.filter(c=>c.path.endsWith('/output')).length,1);assert.equal(calls.filter(c=>c.path.endsWith('/complete')).length,1);
   assert.equal(JSON.parse(calls.at(-1).init.body).materialId,'material-test');
  });
+});
+
+test('Hedgy/Quriozity requests use priority Anthropic API credits first and fall back once they run out',async()=>{
+ let time=0,calls=[],fallbacks=[],mode='ok';
+ const client={messages:{stream:params=>{calls.push(params);return {finalMessage:async()=>{
+  if(mode==='credits')throw new Anthropic.BadRequestError(400,{type:'error',error:{type:'invalid_request_error',message:'Your credit balance is too low to access the Anthropic API.'}},'Your credit balance is too low to access the Anthropic API.',new Headers());
+  if(mode==='overloaded')throw new Anthropic.InternalServerError(529,{type:'error',error:{type:'overloaded_error',message:'Overloaded'}},'Overloaded',new Headers());
+  return {id:'msg_1',model:API_FIRST_MODEL,stop_reason:'end_turn',usage:{input_tokens:1,output_tokens:1},content:[{type:'text',text:'```json\n{"ok":true}\n```'}]};
+ }};}}};
+ const fallback=async request=>{fallbacks.push(request.model);return {status:'completed',text:'fallback'};};
+ const ask=anthropicApiFirst(fallback,{client,now:()=>time,log:{error:()=>{}}});
+ const sol={provider:'openai',step:'script',model:'gpt-6.2-sol',effort:'xhigh',input:'hi',format:{name:'x',schema:z.object({ok:z.boolean()})},images:[{mime:'image/png',base64:'AA=='}]};
+ const first=await ask(sol);
+ assert.equal(first.text,'{"ok":true}');
+ assert.equal(first.model,API_FIRST_MODEL);assert.equal(first.effort,'medium');assert.equal(first.billing,'anthropic-api-priority');
+ assert.equal(calls[0].model,'claude-opus-5-5');assert.equal(calls[0].output_config.effort,'medium');
+ assert.equal(calls[0].messages[0].content[1].type,'image');
+ mode='overloaded';assert.equal((await ask(sol)).text,'fallback');
+ mode='credits';assert.equal((await ask(sol)).text,'fallback');
+ const before=calls.length;
+ assert.equal((await ask(sol)).text,'fallback');assert.equal(calls.length,before,'no API call while credits are out');
+ time=2*60*60*1000;mode='ok';
+ assert.equal((await ask(sol)).text,'{"ok":true}','rechecks credits later');
+ assert.equal((await ask({...sol,artwork:true})).text,'fallback','image generation stays on Codex');
+ assert.equal(anthropicApiFirst(fallback,{env:{}}),fallback,'no priority key keeps current routing');
 });

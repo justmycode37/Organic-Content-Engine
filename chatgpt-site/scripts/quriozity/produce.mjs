@@ -421,6 +421,6 @@ if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  const args=process.argv.slice(2);const workdir=args[0];if(!workdir)throw new Error('Usage: produce.mjs <workdir> [--topic "..."] [--spec file] [--history file]');
  const opt=k=>{const i=args.indexOf(k);return i>0?args[i+1]:undefined;};
  const history=opt('--history')?await readJson(opt('--history')):[];
- const {createReelSubscription}=await import('../reel-subscription.mjs');
- await produce(resolve(workdir),{topic:opt('--topic')??'',specFile:opt('--spec')?resolve(opt('--spec')):null,history,subscription:createReelSubscription()});
+ const {createReelModels}=await import('../reel-subscription.mjs');
+ await produce(resolve(workdir),{topic:opt('--topic')??'',specFile:opt('--spec')?resolve(opt('--spec')):null,history,subscription:createReelModels()});
 }

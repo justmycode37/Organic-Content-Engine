@@ -3,6 +3,7 @@ import {lookup} from 'node:dns/promises';
 import {access,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {homedir,tmpdir} from 'node:os';
 import {join} from 'node:path';
+import Anthropic from '@anthropic-ai/sdk';
 import {z} from 'zod';
 
 const timeout=60*60*1000;
@@ -181,3 +182,52 @@ export function createReelSubscription({env=process.env,run=runCli,now=Date.now,
   }
  };
 }
+
+// Hedgy and Quriozity spend the personal Anthropic API org's credits first: every
+// text/review/visual request runs on Opus 5.5 medium. When the org is out of credits
+// (or the API call fails) the request continues on the normal routing unchanged.
+export const API_FIRST_MODEL='claude-opus-5-5',API_FIRST_EFFORT='medium';
+const CREDIT_RECHECK_MS=60*60*1000;
+export const creditsExhausted=error=>error instanceof Anthropic.APIError&&(error.status===402||error.type==='billing_error'||
+ error.status===400&&/credit balance is too low|purchase credits/i.test(String(error.message)));
+const cleanJson=text=>{
+ const fenced=/^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$/.exec(text);
+ return fenced?fenced[1]:text;
+};
+
+export function anthropicApiFirst(fallback,{env=process.env,client,now=Date.now,log=console}={}){
+ const apiKey=env.OCE_PRIORITY_ANTHROPIC_API_KEY?.trim();
+ if(!apiKey&&!client)return fallback;
+ const api=client??new Anthropic({apiKey,maxRetries:0,timeout:60*60*1000});
+ let exhaustedAt=-Infinity;
+ return async request=>{
+  // Image generation and live web search stay on the normal (Codex) path.
+  if(request.artwork||request.webSearch===true||now()-exhaustedAt<CREDIT_RECHECK_MS)return fallback(request);
+  const schema=request.format?`Return ONLY a valid JSON value matching this schema, with no Markdown or commentary: ${JSON.stringify(z.toJSONSchema(request.format.schema))}`:'';
+  const content=[{type:'text',text:[request.input,schema].filter(Boolean).join('\n\n')},...(request.images??[]).map(image=>({
+   type:'image',source:{type:'base64',media_type:image.mime,data:image.base64}
+  }))];
+  const prefix=request.prefix?.trim();
+  try{
+   const response=await api.messages.stream({model:API_FIRST_MODEL,max_tokens:128000,output_config:{effort:API_FIRST_EFFORT},
+    ...(prefix?{system:[{type:'text',text:prefix,cache_control:{type:'ephemeral',ttl:'1h'}}]}:{}),
+    messages:[{role:'user',content}]}).finalMessage();
+   const text=response.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+   if(response.stop_reason!=='end_turn'||!text.trim())throw new Error(`stopped: ${response.stop_reason}`);
+   exhaustedAt=-Infinity;
+   return {status:'completed',text:request.format?cleanJson(text):text,usage:response.usage,requestId:response._request_id??response.id,
+    provider:'anthropic',model:response.model,effort:API_FIRST_EFFORT,billing:'anthropic-api-priority',requestedModel:request.model,requestedEffort:request.effort};
+  }catch(error){
+   if(creditsExhausted(error)){
+    exhaustedAt=now();
+    log.error(`[${new Date().toISOString()}] Priority Anthropic API credits are used up; using the normal model routing.`);
+   }else{
+    log.error(`[${new Date().toISOString()}] ${API_FIRST_MODEL} ${request.step}: priority API request failed, using the normal model routing: ${String(error?.message??error).slice(0,300)}`);
+   }
+   return fallback(request);
+  }
+ };
+}
+
+/** Hedgy/Quriozity routing: priority Anthropic API credits first, then the normal subscription/API path. */
+export const createReelModels=({env=process.env,...options}={})=>anthropicApiFirst(createReelSubscription({env,...options}),{env,...(options.log?{log:options.log}:{})});

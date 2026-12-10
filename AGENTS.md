@@ -1,6 +1,13 @@
 
 ## User model preference
 
+**Priority API credits (Hedgy and Quriozity):** every model request first runs on
+the Anthropic API of the owner's personal org (`OCE_PRIORITY_ANTHROPIC_API_KEY`)
+with `claude-opus-5-5` at `medium`, for writing, planning, reviews and visuals alike.
+Only when that org's credits are used up (or a request fails) does the request
+continue on the routing described below, unchanged. Codex image generation stays
+on Codex. Review counts, repair budgets and publishing rules are unaffected.
+
 For Quriozity, use `gpt-6.2-sol` at `medium` for story, script, storyboard,
 subject selection, composition, text, sound design and every review. Use
 `claude-opus-5-5` at `medium` ONLY for visual realization and rendered visual
