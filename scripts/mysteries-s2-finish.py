@@ -6,6 +6,9 @@ import subprocess
 import sys
 import textwrap
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mots_captions import display, scripted, sections as chapter_sections  # noqa: E402
+
 from PIL import Image, ImageDraw, ImageFont
 
 work = Path(sys.argv[1]).resolve()
@@ -65,6 +68,7 @@ def main():
     total=sum(lengths.values())/fps
     inputs=[]; stages=[]; cues=[]; subtitles=[]; index=0
     names={int(n): name for n, name in re.findall(r"^## (\d+) · (.+)$",script,re.M)}
+    sections=chapter_sections(script) if episode!="s2" else {}
     for i,ch in enumerate(order):
         dur=lengths[ch]/fps
         if ch==16:
@@ -75,6 +79,7 @@ def main():
             inputs+=["-i",file]
             gain=-19.9-loudness(file)
             words=[w for w in json.loads((work/f"{ch:02}.words.json").read_text())["words"] if w["type"]=="word"]
+            words=display(scripted(words, sections.get(ch, "")))
             phrase=[]
             for j,w in enumerate(words):
                 phrase.append(w)

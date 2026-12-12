@@ -18,6 +18,9 @@ import tempfile
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mots_captions import display, scripted, sections  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 READY = Path.home() / "Movies/Mysteries of the Sky/Ready to Post"
 OUT = READY / "Shorts"
@@ -68,6 +71,46 @@ SHORTS = [
      ["Too faint", "Speeding up"]),
     ("dark-energy-worst", "dark-energy", "The worst prediction in the history of physics",
      ["The energy of empty space", "The worst prediction"]),
+    ("betelgeuse-dimming", "betelgeuse", "Betelgeuse dimmed to a third of its brightness. Here's why",
+     ["A veil of dust", "The star that blew its top"]),
+    ("betelgeuse-companion", "betelgeuse", "Astronomers finally photographed Betelgeuse's hidden companion",
+     ["Caught on camera", "Heavier than expected"]),
+    ("lrd-deepest-look", "little-red-dots", "Thirty hours of Webb time on one red dot. Here's what it found",
+     ["The deepest look", "Everything fits"]),
+    ("lrd-seeds", "little-red-dots", "Every giant black hole had to start somewhere. These red dots may be the seeds",
+     ["Seeds of giants", "Growing in the dark"]),
+    ("hubble-webb-deeper", "hubble-tension", "Webb was supposed to end the argument. It made it deeper",
+     ["Webb's sharper eyes", "A second team"]),
+    ("hubble-void", "hubble-tension", "Are we living inside a giant cosmic void?",
+     ["A burst of early energy", "Are we inside a hole?"]),
+    ("cassini-enceladus", "cassini", "Cassini flew 49 km above an alien ocean and tasted hydrogen",
+     ["Hydrogen from the deep", "Almost everything life needs"]),
+    ("cassini-last-signal", "cassini", "Cassini's last signal reached Earth 83 minutes after it was gone",
+     ["The last look around", "The final signal"]),
+    ("voyager-silence", "voyager-1", "Four days before Voyager 1 reached one light-day, it went silent",
+     ["Silence on the line", "It spoke again"]),
+    ("voyager-titan-choice", "voyager-1", "To see Titan, Voyager 1 gave up Uranus and Neptune",
+     ["The rings of Saturn", "The choice at Titan"]),
+    ("euclid-ring", "euclid", "A perfect Einstein ring was hiding around a nearby galaxy. Euclid caught it in a blurry test image",
+     ["The ring no one noticed", "A perfect alignment"]),
+    ("euclid-900-million", "euclid", "26 million galaxies in one week. Euclid is aiming for 900 million",
+     ["Twenty-six million in one week", "Nine hundred million galaxies"]),
+    ("opportunity-last-sun", "opportunity", "Opportunity's last photo of the Sun was a single ghostly dot",
+     ["Tau ten point eight", "The last transmission"]),
+    ("opportunity-thousand-calls", "opportunity", "NASA called a silent rover on Mars more than a thousand times",
+     ["More than a thousand calls", "I'll be seeing you"]),
+    ("nh-blue-sky", "new-horizons", "Pluto has a blue sky, and it paints its own moon red",
+     ["A blue sky", "Pluto paints its moon"]),
+    ("nh-arrokoth", "new-horizons", "On New Year's Day 2019, a spacecraft photographed the most distant world ever visited",
+     ["New Year's Day, beyond Pluto", "Two worlds that touched gently"]),
+    ("atlas-mars", "3i-atlas", "A rover on Mars photographed a visitor from another star",
+     ["A view from Mars", "Ten thousand times fainter"]),
+    ("atlas-methane", "3i-atlas", "Its ice holds more heavy hydrogen than any methane ever measured around the Sun",
+     ["A record in the methane", "A frozen birthplace"]),
+    ("tcrb-warning", "t-crb", "It dimmed a year before it exploded in 1946. In 2023, it dimmed again",
+     ["The warning sign", "The star wakes up"]),
+    ("tcrb-twilight", "t-crb", "When T CrB finally erupts, here is where to look",
+     ["Low in the twilight", "What you will see"]),
 ]
 
 
@@ -94,7 +137,9 @@ def episode_info(slug):
 
 def words_for(slug, number):
     data = json.loads((ROOT / "artifacts/mysteries-of-the-sky" / slug / "work" / f"{number:02}.words.json").read_text())
-    return [w for w in data["words"] if w["type"] == "word"]
+    words = [w for w in data["words"] if w["type"] == "word"]
+    script = (ROOT / "docs/mysteries-of-the-sky/episodes" / slug / "narration.md").read_text()
+    return display(scripted(words, sections(script).get(number, "")))
 
 
 def tidy(text):

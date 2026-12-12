@@ -39,7 +39,7 @@ async function upload(file, type) {
 const short = docDir.endsWith('.json') ? JSON.parse(await readFile(docDir, 'utf8')) : undefined;
 const narration = short ? '' : await readFile(join(docDir, 'narration.md'), 'utf8');
 const sources = short ? '' : await readFile(join(docDir, 'sources.md'), 'utf8').catch(() => '');
-const title = short ? short.title : (process.env.YT_TITLE?.trim() || narration.split('\n')[0].replace(/^#\s*/, '').trim());
+const title = (short ? short.title : (process.env.YT_TITLE?.trim() || narration.split('\n')[0].replace(/^#\s*/, '').trim())).replace(/[<>]/g, '');
 // YouTube chapters (key moments) from the film's own chapter marks.
 const stamp = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const marks = short ? [] : JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_chapters', '-of', 'json', video], { encoding: 'utf8' })).chapters ?? [];
@@ -64,6 +64,8 @@ const description = short ? short.description : [
   'Mysteries of the Sky',
 ]
   .join('\n')
+  // YouTube rejects descriptions containing angle brackets ("> 320 Cepheids").
+  .replace(/>\s?(?=[\d~≈])/g, 'over ').replace(/<\s?(?=[\d~≈])/g, 'under ').replace(/->/g, '→').replace(/[<>]/g, '')
   .slice(0, 4900);
 
 const channels = await call('/integrations');
@@ -121,6 +123,8 @@ for (let i = 0; i < 80; i++) {
     Object.assign(state, { state: 'published', url: post.releaseURL, thumbnailError: post.error });
     break;
   }
+  // Postiz can report the thumbnail refusal a poll before the release URL arrives.
+  if (/thumbnail/i.test(post?.error ?? '') && !post?.releaseURL) continue;
   if (post?.state === 'ERROR' || post?.error) {
     Object.assign(state, { state: 'error', error: post.error ?? 'error' });
     break;

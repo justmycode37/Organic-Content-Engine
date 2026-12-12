@@ -2,6 +2,7 @@
 
 With ELEVENLABS_API_KEY set, Titan chapters go straight to the ElevenLabs API;
 otherwise every request runs through monid."""
+import base64
 import concurrent.futures
 import json
 import os
@@ -24,20 +25,27 @@ def monid(*args):
     return json.loads(command.stdout)
 
 
-def job(name, provider, endpoint, body):
+def job(name, provider, endpoint, body, reserve=True):
     reservation = work / (name + ".run")
     if not reservation.exists():
         for attempt in range(4):
             run = monid("run", "-p", provider, "-e", endpoint, "-i", json.dumps(body))
             if "runId" in run:
+                if run.get("status") == "COMPLETED" and "output" in run:
+                    # Synchronous endpoints (e.g. the sfs file store) answer inline.
+                    return run["output"]
+                if not reserve:
+                    reservation = None
                 break
             error = run.get("error") or run.get("message") or "missing run identifier"
             if "fetch failed" not in str(error).lower() or attempt == 3:
                 raise RuntimeError(f"{provider} could not start {name}: {str(error)[:350]}")
             time.sleep(2 ** attempt)
-        reservation.write_text(run["runId"])
+        if reservation:
+            reservation.write_text(run["runId"])
+    run_id = reservation.read_text() if reservation else run["runId"]
     for _ in range(20):
-        run = monid("runs", "get", "-r", reservation.read_text(), "-w", "35")
+        run = monid("runs", "get", "-r", run_id, "-w", "35")
         status = run.get("status")
         if status == "COMPLETED":
             print(name, "complete", flush=True)
@@ -46,6 +54,14 @@ def job(name, provider, endpoint, body):
             raise RuntimeError(f"{provider} run for {name} ended in {status}")
         time.sleep(1)
     raise TimeoutError(f"{provider} run for {name} is still pending")
+
+
+def hosted_url(path):
+    """Put a local file in the Monid workspace file store and return a signed download URL."""
+    remote = f"mots/{episode}/{path.name}"
+    put = job(f"{path.stem}-put", "sfs", "/put", {"path": remote, "sizeBytes": path.stat().st_size, "ttl": "1h"}, reserve=False)
+    subprocess.run(["curl", "--retry", "4", "-fsS", "-T", str(path), "-H", "Content-Type: audio/mpeg", put["uploadUrl"]], check=True)
+    return job(f"{path.stem}-cat", "sfs", "/cat", {"path": remote, "ttl": "1d"}, reserve=False)["url"]
 
 
 def download(url, dest):
@@ -121,9 +137,18 @@ def produce(tag, narration):
         "text": narration,
     }
     output = job(tag + "-voice", "elevenlabs", "/text-to-speech", voice)
-    url = output["audio"]["download_link"]
-    if not audio.exists():
-        download(url, audio)
+    if "audio" in output:
+        url = output["audio"]["download_link"]
+        if not audio.exists():
+            download(url, audio)
+    else:
+        # Monid returns the take inline (audio_base64) when its own save failed; keep the
+        # take and host it in the workspace file store so speech-to-text can fetch it.
+        if not audio.exists():
+            temporary = audio.with_suffix(".mp3.partial")
+            temporary.write_bytes(base64.b64decode(output["audio_base64"]))
+            temporary.replace(audio)
+        url = hosted_url(audio) if not words.exists() or (rowan and not avatar.exists()) else ""
     if not words.exists():
         aligned = job(tag + "-words", "elevenlabs", "/v1/speech-to-text", {
             "audio_url": url, "language_code": "en", "timestamps_granularity": "word",

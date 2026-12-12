@@ -286,7 +286,9 @@ export function episodeFrame(scenes: Record<string, (t: number, g: number) => vo
     const prevBase = cue0.prev?.split('~')[0];
     if (!(prevBase === base && chain.base === base)) chain = { base, start: cue0.g - cue0.t };
     const T = cue0.g - chain.start;
-    const cueT = { ...cue0, t: T, left: cue0.left + (cue0.t - T) };
+    // The scene clock runs across the chain, but the shot still ends where it ends:
+    // `left` is the time remaining in episode time, which at() uses to bound its search.
+    const cueT = { ...cue0, t: T, left: cue0.left };
     return directFrame((key, time, g) => {
       const [name, frame] = key.split('~');
       if (!frame) return scenes[name](time, g);
