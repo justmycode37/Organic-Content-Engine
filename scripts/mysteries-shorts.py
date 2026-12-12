@@ -96,6 +96,10 @@ SHORTS = [
      ["Tau ten point eight", "The last transmission"]),
     ("opportunity-thousand-calls", "opportunity", "NASA called a silent rover on Mars more than a thousand times",
      ["More than a thousand calls", "I'll be seeing you"]),
+    ("nh-blue-sky", "new-horizons", "Pluto has a blue sky, and it paints its own moon red",
+     ["A blue sky", "Pluto paints its moon"]),
+    ("nh-arrokoth", "new-horizons", "On New Year's Day 2019, a spacecraft photographed the most distant world ever visited",
+     ["New Year's Day, beyond Pluto", "Two worlds that touched gently"]),
 ]
 
 
