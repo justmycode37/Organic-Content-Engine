@@ -100,6 +100,13 @@ SHORTS = [
      ["A blue sky", "Pluto paints its moon"]),
     ("nh-arrokoth", "new-horizons", "On New Year's Day 2019, a spacecraft photographed the most distant world ever visited",
      ["New Year's Day, beyond Pluto", "Two worlds that touched gently"]),
+    ("atlas-mars", "3i-atlas", "A rover on Mars photographed a visitor from another star",
+     ["A view from Mars", "Ten thousand times fainter"]),
+    ("atlas-methane", "3i-atlas", "Its ice holds more heavy hydrogen than any methane ever measured around the Sun",
+     ["A record in the methane", "A frozen birthplace"]),
+    ("tcrb-warning", "t-crb", "It dimmed a year before it exploded in 1946. In 2023, it dimmed again",
+     ["The warning sign", "The star wakes up"]),
+    # ("tcrb-behind-sun", ...) removed: "hidden behind the Sun" was wrong (Opus r1); pick a new pair after r2.
 ]
 
 

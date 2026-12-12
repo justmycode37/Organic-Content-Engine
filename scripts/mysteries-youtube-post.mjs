@@ -64,6 +64,8 @@ const description = short ? short.description : [
   'Mysteries of the Sky',
 ]
   .join('\n')
+  // YouTube rejects descriptions containing angle brackets ("> 320 Cepheids").
+  .replace(/>/g, 'over ').replace(/</g, 'under ').replace(/ {2,}/g, ' ')
   .slice(0, 4900);
 
 const channels = await call('/integrations');
