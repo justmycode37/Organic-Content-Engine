@@ -169,9 +169,9 @@ function ship(x: number, y: number, s: number, ang = 0, a = 1, sil = false) {
   c.globalAlpha *= a;
   c.translate(x, y);
   c.rotate(ang);
-  const body = sil ? '#0d0a1e' : grad(0, -0.3 * s, 0, 0.6 * s, ['#ffe1cf', '#c9a0a0', '#63374a']);
+  const body = sil ? grad(0, -0.4 * s, 0, 0.8 * s, ['#4a3550', '#1b1328']) : grad(0, -0.3 * s, 0, 0.6 * s, ['#ffe1cf', '#c9a0a0', '#63374a']);
   const rim = sil ? '#ffd9c9' : '#2e1d2d';
-  const lw = Math.max(1, s * 0.035);
+  const lw = Math.max(1, s * (sil ? 0.045 : 0.035));
   // Magnetometer boom, sideways from the bus.
   line([[-0.32 * s, 0.3 * s], [-0.55 * s, 2.3 * s]], sil ? '#ffd9c9aa' : '#c9b9dd', Math.max(1, s * 0.03));
   // RTGs: three short finned cylinders at the base.
@@ -200,30 +200,30 @@ function ship(x: number, y: number, s: number, ang = 0, a = 1, sil = false) {
   c.strokeRect(-1.45 * s, -0.22 * s, 1.12 * s, 0.44 * s);
   c.strokeRect(-0.36 * s, -0.34 * s, 0.3 * s, 0.68 * s);
   // High-gain antenna: a shallow dish, 4 m across, with its feed.
-  c.fillStyle = sil ? '#0d0a1e' : grad(0, -0.7 * s, 0, 1.4 * s, ['#fff4ea', '#e8e4ff', '#a99cf0']);
+  c.fillStyle = sil ? grad(0, -0.7 * s, 0, 1.4 * s, ['#63374a', '#2e1d2d']) : grad(0, -0.7 * s, 0, 1.4 * s, ['#fff4ea', '#e8e4ff', '#a99cf0']);
   c.beginPath();
-  c.moveTo(-0.06 * s, -0.72 * s);
-  c.quadraticCurveTo(0.2 * s, 0, -0.06 * s, 0.72 * s);
-  c.quadraticCurveTo(0.08 * s, 0, -0.06 * s, -0.72 * s);
+  c.moveTo(-0.04 * s, -0.75 * s);
+  c.quadraticCurveTo(0.42 * s, 0, -0.04 * s, 0.75 * s);
+  c.quadraticCurveTo(0.1 * s, 0, -0.04 * s, -0.75 * s);
   c.fill();
   c.strokeStyle = sil ? '#ffe1cf' : '#6d5fc4';
   c.stroke();
-  line([[0.07 * s, -0.4 * s], [0.34 * s, 0]], rim, lw * 0.8);
-  line([[0.07 * s, 0.4 * s], [0.34 * s, 0]], rim, lw * 0.8);
+  line([[0.14 * s, -0.4 * s], [0.5 * s, 0]], rim, lw * 0.8);
+  line([[0.14 * s, 0.4 * s], [0.5 * s, 0]], rim, lw * 0.8);
   c.restore();
 }
 /** A small photograph shown as large as the frame allows: a blurred, darkened copy
  * fills the frame, the sharp image sits on top at full height. */
-function bleed(img: HTMLCanvasElement, cx: number, zoom: number, fy = 0.5) {
+function bleed(img: HTMLCanvasElement, cx: number, zoom: number, fy = 0.5, width = 0) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
   c.save();
-  c.filter = 'blur(28px) brightness(0.45)';
+  c.filter = 'blur(28px) brightness(0.32)';
   cover(img, 1.15, 0.5, fy);
   c.restore();
   c.filter = 'none';
   const h = H + 40,
-    w = (img.width / img.height) * h;
+    w = width || (img.width / img.height) * h;
   framed(img, cx, H / 2, w, h, zoom, 0.5, fy);
 }
 function huygensProbe(x: number, y: number, s: number, chute = 0) {
@@ -325,7 +325,7 @@ function plungeStreak(t: number, g: number) {
   label('> 100,000 km/h', 112, 640, on(t, 'per hour', 1), 22, lime);
   label('still working', 1180, 120, on(t, 'it still worked', 1), 24, coral, 'right');
   label('steered there on purpose', 1180, 156, on(t, 'on purpose', 1), 20, muted, 'right');
-  label('Saturn: Cassini image · path: schematic', 1180, 680, 1, 15, muted, 'right');
+  label('Saturn: Cassini image · path: schematic', 1180, 50, 1, 15, muted, 'right');
 }
 function squarePhoto(key: string, img: () => HTMLCanvasElement, caption: string, extra?: (t: number, g: number) => void, size = 760) {
   return (t: number, g: number) => {
@@ -551,14 +551,14 @@ function hRiverPhoto(t: number, g: number) {
   label('a dark, flat plain', 1120, 520, on(t, 'flat plain', 1), 20, ink, 'right');
 }
 function hSurfaceShot(t: number, g: number) {
-  bleed(P.hSurface, 380, 1.02 + 0.02 * t, 0.6);
+  bleed(P.hSurface, 360, 1.02 + 0.02 * t, 0.78, 660);
   const out = shotCue.key.split('~')[0] === 'hSurfaceShot' ? clamp((shotCue.left - 0.5) / 0.8) : 0;
-  label('Titan’s surface, Huygens · ESA/NASA/JPL/Univ. Arizona', 640, 670, ease(t, 0.5, 1.5) * out, 18, muted);
-  label('soft ground, like damp sand', 700, 200, on(t, 'soft thud', 1), 24, ink);
-  label('rounded pebbles, ≈ 4–15 cm', 700, 270, on(t, 'rounded pebbles', 1), 24, lime);
-  label('probably water ice', 700, 306, on(t, 'probably made of', 1), 20, muted);
-  label('−179 °C', 700, 400, on(t, 'the temperature', 1), 44, lime, 'left', 'title');
-  label('more than an hour of data from the surface', 700, 470, on(t, 'from the surface', 1), 20, ink);
+  label('Titan’s surface, Huygens · ESA/NASA/JPL/Univ. Arizona', 730, 670, ease(t, 0.5, 1.5) * out, 18, muted);
+  label('soft ground, like damp sand', 730, 200, on(t, 'soft thud', 1), 24, ink);
+  label('rounded pebbles, ≈ 4–15 cm', 730, 270, on(t, 'rounded pebbles', 1), 24, lime);
+  label('probably water ice', 730, 306, on(t, 'probably made of', 1), 20, muted);
+  label('−179 °C', 730, 400, on(t, 'the temperature', 1), 44, lime, 'left', 'title');
+  label('more than an hour of data from the surface', 730, 470, on(t, 'from the surface', 1), 20, ink);
 }
 function farthest(t: number, g: number) {
   dusk(g, 0.25);
@@ -1138,19 +1138,19 @@ function shield(t: number, g: number) {
   }
   const bob = 6 * Math.sin(t * 0.8);
   lensGlow(720, 380 + bob, 160, '#ffd9c9', 0.12);
-  ship(640, 380 + bob, 74, 0, 1, true);
+  ship(700, 380 + bob, 120, 0, 1, true);
   label('dish antenna forward, as a shield', 640, 140, on(t, 'as a shield', 1), 24, ink, 'center');
   const quiet = on(t, 'then it went', 1);
   for (let k = 0; k < 3; k++) {
     c.strokeStyle = `rgba(201,185,221,${(1 - quiet) * 0.5})`;
     c.lineWidth = 2;
     c.beginPath();
-    c.arc(560, 330 + bob, 60 + k * 30 + ((t * 30) % 30), Math.PI * 1.1, Math.PI * 1.4);
+    c.arc(820, 380 + bob, 90 + k * 30 + ((t * 30) % 30), Math.PI * 1.1, Math.PI * 1.4);
     c.stroke();
   }
-  label('radio silence', 640, 620, quiet, 26, coral, 'center');
+  label('radio silence', 640, 190, quiet, 26, coral, 'center');
   label('Saturn and rings: Cassini image · spacecraft: schematic', 1180, 690, 1, 14, muted, 'right');
-  label('no one knew how much debris was in the gap', 640, 620, on(t, 'no one knew', 1) * (1 - quiet), 22, muted, 'center');
+  label('no one knew how much debris was in the gap', 640, 190, on(t, 'no one knew', 1) * (1 - quiet), 22, muted, 'center');
 }
 
 // ── 19 Twenty-two dives ───────────────────────────────────────────────────
@@ -1330,11 +1330,11 @@ function goodbyeKiss(t: number, g: number) {
   label('schematic', 1180, 680, 1, 15, muted, 'right');
 }
 const encSetPhoto = photo('encSetPhoto', () => P.encSet, 0.5, 0.42, 'Enceladus sets behind Saturn, 13 September 2017 · NASA/JPL-Caltech/SSI', 1.06, 0.035);
-const lastTitanPhoto = squarePhoto('lastTitanPhoto', () => P.lastTitan, 'A last look at Titan, 13 September 2017 · NASA/JPL-Caltech/SSI', undefined, 900);
+const lastTitanPhoto = squarePhoto('lastTitanPhoto', () => P.lastTitan, 'A last look at Titan, 13 September 2017 · NASA/JPL-Caltech/SSI');
 const ringscapePhoto = photo('ringscapePhoto', () => P.ringscape, 0.5, 0.55, 'Finale ringscape, 13 September 2017 · NASA/JPL-Caltech/SSI', 1.05, 0.03);
 function finalPhoto(t: number, g: number) {
-  bleed(P.final, 640, 1.0 + 0.012 * t);
-  scrim(160);
+  cover(P.final, 1.0 + 0.012 * t, 0.5, 0.5);
+  scrim(200);
   const mine = shotCue.key.split('~')[0] === 'finalPhoto';
   label('Cassini’s final image: the entry site, on the night side', 640, 676, ease(t, 0.5, 1.5) * (mine ? clamp((shotCue.left - 0.5) / 0.8) : 0), 20, muted, 'center');
   label('14 September 2017, 19:59 UTC', 640, 110, ease(t, 0.8, 1.8), 22, ink, 'center');
@@ -1364,7 +1364,7 @@ function entryStreak(t: number, g: number) {
     const yy = y + (hash(i + 1) - 0.5) * 90;
     line([[x + 60 + ph * 560, yy], [x + 100 + ph * 560, yy]], `rgba(255,225,207,${(1 - ph) * (0.2 + 0.8 * heat)})`, 1.5);
   }
-  ship(x, y, 52, -0.35 + wob, 1, true);
+  ship(x, y, 78, -0.35 + wob, 1, true);
   const thr = on(t, 'thrusters fought', 1) * (1 - lost);
   if (thr > 0.05) for (let k = 0; k < 3; k++) lensGlow(x - 60 + k * 34, y - 34, 14, '#ffffff', thr * (Math.sin(t * 9 + k) > 0.3 ? 0.8 : 0));
   // Telemetry: a live carrier trace that goes flat when the signal stops.
@@ -1388,7 +1388,7 @@ function entryStreak(t: number, g: number) {
   // The held dark beat after the last signal.
   c.fillStyle = `rgba(4,4,17,${black})`;
   c.fillRect(-40, -40, W + 80, H + 80);
-  label('signal lost', 640, 360, ease(t, stop + 0.2, stop + 0.8) * (1 - ease(t, stop + 2.3, stop + 2.9)), 28, ink, 'center', 'title');
+  label('signal lost', 640, 360, ease(t, stop + 0.9, stop + 1.4) * (1 - ease(t, stop + 2.3, stop + 2.9)), 28, ink, 'center', 'title');
 }
 function lightDelay(t: number, g: number) {
   fill(['#040411', '#0d0a1e', '#14102a']);
@@ -1401,8 +1401,8 @@ function lightDelay(t: number, g: number) {
   line([[260, 380], [x, 380]], '#ddf65e55', 2);
   lensGlow(x, 380, 18, '#ddf65e', 0.9 * (1 - ease(t, 10, 11)));
   label('83 minutes at the speed of light', 640, 330, ease(t, 0.6, 1.6), 24, lime, 'center');
-  label('15 September 2017 · 11:55 UTC', 980, 460, on(t, 'arrived at', 1) || ease(t, 9.5, 10.5), 24, lime, 'center');
-  label('Canberra, Australia', 980, 496, on(t, 'in australia', 1), 20, ink, 'center');
+  label('15 September 2017 · 11:55 UTC', 900, 460, on(t, 'arrived at', 1) || ease(t, 9.5, 10.5), 24, lime, 'center');
+  label('Canberra, Australia', 900, 496, on(t, 'in australia', 1), 20, ink, 'center');
   label('the last signal', 640, 600, on(t, 'the last signal', 1), 22, ink, 'center');
   label('Cassini was already gone', 640, 640, on(t, 'already gone', 1), 22, coral, 'center');
 }
@@ -1497,14 +1497,14 @@ function l4Plan(t: number, g: number) {
   lensGlow(cx + 20, cy + r * 0.92, 30, '#ffd9c9', land);
   dot(cx + 20, cy + r * 0.92, 5 * land, '#ffd9c9');
   label('ESA’s proposed Enceladus mission', 800, 170, ease(t, 0.5, 1.5), 26, ink, 'left', 'title');
-  label('orbiter + lander near the south-pole active region', 800, 220, land, 20, ink);
+  label('orbiter + lander, south-pole region', 800, 220, land, 20, ink);
   label('under study · launch 2042, if approved', 800, 280, on(t, 'under study', 1), 22, ink);
-  label('December 2026 workshop: instrument ideas invited', 800, 330, on(t, 'a workshop invited', 1), 20, muted);
+  label('Dec 2026: instrument ideas invited', 800, 330, on(t, 'a workshop invited', 1), 20, muted);
   label('schematic', 1180, 680, 1, 15, muted, 'right');
 }
 
 // ── 26 The question it left behind ────────────────────────────────────────
-const plumeEnd = photo('plumeEnd', () => P.plumeHi, 0.45, 0.5, 'Fountains of Enceladus, backlit by the Sun · NASA/JPL/SSI', 1.05, 0.03, (t) => {
+const plumeEnd = photo('plumeEnd', () => P.geysersHi, 0.32, 0.62, 'Jets of ice from Enceladus’s south pole · NASA/JPL/SSI', 1.16, 0.03, (t) => {
   label('is anything alive in that ocean?', 640, 110, ease(t, 0.5, 1.6), 30, ink, 'center', 'title');
   label('water · energy · nearly every ingredient', 640, 150, on(t, 'liquid water', 1), 20, muted, 'center');
 });

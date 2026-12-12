@@ -5,9 +5,9 @@
 // are ESA artist's impressions and labelled so. Lensing, clustering, survey and chart drawings
 // are schematic.
 import { c, W, H } from './stage.ts';
-import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, grade, load, cover, setTimeline, episodeFrame, arriveByMosaic, cutTo } from './aurora-core.ts';
+import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, load, cover, setTimeline, episodeFrame, arriveByMosaic, cutTo, cue as shotCue } from './aurora-core.ts';
 import { path, dot } from './aurora-scenes.ts';
-import { lime, hash, on, cue, dusk, sphere, framed, label, stars, photoShot, scrim, grad, line, lensGlow, arrow } from './sky-kit.ts';
+import { lime, hash, on, cue, dusk, sphere, framed, framedPoint, label as skyLabel, stars, photoShot, scrim, grad, line, lensGlow, arrow } from './sky-kit.ts';
 import words from './euclid/words.json';
 import a3128Url from './euclid/abell3128.jpg';
 import perseusUrl from './euclid/perseus.jpg';
@@ -54,15 +54,87 @@ const raw = {
   sn: load(snUrl),
 };
 const P: Record<string, HTMLCanvasElement> = {};
-const lifts: Record<string, number> = { dfs: 1.15, dfn: 1.15, dfsZoom: 1.2, mosaic: 1.25, horologium: 1.3, a3128: 1.08, perseus: 1.1, ringClose: 0.95, cleanroom: 1.0, skymap: 1.0 };
+/** The thumbnail's grade, per image: levels from the 1st/99th luminance percentiles, a
+ * night → plum → wine → coral → cream map, 40 % of the photo's own (boosted) colour kept, then
+ * a little contrast. Near-black ground, warm cores, no lilac lift. `own` keeps more true
+ * colour (the spacecraft photo, the Einstein ring); `gamma` < 0.8 opens up faint galaxies. */
+const duskStops: [number, number[]][] = [[0, [4, 4, 17]], [0.25, [46, 29, 45]], [0.5, [99, 55, 74]], [0.72, [196, 109, 101]], [1, [255, 241, 234]]];
+function duskAt(x: number) {
+  for (let i = 0; i < duskStops.length - 1; i++) {
+    const [a, ca] = duskStops[i],
+      [b, cb] = duskStops[i + 1];
+    if (x <= b) return ca.map((v, j) => v + (cb[j] - v) * ((x - a) / (b - a)));
+  }
+  return duskStops[duskStops.length - 1][1];
+}
+function duskGrade(img: HTMLImageElement, { own = 0.4, gamma = 0.8, sat = 1.4, hiCut = 0.01, crush = 0 } = {}) {
+  const g = document.createElement('canvas');
+  g.width = img.width;
+  g.height = img.height;
+  const x = g.getContext('2d')!;
+  x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, g.width, g.height),
+    p = d.data,
+    n = p.length / 4;
+  const L = new Float32Array(n),
+    hist = new Uint32Array(256);
+  for (let i = 0; i < n; i++) {
+    const l = 0.299 * p[i * 4] + 0.587 * p[i * 4 + 1] + 0.114 * p[i * 4 + 2];
+    L[i] = l;
+    hist[Math.min(255, Math.round(l))]++;
+  }
+  let lo = 0,
+    hi = 255,
+    acc = 0;
+  for (; lo < 255 && (acc += hist[lo]) < n * 0.01; lo++);
+  acc = 0;
+  for (; hi > lo + 1 && (acc += hist[hi]) < n * hiCut; hi--);
+  const lut = Array.from({ length: 256 }, (_, v) => duskAt(clamp((clamp((v - lo) / (hi - lo)) - crush) / (1 - crush)) ** gamma));
+  const out = new Float32Array(n * 3);
+  let mean = 0;
+  for (let i = 0; i < n; i++) {
+    const l = L[i],
+      m = lut[Math.min(255, Math.max(0, Math.round(l)))];
+    // Own colour, stretched by the same levels so it sits on the same black.
+    const k = clamp((l - lo) / (hi - lo)) / Math.max(1, l);
+    for (let j = 0; j < 3; j++) {
+      const own0 = (l + (p[i * 4 + j] - l) * sat) * k * 255;
+      const v = m[j] * (1 - own) + Math.min(255, Math.max(0, own0)) * own;
+      out[i * 3 + j] = v;
+    }
+    mean += 0.299 * out[i * 3] + 0.587 * out[i * 3 + 1] + 0.114 * out[i * 3 + 2];
+  }
+  mean /= n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) p[i * 4 + j] = mean + (out[i * 3 + j] - mean) * 1.12;
+  x.putImageData(d, 0, 0);
+  return g;
+}
+const gradeOpts: Record<string, Parameters<typeof duskGrade>[1]> = {
+  cleanroom: { own: 0.85, sat: 0.8, gamma: 1, hiCut: 0.002 },
+  ring: { own: 0.55, hiCut: 0.0005 },
+  ringClose: { own: 0.55, hiCut: 0.002 },
+  dfs: { gamma: 0.7 },
+  dfn: { gamma: 0.7 },
+  dfsZoom: { gamma: 0.75 },
+  mosaic: { gamma: 0.7 },
+  horologium: { gamma: 0.7 },
+  skymap: { own: 0.7, gamma: 1, hiCut: 0.002 },
+};
 Object.assign(window, {
   motionAssetsReady: Promise.all(Object.values(raw).map((i) => i.decode())).then(() => {
-    for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.05);
+    for (const [k, img] of Object.entries(raw)) P[k] = duskGrade(img, gradeOpts[k]);
+    // The same deep field as a single shallow visit: only its brighter galaxies.
+    P.dfsShallow = duskGrade(raw.dfsZoom, { gamma: 1.6, crush: 0.25 });
   }),
 });
 
 // ── Shared pieces ─────────────────────────────────────────────────────────
 const plateInk = '#2a1d3a';
+function tail() {
+  if (shotCue.prev && shotCue.key === shotCue.prev) return 0;
+  return clamp((shotCue.left - 0.15) / 0.6);
+}
+const label: typeof skyLabel = (s, x, y, a, ...rest) => skyLabel(s, x, y, a * tail(), ...rest);
 const lim = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 /** Out/in alphas for two captions in the same place, swapped on a spoken phrase. */
 const swapAt = (t: number, phrase: string): [number, number] => [1 - on(t, phrase, 0.4), ease(t, cue(phrase) + 0.4, cue(phrase) + 1.2)];
@@ -167,10 +239,10 @@ function openPlate(t: number) {
   for (let x = 0; x <= W; x += W / 24) line([[x, 0], [x, H]], '#b9b0a230', 1);
   for (let y = 0; y <= H; y += W / 24) line([[0, y], [W, y]], '#b9b0a230', 1);
   framed(P.a3128, 800, 360, 700, 520, 1.03 + 0.03 * t, 0.6, 0.45);
-  label('12 November 2026', 110, 520, ease(t, 0.5, 1.5), 34, plateInk, 'left', 'title');
-  label('one telescope, one map', 112, 566, ease(t, 1, 2), 22, plateInk);
+  label('Euclid · 12 November 2026', 110, 520, ease(t, 0.3, 1.1), 34, plateInk, 'left', 'title');
+  label('900 million galaxies, one map', 112, 566, Math.max(on(t, '900 million', 0.8), ease(t, 1.3, 2.1)), 22, plateInk);
   const size = W / 16,
-    fill = ease(t, 3.5, 6) * 0.3 + ease(t, 6.5, 9) * 0.85;
+    fill = ease(t, 2.4, 3.6) * 0.3 + ease(t, 3.8, 5.6) * 0.85;
   for (let i = 0; i < 16 * 9; i++) {
     const a2 = hash(i * 3 + 11),
       kind = hash(i * 7 + 5);
@@ -185,12 +257,45 @@ function openPlate(t: number) {
     cover(kind < 0.4 ? P.a3128 : kind < 0.6 ? P.perseus : kind < 0.8 ? P.dfsZoom : P.perseusZoom, 1.3 + 0.02 * t, 0.2 + 0.6 * kind, 0.5);
     c.restore();
   }
-  label('more than 900 million galaxies', 640, 640, ease(t, 8, 9) * (1 - ease(t, 30, 31)), 30, lime, 'center');
+  c.fillStyle = `rgba(4,4,17,${0.55 * ease(t, 4.2, 5.4)})`;
+  c.fillRect(0, 560, W, 160);
+  label('more than 900 million galaxies', 640, 636, ease(t, 4.2, 5.2), 34, lime, 'center', 'title');
+  label('built to weigh what no telescope can see', 640, 590, ease(t, 4.6, 5.6), 22, ink, 'center', 'italic');
 }
-const a3128Photo = photo('a3128', 0.55, 0.45, 'Abell 3128, from Euclid’s November 2026 release · ESA/Euclid', 1.06, 0.03, [
-  ['1,900 square degrees of sky', '@0.6', lime],
-  ['more than 900 million galaxies', '@1.4', lime],
-]);
+/** The release itself: a slow push into Abell 3128, then twelve years to build, three to map. */
+function a3128Photo(t: number) {
+  c.fillStyle = '#04040f';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  const k = ease(t, 0, 12);
+  framed(P.a3128, W / 2, H / 2, W + 80, H + 80, mix(1.06, 1.5, k * k * (3 - 2 * k)), mix(0.55, 0.6, k), mix(0.45, 0.42, k));
+  c.fillStyle = grad(0, 0, W * 0.55, 0, ['#04040fc0', '#04040f00']);
+  c.fillRect(-40, -40, W * 0.6, H + 80);
+  scrim(260);
+  label('Data Release 1: Foundation', 104, 180, ease(t, 0.4, 1.2), 40, ink, 'left', 'title');
+  label('the largest map of its kind ever made', 106, 230, on(t, 'largest map', 1) || ease(t, 4.5, 5.5), 24, ink);
+  // Twelve years to build, three more to map.
+  const x0 = 200,
+    x1 = 1080,
+    y = 560;
+  const X = (yr: number) => mix(x0, x1, (yr - 2011) / 16);
+  const tl = on(t, 'it took 12', 1.2) || ease(t, 7.6, 8.8);
+  if (tl > 0) {
+    c.globalAlpha = tl * tail();
+    line([[x0, y], [mix(x0, X(2026.9), tl), y]], '#ffe1cf88', 2);
+    const build = on(t, 'to build', 1.2),
+      map = on(t, 'three more', 1.2);
+    line([[X(2011.8), y - 14], [mix(X(2011.8), X(2023.5), build), y - 14]], coral, 5);
+    line([[X(2023.5), y - 14], [mix(X(2023.5), X(2026.9), map), y - 14]], '#ffe1cf', 5);
+    c.globalAlpha = 1;
+    for (const [yr, name] of [[2011.8, '2011 selected'], [2023.5, '2023 launch'], [2026.9, '2026 the map']] as [number, string][]) {
+      dot(X(yr), y, 7 * tl * tail(), '#ffe1cf');
+      label(name, X(yr), y + 34, tl, 18, muted, 'center');
+    }
+    label('12 years to build', (X(2011.8) + X(2023.5)) / 2, y - 34, build, 24, coral, 'center', 'title');
+    label('3 to map', (X(2023.5) + X(2026.9)) / 2, y - 34, map, 24, ink, 'center', 'title');
+  }
+  label('Abell 3128 · ESA/Euclid, November 2026', 80, 676, ease(t, 0.5, 1.5), 16, muted);
+}
 function darkShare(t: number, g: number) {
   night(g, 140, 9);
   // A field of dots: 5 % bright, the rest dark matter and dark energy.
@@ -217,9 +322,8 @@ function darkShare(t: number, g: number) {
     }
     c.globalAlpha = 1;
   }
-  label('everything we can see ≈ 5%', 640, 112, ease(t, 0.8, 1.8), 26, blush, 'center');
-  label('invisible: ≈ 95%', 640, 596, on(t, 'ninetyfive', 1) || ease(t, 2.5, 3.5), 30, lime, 'center');
-  label('how do you weigh what you cannot see?', 640, 636, on(t, 'by the end', 1), 22, muted, 'center', 'italic');
+  label('everything we can see ≈ 5%', 640, 112, ease(t, 0.5, 1.3), 26, ink, 'center');
+  label('dark matter + dark energy ≈ 95%', 640, 610, on(t, '95', 1) || ease(t, 2, 3), 32, lime, 'center', 'title');
 }
 function title(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -230,6 +334,7 @@ function title(t: number) {
   label('Mysteries of the Sky', 80, 290, ease(t, 0.3, 1.2), 20, muted, 'left', 'caps');
   label('The Map of', 76, 378, ease(t, 0.7, 1.8), 72, ink, 'left', 'title');
   label('the Invisible', 76, 462, ease(t, 0.9, 2), 72, ink, 'left', 'title');
+  label('how can a telescope weigh what it cannot see?', 80, 530, on(t, 'weigh the invisible', 1) || ease(t, 2.6, 3.6), 22, muted, 'left', 'italic');
 }
 
 // ── 02 Ninety-five per cent missing ───────────────────────────────────────
@@ -242,6 +347,7 @@ function pieBuild(t: number, g: number) {
   ];
   let a0 = -Math.PI / 2;
   const r = 200 + 10 * ease(t, 0, 20);
+  const active = on(t, 'remaining', 0.1) > 0.5 ? 2 : on(t, 'dark matter which', 0.1) > 0.5 ? 1 : 0;
   parts.forEach(([f, col, name, ph], i) => {
     const a = i === 0 ? Math.max(on(t, ph, 1.2), ease(t, 0.3, 1.5)) : on(t, ph, 1.2);
     const a1 = a0 + f * tau * a;
@@ -252,7 +358,7 @@ function pieBuild(t: number, g: number) {
     c.closePath();
     c.fill();
     a0 += f * tau;
-    label(name, 700, 260 + i * 80, a, 32, lime);
+    label(name, 700, 260 + i * 80, a, 32, i === active ? lime : ink);
   });
   label('stars, planets, galaxies, us', 702, 296, Math.max(on(t, 'ordinary matter is only', 1), ease(t, 0.8, 1.8)), 20, muted);
   label('pulls, but gives off no light', 702, 376, on(t, 'dark matter which', 1), 20, muted);
@@ -684,21 +790,24 @@ function timeline(t: number, g: number) {
   const x0 = 140,
     x1 = 1140,
     y = 380;
-  const X = (yr: number) => mix(x0, x1, (yr - 2010) / 21);
+  const X = (yr: number) => mix(x0, x1, (yr - 2010) / 18);
+  c.globalAlpha = tail();
   line([[x0, y], [mix(x0, x1, ease(t, 0.2, 2)), y]], '#c9b9dd99', 2);
-  for (let yr = 2010; yr <= 2031; yr += 5) label(String(yr), X(yr), y + 48, ease(t, 0.5, 1.5), 22, muted, 'center');
+  c.globalAlpha = 1;
+  for (let yr = 2010; yr <= 2028; yr += 5) label(String(yr), X(yr), y + 48, ease(t, 0.5, 1.5), 22, muted, 'center');
   const marks: [number, string, string][] = [
     [2011.8, 'selected', 'selected the mission'],
     [2012.5, 'adopted', 'formally adopted'],
     [2023.5, 'launch', 'building it took'],
+    [2026.9, 'the map', '@12'],
   ];
   marks.forEach(([yr, name, ph], i) => {
-    const a = on(t, ph, 1);
-    dot(X(yr), y, 9 * a, i === 2 ? coral : blush);
+    const a = ph.startsWith('@') ? ease(t, Number(ph.slice(1)), Number(ph.slice(1)) + 0.8) : on(t, ph, 1);
+    dot(X(yr), y, 9 * a * tail(), i === 2 ? coral : blush);
     label(name, X(yr), y - (i === 1 ? 70 : 32), a, 26, ink, 'center');
   });
   const span = on(t, 'building it took', 2);
-  c.globalAlpha = span;
+  c.globalAlpha = span * tail();
   c.strokeStyle = '#f0878f';
   c.lineWidth = 2;
   c.beginPath();
@@ -706,16 +815,37 @@ function timeline(t: number, g: number) {
   c.quadraticCurveTo((X(2011.8) + X(2023.5)) / 2, y - 200, X(2023.5), y - 100);
   c.stroke();
   c.globalAlpha = 1;
-  label('twelve years', (X(2011.8) + X(2023.5)) / 2, y - 170, span, 30, coral, 'center', 'title');
+  label('12 years to build', (X(2011.8) + X(2023.5)) / 2, y - 170, span, 30, coral, 'center', 'title');
+  const more = ease(t, 12, 12.8);
+  c.globalAlpha = more * tail();
+  line([[X(2023.5), y - 14], [X(2023.5) + (X(2026.9) - X(2023.5)) * more, y - 14]], '#ffe1cf', 4);
+  c.globalAlpha = 1;
+  label('+3 to map', (X(2023.5) + X(2026.9)) / 2, y - 112, more, 22, ink, 'center');
   label('named after Euclid, the geometer', 640, 600, on(t, 'greek mathematician', 1), 26, muted, 'center', 'italic');
 }
 function cleanroomPhoto(t: number, g: number) {
-  dusk(g, 0.5);
-  framed(P.cleanroom, 880, 360, 520, 680, 1.03 + 0.02 * t, 0.5, 0.35);
-  label('Euclid before launch', 100, 200, ease(t, 0.3, 1.2), 36, ink, 'left', 'title');
-  label('mirror: 1.2 metres', 102, 280, ease(t, 0.6, 1.6), 26, ink);
-  label('VIS: 600-megapixel visible camera', 102, 340, on(t, 'six hundredmegapixel', 1) || ease(t, 2.5, 3.5), 24, muted);
-  label('NISP: near-infrared images and spectra', 102, 390, on(t, 'takes both images', 1) || ease(t, 5, 6), 24, muted);
+  dusk(g, 0.2);
+  const z = 1.02 + 0.012 * t,
+    fx = 0.45,
+    fy = mix(0.3, 0.5, ease(t, 0, 12)),
+    box = [860, 360, 560, 760] as const;
+  framed(P.cleanroom, ...box, z, fx, fy);
+  const at = (px: number, py: number) => framedPoint(P.cleanroom, ...box, z, fx, fy, px, py);
+  label('Euclid before launch', 100, 170, ease(t, 0.3, 1.2), 36, ink, 'left', 'title');
+  // Leader from a label on the left to a part of the spacecraft.
+  const tag = (s: string, ly: number, px: number, py: number, a: number, col = ink) => {
+    const [x, y] = at(px, py);
+    c.globalAlpha = a * tail();
+    line([[102 + s.length * 24 * 0.52 + 14, ly - 8], [x, y]], '#ffe1cfcc', 1.6);
+    dot(x, y, 5, '#ffe1cf');
+    c.globalAlpha = 1;
+    label(s, 102, ly, a, 24, col);
+  };
+  tag('telescope: 1.2 m mirror inside', 280, 0.38, 0.3, ease(t, 0.6, 1.6));
+  tag('VIS: 600-megapixel camera', 370, 0.34, 0.6, on(t, 'six hundredmegapixel', 1) || ease(t, 3.5, 4.5));
+  tag('NISP: infrared images + spectra', 430, 0.36, 0.66, on(t, 'takes both images', 1) || ease(t, 7, 8));
+  label('both instruments sit inside, below the mirror', 102, 470, on(t, 'takes both images', 1) || ease(t, 7, 8), 17, muted, 'left', 'italic');
+  tag('sunshield + solar panels', 540, 0.7, 0.42, ease(t, 1.6, 2.6), muted);
   label('NASA/JPL-Caltech', 102, 640, 1, 16, muted);
 }
 function fovCompare(t: number, g: number) {
@@ -802,7 +932,7 @@ function globeDot(x: number, y: number, r: number) {
 const tol2Photo = photo('tol2', 0.55, 0.5, 'Euclid on its way to L2 · artist’s impression · ESA', 1.05, 0.025, [['sunshield: Sun, Earth and Moon blocked', '@0.6']]);
 
 // ── 11 The first five images ──────────────────────────────────────────────
-const horseheadPhoto = photo('horsehead', 0.62, 0.62, 'The Horsehead Nebula · ESA/Euclid, November 2023', 1.08, 0.05, [['≈ 1,375 light-years away', '@4', lime]]);
+const horseheadPhoto = photo('horsehead', 0.62, 0.62, 'The Horsehead Nebula · ESA/Euclid, November 2023', 1.08, 0.05, [['≈ 1,375 light-years away', '@4']]);
 function firstFive(t: number, g: number) {
   dusk(g, 0.3);
   const keys: [string, string, string][] = [
@@ -829,8 +959,8 @@ const perseusPhoto = photo('perseus', 0.5, 0.65, 'The Perseus cluster · ESA/Euc
 
 // ── 12 A hundred thousand hidden galaxies ─────────────────────────────────
 const perseusCount = photo('perseus', 0.45, 0.7, 'The Perseus cluster · ESA/Euclid', 1.25, 0.04, [
-  ['≈ 240 million light-years away', '@0.5', lime],
-  ['≈ 1,000 cluster galaxies', 'a thousand of its|@3', lime],
+  ['≈ 240 million light-years away', '@0.5'],
+  ['≈ 1,000 cluster galaxies', 'a thousand of its|@3'],
   ['> 100,000 galaxies behind them', 'more than a hundred thousand|@6', lime],
   ['5 hours of observing', 'five hours|@12', ink],
 ]);
@@ -872,7 +1002,7 @@ function throughput(t: number, recover: number) {
   if (pts.length > 1) lensGlow(pts[pts.length - 1][0], pts[pts.length - 1][1], 16, '#ffd9c9', 0.8);
   if (recover > 0) {
     const xr = mix(x0, x1, 0.8);
-    line([[xr, mix(y1, y0, fall(1))], [xr + 20 * recover, mix(y1, y0, mix(fall(1), 0.92, recover))], [mix(xr, x1, recover), mix(y1, y0, 0.92 * (recover > 0.5 ? 1 : 0.9))]], lime, 2.8);
+    line([[xr, mix(y1, y0, fall(1))], [xr + 20 * recover, mix(y1, y0, mix(fall(1), 0.92, recover))], [mix(xr, x1, recover), mix(y1, y0, 0.92 * (recover > 0.5 ? 1 : 0.9))]], ink, 2.8);
   }
 }
 function fadeChart(t: number, g: number) {
@@ -907,7 +1037,7 @@ function mirrorWarm(t: number, g: number) {
   dusk(g, 0.3);
   throughput(t + 6, ease(t, 1.5, 5));
   label('one mirror warmed by 34 °C', 640, 120, ease(t, 0.5, 1.5), 26, ink, 'center');
-  label('sight restored', 960, 230, on(t, 'sight was restored', 1) || ease(t, 5, 6), 26, lime, 'center');
+  label('sight restored', 960, 230, on(t, 'sight was restored', 1) || ease(t, 5, 6), 26, ink, 'center');
   label('March 2024 · schematic', 1180, 100, 1, 15, muted, 'right');
 }
 
@@ -937,7 +1067,7 @@ function tileSweep(t: number, g: number) {
     }
     if (k === n) {
       lensGlow(x + size / 2, y + size / 2, 70, '#ffd9c9', 0.5);
-      c.strokeStyle = lime;
+      c.strokeStyle = '#ffe1cf';
       c.lineWidth = 2;
       c.strokeRect(x, y, size, size);
     }
@@ -949,14 +1079,43 @@ function mosaicPhoto(t: number, g: number) {
   dusk(g, 0.3);
   const k = ease(t, 0, 14);
   framed(P.mosaic, 640, 300, 1180, 470, 1.25 + 0.1 * k, 0.2 + 0.6 * k, 0.5);
-  label('260 observations · 132 square degrees', 104, 590, ease(t, 0.5, 1.5), 26, lime);
+  label('260 observations · 132 square degrees', 104, 590, ease(t, 0.5, 1.5), 26, ink);
   label('208 gigapixels', 104, 636, on(t, 'gigapixels', 1) || ease(t, 3, 4), 26, lime);
   label('ESA/Euclid, October 2024', 1180, 100, 1, 15, muted, 'right');
 }
 const skymapPhoto = photo('skymap', 0.72, 0.6, 'The 2024 mosaic (yellow) on the whole sky · ESA/Euclid, ESA/Gaia, ESA/Planck', 1.15, 0.04, [['just 1% of the survey', '@0.5', lime]]);
 
 // ── 15 The ring no one noticed ────────────────────────────────────────────
-const ringWide = photo('ring', 0.5, 0.5, 'Galaxy NGC 6505 · ESA/Euclid', 1.05, 0.03, [['September 2023: an early test image', '@0.6']]);
+/** NGC 6505 from the full view into its core, where the ring sits (marked once it can be seen). */
+function ringPush(caption: string, note: string, z0: number, z1: number, dur: number) {
+  return (t: number) => {
+    c.fillStyle = '#04040f';
+    c.fillRect(-40, -40, W + 80, H + 80);
+    const k = ease(t, 0.3, dur),
+      z = z0 * (z1 / z0) ** (k * k * (3 - 2 * k));
+    framed(P.ring, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+    const [x, y] = framedPoint(P.ring, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5, 0.5, 0.5);
+    const r = 0.0105 * P.ring.width * ((W + 80) / P.ring.width) * z;
+    const m = ease(t, dur - 0.8, dur + 0.4) * tail();
+    if (m > 0) {
+      c.strokeStyle = `rgba(255,225,207,${0.85 * m})`;
+      c.lineWidth = 2;
+      c.setLineDash([5, 7]);
+      c.beginPath();
+      c.arc(x, y, r + 26, 0, tau);
+      c.stroke();
+      c.setLineDash([]);
+      line([[x + (r + 26) * 0.71, y - (r + 26) * 0.71], [x + r + 110, y - r - 90]], '#ffe1cfcc', 1.6);
+      label('the ring', x + r + 118, y - r - 92, m, 24, ink, 'left', 'title');
+    }
+    c.fillStyle = grad(0, 0, W * 0.5, 0, ['#04040fb0', '#04040f00']);
+    c.fillRect(-40, -40, W * 0.55, H + 80);
+    scrim();
+    if (note) label(note, 104, 170, ease(t, 0.6, 1.6), 30, ink);
+    label(caption, 80, 670, ease(t, 0.5, 1.5), 20, muted);
+  };
+}
+const ringWide = ringPush('Galaxy NGC 6505 · ESA/Euclid', 'September 2023: an early test image', 1.05, 2.2, 9.5);
 function ringBlur(t: number, g: number) {
   dusk(g, 0.3);
   const b = 9 * (1 - on(t, 'later sharper', 2));
@@ -970,7 +1129,7 @@ function ringSharp(t: number, g: number) {
   dusk(g, 0.3);
   framed(P.ringClose, 640, 300, 560, 520, 1.12 + 0.02 * t, 0.5, 0.5);
   label('a complete Einstein ring', 640, 590, ease(t, 0.3, 1.3), 30, ink, 'center', 'title');
-  label('NGC 6505 · ≈ 590 million light-years · known since 1884', 640, 636, on(t, 'known since', 1) || ease(t, 3, 4), 18, lime, 'center');
+  label('NGC 6505 · ≈ 590 million light-years · known since 1884', 640, 636, on(t, 'known since', 1) || ease(t, 3, 4), 18, ink, 'center');
 }
 
 // ── 17 A perfect alignment ────────────────────────────────────────────────
@@ -998,7 +1157,7 @@ function ringGeometry(t: number, g: number) {
     line(path((u) => (u < 0.5 ? [mix(sx, lx, u * 2), y + b * Math.sin(u * Math.PI)] : [mix(lx, ox, (u - 0.5) * 2), y + b * (1 - (u - 0.5) * 2)]), 60).slice(0, 1 + Math.floor(60 * k)), '#ffd9c9cc', 2);
   }
   label('background galaxy · 4.42 billion light-years', sx + 20, 520, on(t, 'four point four', 1) || ease(t, 1, 2), 20, lime, 'left');
-  label('NGC 6505 · 590 million', lx, 470, ease(t, 1.5, 2.5), 20, lime, 'center');
+  label('NGC 6505 · 590 million', lx, 470, ease(t, 1.5, 2.5), 20, ink, 'center');
   label('us', ox, y + 36, 1, 18, muted, 'center');
   c.restore();
   label('almost perfect alignment → light bent into a circle', 640, 110, on(t, 'bends that light', 1) || ease(t, 3, 4), 22, ink, 'center');
@@ -1020,16 +1179,31 @@ function ringWeigh(t: number, g: number) {
   arrow(640, 310, 640 + r * k, 310, '#ffd9c9', 2);
   label('ring size → mass inside, dark matter included', 640, 636, on(t, 'weighs the lensing', 1) || ease(t, 2, 3), 22, ink, 'center');
 }
-const ringWide2 = photo('ring', 0.5, 0.48, 'The Einstein ring in NGC 6505 · ESA/Euclid, February 2025', 1.18, 0.03);
+const ringWide2 = ringPush('The Einstein ring in NGC 6505 · ESA/Euclid, February 2025', '', 1.2, 5.5, 4.5);
 
 // ── 18 Twenty-six million in one week ─────────────────────────────────────
-const dfsPhoto = photo('dfs', 0.5, 0.45, 'Euclid Deep Field South, first quick release · ESA/Euclid, March 2025', 1.2, 0.03, [
-  ['one week of observing', '@0.5'],
-  ['63 square degrees, three deep fields', 'sixtythree|@3', lime],
-  ['26 million galaxies', 'twentysix million|@6', lime],
-  ['up to 10.5 billion light-years', 'ten and a half|@9', lime],
+function dfsPhoto(t: number) {
+  c.fillStyle = '#04040f';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  // Starts close on the 70× zoom and keeps drifting back and across it.
+  const k = ease(t, 0, 17);
+  framed(P.dfsZoom, W / 2, H / 2, W + 80, H + 80, mix(1.7, 1.08, k), mix(0.62, 0.45, k), mix(0.4, 0.5, k));
+  c.fillStyle = grad(0, 0, W * 0.55, 0, ['#04040fd0', '#04040f00']);
+  c.fillRect(-40, -40, W * 0.6, H + 80);
+  scrim();
+  label('Quick Release 1 · 19 March 2025', 104, 170, ease(t, 0.4, 1.2), 30, ink, 'left', 'title');
+  label('one week of observing', 104, 228, on(t, 'one week', 1) || ease(t, 5, 6), 26, ink);
+  label('63 square degrees, three deep fields', 104, 278, on(t, 'sixtythree', 1) || ease(t, 8, 9), 26, ink);
+  const n = on(t, 'found', 1.6),
+    count = Math.round(26 * (n * n * (3 - 2 * n)));
+  label(count >= 26 ? '26 million galaxies' : count + ' million galaxies…', 104, 360, n, 44, lime, 'left', 'title');
+  label('some up to 10.5 billion light-years away', 104, 410, on(t, 'ten and a half', 1) || ease(t, 14, 15), 24, ink);
+  label('Deep Field South, zoomed 70 times · ESA/Euclid, March 2025', 80, 670, ease(t, 0.5, 1.5), 20, muted);
+}
+const dfsZoom = photo('dfn', 0.5, 0.5, 'Euclid Deep Field North · ESA/Euclid, March 2025', 1.15, 0.04, [
+  ['500 strong lens candidates', '@0.4', lime],
+  ['galaxies sorted by shape: volunteers + machine learning', 'volunteers|@3'],
 ]);
-const dfsZoom = photo('dfsZoom', 0.5, 0.45, 'Deep Field South, zoomed 70 times · ESA/Euclid', 1.06, 0.03, [['500 strong lens candidates', '@0.4', lime]]);
 const dfsDeep = photo('dfs', 0.5, 0.5, 'Deep Field South, whole first view: the cosmic web begins to show · ESA/Euclid', 1.0, 0.05);
 
 // ── 19 Nine hundred million galaxies ──────────────────────────────────────
@@ -1043,7 +1217,7 @@ function dr1Card(t: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   label('Data Release 1: Foundation', 640, 330, ease(t, 0.3, 1.3), 56, ink, 'center', 'title');
   label('12 November 2026', 640, 390, ease(t, 0.8, 1.8), 24, muted, 'center');
-  label('≈ 13 months of observations', 640, 440, on(t, 'thirteen months', 1) || ease(t, 3, 4), 24, lime, 'center');
+  label('≈ 13 months of observations', 640, 440, on(t, 'thirteen months', 1) || ease(t, 3, 4), 24, ink, 'center');
 }
 function footprint14(t: number, g: number) {
   night(g, 60, 65);
@@ -1053,23 +1227,36 @@ function footprint14(t: number, g: number) {
   label('lime: covered so far · schematic', 1180, 100, 1, 15, muted, 'right');
 }
 function dr1Numbers(t: number, g: number) {
-  dusk(g, 0.4);
-  framed(P.a3128, 980, 360, 520, 600, 1.1 + 0.02 * t, 0.62, 0.5);
+  dusk(g, 0.15);
+  const k = ease(t, 0, 14);
+  framed(P.a3128, 960, 360, 600, 660, mix(1.1, 2.1, k * k * (3 - 2 * k)), mix(0.6, 0.66, k), mix(0.5, 0.4, k));
   const rows: [string, string][] = [
     ['> 900 million galaxies', '@0.3'],
     ['spectra of > 160 million sources', 'spectra for more'],
     ['≈ 15,000 strong lens candidates', 'fifteen thousand'],
     ['≈ 1.7 petabytes of data', 'petabytes'],
   ];
-  rows.forEach(([s, ph], i) => label(s, 100, 220 + i * 90, ph.startsWith('@') ? ease(t, 0.3, 1.3) : on(t, ph, 1) || ease(t, 3 + i * 3, 4 + i * 3), 30, lime));
-  label('the largest strong-lens catalogue ever made', 102, 560, on(t, 'largest catalog', 1), 20, muted);
+  const alphas = rows.map(([, ph], i) => (ph.startsWith('@') ? ease(t, 0.3, 1.3) : on(t, ph, 1) || ease(t, 3 + i * 3, 4 + i * 3)));
+  const active = alphas.reduce((a, v, i) => (v > 0.5 ? i : a), 0);
+  rows.forEach(([s], i) => {
+    const a = alphas[i];
+    if (a > 0 && a < 1) {
+      // Each number slides in on its word.
+      c.save();
+      c.translate(-40 * (1 - a), 0);
+    }
+    label(s, 100, 200 + i * 92, a, i === active ? 36 : 30, i === active ? lime : ink, 'left', i === active ? 'title' : 'sans');
+    if (a > 0 && a < 1) c.restore();
+  });
+  label('the largest strong-lens catalogue ever made', 102, 540, on(t, 'largest catalog', 1), 20, muted);
+  label('Abell 3128 · ESA/Euclid, November 2026', 1180, 690, 1, 14, muted, 'right');
 }
 
 // ── 20 Inside the foundation ──────────────────────────────────────────────
 const m81Photo = photo('m81', 0.66, 0.42, 'Core of the Messier 81 group · ESA/Euclid, November 2026', 1.05, 0.03, [['≈ 12 million light-years away', '@0.6']]);
 const a3128Wide = photo('a3128', 0.45, 0.5, 'Abell 3128 · ESA/Euclid, November 2026', 1.12, 0.035, [
   ['hundreds of galaxies', '@0.5'],
-  ['≈ 800 million light-years away', 'eight hundred million|@3', lime],
+  ['≈ 800 million light-years away', 'eight hundred million|@3'],
 ]);
 function horologiumPan(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -1079,7 +1266,7 @@ function horologiumPan(t: number) {
   c.fillRect(-40, -40, W * 0.55, H + 80);
   scrim();
   label('one mosaic: 148 square degrees', 104, 200, ease(t, 0.5, 1.5), 30, lime);
-  label('≈ 740 full Moons', 104, 256, on(t, 'full moon', 1) || ease(t, 3, 4), 30, lime);
+  label('≈ 740 full Moons', 104, 256, on(t, 'full moon', 1) || ease(t, 3, 4), 30, ink);
   label('Horologium supercluster region · ESA/Euclid, November 2026', 80, 670, ease(t, 0.5, 1.5), 20, muted);
 }
 
@@ -1116,99 +1303,143 @@ function psfStars(t: number, g: number) {
   label('blur removed from galaxies, lensing signal kept', 640, 636, fix, 24, ink, 'center');
   label('schematic', 1180, 100, 1, 15, muted, 'right');
 }
+/** The mass-map glows and contours of 2:38, faint, behind the late charts. */
+function massBackdrop(g: number, a: number) {
+  for (const [bx, by, r, m] of blobs) {
+    lensGlow(bx, by, r * 2.4, '#3b3c9a', 0.5 * a * m);
+    lensGlow(bx, by, r * 1.1, '#63374a', 0.5 * a * m);
+    for (const lv of [0.5, 0.9, 1.3]) {
+      c.strokeStyle = `rgba(201,185,221,${0.14 * a})`;
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.ellipse(bx, by, r * lv * (1 + 0.08 * Math.sin(g * 0.3 + bx)), r * lv * 0.85, 0.3, 0, tau);
+      c.stroke();
+    }
+  }
+}
 function releaseTimeline(t: number, g: number) {
-  dusk(g, 0.3);
-  const x0 = 180,
-    x1 = 1100,
-    y = 360;
-  line([[x0, y], [mix(x0, x1, ease(t, 0.2, 1.5)), y]], '#c9b9dd99', 2);
-  const marks: [number, string, string, string][] = [
-    [0.05, 'Nov 2026', 'Foundation: images, catalogues', '@0.5'],
-    [0.38, 'mid-2027', 'complete DR1: lensing maps, first results', '@1.5'],
-    [0.95, '≈ 2030', 'survey complete', '@2.5'],
+  night(g, 40, 35);
+  massBackdrop(g, ease(t, 0, 1.5));
+  const x0 = 140,
+    x1 = 1140,
+    y = 390;
+  line([[x0, y], [mix(x0, x1, ease(t, 0.2, 1.2)), y]], '#ffe1cf99', 3);
+  const marks: [number, string, string, number][] = [
+    [0.04, 'Nov 2026', 'Foundation: images, catalogues', 0.3],
+    [0.3, 'mid-2027', 'complete DR1: lensing maps, first results', Math.max(on(t, 'complete first', 1.2), ease(t, 1.6, 2.8))],
+    [0.96, '≈ 2030', 'survey complete', ease(t, 5.5, 6.5)],
   ];
-  marks.forEach(([u, when, what, ph], i) => {
-    const a = ease(t, Number(ph.slice(1)), Number(ph.slice(1)) + 1);
+  // "We are here" marker, moving on to mid-2027 as it is named.
+  const go = Math.max(on(t, 'weak lensing maps', 2), ease(t, 3, 5));
+  const mx = mix(x0, x1, mix(0.04, 0.3, go * go * (3 - 2 * go)));
+  lensGlow(mx, y, 40, '#f0878f', 0.7 * tail());
+  dot(mx, y, 10 * tail(), coral);
+  marks.forEach(([u, when, what, a0], i) => {
+    const a = typeof a0 === 'number' && a0 < 1 && i === 0 ? ease(t, 0.3, 1.1) : a0;
     const x = mix(x0, x1, u);
-    dot(x, y, 8 * a, i === 1 ? coral : i === 0 ? lime : blush);
-    label(when, x, y - 30, a, 24, ink, 'center', 'title');
-    label(what, x, y + (i === 1 ? 80 : 44), a, 18, muted, 'center');
+    dot(x, y, 9 * a * tail(), i === 1 ? coral : '#ffe1cf');
+    label(when, x, y - 40, a, i === 1 ? 44 : 34, i === 1 ? coral : ink, 'center', 'title');
+    label(what, x, y + (i === 1 ? 94 : 52), a, 22, muted, 'center');
   });
-  label('the weighing comes next', 640, 160, ease(t, 3.5, 4.5), 26, coral, 'center', 'italic');
+  label('the weighing comes next', 640, 170, on(t, 'dark matter and', 1) || ease(t, 4.5, 5.5), 34, ink, 'center', 'italic');
 }
 
 // ── 22 A universe too smooth? ─────────────────────────────────────────────
-function s8Axes(t: number) {
-  const x0 = 200,
-    x1 = 1080,
-    y = 540;
-  line([[x0, y], [x1, y]], '#c9b9dd88', 1.5);
-  label('smoother', x0, y + 34, 1, 18, muted, 'left');
-  label('clumpier', x1, y + 34, 1, 18, muted, 'right');
-  label('how clumped matter is today (S₈)', 640, y + 64, ease(t, 0.3, 1.3), 20, muted, 'center');
+function s8Axes(t: number, g: number) {
+  massBackdrop(g, 0.6);
+  const x0 = 150,
+    x1 = 1130,
+    y = 560;
+  line([[x0, y], [x1, y]], '#ffe1cf88', 2);
+  for (let i = 0; i < 4; i++) {
+    const v = 0.72 + 0.05 * i;
+    line([[mix(x0, x1, (v - 0.7) / 0.18), y - 6], [mix(x0, x1, (v - 0.7) / 0.18), y + 6]], '#ffe1cf88', 2);
+    label(v.toFixed(2), mix(x0, x1, (v - 0.7) / 0.18), y + 36, ease(t, 0.3, 1.3), 18, muted, 'center');
+  }
+  label('← smoother', x0, y + 70, 1, 20, muted, 'left');
+  label('clumpier →', x1, y + 70, 1, 20, muted, 'right');
+  label('how clumped matter is today (S₈)', 640, y + 70, ease(t, 0.3, 1.3), 22, ink, 'center');
   return (v: number) => mix(x0, x1, (v - 0.7) / 0.18);
 }
-function bar(X: (v: number) => number, v: number, e: number, yy: number, col: string, name: string, a: number) {
+/** A measurement with its 1σ range; it slides in from the smooth end as it arrives. */
+function bar(X: (v: number) => number, v: number, e: number, yy: number, col: string, name: string, a: number, active = false) {
   if (a <= 0) return;
-  c.globalAlpha = a;
-  line([[X(v - e), yy], [X(v + e), yy]], col, 4);
-  dot(X(v), yy, 8, col);
+  const s = a * a * (3 - 2 * a),
+    vv = mix(0.7, v, s);
+  c.globalAlpha = Math.min(1, a * 1.5) * tail();
+  line([[X(vv - e), yy], [X(vv + e), yy]], col, 7);
+  lensGlow(X(vv), yy, 30, col, 0.5);
+  dot(X(vv), yy, 12, col);
   c.globalAlpha = 1;
-  label(name, X(v) + 0, yy - 22, a, 18, ink, 'center');
+  label(name, X(vv), yy - 30, a, 22, ink, 'center');
+  label(v.toFixed(3) + ' ± ' + e.toFixed(3), X(vv) + X(v + e) - X(v) + 24, yy + 8, a, active ? 24 : 20, active ? lime : muted, 'left');
 }
 function s8Chart(t: number, g: number) {
   dusk(g, 0.3);
-  const X = s8Axes(t);
-  const planck = ease(t, 0.5, 1.5);
-  c.globalAlpha = 0.25 * planck;
+  const X = s8Axes(t, g);
+  const planck = ease(t, 0.5, 1.8),
+    kids = on(t, 'earlier lensing surveys', 1.6) || ease(t, 2.5, 4),
+    legacy = on(t, 'narrowed that gap', 1.6);
+  c.globalAlpha = 0.22 * planck * tail();
   c.fillStyle = '#a99cf0';
-  c.fillRect(X(0.834 - 0.016), 140, X(0.834 + 0.016) - X(0.834 - 0.016), 400);
+  c.fillRect(X(0.834 - 0.016), 150, X(0.834 + 0.016) - X(0.834 - 0.016), 410);
   c.globalAlpha = 1;
-  bar(X, 0.834, 0.016, 200, '#a99cf0', 'prediction from the microwave background (Planck)', planck);
-  bar(X, 0.759, 0.024, 310, coral, 'earlier lensing surveys (KiDS-1000)', on(t, 'earlier lensing surveys', 1) || ease(t, 2, 3));
-  bar(X, 0.815, 0.019, 420, blush, 'newest ground-based (KiDS-Legacy)', on(t, 'narrowed that gap', 1));
+  const active = legacy > 0.5 ? 2 : kids > 0.5 ? 1 : 0;
+  bar(X, 0.834, 0.016, 210, '#a99cf0', 'prediction from the early universe (Planck)', planck, active === 0);
+  bar(X, 0.759, 0.024, 330, coral, 'earlier lensing surveys (KiDS-1000)', kids, active === 1);
+  bar(X, 0.815, 0.019, 450, blush, 'newest ground-based (KiDS-Legacy)', legacy, active === 2);
   label('measured values with 1σ ranges', 1180, 100, 1, 15, muted, 'right');
 }
 function s8Euclid(t: number, g: number) {
   dusk(g, 0.3);
-  const X = s8Axes(t);
-  c.globalAlpha = 0.25;
+  const X = s8Axes(t, g);
+  c.globalAlpha = 0.22 * tail();
   c.fillStyle = '#a99cf0';
-  c.fillRect(X(0.834 - 0.016), 140, X(0.834 + 0.016) - X(0.834 - 0.016), 400);
+  c.fillRect(X(0.834 - 0.016), 150, X(0.834 + 0.016) - X(0.834 - 0.016), 410);
   c.globalAlpha = 1;
-  bar(X, 0.834, 0.016, 200, '#a99cf0', 'Planck', 1);
+  bar(X, 0.834, 0.016, 190, '#a99cf0', 'Planck', 1);
   bar(X, 0.759, 0.024, 280, coral, 'KiDS-1000', 1);
-  bar(X, 0.815, 0.019, 360, blush, 'KiDS-Legacy', 1);
-  const e = ease(t, 0.8, 2.5);
-  c.globalAlpha = e;
+  bar(X, 0.815, 0.019, 370, blush, 'KiDS-Legacy', 1);
+  // Euclid's range: far narrower, its position not yet known, so it sweeps the axis.
+  const e = Math.max(on(t, 'far more precisely', 1.5), ease(t, 1.5, 3)),
+    sweep = 0.79 + 0.035 * Math.sin(t * 0.9);
+  c.globalAlpha = e * tail();
   c.setLineDash([6, 6]);
-  lensGlow(X(0.804), 450, 30, '#fff4ea', 0.5);
-  line([[X(0.8), 450], [X(0.808), 450]], ink, 6);
+  lensGlow(X(sweep), 470, 40, '#fff4ea', 0.6);
+  line([[X(sweep - 0.004), 470], [X(sweep + 0.004), 470]], ink, 8);
   c.setLineDash([]);
   c.globalAlpha = 1;
-  label('Euclid: a far narrower range (position unknown)', X(0.804), 428, e, 18, ink, 'center');
+  label('Euclid: a far narrower range (position not yet known)', 640, 520, e, 22, ink, 'center');
   label('did the universe grow the way we think?', 640, 100, on(t, 'settle whether', 1) || ease(t, 4, 5), 24, ink, 'center', 'italic');
 }
 
 // ── 23 Is dark energy changing? ───────────────────────────────────────────
 function deChange(t: number, g: number) {
   dusk(g, 0.3);
-  const x0 = 220,
-    x1 = 1080,
-    y0 = 180,
-    y1 = 520;
-  line([[x0, y1], [x1, y1]], '#c9b9dd88', 1.5);
-  line([[x0, y0], [x0, y1]], '#c9b9dd88', 1.5);
-  label('cosmic time → today', x1, y1 + 32, 1, 18, muted, 'right');
-  label('strength of dark energy', x0 - 8, y0 - 14, 1, 18, muted, 'left');
+  const x0 = 170,
+    x1 = 1110,
+    y0 = 150,
+    y1 = 540;
+  massBackdrop(g, 0.5);
+  line([[x0, y1], [x1, y1]], '#ffe1cf88', 2);
+  line([[x0, y0], [x0, y1]], '#ffe1cf88', 2);
+  label('cosmic time → today', x1, y1 + 38, 1, 22, muted, 'right');
+  label('strength of dark energy', x0 - 8, y0 - 18, 1, 22, muted, 'left');
   const Y = (v: number) => mix(y1, y0, v);
   const flat = ease(t, 0.3, 3);
-  line([[x0, Y(0.55)], [mix(x0, x1, flat), Y(0.55)]], '#c9b9dd', 2.5);
-  label('constant (Einstein’s Λ)', x0 + 12, Y(0.55) - 14, flat, 18, muted);
+  line([[x0, Y(0.55)], [mix(x0, x1, flat), Y(0.55)]], '#ffe1cf', 3);
+  label('constant (Einstein’s Λ)', x0 + 14, Y(0.55) - 18, flat, 24, ink);
   const k = on(t, 'weakening over time', 3);
-  line(path((u) => [mix(x0, x1, u), Y(0.55 + 0.25 * Math.sin(u * 2.3) * (u < 0.65 ? 1 : 1 - (u - 0.65) * 2.6))], 100).slice(0, 1 + Math.floor(100 * k)), coral, 2.8);
-  label('DESI hint: weakening?', x1, Y(0.32), k, 22, coral, 'right');
-  label('Euclid: two independent tests', 640, 640, on(t, 'two methods', 1) || on(t, 'independent ways', 1), 24, ink, 'center');
+  const curve = (u: number): [number, number] => [mix(x0, x1, u), Y(0.55 + 0.25 * Math.sin(u * 2.3) * (u < 0.65 ? 1 : 1 - (u - 0.65) * 2.6))];
+  const pts = path(curve, 100).slice(0, 1 + Math.floor(100 * k));
+  line(pts, coral, 4);
+  if (k > 0 && k < 1) {
+    const [px, py] = pts[pts.length - 1];
+    lensGlow(px, py, 34, '#f0878f', 0.8);
+    dot(px, py, 9, '#ffe1cf');
+  }
+  label('DESI hint: weakening?', x1, Y(0.3), k, 30, coral, 'right', 'title');
+  label('Euclid: two independent tests', 640, 636, on(t, 'two methods', 1) || on(t, 'independent ways', 1), 28, ink, 'center');
   label('schematic', 1180, 100, 1, 15, muted, 'right');
 }
 function gravityTest(t: number, g: number) {
@@ -1233,12 +1464,52 @@ function gravityTest(t: number, g: number) {
 // ── 24 A third of the sky ─────────────────────────────────────────────────
 function surveyFill(t: number, g: number) {
   night(g, 60, 75);
-  const k = ease(t, 0.5, 14);
-  skyOval(640, 340, 480, 240, k, g);
-  const yr = Math.round(mix(2024, 2030, k));
-  label(String(yr), 1100, 140, ease(t, 0.3, 1), 40, ink, 'right', 'title');
-  label('≈ 1.5 billion galaxies · 14,000 square degrees', 640, 640, on(t, 'one and a half billion', 1) || ease(t, 3, 4), 24, ink, 'center');
+  // From today's 14 % to the whole planned survey, year by year.
+  const k = ease(t, 0.6, 10.5),
+    f = mix(0.14, 1, k);
+  c.save();
+  c.translate(640, 320);
+  c.scale(1 + 0.04 * k, 1 + 0.04 * k);
+  c.translate(-640, -320);
+  const total = skyOval(640, 320, 470, 235, f, g);
+  c.restore();
+  const yr = mix(2026.9, 2030, k);
+  label(String(Math.floor(yr)), 1130, 150, ease(t, 0.3, 1), 48, ink, 'right', 'title');
+  label(Math.round(100 * f) + '% of the survey', 1130, 196, ease(t, 0.3, 1), 22, muted, 'right');
+  void total;
+  // A time bar under the sky.
+  const bx0 = 340,
+    bx1 = 940,
+    by = 590;
+  line([[bx0, by], [bx1, by]], '#ffe1cf55', 2);
+  line([[bx0, by], [mix(bx0, bx1, k), by]], '#ffe1cf', 4);
+  dot(mix(bx0, bx1, k), by, 8 * tail(), coral);
+  label('now', bx0, by + 30, 1, 18, muted, 'center');
+  label('≈ 2030', bx1, by + 30, 1, 18, muted, 'center');
+  label('≈ 1.5 billion galaxies · 14,000 square degrees · a third of the sky', 640, 662, on(t, 'one and a half billion', 1) || ease(t, 3, 4), 24, ink, 'center');
   label('planned · schematic', 1180, 100, 1, 15, muted, 'right');
+}
+/** Its deep fields: the same patch, visit after visit, fainter galaxies appearing. */
+function deepStack(t: number) {
+  c.fillStyle = '#04040f';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  const z = 1.25 + 0.05 * t,
+    d = ease(t, 0.6, 4.6);
+  framed(P.dfsShallow, W / 2, H / 2, W + 80, H + 80, z, 0.4, 0.55);
+  c.globalAlpha = d;
+  framed(P.dfsZoom, W / 2, H / 2, W + 80, H + 80, z, 0.4, 0.55);
+  c.globalAlpha = 1;
+  c.fillStyle = grad(0, 0, W * 0.5, 0, ['#04040fc0', '#04040f00']);
+  c.fillRect(-40, -40, W * 0.55, H + 80);
+  scrim();
+  label('deep fields: observed again and again', 104, 170, ease(t, 0.2, 1), 30, ink, 'left', 'title');
+  const visits = ['one visit', 'more visits', 'many visits: fainter galaxies'];
+  const v = d < 0.35 ? 0 : d < 0.8 ? 1 : 2;
+  label(visits[v], 104, 222, ease(t, 0.4, 1.2), 24, v === 2 ? ink : muted);
+  // A depth bar filling as the stack deepens.
+  line([[106, 262], [406, 262]], '#ffe1cf44', 6);
+  line([[106, 262], [mix(106, 406, 0.2 + 0.8 * d), 262]], '#ffe1cf', 6);
+  label('illustration: one Euclid deep field shown shallow → deep · ESA/Euclid', 80, 670, ease(t, 0.5, 1.5), 18, muted);
 }
 function threeSurveys(t: number, g: number) {
   dusk(g, 0.4);
@@ -1356,6 +1627,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   deChange,
   gravityTest,
   surveyFill,
+  deepStack,
   threeSurveys,
   a3128Close,
   massMapEnd,
@@ -1365,6 +1637,6 @@ const scenes: Record<string, (t: number, g: number) => void> = {
 };
 void lim;
 void density;
-arriveByMosaic(['title', 'a3128Photo', 'deRecall', 'craftPhoto', 'perseusZoom', 'cleanroomPhoto', 'tol2Photo', 'horseheadPhoto', 'perseusPhoto', 'mosaicPhoto', 'ringWide', 'ringWide2', 'dfsPhoto', 'm81Photo', 'a3128Wide', 'a3128Close', 'deepEnd']);
+arriveByMosaic(['title', 'a3128Photo', 'deRecall', 'craftPhoto', 'perseusZoom', 'cleanroomPhoto', 'tol2Photo', 'horseheadPhoto', 'perseusPhoto', 'mosaicPhoto', 'ringWide', 'ringWide2', 'dfsPhoto', 'm81Photo', 'a3128Wide', 'a3128Close', 'deepEnd', 'deepStack']);
 cutTo(['darkShare', 'dr1Card']);
 Object.assign(window, { euclidFrame: episodeFrame(scenes) });

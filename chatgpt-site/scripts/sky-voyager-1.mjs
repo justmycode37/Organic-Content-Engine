@@ -23,10 +23,10 @@ const plan = {
   13: 'helioBuild',
   14: 'shockZoom',
   15: 'particles2012',
-  17: 'eruption|voyagers plasma wave=bellPitch',
+  17: 'eruption|voyagers plasma wave=bellPitch|and the note was high=spectro',
   18: 'interstellarMap|on a different route=twoExits',
   19: 'humStrip|this is still what=twoInstruments',
-  20: 'garbled|after months of work=memoryChip|readable engineering data=dataBack',
+  20: 'garbled|after months of work=memoryChip|readable engineering data=teamPhoto',
   21: 'powerCurve|voyager 1s cosmic ray=offTimeline',
   22: 'tenLamps|they called it=bigBang',
   23: 'lightScale|the night before=esbPhoto',
@@ -37,7 +37,8 @@ const plan = {
   16: 'credits',
 };
 const archives = {};
-const pads = {};
+// music-only holds after the big reveals (Io, Pale Blue Dot, interstellar, it spoke again)
+const pads = { 6: 2.3, 11: 2.3, 18: 2.5, 25: 2.3 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -83,7 +84,6 @@ const framings = {
   transmitter: ['1.05:640:340', '1.04:640:380'],
   jupiterFlyby: ['1.05:640:340', '1.05:640:380'],
   titanBend: ['1.05:640:340', '1.05:640:380'],
-  nitrogen: ['1.05:640:340', '1.04:640:380'],
   climbNorth: ['1.05:640:340', '1.04:640:380'],
   pioneerRace: ['1.05:640:340', '1.05:640:380'],
   turnAround: ['1.05:640:340', '1.05:640:380'],
@@ -97,11 +97,9 @@ const framings = {
   eruption: ['1.05:640:340', '1.05:640:380'],
   bellPitch: ['1.05:640:340', '1.05:640:380'],
   interstellarMap: ['1.05:640:340', '1.04:640:380'],
-  humStrip: ['1.05:640:340', '1.05:640:380'],
   twoInstruments: ['1.05:640:340', '1.05:640:380'],
   memoryChip: ['1.05:640:340', '1.04:640:380'],
   powerCurve: ['1.05:640:340', '1.05:640:380'],
-  offTimeline: ['1.05:640:340', '1.04:640:380'],
   tenLamps: ['1.05:640:340', '1.04:640:380'],
   bigBang: ['1.05:640:340', '1.04:640:380'],
   lightScale: ['1.05:640:340', '1.05:640:380'],

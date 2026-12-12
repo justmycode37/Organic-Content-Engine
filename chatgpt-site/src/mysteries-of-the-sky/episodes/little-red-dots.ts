@@ -25,6 +25,7 @@ import firstDeepUrl from './little-red-dots/firstdeep.jpg';
 import jadesUrl from './little-red-dots/jades.jpg';
 import pandoraUrl from './little-red-dots/pandora.jpg';
 import ceersUrl from './little-red-dots/ceers.jpg';
+import ceersPanelUrl from './little-red-dots/ceerspanel.jpg';
 import mirrorUrl from './little-red-dots/mirror.jpg';
 import m87Url from './little-red-dots/m87.jpg';
 
@@ -47,6 +48,7 @@ const raw = {
   jades: load(jadesUrl),
   pandora: load(pandoraUrl),
   ceers: load(ceersUrl),
+  cpanel: load(ceersPanelUrl),
   mirror: load(mirrorUrl),
   m87: load(m87Url),
 };
@@ -415,7 +417,7 @@ function slowGrowth(t: number, g: number) {
 const firstDeep = photoShot(() => P.deep, 0.5, 0.45, 'Webb’s First Deep Field, SMACS 0723, July 2022 · NASA, ESA, CSA, STScI', 1.05, 0.03);
 function ceersPhoto(t: number, g: number) {
   dusk(g, 0.4);
-  framed(P.ceers, 640, 360, W + 80, H + 80, 1.04 + 0.02 * t, 0.5, 0.25);
+  bleed(P.cpanel, 0.45, 0.45, 640, 360, 1.02 + 0.03 * t);
   scrim();
   label('CEERS: a strip of sky near the Big Dipper’s handle · ESA/Webb, NASA & CSA, S. Finkelstein et al.', 80, 670, ease(t, 0.4, 1.3), 18, muted);
 }
@@ -436,8 +438,8 @@ function collageGrid(t: number, g: number) {
 // ── 05 Universe breakers ──────────────────────────────────────────────────
 function ceersZoom(t: number, g: number) {
   dusk(g, 0.4);
-  // Push into the CEERS pull-out panel.
-  framed(P.ceers, 640, 360, W + 80, H + 80, 1.7 + 0.3 * ease(t, 0, 12), 0.42, 0.16);
+  // Push into the full-resolution CEERS panel.
+  bleed(P.cpanel, 0.62, 0.62, 640, 360, 1.35 + 0.35 * ease(t, 0, 12));
   scrim(260);
   label('the CEERS field, where the first red candidates were found · Labbé et al. 2023', 80, 590, ease(t, 0.4, 1.3), 20, ink);
   label('≈ 600 million years after the Big Bang', 80, 636, on(t, 'six hundred million', 1) || ease(t, 2, 3), 22, lime);
@@ -1033,7 +1035,7 @@ function glimpseTilt(t: number, g: number) {
   night();
   // Tilt down from the cluster's core to the dot at the bottom edge of the picture.
   const k = ease(t, 0.2, 5.5);
-  const at = bleed(P.clean, mix(0.5, DOT[0], k), mix(0.5, DOT[1], k), 640, mix(360, 560, k), mix(1.15, 2.4, k));
+  const at = bleed(P.clean, mix(0.5, DOT[0], k), mix(0.5, DOT[1], k), 640, mix(360, 560, k), mix(1.15, 3.4, k));
   const [x, y] = at(DOT[0], DOT[1]);
   ring(x, y, 26, ease(t, 4.5, 5.5));
   c.fillStyle = grad(0, 0, 0, 220, ['#07061ad0', '#07061a00']);

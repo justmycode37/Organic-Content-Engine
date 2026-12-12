@@ -69,7 +69,7 @@ ESA/Webb images are CC BY 4.0 ([usage](https://esawebb.org/copyright/)); ESO ima
 - [Webb's First Deep Field (weic2209a)](https://esawebb.org/images/weic2209a/) — NASA, ESA, CSA, STScI
 - [JADES, crop of the GOODS-S field (weic2317c)](https://esawebb.org/images/weic2317c/) — ESA/Webb, NASA, ESA, CSA, B. Robertson (UC Santa Cruz), B. Johnson (CfA), S. Tacchella (Cambridge), M. Rieke (Arizona), D. Eisenstein (CfA), et al. (JADES)
 - [Pandora's Cluster, Abell 2744 (weic2305a)](https://esawebb.org/images/weic2305a/) — NASA, ESA, CSA, I. Labbé (Swinburne), R. Bezanson (Pittsburgh), A. Pagan (STScI)
-- [EGSY8p7 in the CEERS field (weic2402a)](https://esawebb.org/images/weic2402a/) — ESA/Webb, NASA & CSA, S. Finkelstein, M. Bagley, R. Larson (UT Austin), A. Pagan (STScI), C. Witten, M. Zamani (ESA/Webb)
+- [EGSY8p7 in the CEERS field (weic2402a)](https://esawebb.org/images/weic2402a/) (r2: its full NIRCam panel is cropped out and shown full-bleed in ch. 04–05) — ESA/Webb, NASA & CSA, S. Finkelstein, M. Bagley, R. Larson (UT Austin), A. Pagan (STScI), C. Witten, M. Zamani (ESA/Webb)
 - [CANUCS-LRD-z8.6 field and ESA's zoomed inset, cropped from weic2522a (large JPEG)](https://esawebb.org/images/weic2522a/) — used for the cold open, title, last question and thumbnail, in the thumbnail grade
 - [GLIMPSE-17775 inset, cropped from weic2610a](https://esawebb.org/images/weic2610a/) — NASA, ESA, CSA, V. Kokorev, A. Pagan
 - [QSO1A panel, cropped from weic2609c](https://esawebb.org/images/weic2609c/) — NASA, ESA, CSA, L. Furtak et al.

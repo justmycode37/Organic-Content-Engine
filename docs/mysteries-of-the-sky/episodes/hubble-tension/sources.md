@@ -25,6 +25,7 @@ Fact-check pass of `narration.md`, made on 2026-12-12. Values are in km/s/Mpc.
 | GWTC-4 | [GWTC-4.0 catalogue, hundreds of compact-binary candidates through O4a](https://arxiv.org/abs/2508.18082) |
 | DESI-25 | [DESI DR2 results II (2025): DESI+BBN H0 = 68.51 ± 0.58, no CMB](https://arxiv.org/abs/2503.14738) |
 | ACT-25 | [ACT DR6 (2025): H0-raising models "not favored"; no evidence for early dark energy](https://arxiv.org/abs/2503.14454) |
+| ACT-25b | [Louis et al. 2025, ACT DR6 power spectra and ΛCDM parameters (arXiv:2503.14452, accepted by JCAP)](https://arxiv.org/abs/2503.14452): Table 5, ACT column (ACT DR6 with a Planck optical-depth prior): H0 = 66.11 ± 0.79; P-ACT 67.62 ± 0.50 (Eq. 39) |
 | SPT-25 | [SPT-3G D1 (2025/26): H0 = 66.66 ± 0.60 from SPT alone](https://arxiv.org/abs/2506.20707) |
 | H0DN-26 | [H0DN Collaboration (Casertano et al.), "The Local Distance Network", A&A 708, A166 (2026): H0 = 73.50 ± 0.81 (1.1%); 7.1σ from flat ΛCDM with Planck+SPT+ACT](https://arxiv.org/abs/2510.23823) |
 | EDE-19 | [Poulin, Smith, Karwal & Kamionkowski, "Early dark energy can resolve the Hubble tension", PRL 122, 221301 (2019)](https://arxiv.org/abs/1811.04083) |
@@ -56,7 +57,7 @@ Fact-check pass of `narration.md`, made on 2026-12-12. Values are in km/s/Mpc.
 | Riess 2024 JWST: three methods ≈ 72–73, combined 72.6; sample selection argument | RIESS-24c, LI-25 | OK |
 | TDCOSMO Oct 2026: 11 lenses, 71.1, ≈ 3% | TDCOSMO-26 | OK (preprint, "released") |
 | GW170817 (17 Aug 2017), NGC 4993, H0 = 70 +12/−8; hundreds of mergers since, almost none with light | GW-17, GWTC-4 | OK |
-| ACT (Chile) and SPT (South Pole) confirm the low value; DESI+BBN 68.5 without Planck | ACT-25, SPT-25, DESI-25 | OK |
+| ACT (Chile) and SPT (South Pole) confirm the low value; DESI+BBN 68.5 without Planck | ACT-25b, SPT-25, DESI-25 | OK (r2: on-screen ACT value corrected from an unsourced 68.3 to ACT-alone 66.11 ± 0.79) |
 | Local Distance Network: formed 2025, published 2026, 73.50 ± 0.81 (1.1%), 7.1σ | H0DN-26 | OK ("formed" = consensus report submitted Oct 2025) |
 | Early dark energy shrinks the sound horizon; ACT 2025 finds no evidence | EDE-19, ACT-25 | OK |
 | Local void ≈ 20% underdense, ≈ 300 Mpc radius (≈ 2 billion ly across); rare in ΛCDM | VOID-25, VOID-20 | OK |
@@ -72,10 +73,17 @@ Fact-check pass of `narration.md`, made on 2026-12-12. Values are in km/s/Mpc.
 | Five lensed quasars (heic1702a) | ESA/Hubble, NASA, Suyu et al.; CC BY 4.0 | [ESA/Hubble](https://esahubble.org/images/heic1702a/) |
 | NGC 4993 and the GW170817 kilonova (heic1717a) | NASA and ESA. Acknowledgment: A.J. Levan (U. Warwick), N.R. Tanvir (U. Leicester), A. Fruchter and O. Fox (STScI); CC BY 4.0 | [ESA/Hubble](https://esahubble.org/images/heic1717a/) |
 | Webb mirror segments | NASA/Chris Gunn; public domain | [Commons](https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror37.jpg) |
+| Hubble and Webb pixels of one Cepheid field in NGC 5584 (hst-field, jwst-field) | NASA, ESA, A. Riess (STScI), W. Yuan (STScI) | cut from the "Uncrowding Cepheids" panels above; un-inverted (the release shows them as negatives) and the release's annotation rings removed by refilling the ring pixels from neighbouring pixel cells |
+| Webb launch on Ariane 5, 25 Dec 2021 (NHQ202112250006) | NASA/Bill Ingalls; public domain | [NASA](https://images.nasa.gov/details/NHQ202112250006) |
+| Webb seen from the Ariane 5 upper stage after separation | Arianespace, ESA, NASA, CSA, CNES; CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:JWST_as_seen_from_the_ESC-D_Cryotechnic_upper_stage.png) |
+| Planck spacecraft (PIA13953) — **artist's concept**, labelled on screen | ESA/NASA/JPL-Caltech | [NASA](https://images.nasa.gov/details/PIA13953) · no freely licensed real photograph of Planck was found (ESA's clean-room photos are under the ESA Standard Licence) |
+| Atacama Cosmology Telescope | Till Niermann; CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Atacama_Cosmology_Telescope_from_distance.JPG) |
+| South Pole Telescope | Amble; CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:South_pole_telescope_nov2009.jpg) |
+| DESI on the Mayall Telescope, Kitt Peak | KPNO/NOIRLab/NSF/AURA/T. Slovinský; CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:DESI_Observing_(MG-9353-CC).jpg) |
 | Wendy Freedman | pollosaurio (Flickr), CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Wendy_Freedman_(4617812603)_(cropped).jpg) |
 | LIGO Hanford | LIGO Laboratory; public domain | [Commons](https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg) |
 | Reused: Planck CMB (ESA/Planck, CC BY 4.0), Gaia sky (ESA/Gaia/DPAC, CC BY 4.0), RS Puppis (NASA, ESA, Hubble Heritage), Edwin Hubble (public domain), Adam Riess (STScI), SN 1994D (NASA/ESA), Hubble Ultra Deep Field (NASA, ESA), DESI map (DESI/NOIRLab, CC BY 4.0), Hubble in orbit (NASA, STS-125) | see the Leavitt, eclipse-1919, cmb and dark-energy ledgers | [Leavitt ledger](../leavitt/sources.md) · [dark-energy ledger](../dark-energy/sources.md) |
 
 ## Visual notes
 
-- Every photograph above is a real image. Ladder, parallax, maser disc, eclipsing binary, period–luminosity, colour–magnitude, lens time-delay, siren, sound-wave, void, early-dark-energy and number-line charts are schematic diagrams; values drawn on number lines are the measured values above.
+- Every photograph above is a real image except the Planck artist's concept, which is labelled as such on screen. Ladder, parallax, maser disc, eclipsing binary, period–luminosity, colour–magnitude, lens time-delay, siren, sound-wave, void, early-dark-energy and number-line charts are schematic diagrams; values drawn on number lines are the measured values above.

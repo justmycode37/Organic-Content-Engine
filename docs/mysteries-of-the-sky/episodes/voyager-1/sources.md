@@ -49,7 +49,7 @@ Fact-check pass of `narration.md`, made on 2026-12-12 against NASA/JPL primary p
 | Great Red Spot larger than Earth | V1-PAGE / NASA Jupiter facts | OK |
 | Morabito, optical navigation engineer, found the first active extraterrestrial volcanic plume in an 8 Mar 1979 Io image; more plumes found; Io most volcanic body in the solar system | IO, SP-4219 | OK |
 | Saturn closest approach 12 Nov 1980 at ≈ 126,000 km | V1-PAGE | OK |
-| Titan flyby bent the path north out of the ecliptic; no Uranus/Neptune for V1; haze hid the surface; atmosphere ≈ 90% nitrogen | V1-PAGE | OK |
+| Titan flyby bent the path north out of the ecliptic; no Uranus/Neptune for V1; haze hid the surface; atmosphere ≈ 90% nitrogen (Voyager-era value) | V1-PAGE | OK; on-screen: surface hidden until Cassini–Huygens, 2004–05 |
 | Crescent Saturn image 16 Nov 1980, four days after closest approach | PIA00335 caption | OK |
 | ≈ 3.5 AU per year after Saturn; overtook Pioneer 10 on 17 Feb 1998 | V1-PAGE | OK |
 | Sagan's idea in 1981; 14 Feb 1990; ≈ 6 billion km from the Sun; 60 frames; six planets (Venus, Earth, Jupiter, Saturn, Uranus, Neptune) | PBD, PIA00451 | OK |
@@ -61,7 +61,7 @@ Fact-check pass of `narration.md`, made on 2026-12-12 against NASA/JPL primary p
 | Termination shock (supersonic → subsonic) crossed 16 Dec 2004 at 94 AU ≈ 14 billion km | V1-PAGE, INTER-MISSION, NESS | OK |
 | 25 Aug 2012: heliospheric particles dropped > 1000×, galactic cosmic rays rose; magnetic-field direction unchanged | STONE-13, NATURE-13 | OK |
 | No working plasma sensor on Voyager 1 | JPL-SEP13, JPL-MAR25 | OK ("long before") |
-| CME in Mar 2012 reached V1 in Apr 2013; oscillations; plasma > 40× denser; Gurnett/Univ. of Iowa; heliopause ≈ 25 Aug 2012 at ≈ 19 billion km; fainter oscillations Oct–Nov 2012; announced Sep 2013 | JPL-SEP13, PIA17045 | OK |
+| CME in Mar 2012 reached V1 in Apr 2013; oscillations; plasma > 40× denser; Gurnett/Univ. of Iowa; heliopause ≈ 25 Aug 2012 at ≈ 121.6 AU ≈ 18 billion km (the 19 billion km in JPL-SEP13 is the distance at announcement, r1 review fix); fainter oscillations Oct–Nov 2012; announced Sep 2013 | JPL-SEP13, PIA17045 | OK |
 | Plasma oscillation frequency rises with density | JPL-SEP13, OCKER-21 | OK |
 | Voyager 2 entered interstellar space in late 2018 | V2-PAGE | OK (NASA page gives Nov/Dec 2018; script says "late 2018") |
 | Ocker (Cornell doctoral student), 2021: weak, nearly continuous plasma-wave signal; loud events ≈ once a year | OCKER-21 | OK |
@@ -70,7 +70,7 @@ Fact-check pass of `narration.md`, made on 2026-12-12 against NASA/JPL primary p
 | Both probes lose ≈ 4 W/year; CRS off 25 Feb 2025; power drop during roll on 27 Feb 2026; LECP off 17 Apr 2026 after almost 49 years; "best option available" | JPL-MAR25, BLOG-APR26 | OK |
 | Two instruments left: magnetometer and plasma wave subsystem | BLOG-APR26, JPL-MAR25 | OK |
 | "Big Bang" plan; three V1 devices replaced by lower-power alternatives in 2026; instruments expected to run until at least the 50th anniversaries (summer 2027) | BLOG-APR26, NASA-LD | OK |
-| Sunlight: ≈ 1.3 s to Moon, ≈ 4 h to Neptune, ≈ 20 h more to V1; ≈ 61,000 km/h (≈ 17 km/s) | NASA-LD, V1-PAGE | OK |
+| Light from Earth: ≈ 1.3 s to the Moon, ≈ 4 h to Neptune, ≈ 20 h more to V1 (r1 fix: the axis now starts at Earth, not the Sun); ≈ 61,000 km/h (≈ 17 km/s) | NASA-LD, V1-PAGE | OK |
 | Empire State Building lit gold on 17 Nov 2026 | ESB | OK |
 | At least one instrument possibly into the 2030s; unforeseen challenges could shorten it | JPL-MAR25 | OK |
 | Dodd: "humanity's silent ambassador to the stars" | NASA-LD | OK |
@@ -90,7 +90,13 @@ Fact-check pass of `narration.md`, made on 2026-12-12 against NASA/JPL primary p
 - [PIA00010 Io with Loki plume on the bright limb, NASA/JPL](https://photojournal.jpl.nasa.gov/catalog/PIA00010)
 - [PIA00024 Saturn with Tethys and Dione, 3 Nov 1980, NASA/JPL](https://photojournal.jpl.nasa.gov/catalog/PIA00024)
 - [PIA00335 Crescent Saturn, 16 Nov 1980, NASA/JPL/USGS](https://photojournal.jpl.nasa.gov/catalog/PIA00335)
-- [ARC-1980-AC80-7007 Titan from Voyager 1, NASA Ames (cropped from the slide scan)](https://images.nasa.gov/details/ARC-1980-AC80-7007)
+- [PIA02238 Titan's thick haze layer, Voyager 1, 12 Nov 1980, NASA/JPL](https://photojournal.jpl.nasa.gov/catalog/PIA02238)
+- [PIA01533 Titan haze layers, false colour, Voyager 1, 12 Nov 1980, NASA/JPL](https://photojournal.jpl.nasa.gov/catalog/PIA01533)
+- [PIA01531 Saturn's B and C rings, enhanced colour, Voyager 2, Aug 1981, NASA/JPL](https://photojournal.jpl.nasa.gov/catalog/PIA01531)
+- [PIA17045 Voyager 1 plasma wave data, Oct 2012 – May 2013, NASA/JPL-Caltech/Univ. of Iowa](https://photojournal.jpl.nasa.gov/catalog/PIA17045)
+- [PIA24572 Weak and strong plasma oscillation signals, Voyager 1, NASA/JPL-Caltech/Stella Ocker (shown ungraded, original colours)](https://photojournal.jpl.nasa.gov/catalog/PIA24572)
+- [PIA26275 Voyager team celebrates engineering data return, JPL, 20 Apr 2024, NASA/JPL-Caltech](https://photojournal.jpl.nasa.gov/catalog/PIA26275)
+- [PIA21736 Voyager 2 testing, 23 Mar 1977, NASA/JPL-Caltech](https://photojournal.jpl.nasa.gov/catalog/PIA21736)
 - [PIA21741 Preparing the Golden Record, 1977, NASA/JPL-Caltech](https://photojournal.jpl.nasa.gov/catalog/PIA21741)
 - [PIA14113 The Golden Record (composite illustration with spacecraft model), NASA/JPL](https://photojournal.jpl.nasa.gov/catalog/PIA14113)
 - [PIA17035 Mementos of Earth, NASA/JPL-Caltech](https://photojournal.jpl.nasa.gov/catalog/PIA17035)

@@ -4,7 +4,7 @@ Long-form script, about 2,150 words, about 11 minutes. Titan narrates every chap
 
 ## 01 · The map built to weigh the invisible
 
-On the twelfth of November, twenty twenty-six, a European space telescope released the largest map of its kind ever made: more than nine hundred million galaxies, spread across nineteen hundred square degrees of sky. But the galaxies are not really what it was built to see. Euclid was built to weigh something no telescope can see at all, the dark matter and dark energy that make up ninety-five per cent of the universe. By the end of this film, you will know how a telescope can weigh the invisible, and what it is about to tell us. Welcome to Mysteries of the Sky. These are the images astronomers waited twelve years for.
+Euclid just mapped nine hundred million galaxies. But it was built to weigh something no telescope can see at all: the dark matter and dark energy that make up ninety-five per cent of the universe. On the twelfth of November, twenty twenty-six, this European space telescope released the largest map of its kind ever made. It took twelve years to build, and three more to map. By the end of this film, you will know how a telescope can weigh the invisible, and what it is about to tell us.
 
 ## 02 · Ninety-five per cent missing
 

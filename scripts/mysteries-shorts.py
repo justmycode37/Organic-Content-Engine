@@ -88,6 +88,14 @@ SHORTS = [
      ["Silence on the line", "It spoke again"]),
     ("voyager-titan-choice", "voyager-1", "To see Titan, Voyager 1 gave up Uranus and Neptune",
      ["The rings of Saturn", "The choice at Titan"]),
+    ("euclid-ring", "euclid", "A perfect Einstein ring was hiding around a nearby galaxy. Euclid caught it in a blurry test image",
+     ["The ring no one noticed", "A perfect alignment"]),
+    ("euclid-900-million", "euclid", "26 million galaxies in one week. Euclid is aiming for 900 million",
+     ["Twenty-six million in one week", "Nine hundred million galaxies"]),
+    ("opportunity-last-sun", "opportunity", "Opportunity's last photo of the Sun was a single ghostly dot",
+     ["Tau ten point eight", "The last transmission"]),
+    ("opportunity-thousand-calls", "opportunity", "NASA called a silent rover on Mars more than a thousand times",
+     ["More than a thousand calls", "I'll be seeing you"]),
 ]
 
 

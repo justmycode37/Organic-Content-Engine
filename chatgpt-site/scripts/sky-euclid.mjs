@@ -8,7 +8,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|but the galaxies=a3128Photo|euclid was built=darkShare|welcome to=title',
+  1: 'openPlate|the dark matter=darkShare|on the 12th=a3128Photo|by the end=title',
   2: 'pieBuild|in our episode=deRecall|euclids job=craftPhoto',
   3: 'cosmicWeb|dark energy works=webStretch',
   4: 'lensSide|when the alignment=arcsForm',
@@ -30,7 +30,7 @@ const plan = {
   21: 'psfStars|the complete first=releaseTimeline',
   22: 's8Chart|euclid will measure=s8Euclid',
   23: 'deChange|they also test gravity=gravityTest',
-  24: 'surveyFill|alongside it=threeSurveys',
+  24: 'surveyFill|its deep fields=deepStack|alongside it=threeSurveys',
   25: 'a3128Close|the weighing comes next=massMapEnd|or the map may show=deepEnd|the next mystery=bridge',
   16: 'credits',
 };

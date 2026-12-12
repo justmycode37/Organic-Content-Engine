@@ -655,7 +655,7 @@ function cmbTime(t: number, g: number) {
   }
   label('stretched into microwaves', 900, y + 140, k, 22, lilac, 'center');
 }
-const planckPhoto = photoShot(() => P.planck, 0.5, 0.5, 'PLANCK_CAPTION', 1.05, 0.03);
+const planckPhoto = photoShot(() => P.planck, 0.5, 0.46, 'The Planck spacecraft · artist’s concept · ESA/NASA/JPL-Caltech', 1.04, 0.03);
 function cmbSpots(t: number) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
@@ -669,8 +669,8 @@ function cmbSpots(t: number) {
     c.arc(x, y, r, 0, tau);
     c.stroke();
   });
-  label('hot and cold spots differ by ≈ 1 part in 100,000', 80, 620, on(t, 'one part in', 1) || ease(t, 2, 3), 22, ink);
-  label('hidden in the spots: a ruler', 80, 664, on(t, 'hidden in those', 1), 22, ink);
+  label('hot and cold spots differ by ≈ 1 part in 100,000', 80, 590, on(t, 'one part in', 1) || ease(t, 2, 3), 22, ink);
+  label('hidden in the spots: a ruler', 80, 632, on(t, 'hidden in those', 1), 22, ink);
 }
 
 // ── 11 A ruler made of sound ──────────────────────────────────────────────
@@ -766,7 +766,7 @@ function sigmaScene(mode: 5 | 7) {
     c.globalAlpha = 1;
     label('ordinary noise', X(0), Y(0) - 22, one, 22, lilac, 'center');
     // the marker: 5σ, or sliding from 5σ to 7σ
-    const slide = mode === 7 ? on(t, 'seven sigma', 1.6) || ease(t, 2.5, 4) : 0;
+    const slide = mode === 7 ? ease(t, 0.9, 3) : 0;
     const m = 5 + 2 * slide;
     const am = mode === 5 ? on(t, 'five sigma', 1) || ease(t, 5, 6) : 1;
     c.globalAlpha = am;
@@ -808,7 +808,7 @@ function sigmaScene(mode: 5 | 7) {
     if (mode === 5) label('5σ reached by 2022', X(5), yb - 206, on(t, 'had reached', 1), 22, coral, 'center');
     else {
       label('2022: 5σ', X(5), yb - 206, 1 - slide, 22, coral, 'center');
-      label('2026: 7σ', X(7), yb - 206, slide, 26, coral, 'center', 'title');
+      label('2026: 7σ', X(7), yb - 206, slide, 26, coral, 'center');
     }
   };
 }
@@ -861,11 +861,8 @@ function hstField(t: number, g: number) {
   const steps = ['blended light', '→ looks brighter', '→ seems closer', '→ rate too high'];
   const cues = ['extra light were', 'look brighter than', 'would seem closer', 'come out too high'];
   label('other suspects: dust, the chemistry of the stars', 104, 212, on(t, 'dust and differences', 1), 20, muted, 'left');
-  let sx = 104;
-  steps.forEach((st, i) => {
-    label(st, sx, 170, on(t, cues[i], 1), 24, i === 3 ? coral : ink, 'left');
-    sx += st.length * 24 * 0.52 + 16;
-  });
+  const xs = [104, 292, 520, 738];
+  steps.forEach((st, i) => label(st, xs[i], 170, on(t, cues[i], 1), 24, i === 3 ? coral : ink, 'left'));
   label('One Cepheid in NGC 5584 and its neighbours, in Hubble’s pixels · NASA, ESA, A. Riess, W. Yuan', 80, 670, ease(t, 0.5, 1.5), 20, muted);
 }
 
@@ -926,8 +923,8 @@ function fieldReveal(cueWipe: string, cueBack: string) {
       label('HUBBLE · INFRARED', 1200, 120, (1 - k) * (1 - ease(wipe, 0.6, 1)) * ease(t, 0.2, 1), 20, ink, 'right', 'caps');
     }
     scrim(220);
-    label('Same Cepheid, same patch of sky: Hubble’s pixels, then Webb’s · NASA, ESA, CSA, A. Riess, W. Yuan', 80, 670, ease(t, 0.5, 1.5) * (1 - k), 20, muted);
-    label('NGC 5584 · Webb + Hubble · inset: the Cepheid field (not to scale)', 80, 670, k, 20, muted);
+    label('Same Cepheid, same patch of sky: Hubble’s pixels, then Webb’s · NASA, ESA, CSA, A. Riess, W. Yuan', 80, 670, ease(t, 0.5, 1.5) * clamp(1 - 2 * k), 20, muted);
+    label('NGC 5584 · Webb + Hubble · inset: the Cepheid field (not to scale)', 80, 670, clamp(2 * k - 1), 20, muted);
   };
 }
 function matchChart(t: number, g: number) {
@@ -1058,7 +1055,7 @@ function sameTelescope(t: number, g: number) {
   label('Riess team, Webb', 250, 390, ease(t, 0.6, 1.5), 20, muted, 'center');
   label('70.4', 1030, 340, ease(t, 0.7, 1.6), 80, lime, 'center', 'title');
   label('Freedman team, Webb', 1030, 390, ease(t, 0.9, 1.8), 20, muted, 'center');
-  label('one telescope, two answers', 640, 636, ease(t, 1.5, 2.5), 24, ink, 'center');
+  label('one telescope, two answers', 640, 596, ease(t, 1.5, 2.5), 24, ink, 'center');
 }
 
 // ── 19 Same telescope, different answers ──────────────────────────────────
@@ -1198,7 +1195,7 @@ function earlyStack(full: boolean) {
     [
       { name: 'Planck', v: 67.4, lo: 66.9, hi: 67.9, a: ease(t, 0.3, 1.2) },
       { name: 'SPT-3G · South Pole', v: 66.66, lo: 66.06, hi: 67.26, a: full ? ease(t, 0.5, 1.4) : 0 },
-      { name: 'ACT DR6 · Chile', v: 68.3, lo: 67.2, hi: 69.4, a: full ? ease(t, 0.8, 1.7) : 0 },
+      { name: 'ACT DR6 · Chile', v: 66.11, lo: 65.32, hi: 66.9, a: full ? ease(t, 0.8, 1.7) : 0 },
       { name: 'DESI + BBN', v: 68.51, lo: 67.93, hi: 69.09, a: full ? ease(t, 1.1, 2) : 0 },
     ],
     { lo: 64, hi: 76, y0: 170, dy: 88, bands: [[72.0, 74.08, '#f0878f', 0.5]] },
@@ -1369,7 +1366,7 @@ function finalQuestion(t: number, g: number) {
   c.globalAlpha = k;
   arrow(X(67.7), 330, mix(X(67.7), X(73.2), k), 330, '#ffe1cfc0', 2.5);
   c.globalAlpha = 1;
-  label('7σ', (X(67.4) + X(73.5)) / 2, 312, k, 30, ink, 'center', 'title');
+  label('7σ apart', (X(67.4) + X(73.5)) / 2, 314, k, 24, ink, 'center');
   label('?', X(70.4), 240, on(t, 'either we are', 1) * (0.6 + 0.4 * Math.sin(g * 1.3)), 100, coral, 'center', 'title');
   label('misread rulers, or something new?', 640, 150, on(t, 'either we are', 1) || ease(t, 9, 10), 28, ink, 'center');
 }
@@ -1392,10 +1389,10 @@ function credits(t: number) {
     'NGC 5584, NGC 5468, Hubble and Webb Cepheid pixels · NASA, ESA, CSA, A. Riess, W. Yuan (STScI)',
     'NGC 4258 · NASA/CXC/SAO, NASA/ESA/CSA/STScI · lensed quasars, NGC 4993 · ESA/Hubble, NASA',
     'Webb mirror · NASA/Chris Gunn · launch · NASA/Bill Ingalls · Webb in space · Arianespace, ESA, NASA, CSA, CNES',
-    'PLANCK_CREDIT · CMB map · ESA/Planck · Gaia · ESA/Gaia/DPAC · DESI map · DESI/NOIRLab',
+    'Planck (artist’s concept) · ESA/NASA/JPL-Caltech · CMB map · ESA/Planck · Gaia · ESA/Gaia/DPAC · DESI map · DESI/NOIRLab',
     'ACT · Till Niermann · SPT · Amble (both CC BY-SA 3.0) · Mayall · KPNO/NOIRLab/NSF/AURA/T. Slovinský',
     'LIGO Hanford · LIGO Lab · W. Freedman · pollosaurio, CC BY 2.0 · UDF, RS Pup, SN 1994D · NASA/ESA',
-    'Ladders, number lines, the maser disc and the void are schematic; plotted values are measured',
+    'Planck shown as an artist’s concept; ladders, number lines, maser disc and void are schematic',
   ];
   text('Two Different Speeds', 80, 190, 46, ink, 'left', 'title');
   rows.forEach((r, i) => label(r, 82, 250 + i * 38, ease(t, 0.5 + i * 0.35, 1.2 + i * 0.35), 16));

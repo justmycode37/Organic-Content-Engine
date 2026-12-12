@@ -72,7 +72,7 @@ By then, Opportunity was showing its age. Its robotic arm had a stiff shoulder j
 
 ## 19 · Perseverance Valley
 
-In twenty seventeen, Opportunity reached a shallow channel running down the inner slope of Endeavour's rim. The team named it Perseverance Valley. The question was what had carved it: flowing water, wind, or debris sliding down the slope. Opportunity began driving down the valley, studying the rocks along the way, and spent the Martian winter on a slope tilted toward the Sun, to keep its panels working. By the spring of twenty eighteen, it was partway down, still looking for the answer.
+In twenty seventeen, Opportunity reached a shallow channel running down the inner slope of Endeavour's rim. The team named it Perseverance Valley. The question was what had carved it: flowing water, wind, or debris sliding down the slope. Opportunity began driving down the valley, studying the rocks along the way, and spent the Martian winter on a slope tilted toward the Sun, to keep its panels working. By the spring of twenty eighteen, it was partway down, still looking for the answer. It never finished that descent, and the question of what carved the valley is one it left unanswered.
 
 ## 20 · A storm that covered a planet
 
@@ -96,7 +96,7 @@ On the evening of the twelfth of February, twenty nineteen, the team sent the la
 
 ## 25 · Its last walk
 
-Look again at that final panorama, and it reads like a last walk through its life. At the lower left, frames that never got their colour. Below, a corner of its own dusty solar panel. Up the slope, its wheel tracks lead back to the notch in the rim where it entered the valley. Beyond lies the rim of Endeavour, the crater it spent almost seven years exploring. And close by, flat tabular rocks: the last surface feature it ever studied, early in June.
+Look again at that final panorama, and it reads like a last walk through its life. At the lower left, frames that never got their colour. Below, a corner of its own dusty solar panel. Up the slope, its wheel tracks run back to the notch in the rim where it entered the valley. Beyond lies the rim of Endeavour, the crater it spent almost seven years exploring. And close by, flat tabular rocks: the last surface feature it ever studied, early in June.
 
 ## 26 · What it proved
 

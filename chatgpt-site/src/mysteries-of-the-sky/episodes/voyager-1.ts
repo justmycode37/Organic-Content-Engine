@@ -21,7 +21,13 @@ import ioPlumeUrl from './voyager-1/ioplume.jpg';
 import ioLokiUrl from './voyager-1/ioloki.jpg';
 import saturnUrl from './voyager-1/saturn.jpg';
 import crescentUrl from './voyager-1/saturncrescent.jpg';
-import titanUrl from './voyager-1/titan.jpg';
+import titanDiscUrl from './voyager-1/titandisc.jpg';
+import titanHazeUrl from './voyager-1/titanhaze.jpg';
+import ringletsUrl from './voyager-1/ringlets.jpg';
+import spectroUrl from './voyager-1/spectro.jpg';
+import ockerUrl from './voyager-1/ocker.jpg';
+import teamUrl from './voyager-1/team.jpg';
+import assemblyUrl from './voyager-1/assembly.jpg';
 import recordPrepUrl from './voyager-1/recordprep.jpg';
 import recordUrl from './voyager-1/record.jpg';
 import esbUrl from './voyager-1/esb.jpg';
@@ -41,17 +47,32 @@ const raw = {
   ioLoki: load(ioLokiUrl),
   saturn: load(saturnUrl),
   crescent: load(crescentUrl),
-  titan: load(titanUrl),
+  titan: load(titanDiscUrl),
+  titanHaze: load(titanHazeUrl),
+  ringlets: load(ringletsUrl),
+  spectro: load(spectroUrl),
+  ocker: load(ockerUrl),
+  team: load(teamUrl),
+  assembly: load(assemblyUrl),
   recordPrep: load(recordPrepUrl),
   record: load(recordUrl),
   esb: load(esbUrl),
   dss: load(dssUrl),
 };
 const P: Record<string, HTMLCanvasElement> = {};
-const lifts: Record<string, number> = { pbd: 1.35, pbd90: 1.45, family: 1.3, earthMoon: 1.5, ioPlume: 1.1, titan: 0.78, esb: 1.25, crescent: 1.2 };
+const lifts: Record<string, number> = { pbd: 1.35, pbd90: 1.45, family: 1.3, earthMoon: 1.5, ioPlume: 1.1, titan: 1.0, titanHaze: 1.1, esb: 1.25, crescent: 1.2, spectro: 1.2, team: 0.95, assembly: 0.95 };
 Object.assign(window, {
   motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune', 'moon'])]).then(() => {
-    for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.05);
+    for (const [k, img] of Object.entries(raw)) {
+      if (k === 'ocker') {
+        // a real science figure: kept in its own colours so the thin red line stays readable
+        const cv = document.createElement('canvas');
+        cv.width = img.naturalWidth;
+        cv.height = img.naturalHeight;
+        cv.getContext('2d')!.drawImage(img, 0, 0);
+        P[k] = cv;
+      } else P[k] = grade(img, false, lifts[k] ?? 1.05);
+    }
   }),
 });
 
@@ -156,12 +177,25 @@ function sidePhoto(key: string, title: string, sub: string, o: { x?: number; w?:
 
 // ── 01 A day away ─────────────────────────────────────────────────────────
 function openPlate(t: number) {
-  creamPaper();
-  for (let x = 0; x <= W; x += W / 24) line([[x, 0], [x, H]], '#b9b0a230', 1);
-  for (let y = 0; y <= H; y += W / 24) line([[0, y], [W, y]], '#b9b0a230', 1);
-  framed(P.pbd, 820, 360, 560, 560, 1.4 + 0.06 * t, DOT20[0], DOT20[1]);
-  label('18 Nov 2026', 110, 520, ease(t, 0.5, 1.5), 40, plateInk, 'left', 'title');
-  label('one light-day from Earth', 112, 566, ease(t, 1, 2), 22, plateInk);
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  const z = 2.2 + 0.05 * t,
+    fx = DOT20[0] - 0.09;
+  framed(P.pbd, W / 2, H / 2, W + 80, H + 80, z, fx, DOT20[1]);
+  c.fillStyle = grad(0, 0, W * 0.6, 0, ['#0d0a1ecc', '#0d0a1e55', '#0d0a1e00']);
+  c.fillRect(-40, -40, W * 0.7, H + 80);
+  const [ex, ey] = framedPoint(P.pbd, W / 2, H / 2, W + 80, H + 80, z, fx, DOT20[1], DOT20[0], DOT20[1]);
+  c.globalAlpha = ease(t, 0.6, 1.6);
+  c.strokeStyle = '#fff4e8';
+  c.lineWidth = 3;
+  c.beginPath();
+  c.arc(ex, ey, 30, 0, tau);
+  c.stroke();
+  c.globalAlpha = 1;
+  label('Earth · 1990', ex, ey + 64, ease(t, 1, 2), 20, ink, 'center');
+  label('18 Nov 2026', 110, 520, ease(t, 0.5, 1.5), 40, ink, 'left', 'title');
+  label('one light-day from Earth', 112, 566, ease(t, 1, 2), 22, ink);
+  label('Pale Blue Dot, 1990 · NASA/JPL-Caltech', 112, 636, ease(t, 1.5, 2.5), 16, muted);
   const size = W / 16,
     fill = ease(t, 3, 6) * 0.3 + ease(t, 6.5, 9.5) * 0.7;
   for (let i = 0; i < 16 * 9; i++) {
@@ -192,7 +226,7 @@ function signalTrip(t: number, g: number) {
   c.setLineDash([]);
   const go = lim((t - 0.8) / 5, 0, 1),
     back = lim((t - phraseAt('its answer')) / 5, 0, 1);
-  if (go > 0 && go < 1) lensGlow(mix(ex + 90, vx - 60, go), y, 26, '#ddf65e', 0.9);
+  if (go > 0 && go < 1) lensGlow(mix(ex + 90, vx - 60, go), y, 26, '#f0878f', 0.9);
   if (back > 0 && back < 1) lensGlow(mix(vx - 60, ex + 90, back), y + 40, 26, '#ffd9c9', 0.9);
   label('command', mix(ex, vx, 0.5), y - 60, ease(t, 0.8, 1.6), 24, ink, 'center');
   label('24 hours one way', mix(ex, vx, 0.5), y - 24, ease(t, 1.5, 2.5), 26, lime, 'center');
@@ -333,8 +367,18 @@ function earthMoon(t: number, g: number) {
 function pbdTease(t: number, g: number) {
   dusk(g, 0.2);
   stars(g, 120, 19, 0.3);
-  framed(P.pbd90, 640, 330, 320, 420, 1.3 + 0.02 * t, DOT90[0], DOT90[1]);
-  label('1990', 640, 600, ease(t, 0.5, 1.5), 44, ink, 'center', 'title');
+  const z = 1.6 + 0.03 * t;
+  framed(P.pbd90, 760, 360, 820, 640, z, DOT90[0], DOT90[1]);
+  const [ex, ey] = framedPoint(P.pbd90, 760, 360, 820, 640, z, DOT90[0], DOT90[1], DOT90[0], DOT90[1]);
+  c.globalAlpha = ease(t, 1, 2);
+  c.strokeStyle = '#fff4e8';
+  c.lineWidth = 2.5;
+  c.beginPath();
+  c.arc(ex, ey, 26, 0, tau);
+  c.stroke();
+  c.globalAlpha = 1;
+  label('1990', 110, 380, ease(t, 0.5, 1.5), 72, ink, 'left', 'title');
+  label('a picture still to come', 114, 430, ease(t, 1, 2), 22, muted);
 }
 
 // ── 04 A machine for the dark ─────────────────────────────────────────────
@@ -388,7 +432,7 @@ function transmitter(t: number, g: number) {
   for (let i = 0; i < 7; i++) {
     const u = (t * 0.25 + i / 7) % 1;
     c.globalAlpha = (1 - u) * 0.8;
-    c.strokeStyle = '#ddf65e';
+    c.strokeStyle = '#ffd9c9';
     c.lineWidth = 2;
     c.beginPath();
     c.arc(360, 280, 60 + u * 800, -0.45, 0.45);
@@ -467,12 +511,13 @@ const saturnPhoto = photoShot(() => P.saturn, 0.62, 0.5, 'Saturn, with Tethys an
 function ringletsZoom(t: number) {
   c.fillStyle = '#0a0918';
   c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.saturn, 640, 360, W + 80, H + 80, 1.9 + 0.04 * t, 0.62, 0.25);
-  scrim(200);
-  label('many narrow ringlets', 80, 640, ease(t, 0.4, 1.4), 26, ink);
+  framed(P.ringlets, 640, 360, W + 80, H + 80, 1.15 + 0.03 * t, 0.45, 0.42);
+  scrim(220);
+  label('many narrow ringlets', 80, 610, ease(t, 0.4, 1.4), 26, ink);
+  label('Saturn’s B and C rings, enhanced colour · Voyager 2, Aug 1981 · NASA/JPL', 80, 650, ease(t, 0.6, 1.6), 16, muted);
   label('closest: ≈ 126,000 km · 12 Nov 1980', 1200, 640, on(t, 'it passed about', 1), 26, lime, 'right');
 }
-const titanPhoto = photoShot(() => P.titan, 0.47, 0.52, 'Titan, wrapped in haze · Voyager 1, November 1980', 1.0, 0.02);
+const titanPhoto = sidePhoto('titan', 'Titan', 'wrapped in haze · Voyager 1, 12 Nov 1980 · NASA/JPL', { w: 500, h: 600, fx: 0.6, fy: 0.45, z: 1.0, rate: 0.01 });
 
 // ── 08 The choice at Titan ────────────────────────────────────────────────
 function titanBend(t: number, g: number) {
@@ -505,15 +550,8 @@ function titanBend(t: number, g: number) {
 function nitrogen(t: number, g: number) {
   dusk(g, 0.35);
   stars(g, 70, 33, 0.3);
-  lensGlow(380, 360, 330, '#c46d65', 0.35);
-  sphere(380, 360, 220, ['#ffe1cf', '#e0a070', '#a5563f', '#2a1520']);
-  for (let i = 0; i < 4; i++) {
-    c.strokeStyle = `rgba(255,217,168,${0.18 - i * 0.03})`;
-    c.lineWidth = 10;
-    c.beginPath();
-    c.arc(380, 360, 228 + i * 12, 0, tau);
-    c.stroke();
-  }
+  framed(P.titanHaze, 360, 360, 520, 620, 1.05 + 0.015 * t, 0.45, 0.5);
+  label('Titan’s haze layers, false colour · Voyager 1, 12 Nov 1980', 360, 690, ease(t, 0.5, 1.5), 15, muted, 'center');
   const k = on(t, 'nitrogen', 2);
   c.fillStyle = '#c9b9dd33';
   c.fillRect(720, 330, 440, 28);
@@ -522,7 +560,7 @@ function nitrogen(t: number, g: number) {
   label('Titan’s air: ≈ 90% nitrogen', 720, 300, on(t, 'nitrogen', 1), 28, lime);
   label('like the air on Earth: mostly nitrogen', 720, 410, on(t, 'like the air', 1), 22, ink);
   label('haze hides the surface', 720, 470, ease(t, 0.5, 1.5), 22, muted);
-  label('beneath it: hidden until 2005', 720, 600, on(t, 'quarter of a century', 1), 22, ink, 'left', 'italic');
+  label('the surface: hidden until Cassini–Huygens, 2004–05', 720, 600, on(t, 'quarter of a century', 1), 22, ink, 'left', 'italic');
 }
 
 // ── 09 Heading north ──────────────────────────────────────────────────────
@@ -601,7 +639,7 @@ function turnAround(t: number, g: number) {
   const a = Math.atan2(400 - vy, 260 - vx);
   c.save();
   c.globalAlpha = 0.25 * on(t, 'turn its cameras', 1.5);
-  c.fillStyle = '#ddf65e';
+  c.fillStyle = '#ffd9c9';
   c.beginPath();
   c.moveTo(vx, vy);
   c.arc(vx, vy, 900, a - 0.08, a + 0.08);
@@ -633,7 +671,7 @@ function familySix(t: number, g: number) {
     c.globalAlpha = a;
     c.fillStyle = '#07061a';
     c.fillRect(x - 84, y - 84, 168, 168);
-    c.strokeStyle = n === 'Earth' ? '#ddf65e' : '#c9b9dd66';
+    c.strokeStyle = n === 'Earth' ? '#fff4e8' : '#c9b9dd66';
     c.lineWidth = 1.5;
     c.strokeRect(x - 84, y - 84, 168, 168);
     const r = n === 'Jupiter' ? 9 : n === 'Saturn' ? 7 : n === 'Uranus' || n === 'Neptune' ? 4 : 2;
@@ -915,7 +953,7 @@ function eruption(t: number, g: number) {
   for (let i = 0; i < 4; i++) {
     const u = (t * 0.6 + i / 4) % 1;
     c.globalAlpha = ring * (1 - u);
-    c.strokeStyle = '#ddf65e';
+    c.strokeStyle = '#ffd9c9';
     c.lineWidth = 1.6;
     c.beginPath();
     c.arc(vx, vy, 40 + u * 120, 0, tau);
@@ -955,7 +993,7 @@ function interstellarMap(t: number, g: number) {
   line(v1.slice(0, Math.floor(80 * k) + 1), coral, 2.4);
   const p = v1[Math.floor(80 * k)];
   probe(p[0], p[1], 1.3);
-  label('25 Aug 2012 · ≈ 19 billion km', 1080, 560, on(t, 'twentyfifth of august', 1) || ease(t, 3, 4), 26, lime, 'right');
+  label('25 Aug 2012 · ≈ 18 billion km', 1080, 560, on(t, '25th of august', 1) || ease(t, 3, 4), 26, lime, 'right');
   label('announced September 2013', 1080, 605, on(t, 'nasa announced', 1), 22, ink, 'right');
   label('first human-made object in interstellar space', 640, 640, on(t, 'first humanmade', 1), 24, ink, 'center');
 }
@@ -978,24 +1016,34 @@ function twoExits(t: number, g: number) {
 }
 
 // ── 19 A hum between the stars ────────────────────────────────────────────
+function spectro(t: number) {
+  c.fillStyle = '#05040f';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  framed(P.spectro, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.01 * t, 0.5, 0.5);
+  label('> 40 × denser than inside the bubble', 1200, 40 + 60, on(t, 'forty times', 1) || ease(t, 1, 2), 26, lime, 'right');
+  label('Voyager 1 plasma wave data, Oct 2012 – May 2013 · NASA/JPL-Caltech/Univ. of Iowa', 640, 690, ease(t, 0.5, 1.5), 16, muted, 'center');
+}
 function humStrip(t: number, g: number) {
   dusk(g, 0.25);
-  const scroll = t * 30;
-  const events = [0.18, 0.47, 0.81];
-  chartStrip(110, 180, 1060, 320, (u) => {
-    let v = -0.1 + 0.25 * u;
-    for (const e of events) v += 0.9 * Math.exp(-(((u - e) / 0.018) ** 2));
-    return v + 0.03 * Math.sin(u * 140);
-  }, scroll);
-  label('loud: shock waves from the Sun, ≈ once a year', 110, 150, ease(t, 0.4, 1.4), 22, ink);
+  const z = 1.0 + 0.004 * t;
+  c.fillStyle = '#fbf8f2';
+  c.fillRect(80, 160, 1120, 400);
+  framed(P.ocker, 640, 360, 1100, 380, z, 0.5, 0.5);
+  const pt = (u: number, v: number) => framedPoint(P.ocker, 640, 360, 1100, 380, z, 0.5, 0.5, u, v);
+  const loud = ease(t, 0.8, 1.8);
+  const [lx, ly] = pt(0.235, 0.4);
+  arrow(lx + 70, 130, lx + 6, ly - 50, `rgba(240,135,143,${loud})`, 2);
+  label('loud: shock waves from the Sun, ≈ once a year', 110, 120, ease(t, 0.4, 1.4), 22, ink);
   const k = on(t, 'something quieter', 1);
+  const [qx, qy] = pt(0.6, 0.42);
   if (k > 0) {
-    lensGlow(640, 340 - 0.04 * 320 / 2.4, 300, '#ddf65e', 0.12 * k);
-    label('quiet, almost continuous signal', 640, 572, k, 24, lime, 'center');
+    lensGlow(qx, qy, 120, '#ddf65e', 0.25 * k);
+    arrow(qx + 40, 600, qx + 4, qy + 20, `rgba(221,246,94,${k})`, 2);
+    label('quiet, almost continuous signal', qx + 50, 608, k, 24, lime, 'left');
   }
-  label('Stella Ocker, Cornell, 2021', 1060, 150, on(t, 'stella ocker', 1), 20, muted, 'right');
-  label('density of interstellar gas, almost all the time', 640, 620, on(t, 'almost all the time', 1), 22, ink, 'center');
-  label('chart: frequency over time (schematic)', 112, 528, ease(t, 1, 2), 16, muted, 'right');
+  label('Stella Ocker, Cornell, 2021', 1180, 120, on(t, 'stella ocker', 1), 20, muted, 'right');
+  label('density of interstellar gas, almost all the time', 640, 650, on(t, 'almost all the time', 1), 22, ink, 'center');
+  label('Voyager 1 plasma wave data, 2015–2020 · NASA/JPL-Caltech/Stella Ocker', 1180, 584, ease(t, 1, 2), 14, muted, 'right');
 }
 function twoInstruments(t: number, g: number) {
   dusk(g, 0.3);
@@ -1003,8 +1051,8 @@ function twoInstruments(t: number, g: number) {
   bus(640, 400, 1.5);
   const m = ease(t, 0.5, 2),
     w = on(t, 'vibrations', 1) || ease(t, 1.2, 2.5);
-  line([[700, 400], [700 + 460 * m, 230]], '#ddf65e', 3);
-  label('magnetometer boom', 1160, 210, m, 24, lime, 'right');
+  line([[700, 400], [700 + 460 * m, 230]], '#a99cf0', 3);
+  label('magnetometer boom', 1120, 210, m, 24, lilac, 'right');
   line([[620, 420], [620 - 380 * w, 600]], '#ffd9c9', 2);
   line([[660, 420], [660 - 320 * w, 640]], '#ffd9c9', 2);
   label('plasma wave antennas', 120, 600, w, 24, blush);
@@ -1056,12 +1104,12 @@ function memoryChip(t: number, g: number) {
     const tx = x0 + (j % cols) * cw + cw / 2,
       ty = y0 + Math.floor(j / cols) * ch + ch / 2;
     const u = lim(split * 1.2 - k * 0.15, 0, 1);
-    c.fillStyle = '#ddf65e';
+    c.fillStyle = '#a99cf0';
     c.fillRect(mix(bx, tx, u) - 18 + k * 2, mix(by, ty, u) - 10, 36, 20);
   });
   label('flight data subsystem memory (schematic)', 640, 150, ease(t, 0.5, 1.5), 22, muted, 'center');
   label('one failing chip', bx, by + 70, (on(t, 'single failing chip', 1) || ease(t, 2, 3)) * (1 - split), 22, coral, 'center');
-  label('code split and moved', 640, 620, split, 26, lime, 'center');
+  label('code split and moved', 640, 620, split, 26, lilac, 'center');
   label('≈ 24 billion km away', 1080, 110, on(t, 'billion kilometers away', 1), 24, lime, 'right');
 }
 function dataBack(t: number, g: number) {
@@ -1069,9 +1117,21 @@ function dataBack(t: number, g: number) {
   stars(g, 80, 59, 0.3);
   globe('earth', 170, 360, 70, { lon: g * 0.2 });
   probe(1100, 360, 2);
-  packets(1040, 260, 360, t, ease(t, 0.3, 1.5), '#ddf65e', -1);
+  packets(1040, 260, 360, t, ease(t, 0.3, 1.5), '#ffd9c9', -1);
   label('20 Apr 2024: engineering data back', 640, 200, ease(t, 0.4, 1.4), 28, lime, 'center');
   label('June 2024: all four instruments sending science', 640, 560, on(t, 'by june', 1), 24, ink, 'center');
+}
+
+function teamPhoto(t: number) {
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  framed(P.team, W / 2, H / 2, W + 80, H + 80, 1.04 + 0.02 * t, 0.5, 0.4);
+  scrim(260);
+  c.fillStyle = grad(0, 0, 0, 200, ['#0d0a1ec0', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 240);
+  label('20 Apr 2024: engineering data back', 640, 90, ease(t, 0.3, 1.3), 30, lime, 'center');
+  label('June 2024: all four instruments sending science', 80, 610, on(t, 'by june', 1), 24, ink);
+  label('The Voyager team at JPL, the morning the data returned · NASA/JPL-Caltech', 80, 660, ease(t, 0.6, 1.6), 18, muted);
 }
 
 // ── 21 The fading power ───────────────────────────────────────────────────
@@ -1120,7 +1180,9 @@ function offTimeline(t: number, g: number) {
     label(d, 260, y - 10, a, 30, ink, 'left', 'title');
     label(s, 262, y + 30, a, 22, i === 1 ? coral : muted);
   });
-  label('“the best option available”', 1180, 636, on(t, 'best option', 1), 22, ink, 'right', 'italic');
+  framed(P.assembly, 990, 360, 420, 560, 1.06 + 0.012 * t, 0.55, 0.45);
+  label('Voyager 2 in assembly, March 1977 · NASA/JPL-Caltech', 990, 662, ease(t, 0.5, 1.5), 14, muted, 'center');
+  label('“the best option available”', 262, 640, on(t, 'best option', 1), 22, ink, 'left', 'italic');
   void g;
 }
 
@@ -1133,8 +1195,8 @@ function tenLamps(t: number, g: number) {
     const x = 190 + (i % 5) * 225,
       y = 260 + Math.floor(i / 5) * 200,
       live = i === 0 || i === 1;
-    if (live) lensGlow(x, y, 80, '#ddf65e', 0.5 + 0.15 * Math.sin(g * 2 + i));
-    sphere(x, y, 34, live ? ['#ffffff', '#f2ffd8', '#ddf65e', '#6d7a2a'] : ['#3b3c9a', '#1e1f55', '#120f2c', '#07061a']);
+    if (live) lensGlow(x, y, 80, '#ffd9c9', 0.5 + 0.15 * Math.sin(g * 2 + i));
+    sphere(x, y, 34, live ? ['#ffffff', '#fff4d8', '#ffd9a8', '#c46d65'] : ['#3b3c9a', '#1e1f55', '#120f2c', '#07061a']);
     if (live) label(names[i], x, y + 74, on(t, i ? 'plasma wave instrument' : 'a magnetometer', 1) || ease(t, 2 + i, 3 + i), 20, ink, 'center');
   }
   label('10 instrument sets · 2 still working on Voyager 1', 640, 120, ease(t, 0.4, 1.4), 24, ink, 'center');
@@ -1152,13 +1214,13 @@ function bigBang(t: number, g: number) {
     c.fillStyle = grad(x - 70, y - 70, 140, 140, ['#c46d65', '#63374a']);
     c.fillRect(x - 70, y - 70, 140, 140);
     c.globalAlpha = swap;
-    c.fillStyle = grad(x - 70 * s, y - 70 * s, 140 * s, 140 * s, ['#ddf65e', '#6d7a2a']);
+    c.fillStyle = grad(x - 70 * s, y - 70 * s, 140 * s, 140 * s, ['#d6d0ff', '#5a4fb0']);
     c.fillRect(x - 70 * s, y - 70 * s, 140 * s, 140 * s);
     c.globalAlpha = 1;
   }
   label('“the Big Bang”: swap devices for lower-power ones', 640, 140, ease(t, 0.5, 1.5), 26, ink, 'center');
   label('3 devices swapped on Voyager 1, 2026', 640, 560, on(t, 'three devices', 1), 24, ink, 'center');
-  label('instruments expected to run to at least summer 2027', 640, 610, on(t, 'fiftieth anniversary', 1), 24, lime, 'center');
+  label('instruments expected to run to at least summer 2027', 640, 610, on(t, 'fiftieth anniversary', 1), 24, ink, 'center');
 }
 
 // ── 23 One light-day ──────────────────────────────────────────────────────
@@ -1166,10 +1228,11 @@ function lightScale(t: number, g: number) {
   dusk(g, 0.25);
   stars(g, 140, 65, 0.4);
   const y = 360,
-    xs = 170,
+    xs = 230,
     xe = 1060;
   const X = (hours: number) => mix(xs, xe, Math.log10(1 + hours * 3600) / Math.log10(1 + 24 * 3600));
-  sunAt(xs, y, 26);
+  globe('earth', xs - 30, y, 26, { lon: g * 0.2 });
+  label('Earth', xs - 30, y - 60, 1, 22, ink, 'center');
   line([[xs, y], [xe, y]], '#c9b9dd44', 1.5);
   const marks: [number, string, string, string][] = [
     [1.3 / 3600, 'Moon', '1.3 s', 'the moon'],
@@ -1186,13 +1249,23 @@ function lightScale(t: number, g: number) {
   });
   const u = (t % 8) / 8;
   lensGlow(mix(xs, xe, u), y, 22, '#fff4d8', 0.9);
-  label('sunlight’s travel time (log scale)', 640, 160, ease(t, 0.3, 1.3), 20, muted, 'center');
+  label('light’s travel time from Earth (log scale)', 640, 160, ease(t, 0.3, 1.3), 20, muted, 'center');
   label('18 Nov 2026, 10:16 UT · 25.9 billion km', 640, 560, ease(t, 0.5, 1.5), 26, lime, 'center');
   label('still moving at ≈ 17 km every second', 640, 610, on(t, 'still moving', 1), 22, ink, 'center');
 }
 function esbPhoto(t: number, g: number) {
   dusk(g, 0.3);
   framed(P.esb, 640, 330, 1200, 560, 1.05 + 0.02 * t, 0.57, 0.45);
+  c.save();
+  c.beginPath();
+  c.rect(40, 50, 1200, 560);
+  c.clip();
+  c.globalCompositeOperation = 'color';
+  c.fillStyle = grad(640, 50, 0, 560, ['#e8b04a00', '#e8b04acc', '#d9963acc', '#e8b04a33']);
+  c.fillRect(380, 50, 520, 560);
+  c.globalCompositeOperation = 'screen';
+  lensGlow(640 + (0.5 - 0.57) * 1200 * 0.2, 300, 160, '#f2c46a', 0.25);
+  c.restore();
   label('17 Nov 2026: the Empire State Building in gold, for Voyager 1 · NASA', 640, 660, ease(t, 0.5, 1.5), 20, muted, 'center');
 }
 
@@ -1205,10 +1278,10 @@ function carrierTrack(t: number, g: number) {
   probe(1110, 300, 1.8);
   carrier(240, 1050, 360, t);
   c.setLineDash([3, 9]);
-  line(path((u) => [mix(700, 1180, u), mix(420, 230, u) + 20 * Math.sin(u * 3)], 40), '#ddf65e88', 1.6);
+  line(path((u) => [mix(700, 1180, u), mix(420, 230, u) + 20 * Math.sin(u * 3)], 40), '#a99cf088', 1.6);
   c.setLineDash([]);
   label('carrier tone only: no data', 640, 250, ease(t, 0.4, 1.4), 26, coral, 'center');
-  label('+ the known path → milestone confirmed', 640, 560, on(t, 'known path', 1), 24, lime, 'center');
+  label('+ the known path → milestone confirmed', 640, 560, on(t, 'known path', 1), 24, ink, 'center');
 }
 function records1981(t: number, g: number) {
   creamPaper();
@@ -1238,7 +1311,7 @@ function resetData(t: number, g: number) {
   globe('earth', 170, 380, 70, { lon: g * 0.2 });
   probe(1100, 380, 2);
   carrier(250, 1040, 440, t, 0.6);
-  packets(1040, 260, 380, t, on(t, 'began sending', 1.5) || ease(t, 2, 3), '#ddf65e', -1);
+  packets(1040, 260, 380, t, on(t, 'began sending', 1.5) || ease(t, 2, 3), '#ffd9c9', -1);
   label('8 Dec 2026: engineering data again', 640, 200, ease(t, 0.5, 1.5), 28, lime, 'center');
   label('science data: still paused', 640, 560, on(t, 'not yet returning science', 1), 24, coral, 'center');
   label('next: a full readout of its memory', 640, 610, on(t, 'full readout', 1), 22, ink, 'center');
@@ -1255,7 +1328,7 @@ function roundTrip(t: number, g: number) {
   c.ellipse(640, 360, 420, 110, 0, 0, tau);
   c.stroke();
   const a = Math.PI + u * tau;
-  lensGlow(640 + Math.cos(a) * 420, 360 + Math.sin(a) * 110, 24, '#ddf65e', 0.9);
+  lensGlow(640 + Math.cos(a) * 420, 360 + Math.sin(a) * 110, 24, '#ffd9c9', 0.9);
   label('question: 24 h', 640, 220, ease(t, 0.3, 1.2), 26, lime, 'center');
   label('answer: 24 h', 640, 530, ease(t, 0.8, 1.7), 26, lime, 'center');
   label('diagnosis: weeks or longer', 640, 620, on(t, 'weeks or longer', 1), 24, ink, 'center');
@@ -1278,8 +1351,21 @@ function powerFade(t: number, g: number) {
     dot(X(yr), y - 60, 2, yr < 2031 ? '#ffd9c9' : '#a99cf0');
   }
   c.globalAlpha = 1;
+  // the probe rides the head of the track; its two working instruments dim as the power runs down
+  const hx = X(2020 + 20 * k),
+    fade = clamp(1 - (2020 + 20 * k - 2027) / 10);
+  probe(hx, y - 60, 1.1, 0, 0.5 + 0.5 * fade);
+  ['magnetometer', 'plasma waves'].forEach((n, i) => {
+    const lx = 470 + i * 340,
+      ly = 560;
+    lensGlow(lx, ly, 70, '#ffd9c9', 0.45 * fade);
+    sphere(lx, ly, 26, fade > 0.3 ? ['#ffffff', '#fff4d8', '#ffd9a8', '#c46d65'] : ['#3b3c9a', '#1e1f55', '#120f2c', '#07061a']);
+    label(n, lx, ly + 58, ease(t, 1, 2), 18, muted, 'center');
+  });
+  label('power: ≈ 4 W less every year', 1100, 160, ease(t, 1.5, 2.5), 22, lime, 'right');
+  label('schematic', 200, 160, 1, 16, muted, 'left');
   label('at least one instrument into the 2030s?', X(2031), y - 110, on(t, 'into the', 1) || ease(t, 2, 3), 24, ink, 'center');
-  label('unforeseen problems could cut it short', X(2031), y + 120, on(t, 'unforeseen', 1), 20, coral, 'center');
+  label('unforeseen problems could cut it short', X(2031), y + 96, on(t, 'unforeseen', 1), 20, coral, 'center');
 }
 function coasting(t: number, g: number) {
   c.fillStyle = '#05040f';
@@ -1322,8 +1408,8 @@ function senses(t: number, g: number) {
     ['a camera on the boundary', 980, 560],
   ];
   yes.forEach(([s, x, y]) => {
-    lensGlow(x, y, 60, '#ddf65e', 0.3);
-    label(s, x, y, ease(t, 0.5, 1.5), 24, lime, 'center');
+    lensGlow(x, y, 60, '#ffd9c9', 0.3);
+    label(s, x, y, ease(t, 0.5, 1.5), 24, ink, 'center');
   });
   no.forEach(([s, x, y], i) => {
     const a = on(t, i === 0 ? 'heat or flow' : i === 1 ? 'most of the particles' : 'never carried a camera', 1);
@@ -1339,7 +1425,8 @@ function helioWindsock(t: number, g: number) {
   helioBase(t, g, { cx: 640, cy: 370, R: 210, wind: 0.7, ism: 1, bubble: 1, tail, wob: on(t, 'scalloped', 2) * 3 });
   label('round, or a long tail?', 640, 120, ease(t, 0.5, 1.5), 28, ink, 'center', 'title');
   label('IMAP, Dec 2026: scalloped, changing edges', 640, 600, on(t, 'imap', 1), 22, ink, 'center');
-  label('hints of a windsock shape', 640, 640, on(t, 'windsock', 1), 22, lime, 'center');
+  label('hints of a windsock shape', 640, 640, on(t, 'windsock', 1), 22, ink, 'center');
+  label('schematic, not to scale', 1100, 120, ease(t, 0.5, 1.5), 16, muted, 'right');
 }
 function oortCloud(t: number, g: number) {
   c.fillStyle = '#05040f';
@@ -1422,6 +1509,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   particles2012,
   eruption,
   bellPitch,
+  spectro: (t) => spectro(t),
   interstellarMap,
   twoExits,
   humStrip,
@@ -1429,6 +1517,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   garbled,
   memoryChip,
   dataBack,
+  teamPhoto: (t) => teamPhoto(t),
   powerCurve,
   offTimeline,
   tenLamps,
@@ -1449,6 +1538,6 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   credits: (t) => credits(t),
 };
 void mix;
-arriveByMosaic(['title', 'launchPhoto', 'earthMoon', 'modelPhoto', 'jupiterPhoto', 'grsPhoto', 'ioPlume', 'ioLoki', 'saturnPhoto', 'titanPhoto', 'crescentPhoto', 'familyPhoto', 'pbdOriginal', 'pbdRevisited', 'recordPrep', 'recordCloseup', 'esbPhoto', 'dssPhoto', 'ambassador', 'pbdHero']);
+arriveByMosaic(['title', 'launchPhoto', 'earthMoon', 'modelPhoto', 'jupiterPhoto', 'grsPhoto', 'ioPlume', 'ioLoki', 'saturnPhoto', 'titanPhoto', 'crescentPhoto', 'familyPhoto', 'pbdOriginal', 'pbdRevisited', 'recordPrep', 'recordCloseup', 'esbPhoto', 'dssPhoto', 'ambassador', 'pbdHero', 'spectro', 'teamPhoto']);
 cutTo(['signalTrip', 'garbled']);
 Object.assign(window, { voyagerFrame: episodeFrame(scenes) });

@@ -68,7 +68,7 @@ The answer came from the Sun itself. In March twenty twelve, a huge eruption on 
 
 ## 18 · Interstellar
 
-That density belongs to the space between the stars. Working backward, the plasma wave team led by Don Gurnett of the University of Iowa showed that the change had come on about the twenty-fifth of August, twenty twelve, roughly nineteen billion kilometres from the Sun. Fainter vibrations from late twenty twelve fit the same story. In September twenty thirteen, NASA announced it. Voyager 1 was the first human-made object in interstellar space. Voyager 2, on a different route, followed it out in late twenty eighteen.
+That density belongs to the space between the stars. Working backward, the plasma wave team led by Don Gurnett of the University of Iowa showed that the change had come on about the twenty-fifth of August, twenty twelve, about eighteen billion kilometres from the Sun. Fainter vibrations from late twenty twelve fit the same story. In September twenty thirteen, NASA announced it. Voyager 1 was the first human-made object in interstellar space. Voyager 2, on a different route, followed it out in late twenty eighteen.
 
 ## 19 · A hum between the stars
 
@@ -88,7 +88,7 @@ That left Voyager 1 with just two science instruments: a magnetometer, which mea
 
 ## 23 · One light-day
 
-Then, on the eighteenth of November, twenty twenty-six, at sixteen minutes past ten in the morning, Universal Time, Voyager 1 reached one light-day from Earth: about twenty-five point nine billion kilometres. Sunlight takes about a second to reach the Moon. It takes about four hours to reach Neptune. To reach Voyager 1, it travels about twenty hours more. The spacecraft is still moving outward at about seventeen kilometres every second. The night before, the Empire State Building in New York was lit gold, the colour of the record.
+Then, on the eighteenth of November, twenty twenty-six, at sixteen minutes past ten in the morning, Universal Time, Voyager 1 reached one light-day from Earth: about twenty-five point nine billion kilometres. Light takes just over a second to cross from Earth to the Moon. It takes about four hours to reach Neptune. To reach Voyager 1, it travels about twenty hours more. The spacecraft is still moving outward at about seventeen kilometres every second. The night before, the Empire State Building in New York was lit gold, the colour of the record.
 
 ## 24 · Silence on the line
 
