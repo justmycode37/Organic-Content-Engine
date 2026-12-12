@@ -25,7 +25,7 @@ def monid(*args):
     return json.loads(command.stdout)
 
 
-def job(name, provider, endpoint, body):
+def job(name, provider, endpoint, body, reserve=True):
     reservation = work / (name + ".run")
     if not reservation.exists():
         for attempt in range(4):
@@ -34,14 +34,18 @@ def job(name, provider, endpoint, body):
                 if run.get("status") == "COMPLETED" and "output" in run:
                     # Synchronous endpoints (e.g. the sfs file store) answer inline.
                     return run["output"]
+                if not reserve:
+                    reservation = None
                 break
             error = run.get("error") or run.get("message") or "missing run identifier"
             if "fetch failed" not in str(error).lower() or attempt == 3:
                 raise RuntimeError(f"{provider} could not start {name}: {str(error)[:350]}")
             time.sleep(2 ** attempt)
-        reservation.write_text(run["runId"])
+        if reservation:
+            reservation.write_text(run["runId"])
+    run_id = reservation.read_text() if reservation else run["runId"]
     for _ in range(20):
-        run = monid("runs", "get", "-r", reservation.read_text(), "-w", "35")
+        run = monid("runs", "get", "-r", run_id, "-w", "35")
         status = run.get("status")
         if status == "COMPLETED":
             print(name, "complete", flush=True)
@@ -55,9 +59,9 @@ def job(name, provider, endpoint, body):
 def hosted_url(path):
     """Put a local file in the Monid workspace file store and return a signed download URL."""
     remote = f"mots/{episode}/{path.name}"
-    put = job(f"{path.stem}-put", "sfs", "/put", {"path": remote, "sizeBytes": path.stat().st_size, "ttl": "1h"})
+    put = job(f"{path.stem}-put", "sfs", "/put", {"path": remote, "sizeBytes": path.stat().st_size, "ttl": "1h"}, reserve=False)
     subprocess.run(["curl", "--retry", "4", "-fsS", "-T", str(path), "-H", "Content-Type: audio/mpeg", put["uploadUrl"]], check=True)
-    return job(f"{path.stem}-cat", "sfs", "/cat", {"path": remote, "ttl": "1d"})["url"]
+    return job(f"{path.stem}-cat", "sfs", "/cat", {"path": remote, "ttl": "1d"}, reserve=False)["url"]
 
 
 def download(url, dest):
@@ -144,7 +148,7 @@ def produce(tag, narration):
             temporary = audio.with_suffix(".mp3.partial")
             temporary.write_bytes(base64.b64decode(output["audio_base64"]))
             temporary.replace(audio)
-        url = hosted_url(audio) if not words.exists() else ""
+        url = hosted_url(audio) if not words.exists() or (rowan and not avatar.exists()) else ""
     if not words.exists():
         aligned = job(tag + "-words", "elevenlabs", "/v1/speech-to-text", {
             "audio_url": url, "language_code": "en", "timestamps_granularity": "word",

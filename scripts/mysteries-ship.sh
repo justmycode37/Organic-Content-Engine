@@ -1,6 +1,7 @@
 #!/bin/zsh
 # ship.sh <slug> "<Title>" <thumb-seconds-into-video-01> : score, finish, export to Ready to Post, copy for review
 set -e
+setopt pipefail
 SLUG=$1; N=$2; TS=$3
 W=artifacts/mysteries-of-the-sky/$SLUG/work
 T=$(for f in $W/video-*.mp4; do ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 $f; done | awk '{s+=$1} END {printf "%.3f", s/24}')
