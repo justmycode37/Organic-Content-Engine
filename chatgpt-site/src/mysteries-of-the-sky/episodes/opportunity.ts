@@ -50,6 +50,8 @@ import percSelfieUrl from './opportunity/percSelfie.jpg';
 import tubesUrl from './opportunity/tubes.jpg';
 import tubeUrl from './opportunity/tube.jpg';
 import airbagsUrl from './opportunity/airbags.jpg';
+import hematiteUrl from './opportunity/hematite.jpg';
+import berriesColorUrl from './opportunity/berriesColor.jpg';
 
 setTimeline(words as [string, number][]);
 const urls: Record<string, string> = {
@@ -59,15 +61,46 @@ const urls: Record<string, string> = {
   victoria: victoriaUrl, capeVerde: capeVerdeUrl, tau07: tau07Url, selfieDusty: selfieDustyUrl, selfieClean: selfieCleanUrl,
   traverse: traverseUrl, endeavour: endeavourUrl, homestake: homestakeUrl, esperance: esperanceUrl, marathon: marathonUrl,
   marathonColor: marathonColorUrl, percValley: percValleyUrl, shadows: shadowsUrl, percRecord: percRecordUrl, percPath: percPathUrl,
-  leopard: leopardUrl, percSelfie: percSelfieUrl, tubes: tubesUrl, tube: tubeUrl, airbags: airbagsUrl,
+  leopard: leopardUrl, percSelfie: percSelfieUrl, tubes: tubesUrl, tube: tubeUrl, airbags: airbagsUrl, hematite: hematiteUrl, berriesColor: berriesColorUrl,
 };
 const raw = Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, load(u)]));
 const P: Record<string, HTMLCanvasElement> = {};
+/** True colour, ungraded: only where colour itself is the explanation. */
+const T: Record<string, HTMLCanvasElement> = {};
+const trueKeys = ['valley', 'grey', 'berriesColor', 'selfieDusty', 'selfieClean', 'hematite'];
+function asCanvas(img: HTMLImageElement) {
+  const k = document.createElement('canvas');
+  k.width = img.width;
+  k.height = img.height;
+  k.getContext('2d')!.drawImage(img, 0, 0);
+  return k;
+}
+// Ground-level photographs of Mars take the warm end of the dusk palette (wine, brick, coral);
+// orbital maps and diagrams keep the cool lilac grade.
+const warmRamp = ['#0d0a1e', '#241a3e', '#4a2c55', '#873f40', '#c46d65', '#f0a58a', '#ffe8d6'].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+const warmKeys = new Set(['panoA', 'panoB', 'panoC', 'panoD', 'pano', 'panel', 'valley', 'grey', 'antenna', 'eagle', 'berries', 'elcap', 'burns', 'purgatory', 'capeVerde', 'selfieDusty', 'selfieClean', 'endeavour', 'homestake', 'esperance', 'marathon', 'marathonColor', 'percValley', 'shadows', 'percRecord', 'leopard', 'percSelfie']);
+function warmGrade(img: HTMLImageElement, lift: number) {
+  const k = asCanvas(img),
+    x = k.getContext('2d')!;
+  const d = x.getImageData(0, 0, k.width, k.height),
+    p = d.data,
+    n = warmRamp.length - 1;
+  for (let i = 0; i < p.length; i += 4) {
+    const lum = Math.min(1, Math.max(0, ((0.3 * p[i] + 0.55 * p[i + 1] + 0.15 * p[i + 2]) / 255) ** 0.85 * lift));
+    const f = lum * n,
+      j = Math.min(n - 1, Math.floor(f)),
+      u = f - j;
+    for (let q = 0; q < 3; q++) p[i + q] = warmRamp[j][q] + (warmRamp[j + 1][q] - warmRamp[j][q]) * u;
+  }
+  x.putImageData(d, 0, 0);
+  return k;
+}
 // Dark, grainy or greyscale frames need more lift to read after grading.
 const lifts: Record<string, number> = { lastSun: 1.25, lastMsg: 1.6, hirise18: 1.5, tau07: 1.35, endeavour: 1.1, marathon: 1.05, eagle: 1.05, shadows: 1.1, tauSim: 1.1 };
 Object.assign(window, {
   motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['mars', 'earth', 'sun'])]).then(() => {
-    for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.08);
+    for (const [k, img] of Object.entries(raw)) P[k] = warmKeys.has(k) ? warmGrade(img, lifts[k] ?? 1.08) : grade(img, false, lifts[k] ?? 1.08);
+    for (const k of trueKeys) T[k] = asCanvas(raw[k]);
   }),
 });
 
@@ -164,7 +197,7 @@ function plate(img: HTMLCanvasElement, w: number, h: number, zoom: number, fx = 
 }
 function caption(s: string, t: number, y = 670, a = 1) {
   scrim();
-  label(s, 80, y, ease(t, 0.5, 1.5) * a, 20, muted);
+  label(s, 80, y, ease(t, 1.15, 1.9) * a, 20, muted);
 }
 function topScrim(h = 200) {
   const g = c.createLinearGradient(0, -40, 0, h);
@@ -198,11 +231,12 @@ function openPlate(t: number) {
   creamPaper();
   for (let x = 0; x <= W; x += W / 24) line([[x, 0], [x, H]], '#b9b0a230', 1);
   for (let y = 0; y <= H; y += W / 24) line([[0, y], [W, y]], '#b9b0a230', 1);
+  framed(T.valley, 780, 330, 860, 400, 1.02 + 0.02 * t, 0.5, 0.45);
+  c.globalAlpha = ease(t, 1.2, 4);
   framed(P.valley, 780, 330, 860, 400, 1.02 + 0.02 * t, 0.5, 0.45);
-  label('10 June 2018', 110, 600, ease(t, 0.5, 1.5), 34, plateInk, 'left', 'title');
-  label('Perseverance Valley, Mars · sol 5,111', 112, 636, ease(t, 1, 2), 20, plateInk);
+  c.globalAlpha = 1;
   const size = W / 16,
-    fill = ease(t, 2.5, 5) * 0.3 + ease(t, 5.5, 9) * 0.7;
+    fill = ease(t, 1.5, 3.2) * 0.3 + ease(t, 3.2, 5) * 0.7;
   for (let i = 0; i < 16 * 9; i++) {
     const a2 = hash(i * 3 + 11),
       kind = hash(i * 7 + 5);
@@ -217,6 +251,22 @@ function openPlate(t: number) {
     cover(kind < 0.35 ? P.valley : kind < 0.55 ? P.antenna : kind < 0.75 ? P.panoB : P.panoC, 1.3 + 0.02 * t, 0.2 + 0.6 * kind, 0.5);
     c.restore();
   }
+  c.fillStyle = '#efe7dae0';
+  c.fillRect(90, 560, 470, 100);
+  label('10 June 2018', 110, 600, ease(t, 0.5, 1.5), 34, plateInk, 'left', 'title');
+  label('Perseverance Valley, Mars · sol 5,111', 112, 636, ease(t, 1, 2), 20, plateInk);
+}
+function clearing(t: number, g: number) {
+  // Months later, schematic: the dust settles and the Sun returns over a silent rover.
+  plain(g, 500, 1);
+  const k = ease(t, 0, 7);
+  lensGlow(820, 200, 120 + 200 * k, '#ffe1cf', 0.12 + 0.5 * k);
+  sphere(820, 200, 14 + 12 * k, ['#fff4ea', '#ffe1cf', '#c46d65', '#63374a']);
+  c.fillStyle = `rgba(46,29,45,${0.75 - 0.55 * k})`;
+  c.fillRect(-40, -40, W + 80, H + 80);
+  rover(380, 560, 1.1, -0.06, 0.9);
+  label('September 2018: the dust settles', 640, 120, on(t, 'began to settle', 1) || ease(t, 0.5, 1.5), 22, ink, 'center');
+  label('schematic', 1180, 680, 1, 14, muted, 'right');
 }
 function darkSky(t: number, g: number) {
   // The last day, schematic: a dim disc of Sun sinking into dust over the valley.
@@ -229,14 +279,27 @@ function darkSky(t: number, g: number) {
   rover(380, 560, 1.1, -0.06, 0.6);
   label('midday, as dark as night · schematic', 640, 650, ease(t, 1, 2), 22, ink, 'center');
 }
+function coldSun(t: number) {
+  c.fillStyle = '#07061a';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  const z = 1.25 + 0.03 * t;
+  framed(P.lastSun, W / 2, 340, W + 80, 620, z, 0.5, 0.45);
+  for (const fx of [0.2625, 0.7175]) {
+    const [x, y] = framedPoint(P.lastSun, W / 2, 340, W + 80, 620, z, 0.5, 0.45, fx, 0.445);
+    ring(x, y, 34, ease(t, 0.8, 1.8), coral);
+  }
+  label('its last look at the Sun: a faint dot through the dust', 640, 120, ease(t, 0.4, 1.4), 22, ink, 'center');
+  label('Pancam, 10 June 2018, enlarged · NASA/JPL-Caltech/Cornell/ASU', 80, 636, ease(t, 1, 2), 14, muted);
+}
 function quoteCard(t: number, g: number) {
   c.fillStyle = '#07061a';
   c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.valley, W / 2, H / 2, W + 80, H + 80, 1.12 + 0.015 * t, 0.5, 0.35);
-  c.fillStyle = '#07061ac8';
+  framed(P.lastMsg, W / 2, H / 2, W + 80, H + 80, 1.05 + 0.015 * t, 0.5, 0.35);
+  label('its last frame: noisy and incomplete · PIA22929, NASA/JPL-Caltech/Cornell/ASU', 80, 636, ease(t, 0.5, 1.2) * (1 - ease(t, 3.2, 3.8)), 14, ink);
+  c.fillStyle = `rgba(7,6,26,${0.35 + 0.45 * ease(t, 3, 4.5)})`;
   c.fillRect(-40, -40, W + 80, H + 80);
   stars(g, 40, 7, 0.2);
-  label('a journalist later paraphrased the final telemetry:', 640, 230, ease(t, 0.4, 1.4), 22, muted, 'center');
+  label('a journalist later paraphrased the final telemetry:', 640, 230, ease(t, 3.4, 4.2), 22, muted, 'center');
   label('“my battery is low', 640, 320, on(t, 'my battery is low', 1.2), 44, ink, 'center', 'italic');
   label('and it’s getting dark”', 640, 380, on(t, 'getting dark', 1.2), 44, ink, 'center', 'italic');
   label('a journalist’s paraphrase of the telemetry, not the rover’s words', 640, 470, on(t, 'never said', 1), 20, coral, 'center');
@@ -246,7 +309,7 @@ function panoPan(t: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   panoView(0.3 + 0.008 * t, 1.25, 0.1);
   scrim(180);
-  label('Opportunity’s last panorama · Pancam · NASA/JPL-Caltech/Cornell/ASU', 80, 670, ease(t, 0.8, 1.8), 18, muted);
+  label('Opportunity’s last panorama · Pancam · NASA/JPL-Caltech/Cornell/ASU', 80, 670, ease(t, 1.15, 1.9), 18, muted);
 }
 function title(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -298,6 +361,11 @@ const greyPhoto = (t: number) => {
   c.fillRect(-40, -40, W + 80, H + 80);
   const z = 1.1 + 0.02 * t;
   framed(P.grey, W / 2, H / 2, W + 80, H + 80, z, 0.35, 0.45);
+  c.globalAlpha = ease(t, 0.2, 1.2);
+  framed(T.grey, W / 2, H / 2, W + 80, H + 80, z, 0.35, 0.45);
+  c.globalAlpha = 1;
+  topScrim();
+  label('shown in true colour', 1180, 110, ease(t, 0.8, 1.6), 20, ink, 'right');
   const [ax, ay] = framedPoint(P.grey, W / 2, H / 2, W + 80, H + 80, z, 0.35, 0.45, 0.06, 0.22);
   const [bx, by] = framedPoint(P.grey, W / 2, H / 2, W + 80, H + 80, z, 0.35, 0.45, 0.74, 0.92);
   c.save();
@@ -377,6 +445,7 @@ function bounce(t: number, g: number) {
   label('a crater ≈ 22 m across', 960, 630, on(t, 'small crater', 1), 22, lime, 'center');
   framed(P.airbags, 1090, 170, 220, 220, 1.05, 0.5, 0.5);
   label('airbag seams, Earth test · NASA/JPL', 1200, 300, 1, 14, muted, 'right');
+  label('bounce and roll: schematic', 110, 680, 1, 14, muted);
 }
 const eagleOrbit = (t: number) => {
   c.fillStyle = '#0d0a1e';
@@ -393,6 +462,16 @@ const eaglePhoto = (t: number) => {
 };
 
 // ── 05 Chosen from orbit ──────────────────────────────────────────────────
+function hematiteMap(t: number) {
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  framed(T.hematite, 640, 280, 1180, 400, 1.0 + 0.004 * t, 0.5, 0.5);
+  label('red: plains with grey hematite · in true map colours', 1180, 120, ease(t, 0.8, 1.8), 20, '#ffd9c9', 'right');
+  const steps = ['land on the hematite', 'find where it came from', 'was water involved?'];
+  const ph = ['land on the hematite', 'where it came from', 'whether water'];
+  steps.forEach((s, i) => label(`${i + 1}  ${s}`, 110 + i * 380, 560, on(t, ph[i], 1), 24, ink));
+  label('Meridiani Planum geologic map from orbital data · NASA/JPL/MSSS', 80, 636, ease(t, 1.15, 1.9), 14, muted);
+}
 function fromOrbit(t: number, g: number) {
   night(g);
   globe('mars', 520, 380, 220, { lon: 0.6 + g * 0.02, lat: 0.05, light: [-0.6, -0.2, 0.75] });
@@ -422,8 +501,13 @@ const berriesPhoto = (t: number) => {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P.berries, W / 2, H / 2, W + 80, H + 80, 1.05 + 0.025 * t, 0.45, 0.5);
+  const k = on(t, 'they look bluish', 1.5) || on(t, 'bluish', 1.5);
+  c.globalAlpha = k;
+  framed(T.berriesColor, W / 2, H / 2, W + 80, H + 80, 1.02 + 0.02 * t, 0.5, 0.45);
+  c.globalAlpha = 1;
   topScrim();
-  caption('“blueberries”, a few millimetres each · NASA/JPL/Cornell/USGS', t);
+  caption('“blueberries”, a few millimetres each · Microscopic Imager, NASA/JPL/Cornell/USGS', t, 670, 1 - k);
+  caption('in colour: bluish spherules on rusty soil, 3 cm view near Fram crater · NASA/JPL-Caltech', t, 670, k);
   label('hematite-rich', 1180, 120, on(t, 'rich in hematite', 1), 24, ink, 'right');
 };
 function concretions(t: number, g: number) {
@@ -456,10 +540,10 @@ const elcapPhoto = (t: number) => {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P.elcap, W / 2, H / 2, W + 80, H + 80, 1.08 + 0.02 * t, 0.55, 0.45);
-  topScrim();
+  topScrim(280);
   caption('“El Capitan” outcrop, Eagle crater · Pancam, NASA/JPL/Cornell', t);
   label('sulphate salts', 1180, 120, on(t, 'sulfate salts', 1), 24, ink, 'right');
-  label('jarosite: forms in acidic water', 1180, 160, on(t, 'jarosite', 1), 22, coral, 'right');
+  label('jarosite: forms in acidic water', 1180, 160, on(t, 'jarosite', 1), 24, '#ffd9c9', 'right');
 };
 function crossBed(t: number, g: number) {
   dusk(g, 0.3);
@@ -540,7 +624,7 @@ function strata(t: number, g: number) {
 const purgatoryPhoto = (t: number) => {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.purgatory, 820, 360, 760, 760, 1.04 + 0.02 * t, 0.5, 0.55);
+  framed(P.purgatory, 820, 360, 760, 760, 1.5 + 0.02 * t, mix(0.42, 0.58, ease(t, 0, 10)), mix(0.32, 0.9, ease(t, 0, 10)));
   label('Purgatory', 110, 280, ease(t, 0.5, 1.5), 48, ink, 'left', 'title');
   label('26 April – 4 June 2005', 112, 330, on(t, 'named the ripple', 1), 22, ink);
   label('looking back at the deep ruts', 112, 370, ease(t, 1.5, 2.5), 18, muted);
@@ -658,13 +742,13 @@ function sawtooth(t: number, g: number) {
 function selfies(t: number, g: number) {
   dusk(g, 0.4);
   const b = on(t, 'it did it again', 1.2);
-  framed(P.selfieDusty, mix(640, 340, b), 360, 560, 520, 1.05 + 0.01 * t, 0.5, 0.45);
+  framed(T.selfieDusty, mix(640, 340, b), 360, 560, 520, 1.05 + 0.01 * t, 0.5, 0.45);
   label('January 2014', mix(640, 340, b), 660, ease(t, 0.5, 1.5), 20, ink, 'center');
   c.globalAlpha = b;
-  framed(P.selfieClean, 940, 360, 560, 520, 1.05 + 0.01 * t, 0.5, 0.45);
+  framed(T.selfieClean, 940, 360, 560, 520, 1.05 + 0.01 * t, 0.5, 0.45);
   label('March 2014', 940, 660, b, 20, ink, 'center');
   c.globalAlpha = 1;
-  label('self-portraits · Pancam, NASA/JPL-Caltech/Cornell/ASU', 1200, 100, ease(t, 1, 2), 14, muted, 'right');
+  label('self-portraits in true colour · Pancam, NASA/JPL-Caltech/Cornell/ASU', 1200, 100, ease(t, 1, 2), 14, muted, 'right');
 }
 
 // ── 13 A crater on the horizon ────────────────────────────────────────────
@@ -684,9 +768,9 @@ const endeavourPhoto = (t: number) => {
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P.endeavour, W / 2, H / 2, W + 80, H + 80, 1.08 + 0.02 * t, 0.5, 0.55);
   bottomShade(240);
-  label('9 August 2011', 1180, 566, on(t, 'opportunity reached the rim', 1) || ease(t, 1, 2), 28, ink, 'right', 'title');
+  label('rim reached 9 August 2011', 1180, 566, on(t, 'opportunity reached the rim', 1) || ease(t, 1, 2), 28, ink, 'right', 'title');
   label('Spirit Point, after its silent twin', 1180, 602, on(t, 'spirit point', 1), 20, ink, 'right');
-  caption('Opportunity’s shadow and Endeavour crater · Navcam, NASA/JPL-Caltech', t);
+  caption('Opportunity’s shadow on Endeavour’s rim, July 2012 · Navcam, NASA/JPL-Caltech', t);
 };
 
 // ── 14 A vein of gypsum ───────────────────────────────────────────────────
@@ -792,20 +876,46 @@ const marathonPhoto = (t: number) => {
 };
 
 // ── 18 Growing old ────────────────────────────────────────────────────────
-function aging(t: number) {
-  c.fillStyle = '#0d0a1e';
-  c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.selfieClean, 860, 360, 760, 760, 1.1 + 0.02 * t, 0.5, 0.45);
-  c.fillStyle = grad(0, 0, W * 0.6, 0, ['#0d0a1ef0', '#0d0a1e80', '#0d0a1e00']);
-  c.fillRect(-40, -40, W * 0.7, H + 80);
-  const rows: [string, string][] = [
-    ['stiff shoulder joint in its arm', 'stiff shoulder'],
-    ['front wheels could no longer steer', 'front wheels'],
-    ['failing flash memory: “amnesia”', 'flash memory'],
-    ['send the data home before sleep', 'send its data home'],
-  ];
-  rows.forEach(([s, ph], i) => label(s, 110, 250 + i * 60, on(t, ph, 1), 24, i === 3 ? coral : ink));
-  label('self-portrait, 2014 · NASA/JPL-Caltech/Cornell/ASU', 110, 640, 1, 14, muted);
+function aging(t: number, g: number) {
+  plain(g, 430);
+  // A large schematic rover; each failing part lights up as it is named.
+  const S = 2.6, X = 600, Y = 560;
+  rover(X, Y, S, 0, 0.35);
+  const at = (px: number, py: number) => [X + px * S, Y + py * S] as [number, number];
+  // robotic arm folded at the front, its shoulder joint stiff
+  const a1 = on(t, 'stiff shoulder', 1);
+  const wob = a1 * 0.06 * Math.sin(t * 2.2);
+  const [sx, sy] = at(46, -34);
+  const ex = sx + 70 * Math.cos(0.5 + wob), ey = sy + 70 * Math.sin(0.5 + wob);
+  line([[sx, sy], [ex, ey], [ex + 46, ey - 30]], '#c9b9dd', 6);
+  ring(sx, sy, 22, a1, coral);
+  label('stiff shoulder joint', sx + 40, sy - 70, a1, 24, ink);
+  // front wheels that no longer steer
+  const a2 = on(t, 'front wheels', 1);
+  const [wx, wy] = at(46, 0);
+  ring(wx, wy, 44, a2, coral);
+  label('front wheels: steering stuck', wx, wy + 80, a2, 24, ink, 'center');
+  // failing flash memory: bits blink out
+  const a3 = on(t, 'flash memory', 1);
+  const [mx, my] = at(-20, -32);
+  for (let i = 0; i < 12; i++) {
+    const on1 = hash(i * 7 + Math.floor(t * 3)) > 0.35 * a3;
+    c.fillStyle = on1 ? `rgba(255,217,201,${0.25 + 0.6 * a3})` : 'rgba(13,10,30,0.9)';
+    c.fillRect(mx - 48 + (i % 6) * 16, my - 14 + Math.floor(i / 6) * 14, 12, 10);
+  }
+  label('flash memory: “amnesia”', mx - 150, my + 6, a3, 24, ink, 'right');
+  line([[mx - 52, my - 4], [mx - 140, my - 2]], `rgba(201,185,221,${0.6 * a3})`, 1.5);
+  // the workaround: data sent home before sleep
+  const a4 = on(t, 'send its data home', 1);
+  const [ax, ay] = at(30, -104);
+  for (let i = 0; i < 4; i++) {
+    const u = ((t * 0.5 + i / 4) % 1);
+    lensGlow(ax + 60 * u, ay - 260 * u, 14, '#ffd9c9', a4 * (1 - u));
+  }
+  label('send the data home before sleep', 1180, 140, a4, 24, '#ffd9c9', 'right');
+  framed(P.selfieClean, 230, 230, 240, 240, 1.05, 0.5, 0.45);
+  label('the real rover, 2014 · NASA/JPL-Caltech/Cornell/ASU', 110, 376, 1, 14, muted);
+  label('schematic', 110, 680, 1, 14, muted);
 }
 
 // ── 19 Perseverance Valley ────────────────────────────────────────────────
@@ -870,7 +980,10 @@ function winterSlope(t: number, g: number) {
     const u = ((t * 0.2 + i / 6) % 1);
     arrow(mix(170, 660, u), mix(sunY + 10, 440, u), mix(170, 660, u) + 30, mix(sunY + 10, 440, u) + 6, '#ffe1cf99', 2);
   }
-  label('winter on a slope tilted toward the Sun', 640, 120, on(t, 'martian winter', 1) || ease(t, 0.5, 1.5), 22, ink, 'center');
+  const q = on(t, 'never finished', 1);
+  label('winter on a slope tilted toward the Sun', 640, 120, (on(t, 'martian winter', 1) || ease(t, 0.5, 1.5)) * (1 - q), 22, ink, 'center');
+  label('water, wind or sliding debris?', 640, 120, q, 26, ink, 'center', 'title');
+  label('the valley’s origin: left unanswered', 640, 160, on(t, 'left unanswered', 1), 20, '#ffd9c9', 'center');
   label('schematic', 1180, 680, 1, 14, muted, 'right');
 }
 
@@ -967,7 +1080,7 @@ function lastSunPhoto(t: number) {
   }
   label('the last two images Opportunity took · the Sun, a ghostly dot', 640, 110, ease(t, 0.5, 1.5), 22, ink, 'center');
   label('≈ 22 Wh that day', 1200, 600, on(t, 'watthours', 1) || on(t, 'watt hours', 1), 26, lime, 'right');
-  label('Pancam thumbnails, enlarged · NASA/JPL-Caltech/Cornell/ASU', 80, 636, 1, 14, muted);
+  label('Pancam thumbnails, enlarged · NASA/JPL-Caltech/Cornell/ASU', 80, 636, ease(t, 1.15, 1.9), 14, muted);
 }
 
 // ── 22 The last transmission ──────────────────────────────────────────────
@@ -1014,10 +1127,14 @@ function silence(t: number, g: number) {
 const hirisePhoto = (t: number) => {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.hirise18, W / 2, H / 2, W + 80, H + 80, 1.04 + 0.03 * t, 0.5, 0.45);
+  const z = 1.05 + 1.1 * ease(t, 1.5, 4.5);
+  const fx = 0.3245, fy = 0.5335;
+  framed(P.hirise18, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
+  const [x, y] = framedPoint(P.hirise18, W / 2, H / 2, W + 80, H + 80, z, fx, fy, fx, fy);
+  ring(x, y, 26 + 8 * ease(t, 1.5, 4.5), on(t, 'small blip', 0.8) || ease(t, 1.2, 2), lime);
   topScrim();
-  caption('Perseverance Valley from orbit, 20 Sept 2018 · HiRISE, NASA/JPL-Caltech/UArizona', t);
-  label('the storm has cleared; the rover is a blip in this frame', 1180, 110, ease(t, 1, 2), 20, ink, 'right');
+  caption('NASA’s marked frame, 20 Sept 2018 · HiRISE, NASA/JPL-Caltech/UArizona', t);
+  label('Opportunity, a small blip', 1180, 110, on(t, 'small blip', 1) || ease(t, 1.5, 2.5), 22, ink, 'right');
 };
 function calls(t: number, g: number) {
   night(g);
@@ -1031,8 +1148,9 @@ function calls(t: number, g: number) {
     lensGlow(x, y, 26, '#ffd9c9', 0.8 * (1 - u));
     dot(x, y, 4, '#fff4ea');
   }
-  const n = Math.round(1000 * ease(t, 1, 14));
-  label(`${n >= 1000 ? 'more than 1,000' : n} commands`, 640, 640, ease(t, 1, 2), 28, lime, 'center', 'title');
+  const done = Math.min(on(t, 'a thousand commands', 0.4), 1) > 0.5 || ease(t, 0.5, 9.4) >= 1;
+  const n = Math.round(999 * ease(t, 0.5, 8.8));
+  label(done ? '1,000+ commands' : `${n} commands`, 640, 640, ease(t, 0.5, 1.5), 28, lime, 'center', 'title');
   label('never answered', 1100, 300, on(t, 'never answered', 1), 22, coral, 'center');
   label('schematic', 1180, 680, 1, 14, muted, 'right');
 }
@@ -1088,7 +1206,7 @@ function tour(t: number) {
     label(s, x + 14, y - 14, a, 22, ink);
   }
   scrim(160);
-  label('final panorama · NASA/JPL-Caltech/Cornell/ASU', 80, 676, 1, 14, muted);
+  label('final panorama · NASA/JPL-Caltech/Cornell/ASU', 80, 676, ease(t, 1.15, 1.9), 14, muted);
 }
 const tabularPhoto = (t: number) => {
   c.fillStyle = '#0d0a1e';
@@ -1320,7 +1438,10 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   phScale,
   odometer,
   marathonPhoto,
-  aging: (t) => aging(t),
+  aging,
+  clearing,
+  coldSun,
+  hematiteMap,
   percValleyPhoto,
   carvers,
   winterSlope,

@@ -49,16 +49,16 @@ December 2026 ([Wikipedia, "no nova has been observed as of December 2026"](http
 | Star brightened again May 2024 | Pei 2026 | OK |
 | Schneider (orbital phase): 27 Mar 2025, 10 Nov 2025, 25 Jun 2026 (and 8 Feb 2027) | Wikipedia prediction list | OK |
 | Dip "should not be used as a reliable eruption clock" | Pei 2026 citing Merc et al. 2025 | OK |
-| Recent high state shorter and fainter → possibly years later (≈ 2027–2031) | Pei 2026 | OK |
+| Recent high state shorter and fainter → if it stays below that state, earliest ≈ May 2029 (a lower limit) | Pei 2026 abstract and §3.5 | OK |
 | ≈ 30% by end-2026, ≈ 57% within following 12 months; renewed dimming; uncertainty ≥ several months | Pei 2026 | OK |
-| Solar conjunction from late November, hidden a few months | Wikipedia | OK; return to morning sky early 2027 inferred from RA ≈ 16 h |
+| Late November: low in evening twilight, never closer than ≈ 45° to the Sun; Dec–Jan: higher before dawn | own calculation (see r2 additions) | OK |
 | Will reach ≈ mag 2 within hours | NASA | OK |
 | V407 Cyg 2010 first gamma-ray nova; shock into giant's wind | Abdo 2010; NASA | OK |
 | Fermi has detected more than a dozen novae | Cheung 2022 (≳15) | OK |
 | RS Oph Aug 2021: Fermi + H.E.S.S. (Namibia) + MAGIC (La Palma); recurs every ≈ 15–20 yr | Cheung 2022; H.E.S.S. 2022; MAGIC 2022 | OK |
 | RS Oph farther than T CrB | RS Oph distance ≈ 1.4–2.7 kpc vs 0.9 kpc | OK |
 | T Pyxidis knots of gas imaged by Hubble; GK Per (1901) shell | STScI PRC97-29; NOIRLab | OK |
-| 1946 ejecta more than the mass accreted since 1866 (net mass loss) | Pei 2026 citing Schaefer 2025 | "one recent estimate", attributed |
+| 1946 ejecta more than the mass accreted since 1866 (net mass loss) | Schaefer 2025 (ApJ 991, 111) as summarised by Pei 2026 | "a recent estimate suggests … would mean", attributed |
 
 ## Images
 
@@ -79,3 +79,13 @@ December 2026 ([Wikipedia, "no nova has been observed as of December 2026"](http
 Schematic (drawn): sky map (star positions from standard catalogue coordinates), light curves traced from AAVSO data,
 orbits, Roche lobes, hydrogen layer, gauges, timelines, Milky Way sketch, Sun/Earth geometry. Eruptions drawn on the
 real Corona Borealis photograph are simulations and are captioned as such.
+
+## r2 additions (2026-12-12)
+
+- [Pei et al. 2026, §3.5 and abstract: "if post-2024 brightness remains below the 2014--2023 high state, an accretion-deficit estimate gives an earliest lower limit near 2029 May" (5.02 ± 2.08 yr after 2024 May; "not … a sharp lower bound")](https://arxiv.org/abs/2607.15245)
+- [Merc et al. 2025, "Is the symbiotic recurrent nova T CrB late? Recent photometric evolution and comparison with past pre-outburst behaviour", MNRAS 541, L14 (arXiv:2504.20592). The on-screen line "the dip is not a reliable eruption clock" paraphrases Pei et al. 2026 §1, who summarise Merc et al.; it is not a quotation of Merc](https://doi.org/10.1093/mnrasl/slaf047)
+- [Schaefer 2025, "Orbital Period Changes in Recurrent Nova T Corona Borealis Prove That It Is Not a Type Ia Supernovae Progenitor", ApJ 991, 111 (arXiv:2510.01587): ejecta mass 0.00074 ± 0.00009 M☉; Pei et al. 2026 §3.5: "much larger than the accreted mass inferred for the 1866–1946 cycle. This suggests net WD mass loss"](https://doi.org/10.3847/1538-4357/adfa16)
+- [Schneider 2024, "When will the Next T CrB Eruption Occur?", RNAAS 8, 272: orbital-cycle dates incl. 8 Feb 2027 ± 8 d (confirmed by Pei et al. 2026 §3.1: "the next is 2027 February 8")](https://doi.org/10.3847/2515-5172/ad8bba)
+- [Binder & Graun 2026, "Empirical Studies of the Timing of Nova Events of the Recurring Nova, T Coronae Borealis", RNAAS 10, 306 (Oct 2026): around 5 Mar 2027, Feb–May 2027, up to Nov 2027 — as listed on Wikipedia; not independently checked](https://doi.org/10.3847/2515-5172/aeb886)
+- Visibility near solar conjunction (chapter "Low in the twilight"): own calculation (low-precision solar ephemeris, T CrB RA 15h59m30s, Dec +25°55′). Ecliptic latitude ≈ 45°, so the Sun never comes closer than ≈ 45°. At 50° N: ≈ 22° altitude at the end of nautical twilight on 25 Nov 2026; by mid-December it reaches ≈ 40° in darkness before dawn, rising in the east/north-east.
+- 1944–47 light-curve schematic re-traced from [the AAVSO-based plot](https://commons.wikimedia.org/wiki/File:TCrBLightCurve.png): pre-eruption dip ≈ 0.5 mag below the 1944 level, held from spring 1945 into the eruption.

@@ -53,11 +53,23 @@ const raw = {
 };
 const lift: Record<string, number> = { haze: 1.25, crescent: 1.35, panorama: 1.15, approach: 1.15, arrokoth: 1.45, io: 1.2, udf: 1.1 };
 const P: Record<string, HTMLCanvasElement> = {};
+/** Ungraded originals, for the moments when the narration makes a colour claim. */
+const R: Record<string, HTMLCanvasElement> = {};
+function toCanvas(img: HTMLImageElement) {
+  const k = document.createElement('canvas');
+  k.width = img.naturalWidth;
+  k.height = img.naturalHeight;
+  k.getContext('2d')!.drawImage(img, 0, 0);
+  return k;
+}
 Object.assign(window, {
   motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'])]).then(() => {
     for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lift[k] ?? 1.05);
     P.arrokoth = keyBlack(P.arrokoth, raw.arrokoth);
     P.io = keyBlack(P.io, raw.io);
+    R.haze = toCanvas(raw.haze);
+    R.charon = toCanvas(raw.charon);
+    R.arrokoth = keyBlack(toCanvas(raw.arrokoth), raw.arrokoth);
   }),
 });
 
@@ -224,7 +236,7 @@ function openPlate(t: number) {
     body('pluto', 640, 360, 300 + 6 * t);
     craft(mix(140, 1180, clamp((t - 6) / 8)), 140, 14, -0.3);
     c.globalAlpha = 1;
-    label('≈ 14 km/s past Pluto', 1180, 640, k, 24, lime, 'right');
+    label('≈ 14 km/s past Pluto', 1180, 640, Math.min(k, onx(t, 'fourteen kilometers', 7, 1)), 26, lime, 'right');
   }
 }
 function journeyLine(t: number, g: number) {
@@ -269,6 +281,14 @@ function outward(t: number, g: number) {
   craft(x, 380 - (x - 300) * 0.12, 16, 0);
   label('deeper into the dark', 640, 650, ease(t, 0.5, 1.5), 22, ink, 'center');
 }
+function arrokothFlash(t: number, g: number) {
+  night(g, 160, 17);
+  kuiper(640, 420, 9.5, 0.45, g, 0.7, 1);
+  const a = ease(t, 0.1, 0.9);
+  lensGlow(640, 360, 260, '#f0878f', 0.18 * a);
+  arro(640, 350, 300 + 8 * t, -0.05 + 0.01 * t, a);
+  label('1 January 2019 · far beyond Pluto', 640, 640, ease(t, 0.4, 1.2), 24, ink, 'center');
+}
 function edgeTease(t: number, g: number) {
   night(g, 140, 11);
   kuiper(640, 380, 10.5, 0.5, g, 1, ease(t, 1, 8));
@@ -277,7 +297,7 @@ function edgeTease(t: number, g: number) {
   c.setLineDash([6, 10]);
   orbitRing(50, 10.5, 640, 380, 0.5, `rgba(240,135,143,${0.7 * (1 - ease(t, 3, 8))})`);
   c.setLineDash([]);
-  label('where does the Solar System end?', 640, 650, ease(t, 0.6, 1.6), 24, ink, 'center', 'italic');
+  label('where does the Kuiper belt end?', 640, 650, ease(t, 0.6, 1.6), 26, ink, 'center', 'italic');
 }
 function title(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -326,7 +346,7 @@ function rtg(t: number, g: number) {
     c.fillStyle = `rgba(255,225,207,${a * (0.08 + 0.92 * f ** 0.35)})`;
     c.fillRect(x - s / 2, 300 - s / 2, s, s);
     label(n, x, 380, a, 20, ink, 'center');
-    label(i === 0 ? 'full sunlight' : i === 1 ? '≈ 1/27' : '≈ 1/1,000', x, 410, a, 18, muted, 'center');
+    label(i === 0 ? 'full sunlight' : i === 1 ? '≈ 1/27' : '≈ 1/1,000', x, 410, a, 20, muted, 'center');
   });
   label('sunlight fades with distance', 640, 160, ease(t, 0.4, 1.4), 24, ink, 'center');
   const k = on(t, 'decaying plutonium', 1.5);
@@ -348,15 +368,15 @@ function iauVote(t: number, g: number) {
   });
   const px = 110 + 8 * 125;
   body('pluto', px, 340, 10 * ease(t, 1.6, 2.4) + 0.1);
-  const k = on(t, 'did not make the cut', 1);
+  const k = onx(t, 'out of the planets', 1.5, 1);
   c.strokeStyle = `rgba(240,135,143,${k})`;
   c.lineWidth = 2;
   c.beginPath();
   c.arc(px, 340, 26, 0, tau);
   c.stroke();
-  label('Pluto', px, 400, ease(t, 1.6, 2.4), 18, ink, 'center');
+  label('Pluto', px, 400, ease(t, 1.6, 2.4), 20, ink, 'center');
   label('August 2006: what is a planet?', 640, 150, ease(t, 0.4, 1.4), 26, ink, 'center', 'title');
-  label('discovered 1930 · Clyde Tombaugh', px, 440, on(t, 'clyde tombaugh', 1), 16, muted, 'right');
+  label('discovered 1930 · Clyde Tombaugh', px, 440, on(t, 'clyde tombaugh', 1), 20, muted, 'right');
 }
 function kuiperBelt(t: number, g: number) {
   night(g, 120, 23);
@@ -368,8 +388,8 @@ function kuiperBelt(t: number, g: number) {
   const pa = 2.2 + g * 0.002;
   body('pluto', 640 + 39.5 * s * Math.cos(pa), 370 + 39.5 * s * tilt * Math.sin(pa), 6);
   label('a dwarf planet in the Kuiper belt', 640, 120, ease(t, 0.5, 1.5), 26, ink, 'center', 'title');
-  label('Neptune', 640 + 30 * s, 400, ease(t, 1, 2), 16, muted, 'center');
-  label('icy bodies beyond Neptune (schematic)', 640, 650, ease(t, 2, 3), 18, muted, 'center');
+  label('Neptune', 640 + 30 * s, 400, ease(t, 1, 2), 20, muted, 'center');
+  label('icy bodies beyond Neptune (schematic)', 640, 650, ease(t, 2, 3), 20, muted, 'center');
 }
 function craftArt(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -399,8 +419,8 @@ function jupiterAssist(t: number, g: number) {
   line(pathPts.slice(0, n + 1), '#f0878fcc', 2.2);
   const [x, y] = pathPts[n];
   craft(x, y, 11, -0.2 - 0.5 * clamp((u - 0.45) / 0.55));
-  label('+ ≈ 14,000 km/h', 1180, 200, onx(t, 'bent its path', 3), 26, lime, 'right');
-  label('toward Pluto, three years sooner', 1180, 240, onx(t, 'cutting', 5), 20, ink, 'right');
+  label('+ ≈ 14,000 km/h', 1180, 200, onx(t, 'added speed', 1.5), 26, lime, 'right');
+  label('toward Pluto, three years sooner', 1180, 240, onx(t, 'three years off', 3), 20, ink, 'right');
   label('Jupiter, February 2007', 700, 600, ease(t, 0.5, 1.5), 20, muted, 'center');
 }
 function ioPhoto(t: number, g: number) {
@@ -414,7 +434,7 @@ function ioPhoto(t: number, g: number) {
   c.beginPath();
   c.arc(640 - sz / 2 + 0.47 * sz, 340 - sz / 2 + 0.08 * sz, 44, 0, tau);
   c.stroke();
-  label('plume', 700, 110, k, 18, coral, 'left');
+  label('plume', 700, 110, k, 20, coral, 'left');
 }
 function hibernation(t: number, g: number) {
   dusk(g, 0.3);
@@ -424,9 +444,9 @@ function hibernation(t: number, g: number) {
   const X = (yr: number) => mix(x0, x1, (yr - 2007) / 8);
   for (let yr = 2007; yr <= 2015; yr++) {
     line([[X(yr), y + 50], [X(yr), y + 60]], '#c9b9dd', 1.2);
-    label(String(yr), X(yr), y + 88, 1, 16, muted, 'center');
+    label(String(yr), X(yr), y + 88, 1, 20, muted, 'center');
   }
-  const k = ease(t, 0.5, 14);
+  const k = ease(t, 0.3, 4.5);
   for (let i = 0; i < 18; i++) {
     const a = 2007.4 + i * 0.41,
       b = a + 0.12 + 0.22 * hash(i + 5);
@@ -435,7 +455,7 @@ function hibernation(t: number, g: number) {
     c.fillRect(X(a), y - 30, Math.max(2, X(Math.min(b, 2007 + 8 * k)) - X(a)), 60);
   }
   label('asleep for about two thirds of the cruise', 640, 200, ease(t, 0.5, 1.5), 26, ink, 'center', 'title');
-  label('18 separate hibernations', 640, 245, onx(t, 'separate hibernations', 4), 20, muted, 'center');
+  label('18 separate hibernations', 640, 245, onx(t, 'slept through', 1.5), 20, muted, 'center');
   const zz = Math.sin(t * 2) * 0.5 + 0.5;
   craft(X(2007 + 8 * k), y - 70, 10, 0, 0.6 + 0.4 * zz);
 }
@@ -516,12 +536,13 @@ function sputnikPhoto(t: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P.sputnik, 640, 360, W + 80, H + 80, 1.04 + 0.025 * t, 0.45, 0.45);
   scrim();
-  c.fillStyle = grad(0, 0, 0, 280, ['#0d0a1ee0', '#0d0a1e00']);
-  c.fillRect(-40, -40, W + 80, 320);
+  c.fillStyle = grad(0, 0, 0, 300, ['#0d0a1ee8', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 340);
   label('Sputnik Planitia, the left half of the heart · NASA/JHUAPL/SwRI', 80, 670, ease(t, 0.5, 1.5), 20, muted);
-  label('≈ 1,000 km across · frozen nitrogen', 1180, 130, on(t, 'frozen nitrogen', 1), 24, lime, 'right');
-  label('no impact craters found', 1180, 172, on(t, 'found none', 1), 22, ink, 'right');
-  label('surface younger than ≈ 10 million years', 1180, 210, on(t, 'surface is young', 1), 22, ink, 'right');
+  label('≈ 1,000 km across', 1180, 130, on(t, 'frozen nitrogen', 1), 26, lime, 'right');
+  label('a basin of frozen nitrogen', 1180, 170, on(t, 'frozen nitrogen', 1), 22, ink, 'right');
+  label('no impact craters found', 1180, 208, on(t, 'found none', 1), 22, ink, 'right');
+  label('surface younger than ≈ 10 million years', 1180, 246, on(t, 'surface is young', 1), 22, ink, 'right');
 }
 function shorelinePhoto(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -532,52 +553,92 @@ function shorelinePhoto(t: number) {
 }
 
 // ── 08 Ice that boils very slowly (mechanism) ─────────────────────────────
+// The real cells of Sputnik Planitia (PIA20198), with the slow overturn drawn
+// on top: warm nitrogen ice welling up in each cell's middle, spreading out and
+// sinking again along the troughs. Coordinates are in the 1280×720 crop.
+const cellCrop = [741, 1087, 1482, 834];
+const troughs: [number, number][][] = [
+  [[320, 300], [360, 270], [460, 262], [560, 250], [640, 320], [720, 330], [800, 290], [900, 230], [1000, 190], [1120, 155], [1280, 160]],
+  [[1120, 155], [1100, 80], [1080, 30]],
+  [[705, 335], [710, 420], [705, 500], [690, 580], [670, 630], [645, 690], [635, 730]],
+  [[670, 630], [720, 615], [800, 615], [900, 630], [1000, 645], [1100, 660], [1190, 660]],
+];
+const cells: [number, number, number, number][] = [
+  [430, 520, 250, 200],
+  [840, 120, 220, 95],
+  [960, 430, 220, 170],
+  [1210, 80, 80, 60],
+];
+function cellImage(z: number) {
+  const img = P.shoreline,
+    sx = img.width / 2223;
+  c.save();
+  c.translate(640, 360);
+  c.scale(z, z);
+  c.translate(-640, -360);
+  c.drawImage(img, cellCrop[0] * sx, cellCrop[1] * sx, cellCrop[2] * sx, cellCrop[3] * sx, -2, -2, W + 4, H + 4);
+}
 function convection(t: number, g: number) {
-  // Cross-section: water-ice bedrock, a nitrogen layer with rolling cells, the
-  // plain's surface on top with troughs where cold ice sinks.
-  c.fillStyle = grad(0, 0, 0, H, ['#07061a', '#14123a', '#1e1f55']);
+  c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
-  stars(g, 60, 59, 0.2);
-  const top = 260,
-    bot = 560,
-    cell = 320;
-  c.fillStyle = grad(0, top, 0, bot - top, ['#d6d0ff', '#8f86d8', '#4a4aa8']);
-  c.fillRect(-40, top, W + 80, bot - top);
-  c.fillStyle = grad(0, bot, 0, 200, ['#3a2440', '#1a1022']);
-  c.fillRect(-40, bot, W + 80, 220);
-  // Warm glow rising from the interior.
-  const heat = onx(t, 'faintly warm', 2, 1.5);
-  for (let i = 0; i < 5; i++) lensGlow(160 + i * cell, bot + 10, 160, '#f0878f', 0.35 * heat);
-  // Tracer grains circulating in each cell: up the middle, down the edges.
-  const flow = onx(t, 'warmer ice rises', 6, 1.5);
-  for (let i = 0; i < 4; i++) {
-    const cx = 160 + i * cell;
-    for (let j = 0; j < 26; j++) {
-      const ph = hash(j + i * 31) * tau + t * 0.35 * (i % 2 ? -1 : 1),
-        rr = 0.35 + 0.6 * hash(j + 7);
-      const x = cx + Math.cos(ph) * (cell / 2) * rr * 0.92,
-        y = (top + bot) / 2 + Math.sin(ph) * ((bot - top) / 2) * rr * 0.85;
-      const warm = clamp(0.5 - Math.sin(ph) * 0.5);
-      c.globalAlpha = (0.3 + 0.7 * flow) * 0.9;
-      dot(x, y, 3, warm > 0.5 ? '#ffd9c9' : '#ffffff');
-    }
-    c.globalAlpha = flow;
-    arrow(cx, bot - 40, cx, top + 50, '#f0878fcc', 2.5);
-    arrow(cx - 30, top + 30, cx - cell / 2 + 30, top + 30, '#ffffffaa', 2);
-    arrow(cx + 30, top + 30, cx + cell / 2 - 30, top + 30, '#ffffffaa', 2);
+  cellImage(1.02 + 0.012 * t);
+  const heat = onx(t, 'faintly warm', 3, 1.5),
+    flow = onx(t, 'warmer ice rises', 10, 1.5),
+    sink = onx(t, 'sinks again', 13, 1.5);
+  c.fillStyle = `rgba(13,10,30,${0.2 + 0.2 * flow})`;
+  c.fillRect(-40, -40, W + 80, H + 80);
+  // Troughs: where cold ice goes back down.
+  troughs.forEach((tr, i) => {
+    c.globalAlpha = 0.45 + 0.55 * sink;
+    line(tr, '#140c26', 12);
+    line(tr, `rgba(159,182,255,${0.35 + 0.65 * sink})`, 3.5);
     c.globalAlpha = 1;
-    // Trough at each cell edge.
-    c.fillStyle = '#14123a';
+    for (let k = 1; k < tr.length - 1; k += 2) {
+      const [x, y] = tr[k];
+      const u = (t * 0.6 + k * 0.37) % 1;
+      c.globalAlpha = sink * Math.sin(Math.PI * u);
+      dot(x, y, 4 + 10 * (1 - u), '#9fb6ff');
+      c.globalAlpha = 1;
+    }
+  });
+  // Each cell: a warm upwelling in the middle, grains drifting out to the edges.
+  cells.forEach(([cx, cy, rx, ry], i) => {
+    const warm = c.createRadialGradient(cx, cy, 0, cx, cy, 0.75 * Math.min(rx, ry));
+    warm.addColorStop(0, `rgba(255,214,196,${0.7 * heat})`);
+    warm.addColorStop(1, 'rgba(255,214,196,0)');
+    c.fillStyle = warm;
     c.beginPath();
-    c.ellipse(cx + cell / 2, top, 22, 8, 0, 0, tau);
+    c.ellipse(cx, cy, 0.75 * rx, 0.75 * ry, 0, 0, tau);
     c.fill();
-  }
-  label('nitrogen ice, several kilometres deep', 1060, top + 40, ease(t, 0.5, 1.5), 20, plateInk, 'right');
-  label('water-ice bedrock', 1060, bot + 50, ease(t, 1, 2), 20, muted, 'right');
-  label('heat from Pluto’s interior', 200, bot + 50, heat, 20, coral);
-  label('warm ice rises in the middle, cold ice sinks at the edges', 640, 150, flow, 22, ink, 'center');
-  label('≈ centimetres per year', 640, 190, onx(t, 'moves only', 14), 22, lime, 'center');
-  label('schematic', 1060, 636, 1, 14, muted, 'right');
+    // Upwelling: rings spreading out from the middle of the cell.
+    for (let q = 0; q < 2; q++) {
+      const u = (t * 0.18 + q * 0.5 + i * 0.13) % 1;
+      c.strokeStyle = `rgba(255,236,224,${0.8 * flow * (1 - u)})`;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(cx, cy, rx * 0.9 * u + 4, ry * 0.9 * u + 3, 0, 0, tau);
+      c.stroke();
+    }
+    for (let j = 0; j < 34; j++) {
+      const an = hash(j + i * 41) * tau,
+        u = (hash(j * 3 + i) + t * 0.07) % 1,
+        r = u * 0.95;
+      const x = cx + Math.cos(an) * rx * r,
+        y = cy + Math.sin(an) * ry * r;
+      c.globalAlpha = flow * Math.sin(Math.PI * u) * 0.95;
+      dot(x, y, 4.5 - 2 * u, u < 0.5 ? '#fff4ea' : '#c9b6ff');
+    }
+    c.globalAlpha = 1;
+  });
+  c.restore();
+  c.fillStyle = grad(0, 0, 0, 220, ['#0d0a1ee0', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 260);
+  scrim();
+  label('the cells are the tops of slow convection', 640, 110, ease(t, 0.5, 1.5) * (1 - flow), 26, ink, 'center', 'title');
+  label('warm ice rises in the middle, cold ice sinks at the troughs', 640, 110, flow, 24, ink, 'center');
+  label('≈ centimetres per year', 640, 154, onx(t, 'moves only', 16), 24, lime, 'center');
+  label('heat from below softens nitrogen ice several kilometres deep', 80, 592, heat, 20, coral);
+  label('real cells, NASA/JHUAPL/SwRI · flow drawn schematically', 80, 664, ease(t, 1, 2), 20, muted);
 }
 function cellsPlan(t: number, g: number) {
   c.fillStyle = '#0d0a1e';
@@ -602,34 +663,42 @@ function cellsPlan(t: number, g: number) {
 
 // ── 09 Mountains made of water ────────────────────────────────────────────
 const mountainsPhoto = photoShot(() => P.mountains, 0.5, 0.5, 'Mountains of water ice at the heart’s edge · NASA/JHUAPL/SwRI', 1.04, 0.03);
+// Real blocks of water ice adrift in the nitrogen plain (PIA19945, crop).
 function icebergs(t: number, g: number) {
-  c.fillStyle = grad(0, 0, 0, H, ['#07061a', '#14123a', '#2a1532']);
+  c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
-  stars(g, 80, 61, 0.3);
-  const sea = 400;
-  c.fillStyle = grad(0, sea, 0, 300, ['#c9c4f0', '#6d5fc4', '#2a2a70']);
-  c.fillRect(-40, sea, W + 80, 360);
-  label('nitrogen ice: soft, denser', 1180, 640, ease(t, 0.5, 1.5), 20, ink, 'right');
-  // Blocks of water ice, lighter, riding high and drifting.
-  for (let i = 0; i < 6; i++) {
-    const x = ((140 + i * 210 + t * (8 + 6 * hash(i))) % (W + 200)) - 100,
-      w = 70 + 60 * hash(i + 4),
-      h = 60 + 50 * hash(i + 5);
-    const a = ease(t, 0.5 + i * 0.4, 1.5 + i * 0.4);
+  const img = P.sputnikGrey,
+    sx = img.width / 1500,
+    z = 1.02 + 0.015 * t;
+  c.save();
+  c.translate(640, 360);
+  c.scale(z, z);
+  c.translate(-640, -360);
+  c.drawImage(img, 0, 470 * sx, 700 * sx, 394 * sx, -2, -2, W + 4, H + 4);
+  const rings: [number, number, number, number][] = [
+    [155, 295, 100, 1.5],
+    [300, 188, 34, 3],
+    [405, 668, 62, 4],
+    [1088, 540, 46, 5],
+  ];
+  rings.forEach(([x, y, r, at]) => {
+    const a = ease(t, at, at + 0.8);
     c.globalAlpha = a;
-    c.fillStyle = grad(x, sea - h * 0.35, 0, h, ['#fff4ea', '#d6d0ff', '#8f86d8']);
+    c.strokeStyle = '#ffd9c9';
+    c.lineWidth = 2.5;
     c.beginPath();
-    c.moveTo(x - w / 2, sea + h * 0.6);
-    c.lineTo(x - w * 0.35, sea - h * 0.4);
-    c.lineTo(x + w * 0.1, sea - h * 0.55);
-    c.lineTo(x + w / 2, sea - h * 0.1);
-    c.lineTo(x + w * 0.4, sea + h * 0.6);
-    c.closePath();
-    c.fill();
+    c.arc(x, y, r * (1.15 - 0.15 * a) + 3 * Math.sin(t * 2 + x), 0, tau);
+    c.stroke();
     c.globalAlpha = 1;
-  }
-  label('blocks of water ice floating like icebergs', 640, 150, ease(t, 0.5, 1.5), 24, ink, 'center', 'title');
-  label('water ice: hard as rock, lighter', 640, 195, ease(t, 1.5, 2.5), 20, muted, 'center');
+  });
+  c.restore();
+  c.fillStyle = grad(0, 0, 0, 220, ['#0d0a1ee0', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 260);
+  scrim();
+  label('blocks of water ice, adrift in the nitrogen plain', 640, 110, ease(t, 0.5, 1.5), 26, ink, 'center', 'title');
+  label('water ice: hard as rock, lighter than nitrogen ice', 640, 152, ease(t, 1.5, 2.5), 22, ink, 'center');
+  label('smooth plain: soft nitrogen ice', 1180, 400, ease(t, 2.5, 3.5), 22, ink, 'right');
+  label('western edge of Sputnik Planitia · NASA/JHUAPL/SwRI', 80, 664, ease(t, 1, 2), 20, muted);
 }
 function shoreMountains(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -652,8 +721,14 @@ function hazePhoto(t: number) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P.haze, 640, 360, W + 80, H + 80, 1.04 + 0.02 * t, 0.5, 0.3);
+  // The claim is about colour, so the grade gives way to the real colour.
+  const tc = ease(t, 0.4, 2.6);
+  c.globalAlpha = tc;
+  framed(R.haze, 640, 360, W + 80, H + 80, 1.04 + 0.02 * t, 0.5, 0.3);
+  c.globalAlpha = 1;
   scrim();
-  label('Pluto’s haze, backlit by the Sun · NASA/JHUAPL/SwRI', 80, 670, ease(t, 0.5, 1.5), 20, muted);
+  label('Pluto’s haze, backlit by the Sun · NASA/JHUAPL/SwRI', 80, 670, ease(t, 0.5, 1.5) * (1 - tc), 20, muted);
+  label('true colour (approximate) · NASA/JHUAPL/SwRI', 80, 670, tc, 22, ink);
   label('> 200 km high · about 20 layers', 640, 400, ease(t, 1, 2), 24, lime, 'center');
 }
 function hazeChem(t: number, g: number) {
@@ -691,9 +766,14 @@ function charonPhoto(t: number) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P.charon, 640, 360, W + 80, H + 80, 1.0 + 0.04 * t, 0.49, 0.25);
+  const tc = onx(t, 'red cap', 2.5, 2.2);
+  c.globalAlpha = tc;
+  framed(R.charon, 640, 360, W + 80, H + 80, 1.0 + 0.04 * t, 0.49, 0.25);
+  c.globalAlpha = 1;
   scrim();
-  label('Charon, Pluto’s largest moon · NASA/JHUAPL/SwRI', 80, 670, ease(t, 0.5, 1.5), 20, muted);
-  label('a dark red cap at the north pole', 1180, 120, onx(t, 'red cap', 2, 1), 24, coral, 'right');
+  label('Charon, Pluto’s largest moon · NASA/JHUAPL/SwRI', 80, 670, ease(t, 0.5, 1.5) * (1 - tc), 20, muted);
+  label('enhanced colour: the red cap is real · NASA/JHUAPL/SwRI', 80, 670, tc, 22, ink);
+  label('a dark red cap at the north pole', 1180, 120, onx(t, 'red cap', 2, 1), 26, ink, 'right');
 }
 function methaneBridge(t: number, g: number) {
   night(g, 120, 71);
@@ -745,9 +825,9 @@ function downlink(t: number, g: number) {
   c.fillRect(x0, y - 16, x1 - x0, 32);
   c.fillStyle = grad(x0, 0, x1 - x0, 0, ['#6d5fc4', '#f0878f']);
   c.fillRect(x0, y - 16, (x1 - x0) * k, 32);
-  label('July 2015', x0, y + 50, 1, 18, muted, 'left');
-  label('October 2016', x1, y + 50, onx(t, 'october', 18, 1), 18, ink, 'right');
-  label('flyby data received', 640, y - 40, ease(t, 1, 2), 18, muted, 'center');
+  label('July 2015', x0, y + 50, 1, 20, muted, 'left');
+  label('October 2016', x1, y + 50, onx(t, 'october', 18, 1), 20, ink, 'right');
+  label('flyby data received', 640, y - 40, ease(t, 1, 2), 20, muted, 'center');
 }
 function arrivals(t: number, g: number) {
   c.fillStyle = '#07061a';
@@ -786,7 +866,7 @@ function hubbleSearch(t: number, g: number) {
   c.strokeStyle = '#c9b9dd88';
   c.lineWidth = 1.5;
   c.strokeRect(fx, fy, 180, 180);
-  label('Hubble field of view', fx, fy - 10, 0.8 * (1 - onx(t, 'faint candidates', 6)), 14, muted);
+  label('Hubble field of view', fx, fy - 10, 0.8 * (1 - onx(t, 'faint candidates', 6)), 20, muted);
   const cands: [number, number, string][] = [[420, 300, ''], [760, 420, ''], [930, 250, 'reachable']];
   cands.forEach(([x, y, s], i) => {
     const a = onx(t, 'faint candidates', 6 + i);
@@ -821,7 +901,7 @@ function courseChange(t: number, g: number) {
   lensGlow(cx + 33 * s + 700, cy - 110 + 120, 14, '#ffd9c9', 0.8);
   dot(cx + 33 * s + 700, cy + 10, 3, coral);
   label('engine burns, autumn 2015', 640, 140, ease(t, 0.5, 1.5), 22, ink, 'center');
-  label('the new target', cx + 33 * s + 700, cy + 50, ease(t, 1, 2), 18, coral, 'center');
+  label('the new target', cx + 33 * s + 700, cy + 50, ease(t, 1, 2), 20, coral, 'center');
 }
 
 // ── 17 A shadow on a star ─────────────────────────────────────────────────
@@ -853,27 +933,51 @@ function occultation(t: number, g: number) {
   line([[x0, y0 + 120], [x1, y0 + 120]], '#c9b9dd55', 1);
   const dip = (u: number) => (Math.abs(u - 0.55) < 0.025 ? 1 : 0) * shadow;
   line(path((u) => [mix(x0, x1, u), y0 + 3 * Math.sin(u * 80 + t * 4) + 90 * dip(u)], 300), '#ffe1cf', 2);
-  label('star brightness', x0, y0 - 30, ease(t, 1, 2), 18, muted);
+  label('star brightness', x0, y0 - 30, ease(t, 1, 2), 20, muted);
   label('it winks out', mix(x0, x1, 0.55), y0 + 160, shadow, 20, coral, 'center');
 }
+// The 2017 occultation: each telescope saw the star along one line. Where the
+// star blinked out, the line is broken, and the breaks trace the shadow.
 function shapeGuess(t: number, g: number) {
   dusk(g, 0.3);
-  stars(g, 80, 83, 1);
-  c.save();
-  c.translate(380, 360);
-  c.rotate(0.2 + t * 0.05);
-  c.fillStyle = grad(-150, -40, 300, 80, ['#e2a68f', '#8a4a49', '#2a1520']);
+  stars(g, 60, 83, 1);
+  const cx = 640,
+    cy = 360;
+  // Silhouette used only to decide where each chord is broken (two lobes).
+  const inside = (x: number, y: number) => {
+    const a = ((x - (cx - 95)) / 95) ** 2 + ((y - cy + 6) / 78) ** 2 < 1;
+    const b = ((x - (cx + 80)) / 118) ** 2 + ((y - cy - 4) / 98) ** 2 < 1;
+    return a || b;
+  };
+  const rows = 11;
+  for (let i = 0; i < rows; i++) {
+    const y = 190 + i * 34,
+      a = ease(t, 0.3 + i * 0.18, 1 + i * 0.18);
+    const hit = i >= 3 && i <= 7;
+    let x = 160;
+    c.globalAlpha = a;
+    while (x < 1120) {
+      const gap = hit && inside(x, y) && onx(t, 'long and lumpy', 3, 1) > 0.5;
+      if (!gap) line([[x, y], [x + 6, y]], hit ? '#ffe1cf' : '#c9b9dd88', hit ? 3 : 2);
+      x += 8;
+    }
+    c.globalAlpha = 1;
+  }
+  const shape = onx(t, 'two bodies', 6, 1.5);
+  c.globalAlpha = 0.6 * shape;
+  c.strokeStyle = '#f0878f';
+  c.lineWidth = 2;
   c.beginPath();
-  c.ellipse(0, 0, 160, 55, 0, 0, tau);
-  c.fill();
-  c.restore();
-  label('long and lumpy?', 380, 520, ease(t, 0.5, 1.5), 24, ink, 'center');
-  const k = onx(t, 'two bodies', 4, 1);
-  const ph = t * 0.4;
-  sphere(900 + 80 * Math.cos(ph), 360 + 20 * Math.sin(ph), 55 * k + 0.1, ['#f2b39a', '#a5524a', '#3a1a22']);
-  sphere(900 - 80 * Math.cos(ph), 360 - 20 * Math.sin(ph), 45 * k + 0.1, ['#f2b39a', '#a5524a', '#3a1a22']);
-  label('or two bodies close together?', 900, 520, k, 24, ink, 'center');
-  label('artist’s impressions of the possibilities', 640, 650, ease(t, 1, 2), 16, muted, 'center');
+  c.ellipse(cx - 95, cy - 6, 95, 78, 0, 0, tau);
+  c.stroke();
+  c.beginPath();
+  c.ellipse(cx + 80, cy + 4, 118, 98, 0, 0, tau);
+  c.stroke();
+  c.globalAlpha = 1;
+  label('each line: one telescope’s view of the star', 640, 120, ease(t, 0.5, 1.5), 24, ink, 'center');
+  label('five saw it blink out', 640, 572, onx(t, 'long and lumpy', 3, 1), 24, ink, 'center');
+  label('long and lumpy, or two bodies close together?', 640, 612, shape, 22, coral, 'center');
+  label('chords drawn schematically', 160, 650, ease(t, 1, 2), 20, muted);
 }
 
 // ── 14 New Year's Day, beyond Pluto ───────────────────────────────────────
@@ -909,20 +1013,44 @@ function arrokothPhoto(t: number, g: number) {
 }
 
 // ── 15 Two worlds that touched gently ─────────────────────────────────────
+// The two lobes, cut from the real image, spiral in and touch.
+const lobes: { c: [number, number]; clip: [number, number][] }[] = [
+  { c: [430, 430], clip: [[0, 0], [905, 0], [900, 380], [780, 600], [640, 800], [640, 1302], [0, 1302]] },
+  { c: [1230, 760], clip: [[905, 0], [1860, 0], [1860, 1302], [640, 1302], [640, 800], [780, 600], [900, 380]] },
+];
 function gentleMerge(t: number, g: number) {
   dusk(g, 0.3);
   stars(g, 100, 101, 1);
-  // A pair circling, drawing closer until the lobes touch and the spin settles.
-  const k = ease(t, 0.5, 14),
-    ph = 0.5 + 0.3 * t - 0.15 * Math.max(0, t - 14),
-    d = 164 + 230 * (1 - k);
-  const lobe = (x: number, y: number, r: number) => sphere(x, y, r, ['#f2b39a', '#a5524a', '#3a1a22']);
-  lobe(640 + d * 0.45 * Math.cos(ph), 360 + d * 0.45 * Math.sin(ph), 92);
-  lobe(640 - d * 0.55 * Math.cos(ph), 360 - d * 0.55 * Math.sin(ph), 70);
-  label('≈ 35 km long', 1100, 130, ease(t, 0.5, 1.5), 24, lime, 'right');
-  label('they touched at no more than walking pace', 640, 600, onx(t, 'walking pace', 10), 22, ink, 'center');
-  label('no fractures, no violent crash', 640, 636, onx(t, 'no fractures', 13), 20, muted, 'center');
-  label('schematic', 1100, 165, 1, 14, muted, 'right');
+  const img = P.arrokoth,
+    k = ease(t, 0.3, 12),
+    s = 360 / img.height,
+    th = 3.2 * (1 - k) ** 1.3 + 0.015 * t,
+    d = 1 + 1.4 * (1 - k) ** 1.2;
+  const F = lobes.map((l) => [640 + (l.c[0] - img.width / 2) * s, 360 + (l.c[1] - img.height / 2) * s]);
+  const M = [(F[0][0] + F[1][0]) / 2, (F[0][1] + F[1][1]) / 2];
+  lobes.forEach((l, i) => {
+    const vx = (F[i][0] - M[0]) * d,
+      vy = (F[i][1] - M[1]) * d;
+    const x = M[0] + vx * Math.cos(th) - vy * Math.sin(th),
+      y = M[1] + vx * Math.sin(th) + vy * Math.cos(th);
+    c.save();
+    c.translate(x, y);
+    c.rotate(th);
+    c.scale(s, s);
+    c.translate(-l.c[0], -l.c[1]);
+    c.beginPath();
+    l.clip.forEach(([px, py], j) => (j ? c.lineTo(px, py) : c.moveTo(px, py)));
+    c.closePath();
+    c.clip();
+    c.drawImage(img, 0, 0);
+    c.restore();
+  });
+  const touch = ease(t, 11.5, 12.5);
+  lensGlow(M[0], M[1], 60, '#ffe1cf', 0.4 * touch * (1 - ease(t, 13, 15)));
+  label('≈ 35 km long', 1120, 130, ease(t, 0.5, 1.5), 26, lime, 'right');
+  label('they touched at about walking pace, or slower', 640, 610, onx(t, 'walking pace', 10), 24, ink, 'center');
+  label('no fractures, no violent crash', 640, 650, onx(t, 'no fractures', 13), 22, muted, 'center');
+  label('the two lobes of the real image, set in motion (schematic)', 160, 130, ease(t, 1, 2), 20, muted);
 }
 function arrokothPush(t: number, g: number) {
   c.fillStyle = '#07061a';
@@ -967,11 +1095,11 @@ function twoIdeas(t: number, g: number) {
   snowman(940, 380, 34 * col + 0.1, 0);
   c.globalAlpha = 1;
   const ev = onx(t, 'point to the second', 20, 1);
-  c.strokeStyle = `rgba(221,246,94,${ev})`;
+  c.strokeStyle = `rgba(240,135,143,${ev})`;
   c.lineWidth = 3;
   c.strokeRect(660, 170, 560, 420);
   label('smooth surface · aligned lobes · matching colour', 940, 630, ev, 20, ink, 'center');
-  label('schematic', 80, 630, 1, 14, muted);
+  label('schematic', 80, 630, 1, 20, muted);
 }
 
 // ── 19 Frozen since the beginning ─────────────────────────────────────────
@@ -980,11 +1108,21 @@ function arrokothColor(t: number, g: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   stars(g, 60, 107, 0.2);
   arro(870, 380, 400 + 4 * t, 0);
-  label('one of the reddest objects', 80, 140, ease(t, 0.5, 1.5), 26, ink);
-  label('seen in the Solar System', 80, 176, ease(t, 0.5, 1.5), 26, ink);
-  label('frozen methanol', 80, 250, onx(t, 'frozen methanol', 3, 1), 22, coral);
-  label('complex organic compounds', 80, 290, onx(t, 'organic compounds', 4, 1), 22, coral);
-  label('no atmosphere, no inner warmth', 80, 360, onx(t, 'far too small', 9, 1), 20, muted);
+  const tc = ease(t, 0.6, 3);
+  if (tc > 0) {
+    const img = R.arrokoth,
+      h = 400 + 4 * t,
+      w = (h * img.width) / img.height;
+    c.globalAlpha = tc;
+    c.drawImage(img, 870 - w / 2, 380 - h / 2, w, h);
+    c.globalAlpha = 1;
+  }
+  label('the reddest object any spacecraft', 80, 140, ease(t, 0.5, 1.5), 26, ink);
+  label('has visited in the outer Solar System', 80, 176, ease(t, 0.5, 1.5), 26, ink);
+  label('frozen methanol', 80, 250, onx(t, 'frozen methanol', 5, 1), 24, coral);
+  label('complex organic compounds', 80, 290, onx(t, 'organic compounds', 6, 1), 24, coral);
+  label('no atmosphere, no inner warmth', 80, 360, onx(t, 'far too small', 11, 1), 22, muted);
+  label('colour composite · NASA/JHUAPL/SwRI', 80, 664, tc, 20, muted);
 }
 function pair(t: number, g: number) {
   night(g, 100, 109);
@@ -992,7 +1130,7 @@ function pair(t: number, g: number) {
   arro(940, 360, 360, 0);
   label('Pluto: still active', 380, 640, ease(t, 0.5, 1.5), 22, ink, 'center');
   label('Arrokoth: the raw material', 940, 640, onx(t, 'the raw material', 5), 22, ink, 'center');
-  label('not to scale', 1180, 100, 1, 14, muted, 'right');
+  label('not to scale', 1180, 100, 1, 20, muted, 'right');
 }
 
 // ── 20 How dark is space? ─────────────────────────────────────────────────
@@ -1026,7 +1164,7 @@ function cobBars(t: number, g: number) {
     sc = 17; // px per nW m⁻² sr⁻¹
   const x0 = 260;
   line([[x0 - 40, base], [1180, base]], '#c9b9dd88', 1.5);
-  label('visible light of the whole sky beyond the galaxies we count, nW m⁻² sr⁻¹', 640, 640, ease(t, 0.5, 1.5), 16, muted, 'center');
+  label('visible light of the whole sky beyond the galaxies we count, nW m⁻² sr⁻¹', 640, 640, ease(t, 0.5, 1.5), 20, muted, 'center');
   const bars: [string, number, number, string, string][] = [
     ['2021 measurement', 17.3, 4, '', '≈ 16–19'],
     ['known galaxies', 8.2, 1.2, 'known galaxies', '≈ 8'],
@@ -1041,7 +1179,7 @@ function cobBars(t: number, g: number) {
     c.globalAlpha = a;
     line([[x + 75, base - (v + e) * sc], [x + 75, base - (v - e) * sc]], '#ffffffaa', 2);
     c.globalAlpha = 1;
-    label(n, x + 75, base + 34, a, 18, ink, 'center');
+    label(n, x + 75, base + 34, a, 20, ink, 'center');
     label(s, x + 75, base - (v + e) * sc - 16, a, 22, lime, 'center');
   });
   const q = onx(t, 'something unknown', 6, 1);
@@ -1060,16 +1198,16 @@ function dustChart(t: number, g: number) {
   const X = (au: number) => mix(x0, x1, (au - 10) / 50);
   line([[x0, y1], [x1, y1]], '#c9b9dd88', 1.5);
   line([[x0, y0], [x0, y1]], '#c9b9dd88', 1.5);
-  for (const au of [10, 20, 30, 40, 50, 60]) label(String(au), X(au), y1 + 30, 1, 16, muted, 'center');
-  label('distance from the Sun, × Earth’s', 640, y1 + 64, 1, 16, muted, 'center');
-  label('dust hits', x0 - 10, y0 - 16, 1, 16, muted, 'left');
+  for (const au of [10, 20, 30, 40, 50, 60]) label(String(au), X(au), y1 + 30, 1, 20, muted, 'center');
+  label('distance from the Sun, × Earth’s', 640, y1 + 64, 1, 20, muted, 'center');
+  label('dust hits', x0 - 10, y0 - 16, 1, 20, muted, 'left');
   // Model: rises into the belt, peaks near 42, then falls.
   const model = (au: number) => Math.exp(-(((au - 41) / 11) ** 2)) * 0.85 + 0.12;
   const k = ease(t, 0.5, 5);
   c.setLineDash([6, 8]);
   line(path((u) => [X(10 + 50 * u * k), mix(y1, y0, model(10 + 50 * u * k))], 120), '#c9b9dd', 2);
   c.setLineDash([]);
-  label('expected: thinning beyond the belt', X(55), y1 - 70, ease(t, 3, 4), 18, muted, 'right');
+  label('expected: thinning beyond the belt', X(55), y1 - 70, ease(t, 3, 4), 20, muted, 'right');
   // Measurements: follow the model, then stay high from 45 to 55.
   const m = onx(t, 'it did not', 9, 1);
   for (let i = 0; i < 26; i++) {
@@ -1082,7 +1220,7 @@ function dustChart(t: number, g: number) {
     c.globalAlpha = 1;
   }
   label('measured: still high out to ≈ 55', x1 - 60, 330, m, 22, lime, 'right');
-  label('student dust counter · curve shape schematic', x1 - 60, y0 - 16, 1, 16, muted, 'right');
+  label('student dust counter · curve shape schematic', x1 - 60, y0 - 16, 1, 20, muted, 'right');
 }
 function beltExtend(t: number, g: number) {
   night(g, 160, 127);
@@ -1106,36 +1244,110 @@ function beltExtend(t: number, g: number) {
 }
 
 // ── 23 Pluto, still changing ──────────────────────────────────────────────
-function hazeCrescent(t: number) {
-  c.fillStyle = '#0d0a1e';
-  c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.crescent, 640, 360, W + 80, H + 80, 1.02 + 0.02 * t, 0.5, 0.4);
+// 2025: the haze as Pluto's thermostat. Sunlight in, heat radiated away.
+function hazeCool(t: number, g: number) {
+  night(g, 140, 151);
+  const R0 = 760,
+    cx = 640,
+    cy = 360 + R0 - 150;
+  body('plutoEnh', cx, cy, R0);
+  // Layered haze above the limb.
+  for (let i = 0; i < 9; i++) {
+    c.strokeStyle = `rgba(159,182,255,${0.22 - i * 0.018})`;
+    c.lineWidth = 7;
+    c.beginPath();
+    c.arc(cx, cy, R0 + 12 + i * 11, Math.PI * 1.2, Math.PI * 1.8);
+    c.stroke();
+  }
+  const sun = ease(t, 0.5, 2),
+    ir = onx(t, 'radiating heat', 9, 1.5);
+  for (let i = 0; i < 4; i++) {
+    const x = 160 + i * 70,
+      u = (t * 0.5 + i * 0.25) % 1;
+    c.globalAlpha = sun;
+    arrow(x - 60 + 40 * u, 150 + 40 * u, x + 60 + 40 * u, 230 + 40 * u, '#ffe1cf', 2.5);
+    c.globalAlpha = 1;
+  }
+  label('sunlight', 150, 140, sun, 22, ink);
+  // Heat leaving the haze as infrared, drawn as wavy arrows.
+  for (let i = 0; i < 5; i++) {
+    const an = Math.PI * (1.35 + i * 0.075),
+      r0 = R0 + 60,
+      u = (t * 0.35 + i * 0.2) % 1,
+      r1 = r0 + 40 + 120 * u;
+    c.globalAlpha = ir * Math.sin(Math.PI * u);
+    line(path((v) => {
+      const r = mix(r0, r1, v),
+        wob = 8 * Math.sin(v * 18 - t * 6);
+      return [cx + r * Math.cos(an) - wob * Math.sin(an), cy + r * Math.sin(an) + wob * Math.cos(an)];
+    }, 40), '#f0878f', 3);
+    c.globalAlpha = 1;
+  }
+  label('the haze radiates heat away into space', 1180, 180, ir, 22, coral, 'right');
+  // A thermometer that drops as the haze does its work.
+  const th = onx(t, 'cooling', 10, 3);
+  c.fillStyle = '#ffffff22';
+  c.fillRect(1150, 260, 16, 200);
+  c.fillStyle = grad(1150, 260, 0, 200, ['#f0878f', '#9fb6ff']);
+  const lvl = 200 * (0.8 - 0.45 * th);
+  c.fillRect(1150, 460 - lvl, 16, lvl);
+  label('colder air', 1130, 460 - lvl, th, 20, ink, 'right');
+  // The telescope that confirmed it.
+  const jw = onx(t, 'james webb', 2, 1);
+  for (let i = 0; i < 18; i++) {
+    const ring = i < 6 ? 1 : 2,
+      an = (i < 6 ? i / 6 : (i - 6) / 12) * tau + (ring === 2 ? Math.PI / 12 : 0),
+      rr = ring * 17;
+    const x = 1080 + rr * Math.cos(an),
+      y = 90 + rr * Math.sin(an);
+    c.globalAlpha = jw;
+    c.fillStyle = '#e8c27a';
+    c.beginPath();
+    for (let k = 0; k < 6; k++) c.lineTo(x + 9 * Math.cos((k * tau) / 6), y + 9 * Math.sin((k * tau) / 6));
+    c.fill();
+    c.globalAlpha = 1;
+  }
+  label('2025 · James Webb Space Telescope', 1020, 96, jw, 22, ink, 'right');
   scrim();
-  label('Pluto’s crescent and haze · NASA/JHUAPL/SwRI', 80, 670, ease(t, 0.5, 1.5), 20, muted);
-  label('2025 · James Webb Space Telescope:', 1180, 120, onx(t, 'james webb', 3, 1), 22, ink, 'right');
-  label('the haze cools Pluto’s atmosphere', 1180, 160, onx(t, 'controls its climate', 6, 1), 22, ink, 'right');
+  label('the haze controls Pluto’s climate', 640, 630, onx(t, 'controls its climate', 6, 1), 26, ink, 'center', 'title');
+  label('schematic', 80, 664, 1, 20, muted);
 }
 function cracks(t: number, g: number) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P.sputnikGrey, 640, 360, W + 80, H + 80, 1.15 + 0.02 * t, 0.55, 0.2);
   scrim();
-  // Schematic cracks with liquid welling up.
-  const k = ease(t, 1, 8);
+  // Cracks opening, then liquid nitrogen welling up and spreading out.
   const cr: [number, number][][] = [
-    [[300, 220], [340, 280], [330, 360], [380, 430]],
-    [[700, 180], [690, 250], [740, 320]],
-    [[980, 300], [940, 380], [960, 470]],
+    [[300, 200], [345, 270], [330, 350], [380, 430], [360, 500]],
+    [[700, 160], [690, 240], [745, 320], [730, 400]],
+    [[980, 280], [940, 370], [965, 470], [930, 540]],
   ];
   cr.forEach((pts, i) => {
-    c.globalAlpha = ease(t, 0.5 + i * 0.6, 1.5 + i * 0.6);
-    line(pts, '#f0878f', 3);
-    const [x, y] = pts[pts.length - 1];
-    lensGlow(x, y, 30 * k, '#c9b6ff', 0.7);
-    c.globalAlpha = 1;
+    const open = ease(t, 0.8 + i * 0.8, 3 + i * 0.8),
+      n = Math.max(2, Math.ceil(pts.length * open));
+    const seg = pts.slice(0, n);
+    line(seg, '#1a0f2a', 10);
+    line(seg, '#f0878f', 4);
+    const well = onx(t, 'welling up', 9 + i * 0.6, 2);
+    pts.forEach(([x, y], j) => {
+      if (j >= n) return;
+      lensGlow(x, y, 26 + 34 * well * (0.6 + 0.4 * Math.sin(t * 1.5 + j)), '#c9b6ff', 0.55 * well);
+    });
+    for (let j = 0; j < 14; j++) {
+      const u = (hash(j + i * 17) + t * 0.12) % 1,
+        p = Math.floor(u * (seg.length - 1)),
+        f = u * (seg.length - 1) - p;
+      if (p + 1 >= seg.length) continue;
+      const x = mix(seg[p + 1][0], seg[p][0], f),
+        y = mix(seg[p + 1][1], seg[p][1], f);
+      c.globalAlpha = well;
+      dot(x + 8 * Math.sin(j), y, 3, '#e6deff');
+      c.globalAlpha = 1;
+    }
   });
-  label('2026: possible liquid nitrogen rising through cracks', 80, 590, ease(t, 0.5, 1.5), 22, ink);
-  label('north edge of the heart · cracks and flow drawn schematically', 80, 670, ease(t, 1, 2), 18, muted);
+  label('2026: possible liquid nitrogen rising through cracks', 80, 600, ease(t, 0.5, 1.5), 24, ink);
+  label('north edge of the heart · NASA/JHUAPL/SwRI · cracks and flow drawn schematically', 80, 650, ease(t, 1, 2), 20, muted);
 }
 
 // ── 24 Still awake out there ──────────────────────────────────────────────
@@ -1228,11 +1440,11 @@ function credits(t: number) {
   c.fillStyle = grad(0, 0, W * 0.8, 0, ['#0d0a1ef0', '#0d0a1eb0', '#0d0a1e40']);
   c.fillRect(-40, -40, W + 80, H + 80);
   const rows = [
-    'Pluto, Charon, Io and Arrokoth images · NASA/JHUAPL/SwRI',
-    'Launch photos · NASA/KSC · Team photo · NASA/Bill Ingalls',
+    'Pluto, Charon and Arrokoth images · NASA/JHUAPL/SwRI',
+    'Launch photo · NASA/KSC · Team photo · NASA/Bill Ingalls',
     'Spacecraft illustration (artist’s impression) · NASA/JHUAPL/SwRI',
     'Hubble Ultra Deep Field · NASA, ESA',
-    'Paths, convection, haze, merger, light and dust charts are schematic',
+    'Paths, convection flow, haze, merger, chords, light and dust charts are schematic',
   ];
   text('Beyond Pluto', 80, 200, 46, ink, 'left', 'title');
   rows.forEach((r, i) => label(r, 82, 270 + i * 44, ease(t, 0.5 + i * 0.4, 1.2 + i * 0.4), 19));
@@ -1294,7 +1506,8 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   cobBars,
   dustChart,
   beltExtend,
-  hazeCrescent: (t) => hazeCrescent(t),
+  hazeCool,
+  arrokothFlash,
   cracks,
   whereNow,
   future,
@@ -1303,6 +1516,6 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   plutoEnd: (t) => plutoEnd(t),
   credits: (t) => credits(t),
 };
-arriveByMosaic(['title', 'padPhoto', 'approachPhoto', 'plutoReveal', 'sputnikPhoto', 'mountainsPhoto', 'panoramaPhoto', 'charonPhoto', 'arrokothPhoto', 'udfPhoto', 'hazeCrescent', 'plutoEnd']);
+arriveByMosaic(['title', 'padPhoto', 'approachPhoto', 'plutoReveal', 'sputnikPhoto', 'mountainsPhoto', 'panoramaPhoto', 'charonPhoto', 'arrokothPhoto', 'udfPhoto', 'hazeCool', 'plutoEnd']);
 cutTo(['journeyLine']);
 Object.assign(window, { newHorizonsFrame: episodeFrame(scenes) });

@@ -8,10 +8,8 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|it had=journeyLine|what it saw=heartPush|then it kept going=outward|by the end=edgeTease|welcome to=title',
-  2: 'padPhoto|an extra upper=launchPhoto|fast enough=moonRace|even so=rtg',
-  3: 'iauVote|it became a dwarf=kuiperBelt|onboard=craftArt',
-  4: 'jupiterAssist|on the way through=ioPhoto|then came the long=hibernation',
+  1: 'openPlate|it had traveled=journeyLine|then it kept going=outward|found something=arrokothFlash|by the end=edgeTease|this is what=title',
+  2: 'launchPhoto|on board traveled=craftArt|seven months later=iauVote|it became a dwarf=kuiperBelt|a swing past=jupiterAssist|then powered=hibernation',
   5: 'approachPhoto|fell silent=silence|engineers worked=recovery',
   6: 'flybyGeom|that evening=signalHome|then the pictures=plutoReveal',
   7: 'sputnikPhoto|up close=shorelinePhoto',
@@ -22,14 +20,14 @@ const plan = {
   12: 'downlink|so it sent=arrivals',
   13: 'hubbleSearch|a series of engine=courseChange',
   17: 'occultation|the pattern of=shapeGuess',
-  14: 'farOut|when the first sharp=teamPhoto|a reddish snowman=arrokothPhoto',
+  14: 'farOut|its signals took=teamPhoto|when the first sharp=arrokothPhoto',
   15: 'gentleMerge|is not just old=arrokothPush',
   18: 'twoIdeas',
   19: 'arrokothColor|pluto showed us=pair',
   20: 'zodiacal|camera could measure=udfPhoto',
   21: 'cobBars',
   22: 'dustChart|meanwhile=beltExtend',
-  23: 'hazeCrescent|a team led=cracks',
+  23: 'hazeCool|a team led=cracks',
   24: 'whereNow|it should leave=future',
   25: 'triptych|somewhere ahead=edgeQuestion|the next mystery=plutoEnd',
   16: 'credits',
@@ -72,7 +70,6 @@ for (const [key, spec] of Object.entries(plan)) {
 // being discussed), cut on word boundaries about every six seconds. The scene's
 // own clock keeps running across these cuts.
 const framings = {
-  convection: ['1.06:560:390', '1.06:720:370'],
   twoIdeas: ['1.03:620:370', '1.03:660:370'],
   cobBars: ['1.1:480:420', '1.1:820:380'],
   dustChart: ['1.05:600:370', '1.05:680:360'],

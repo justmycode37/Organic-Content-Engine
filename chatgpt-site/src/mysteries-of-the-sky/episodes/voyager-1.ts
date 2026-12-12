@@ -1019,9 +1019,10 @@ function twoExits(t: number, g: number) {
 function spectro(t: number) {
   c.fillStyle = '#05040f';
   c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.spectro, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.01 * t, 0.5, 0.5);
-  label('> 40 × denser than inside the bubble', 1200, 40 + 60, on(t, 'forty times', 1) || ease(t, 1, 2), 26, lime, 'right');
-  label('Voyager 1 plasma wave data, Oct 2012 – May 2013 · NASA/JPL-Caltech/Univ. of Iowa', 640, 690, ease(t, 0.5, 1.5), 16, muted, 'center');
+  const z = 1.0 + 0.012 * t;
+  framed(P.spectro, 640, 360, 1024 * z, 576 * z, 1, 0.5, 0.5);
+  label('Voyager 1 plasma wave data, Oct 2012 – May 2013 · NASA/JPL-Caltech/Univ. of Iowa', 640, 100, ease(t, 0.5, 1.5), 14, muted, 'center');
+  label('> 40 × denser than inside the bubble', 640, 636, ease(t, 1, 2), 26, lime, 'center');
 }
 function humStrip(t: number, g: number) {
   dusk(g, 0.25);
@@ -1043,7 +1044,7 @@ function humStrip(t: number, g: number) {
   }
   label('Stella Ocker, Cornell, 2021', 1180, 120, on(t, 'stella ocker', 1), 20, muted, 'right');
   label('density of interstellar gas, almost all the time', 640, 650, on(t, 'almost all the time', 1), 22, ink, 'center');
-  label('Voyager 1 plasma wave data, 2015–2020 · NASA/JPL-Caltech/Stella Ocker', 1180, 584, ease(t, 1, 2), 14, muted, 'right');
+  label('Voyager 1 plasma wave data, 2015–2020 · NASA/JPL-Caltech/Stella Ocker', 1180, 146, ease(t, 1, 2), 14, muted, 'right');
 }
 function twoInstruments(t: number, g: number) {
   dusk(g, 0.3);
@@ -1455,14 +1456,15 @@ function credits(t: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   const rows = [
     'Pale Blue Dot 1990 and Revisited 2020, Solar System Portrait · NASA/JPL-Caltech',
-    'Launch, test model, Earth and Moon, Jupiter, Io, Saturn, Titan · NASA/JPL, NASA Ames',
+    'Launch, assembly, test model, Earth and Moon, Jupiter, Io, Saturn, rings, Titan · NASA, NASA/JPL-Caltech',
+    'Plasma wave data · NASA/JPL-Caltech/Univ. of Iowa, Stella Ocker · Voyager team, 2024 · NASA/JPL-Caltech',
     'Golden Record · NASA/JPL · Empire State Building · NASA · DSS-43 · NASA/JPL-Caltech',
     'Facts: NASA/JPL Voyager pages and releases (to 10 Dec 2026), Science 2013, Nature Astronomy 2021',
     'Routes, heliosphere, plasma pitch, charts, memory and signal diagrams are schematic',
   ];
   text('Voyager 1, One Light-Day Away', 80, 200, 46, ink, 'left', 'title');
   rows.forEach((r, i) => label(r, 82, 270 + i * 44, ease(t, 0.5 + i * 0.4, 1.2 + i * 0.4), 17));
-  text('Mysteries of the Sky', 82, 530, 20, lilac, 'left', 'caps');
+  text('Mysteries of the Sky', 82, 570, 20, lilac, 'left', 'caps');
 }
 
 const scenes: Record<string, (t: number, g: number) => void> = {

@@ -21,9 +21,9 @@ const plan = {
   11: 'niSpectrum|but together with=geminiTail',
   12: 'marsPass|reconnaissance orbiter=hirisePhoto|from about thirty=hiriseD',
   13: 'tgoPhoto|one camera team=tgoD|even nasas perseverance=persevPhoto|for the first time=persevD|the pictures were=marsTrio',
-  14: 'behindSun|the best views=coronagraph',
+  14: 'behindSun|the best views=coronagraph|soho=sohoPhoto',
   15: 'geminiSouth|it was much=geminiSouthD|this picture from=geminiSouth|a whole fleet=fleet',
-  17: 'alienCard|it sheds dust=evidence|and when radio=radioQuiet',
+  17: 'alienCard|it sheds dust=evidence|and when radio=gbtPhoto|they heard nothing=radioQuiet',
   18: 'earthPass|hubble looked again=hubbleNov|with stars streaked=hubbleNovD|by then the=hubbleNovD2',
   19: 'webbTwoWays|these maps show=webbMaps',
   20: 'albedoPair|astronomers reported=nucleusReveal',
@@ -36,7 +36,7 @@ const plan = {
   16: 'credits',
 };
 const archives = {};
-const pads = {};
+const pads = { 26: 2.6 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>

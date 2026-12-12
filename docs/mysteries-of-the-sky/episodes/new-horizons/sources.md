@@ -60,12 +60,12 @@ Fact-check pass of `narration.md`, made on 2026-12-12.
 | MU69 found with Hubble, June 2014, ≈ 30 km; course burns Oct–Nov 2015 | Wikipedia (Arrokoth) | OK |
 | 2017 occultation, two dozen telescopes in Argentina; hints of elongated or binary shape | NASA 2017 | OK |
 | Flyby 1 Jan 2019, ≈ 3,500 km, ≈ 6.5 billion km from the Sun, > 6 h light time; most distant object explored | Wikipedia | OK |
-| Arrokoth ≈ 35 km; gentle merger at walking pace or less; > 4 billion years | McKinnon 2020, Wikipedia | OK |
+| Arrokoth ≈ 35 km; lobes touched at about walking pace or slower (a few m/s or less); > 4 billion years | McKinnon 2020, Wikipedia | OK |
 | Two formation ideas; Arrokoth favours gentle gravitational collapse (aligned lobes, matching colour, gentle contact) | McKinnon 2020 | OK |
-| Very red; methanol and complex organics | Grundy 2020 | OK |
+| The reddest outer-Solar-System object visited by a spacecraft, redder than Pluto; methanol and complex organics | [NASA, Arrokoth facts](https://science.nasa.gov/solar-system/kuiper-belt/arrokoth-2014-mu69/facts), Grundy 2020 | OK |
 | Sky ≈ 10× darker than Hubble's darkest; first COB result ≈ 2× known galaxies (2021) | Lauer 2021 | OK |
 | 2024: 16 fields; galaxies alone can account for the COB | Postman 2024 | OK |
-| Student dust counter: higher-than-expected dust 45–55 AU; Subaru candidates beyond the edge; belt may extend to 80 AU | NASA 2024, Doner 2024 | OK |
+| Student dust counter: higher-than-expected dust 45–55 AU; Subaru candidates beyond the edge; belt may extend to 80 AU (so the Kuiper belt may not end where expected, the cold-open promise) | NASA 2024, Doner 2024 | OK |
 | 2025 JWST: haze controls Pluto's heat balance | Bertrand 2025 | OK |
 | 2026: possible liquid nitrogen rising through cracks at the northern edge of Sputnik Planitia (Stern, PI) | Stern 2026 | OK (stated as "may be") |
 | 2025 budget proposal would have ended the mission; Congress kept it funded | Planetary Society, Space.com | OK |
@@ -98,5 +98,7 @@ All NASA images are public domain (NASA media usage guidelines). Graded with the
 
 ## Visual notes
 
-- All photographs of Pluto, Charon, Io and Arrokoth are real New Horizons images. The spacecraft view is an artist's impression and is labelled so; the two shapes on the occultation shot are labelled as artist's impressions of the possibilities.
-- Paths, the Kuiper belt, convection, haze chemistry, the merger, the formation panels, the cosmic-optical-background bars (values from Lauer 2021 and Postman 2024) and the dust curve (shape only) are schematic.
+- All photographs of Pluto, Charon, Io and Arrokoth are real New Horizons images. The spacecraft view is an artist's impression and is labelled so; the occultation chords are schematic.
+- Colour claims are shown in real colour: the backlit haze (PIA21590, approximate true colour), Charon (PIA19968, enhanced colour) and Arrokoth (CA06 colour composite) cross-fade from the house grade to the ungraded NASA image, labelled on screen.
+- Convection is drawn over the real cells of PIA20198 and the floating water-ice blocks are circled on PIA19945; the flow, the cracks on the 2026 shot and the occultation chords are labelled as drawn schematically. The merger animates the two lobes cut from the real Arrokoth image.
+- Paths, the Kuiper belt, the JWST haze-cooling build, haze chemistry, the merger, the formation panels, the cosmic-optical-background bars (values from Lauer 2021 and Postman 2024) and the dust curve (shape only) are schematic.

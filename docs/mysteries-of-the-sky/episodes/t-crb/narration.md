@@ -4,7 +4,7 @@ Long-form script, about 2,200 words, about 11 minutes. Titan narrates every chap
 
 ## 01 · Any night now
 
-Look at this small curve of stars, the Northern Crown. Just below its lower edge sits a faint star you cannot see without a telescope. In February nineteen forty-six, it suddenly blazed out, brighter than almost every star around it, then faded within a week. It had done the same thing in eighteen sixty-six, eighty years earlier. Astronomers have been expecting it to do it again, and by their best estimates, it should have happened by now. It has not. Welcome to Mysteries of the Sky. This is the story of the star that is late.
+Astronomers expected this star to explode by now. It hasn't. Look at this small curve of stars, the Northern Crown. Just below its lower edge sits a faint star you cannot see without a telescope. In February nineteen forty-six, it suddenly blazed out, brighter than almost every star around it, then faded within a week. It had done the same thing in eighteen sixty-six, eighty years earlier. By the best estimates, it should have done it again by now. This is the story of the star that is late.
 
 ## 02 · The question
 
@@ -64,7 +64,7 @@ In March twenty twenty-three, the star began to fade. By the middle of the year,
 
 ## 17 · Missed dates
 
-Twenty twenty-four came and went. The star brightened again in May, but it did not erupt. Other predictions followed. One astronomer, Jean Schneider, used the orbit, arguing that the eruption should happen when the two stars reach a particular point in their dance. That gave a list of dates: the twenty-seventh of March twenty twenty-five, the tenth of November twenty twenty-five, the twenty-fifth of June twenty twenty-six. Each night passed with the star at tenth magnitude. Today, many of the predicted dates have already gone.
+Twenty twenty-four came and went. The star brightened again in May, but it did not erupt. Other predictions followed. One astronomer, Jean Schneider, used the orbit, arguing that the eruption should happen when the two stars reach a particular point in their dance. That gave a list of dates: the twenty-seventh of March twenty twenty-five, the tenth of November twenty twenty-five, the twenty-fifth of June twenty twenty-six. Each night passed with the star at tenth magnitude. Only one date on that list is still ahead: the eighth of February, twenty twenty-seven, give or take about a week.
 
 ## 18 · Why the clock is fuzzy
 
@@ -72,15 +72,15 @@ The problem is that the clock is built from very little. There are only two erup
 
 ## 19 · Counting the fuel
 
-There is another way to think about the timing. An eruption happens when enough hydrogen has piled up. So the real question is how much fuel has arrived. Before nineteen forty-six, the high state lasted longer and was brighter. The recent one, from twenty fifteen to twenty twenty-three, was shorter and fainter. If the white dwarf received less fuel this time, it may need more time to fill up. On that reasoning, the eruption could still be years away, perhaps toward the end of this decade.
+There is another way to think about the timing. An eruption happens when enough hydrogen has piled up. So the real question is how much fuel has arrived. Before nineteen forty-six, the high state lasted longer and was brighter. The recent one, from twenty fifteen to twenty twenty-three, was shorter and fainter. If the white dwarf received less fuel this time, it may need more time to fill up. On that reasoning, if the star stays fainter than its recent high state, one estimate says the eruption may not come before about May, twenty twenty-nine.
 
 ## 20 · The odds
 
 In July twenty twenty-six, a team led by Songpeng Pei put all these clues together. Using the past eruptions alone, and given that nothing had happened yet, they found about a thirty percent chance of an eruption before the end of twenty twenty-six, and about fifty-seven percent within the following year. The star had also started to dim again, which might be the real pre-eruption dip. If it is, an eruption around now is possible. But they stress that the uncertainty is at least several months.
 
-## 21 · Hidden by the Sun
+## 21 · Low in the twilight
 
-And there is one more twist. Every year, from late November, the Sun moves into the part of the sky where the Northern Crown lies. For a few months, T C r B is lost in the Sun's glare. If it erupts now, observers on the ground may struggle to see it at all. It will climb back into the dark morning sky early next year, and back into the evening sky by spring. A star that has kept us waiting for years could even explode while we are not looking.
+There is one more complication. Every year in late November, the Sun passes the part of the sky where the Northern Crown lies, though never closer than about forty-five degrees. For a few weeks, T C r B hangs low in the evening twilight and sets soon after dark. Through December and January, it climbs higher in the dark hours before dawn. If it erupts this winter, the best view may come just before sunrise, low in the east. A star that has kept us waiting for years could even flare while most of us are asleep.
 
 ## 22 · What you will see
 
@@ -100,4 +100,4 @@ Old novae leave traces. Around the recurrent nova T Pyxidis, Hubble photographed
 
 ## 26 · The open question
 
-So we are back where we started, looking at the Northern Crown. We know what T C r B is. We know how it works, and we know it will erupt again. What we do not know is the night. The best guesses now range from the coming months to the end of the decade. Its light takes about three thousand years to reach us, so the eruption may already have happened, and the light may already be on its way. Somewhere in that light is the answer to the question: when? The next mystery begins with a star that dimmed when it should not have.
+So we are back where we started, looking at the Northern Crown. We know what T C r B is. We know how it works, and we know it will erupt again. What we do not know is the night. The next dates to watch are early February and early March, twenty twenty-seven, but the best guesses run from the coming months to the end of the decade. Its light takes about three thousand years to reach us, so the eruption may already have happened, and the light may already be on its way. Somewhere in that light is the answer to the question: when? The next mystery begins with a star that dimmed when it should not have.

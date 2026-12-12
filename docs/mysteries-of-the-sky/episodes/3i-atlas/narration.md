@@ -10,7 +10,7 @@ This faint smudge of light is a comet. But it was not made anywhere near the Sun
 
 On the first of July, twenty twenty-five, a survey telescope at Río Hurtado, in the hills of Chile, picked up a faint moving dot. The telescope belongs to ATLAS, a network built to warn us about asteroids heading for Earth. The dot sat in the constellation Sagittarius, against the crowded star fields toward the centre of our galaxy. At first, it looked like a completely routine discovery. It was reported to the Minor Planet Center, the clearing house for new asteroids and comets, like thousands of others before it.
 
-## 03 · Three days of data
+## 03 · Hidden in old pictures
 
 Then astronomers went back through older images. The same dot turned up in archive pictures from other ATLAS telescopes, and from the Zwicky Transient Facility in California, reaching back to the middle of June. Even the new Vera Rubin Observatory had caught it by chance, during its first weeks of testing. With weeks of positions instead of hours, the orbit snapped into focus. It was not a closed loop around the Sun. It was an open path, coming in from outside and heading back out.
 
@@ -84,11 +84,11 @@ Then came the chemistry. Ordinary hydrogen has a single proton at its centre. De
 
 ## 22 · A record in the methane
 
-In October, a second team reported the most striking number of all. In the comet's methane, about three point three percent of the hydrogen is deuterium. That is about fourteen times more than in the methane of comet sixty-seven P, the comet that Europe's Rosetta mission orbited for two years. It is more than in any methane ever measured in our Solar System. Our own comets formed in the cold outer disc around the young Sun. This ice formed somewhere colder still.
+In October, a second team reported the most striking number of all. In the comet's methane, about three point two percent of the hydrogen is deuterium. That is about thirteen times more than in the methane of comet sixty-seven P, the comet that Europe's Rosetta mission orbited for two years. It is more than in any methane ever measured in our Solar System. Our own comets formed in the cold outer disc around the young Sun. This ice formed somewhere colder still.
 
 ## 23 · A frozen birthplace
 
-Put the clues together, and a picture forms. Ices like these are made in the deep cold of dense clouds between stars, a few tens of degrees above absolute zero, where heavy hydrogen collects. The teams suggest that this comet formed in such a place, around a young star that had fewer heavy elements than the Sun, and where cosmic rays struck the ice more often. It was then thrown out of its home system, perhaps billions of years ago, and has been drifting between the stars ever since.
+Put the clues together, and a picture forms. Ices like these are made in the deep cold of dense clouds between stars, a few tens of degrees above absolute zero, where heavy hydrogen collects. Both teams suggest that this comet formed in such a place, around a young star that had fewer heavy elements than the Sun, and where cosmic rays struck the ice more often. It was then thrown out of its home system, perhaps billions of years ago, and has been drifting between the stars ever since.
 
 ## 24 · Past Jupiter, and gone
 

@@ -27,6 +27,8 @@ import cpUrl from './3i-atlas/comet-67p.jpg';
 import artistUrl from './oumuamua/artist.jpg';
 import borisovUrl from './oumuamua/borisov.jpg';
 import rubinUrl from './oumuamua/rubin.jpg';
+import sohoUrl from './3i-atlas/soho.jpg';
+import gbtUrl from './3i-atlas/gbt.jpg';
 
 setTimeline(words as [string, number][]);
 const raw = {
@@ -47,10 +49,12 @@ const raw = {
   artist: load(artistUrl),
   borisov: load(borisovUrl),
   rubin: load(rubinUrl),
+  soho: load(sohoUrl),
+  gbt: load(gbtUrl),
 };
 const P: Record<string, HTMLCanvasElement> = {};
 // Faint survey and spacecraft frames need more lift to read after grading.
-const lifts: Record<string, number> = { hi: 1.5, pe: 1.15, tg: 1.5, mv: 1.2, lu: 1.3, ad: 1.05, rubin: 1.1, cp: 1.1 };
+const lifts: Record<string, number> = { hi: 1.5, pe: 1.15, tg: 1.5, mv: 1.2, lu: 1.3, ad: 1.05, rubin: 1.1, cp: 1.1, soho: 1.6, gbt: 1.0, hn: 1.2 };
 Object.assign(window, {
   motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'earth', 'mars', 'jupiter', 'saturn'])]).then(() => {
     for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.05);
@@ -201,13 +205,27 @@ function nucleusTease(t: number, g: number) {
   sphere(640, 320, 165 * k * (1 + 0.01 * t), ['#5a4a58', '#2a1d26', '#120c14', '#07050a'], -0.45, -0.5);
   label('nucleus ≈ 2.2 km across', 640, 560, ease(t, 0.8, 1.8), 32, lime, 'center');
   label('very dark: reflects ≈ 5% of sunlight', 640, 610, on(t, 'dark lump', 1) || ease(t, 1.4, 2.2), 24, ink, 'center');
+  label('artist’s rendering of the measured size', 1160, 660, ease(t, 0.5, 1.5), 16, muted, 'right', 'italic');
 }
 function dhTease(t: number, g: number) {
   dusk(g, 0.25);
-  label('heavy hydrogen in methane', 640, 170, ease(t, 0.2, 1), 28, ink, 'center', 'title');
-  bar(380, 300, 560, 0.07, 'comet 67P', '0.24%', ease(t, 0.5, 1.4));
-  bar(380, 400, 560, 1, '3I/ATLAS', '3.3%', ease(t, 1, 2.2));
-  label('more than any methane measured around the Sun', 640, 520, ease(t, 1.8, 2.8), 22, muted, 'center');
+  label('heavy hydrogen in methane', 640, 150, ease(t, 0.2, 1), 30, ink, 'center', 'title');
+  const x = 380,
+    w = 600;
+  // 67P first, then 3I/ATLAS shoots past it: the cold open's peak.
+  bar(x, 290, w, 0.075, 'comet 67P', '≈ 0.24%', ease(t, 0.3, 1));
+  const k = ease(t, 1.2, 2.6);
+  c.fillStyle = '#c9b9dd22';
+  c.fillRect(x, 374, w, 52);
+  c.fillStyle = grad(x, 0, w, 0, ['#6d5fc4', '#c9e46a']);
+  const end = x + w * Math.min(1, k * (1 + 0.06 * Math.sin(Math.PI * k)));
+  c.fillRect(x, 374, end - x, 52);
+  lensGlow(end, 400, 70 + 50 * (1 - ease(t, 2.6, 4)), '#ddf65e', 0.7 * ease(t, 1.2, 1.6) * (1 - 0.6 * ease(t, 2.6, 4)));
+  label('3I/ATLAS', x - 20, 410, ease(t, 1, 1.6), 26, ink, 'right');
+  label('≈ 3.2%', x + w + 18, 412, ease(t, 2.4, 2.9), 28, lime);
+  const pop = ease(t, 2.8, 3.4);
+  label('≈ 13 × comet 67P', 640, 545, pop, Math.round(54 * (0.7 + 0.3 * pop + 0.1 * Math.sin(Math.PI * pop))), lime, 'center', 'title');
+  label('more than any methane measured around the Sun', 640, 612, ease(t, 3.6, 4.4), 22, muted, 'center');
 }
 function title(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -275,7 +293,7 @@ function mpcRows(t: number, g: number) {
   label('one report among thousands', 480, 636, on(t, 'like thousands', 1), 22, ink, 'center');
 }
 
-// ── 03 Three days of data ─────────────────────────────────────────────────
+// ── 03 Hidden in old pictures ─────────────────────────────────────────────────
 function precovery(t: number, g: number) {
   dusk(g, 0.25);
   const x0 = 150,
@@ -392,6 +410,14 @@ function speedBars(t: number, g: number) {
   dusk(g, 0.3);
   label('speed far from the Sun', 640, 150, ease(t, 0.3, 1.2), 30, ink, 'center', 'title');
   bar(380, 260, 600, 58 / 70, '3I/ATLAS', '≈ 58 km/s', ease(t, 0.6, 1.8));
+  // The other two visitors wait as empty tracks until they are named.
+  const pre = ease(t, 1.2, 2.2);
+  for (const [y, name, cue] of [[360, '1I ʻOumuamua', 'had been doing'], [460, '2I Borisov', 'and borisov']] as [number, string, string][]) {
+    const named = on(t, cue, 1);
+    c.fillStyle = `rgba(201,185,221,${0.13 * pre * (1 - named)})`;
+    c.fillRect(380, y - 16, 600 * ease(t, 1.2, 3), 32);
+    label(name, 360, y + 8, pre * (1 - named) * 0.6, 22, muted, 'right');
+  }
   bar(380, 360, 600, 26 / 70, '1I ʻOumuamua', '≈ 26 km/s', on(t, 'had been doing', 1));
   bar(380, 460, 600, 32 / 70, '2I Borisov', '≈ 32 km/s', on(t, 'and borisov', 1));
   label('relative to the Sun, before it reached the planets', 640, 600, ease(t, 1.5, 2.5), 20, muted, 'center');
@@ -478,27 +504,70 @@ function sizeRange(t: number, g: number) {
 }
 
 // ── 08 Older than the Sun? ────────────────────────────────────────────────
+/** A filled, tilted, slowly turning galactic disc seen from `elev` radians above its plane. */
+function galaxy(t: number, elev: number, opts: { cx?: number; cy?: number; R?: number; old?: number; young?: number } = {}) {
+  const cx = opts.cx ?? 640,
+    cy = opts.cy ?? 360,
+    R = opts.R ?? 560,
+    se = Math.sin(elev),
+    ce = Math.cos(elev);
+  const P3 = (x: number, y: number, z: number): [number, number] => [cx + x * R, cy + (y * se - z * ce) * R];
+  // The disc's own glow fills the frame, so it never reads as a thin line.
+  c.save();
+  c.translate(cx, cy);
+  c.scale(1, Math.max(0.08, se));
+  const rg = c.createRadialGradient(0, 0, 0, 0, 0, R);
+  rg.addColorStop(0, 'rgba(255,217,201,0.55)');
+  rg.addColorStop(0.18, 'rgba(176,115,196,0.32)');
+  rg.addColorStop(0.6, 'rgba(109,95,196,0.18)');
+  rg.addColorStop(1, 'rgba(59,60,154,0)');
+  c.fillStyle = rg;
+  c.beginPath();
+  c.arc(0, 0, R, 0, tau);
+  c.fill();
+  c.restore();
+  lensGlow(cx, cy, R * 0.32, '#ffe1cf', 0.55);
+  const young = opts.young ?? 1;
+  for (let i = 0; i < 1500; i++) {
+    const r = 0.06 + 0.94 * Math.sqrt(hash(i * 1.7 + 3)),
+      arm = Math.floor(hash(i + 9) * 2) * Math.PI,
+      a = arm + r * 4.2 + (hash(i + 4) - 0.5) * 1.1 + t * (0.05 / (0.25 + r)),
+      z = (hash(i + 11) - 0.5) * 0.025;
+    const [x, y] = P3(Math.cos(a) * r, Math.sin(a) * r, z);
+    c.globalAlpha = young * (0.35 + 0.5 * hash(i + 2));
+    dot(x, y, 0.8 + 1.1 * hash(i + 6), hash(i + 8) < 0.2 ? '#ffe1cf' : '#c9d6ff');
+  }
+  const old = opts.old ?? 0;
+  if (old > 0.01)
+    for (let i = 0; i < 360; i++) {
+      const r = 0.15 + 0.8 * hash(i * 2.3 + 1),
+        inc = (0.35 + 0.8 * hash(i + 21)) * (hash(i + 22) < 0.5 ? 1 : -1),
+        node = hash(i + 23) * tau,
+        a = hash(i + 24) * tau + t * (0.09 / (0.25 + r));
+      const x1 = r * Math.cos(a),
+        y1 = r * Math.sin(a) * Math.cos(inc),
+        z1 = r * Math.sin(a) * Math.sin(inc);
+      const [x, y] = P3(x1 * Math.cos(node) - y1 * Math.sin(node), x1 * Math.sin(node) + y1 * Math.cos(node), z1 * old);
+      c.globalAlpha = 0.75 * old;
+      dot(x, y, 1.6, '#f0878f');
+    }
+  c.globalAlpha = 1;
+  return P3;
+}
 function discSide(t: number, g: number) {
   c.fillStyle = '#07061a';
   c.fillRect(-40, -40, W + 80, H + 80);
-  // Edge-on Milky Way: a thin young disc inside a thicker, older one.
-  const old = on(t, 'over billions of years', 2);
-  lensGlow(640, 360, 300, '#ffd9c9', 0.35);
-  for (let i = 0; i < 700; i++) {
-    const thick = i % 3 === 0;
-    if (thick && old <= 0) continue;
-    const x = 640 + (hash(i) - 0.5) * 1100,
-      spread = thick ? 120 * old : 18,
-      ph = hash(i + 5) * tau + t * (thick ? 0.3 : 0.08);
-    const y = 360 + Math.sin(ph) * spread * hash(i + 2);
-    c.globalAlpha = thick ? 0.8 * old : 0.85;
-    dot(x, y, thick ? 1.8 : 1.4, thick ? '#f0878f' : '#c9d6ff');
-  }
-  c.globalAlpha = 1;
-  label('young stars: calm, flat disc', 640, 160, ease(t, 0.5, 1.5), 22, '#c9d6ff', 'center');
-  label('old stars: stirred up, faster, higher', 640, 590, old, 22, coral, 'center');
-  dot(860, 362, 4, '#ffffff');
-  label('Sun', 860, 345, ease(t, 1, 2), 16, ink, 'center');
+  stars(g, 90, 31, 0.3);
+  // Calm young disc first; the stirred-up old population rises out of it.
+  const old = on(t, 'close passes', 2) || ease(t, 9, 11);
+  const elev = mix(0.1, 0.32, ease(t, 0, 24));
+  const P3 = galaxy(t, elev, { R: 600, old, cy: 370 });
+  const [sx, sy] = P3(Math.cos(0.4) * 0.55, Math.sin(0.4) * 0.55, 0);
+  dot(sx, sy, 5, '#ffffff');
+  lensGlow(sx, sy, 16, '#ffffff', 0.6);
+  label('Sun', sx, sy - 18, ease(t, 1, 2), 18, ink, 'center');
+  label('young stars: calm, flat disc', 640, 140, ease(t, 0.5, 1.5), 24, '#c9d6ff', 'center');
+  label('old stars: stirred up, faster, higher', 640, 620, old, 24, coral, 'center');
 }
 function ageBar(t: number, g: number) {
   dusk(g, 0.3);
@@ -527,38 +596,51 @@ function plateSpin(t: number, g: number) {
   c.fillStyle = '#07061a';
   c.fillRect(-40, -40, W + 80, H + 80);
   stars(g, 80, 41, 0.3);
-  const cx = 640,
-    cy = 360;
-  lensGlow(cx, cy, 120, '#ffe1cf', 0.5);
-  for (let i = 0; i < 260; i++) {
-    const r = 60 + hash(i) * 300,
-      a = hash(i + 1) * tau + t * (40 / r);
-    c.globalAlpha = 0.5;
-    dot(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.42, 1.4, '#c9d6ff');
-  }
-  c.globalAlpha = 1;
-  // Young star: near-circle. Old star: tilted, stretched, crossing our path.
-  const sunA = t * 0.12;
-  const sx = cx + Math.cos(sunA) * 220,
-    sy = cy + Math.sin(sunA) * 220 * 0.42;
-  c.strokeStyle = '#c9d6ff55';
-  c.beginPath();
-  c.ellipse(cx, cy, 220, 220 * 0.42, 0, 0, tau);
-  c.stroke();
+  // The Milky Way as a spinning plate: tilted towards us and turning.
+  const elev = mix(0.5, 0.62, ease(t, 0, 20));
+  const P3 = galaxy(t * 1.6, elev, { R: 520, cy: 350, old: 0.35 * ease(t, 5, 7) });
+  // Young star (the Sun): a near-circle in the plane.
+  const ring = (r: number, inc: number, node: number, n = 120) =>
+    Array.from({ length: n + 1 }, (_, i) => {
+      const a = (i / n) * tau,
+        x1 = r * Math.cos(a),
+        y1 = r * Math.sin(a) * Math.cos(inc),
+        z1 = r * Math.sin(a) * Math.sin(inc);
+      return P3(x1 * Math.cos(node) - y1 * Math.sin(node), x1 * Math.sin(node) + y1 * Math.cos(node), z1);
+    });
+  line(ring(0.5, 0, 0), '#c9d6ff66', 1.4);
+  const sa = 0.6 + t * 0.12;
+  const [sx, sy] = P3(Math.cos(sa) * 0.5, Math.sin(sa) * 0.5, 0);
   dot(sx, sy, 5, '#ffe1cf');
-  label('Sun: a near-circle', sx, sy - 18, ease(t, 0.5, 1.5), 18, ink, 'center');
-  const k = on(t, 'old stars', 1.5) || ease(t, 3, 4);
-  c.save();
-  c.translate(cx, cy);
-  c.rotate(0.5);
-  c.strokeStyle = `rgba(240,135,143,${0.7 * k})`;
-  c.lineWidth = 1.8;
-  c.beginPath();
-  c.ellipse(40, 0, 300, 120, 0, 0, tau);
-  c.stroke();
-  const oa = t * 0.28;
-  dot(40 + Math.cos(oa) * 300, Math.sin(oa) * 120, 5 * k, '#f0878f');
-  c.restore();
+  label('Sun: a near-circle', sx, sy - 20, ease(t, 0.5, 1.5), 20, ink, 'center');
+  // Old star: a tilted, stretched loop that cuts across our path.
+  const k = on(t, 'old stars', 1.5) || ease(t, 6, 7);
+  const inc = 0.75,
+    node = 0.5;
+  c.globalAlpha = k;
+  line(ring(0.62, inc, node), '#f0878fbb', 2);
+  const oa = 2.2 + t * 0.3;
+  const pos = (a: number) => {
+    const x1 = 0.62 * Math.cos(a),
+      y1 = 0.62 * Math.sin(a) * Math.cos(inc),
+      z1 = 0.62 * Math.sin(a) * Math.sin(inc);
+    return P3(x1 * Math.cos(node) - y1 * Math.sin(node), x1 * Math.sin(node) + y1 * Math.cos(node), z1);
+  };
+  const [ox, oy] = pos(oa);
+  c.globalAlpha = 1;
+  dot(ox, oy, 6 * k, '#f0878f');
+  lensGlow(ox, oy, 18, '#f0878f', 0.5 * k);
+  // A comet thrown out of the old star's system keeps the old star's motion.
+  const peel = on(t, 'a comet thrown', 2);
+  if (peel > 0.01) {
+    const [nx, ny] = pos(oa + 0.05);
+    const dx = nx - ox,
+      dy = ny - oy,
+      n = Math.hypot(dx, dy) || 1;
+    const d = 40 + 160 * peel;
+    comet(ox + (dx / n) * d + 14 * peel, oy + (dy / n) * d - 18 * peel, 6, ox, oy, peel, 0.8);
+    label('a comet carries the old star’s speed', ox + (dx / n) * d + 20, oy + (dy / n) * d - 46, peel, 20, ink, 'center');
+  }
   label('old star: tilted, stretched, fast across our path', 640, 636, k, 22, coral, 'center');
 }
 function birthCert(t: number, g: number) {
@@ -704,6 +786,21 @@ function persevPhoto(t: number, g: number) {
   label('NASA/JPL-Caltech/ASU/MSSS', 640, 646, ease(t, 0.6, 1.6), 18, muted, 'center');
 }
 
+function sohoPhoto(t: number, g: number) {
+  dusk(g, 0.3);
+  framed(P.soho, 420, 340, 520, 520, 1.05 + 0.03 * t, 0.5, 0.5);
+  c.strokeStyle = 'rgba(240,135,143,0.8)';
+  c.lineWidth = 2;
+  c.beginPath();
+  c.arc(420, 340, 46 + 4 * Math.sin(t * 1.6), 0, tau);
+  c.stroke();
+  label('SOHO · LASCO', 740, 250, ease(t, 0.3, 1.2), 30, ink, 'left', 'caps');
+  label('15–26 October 2025, stacked images', 740, 296, ease(t, 0.6, 1.4), 20, muted);
+  label('the fuzzy spot: 3I/ATLAS, behind the Sun from Earth', 740, 340, ease(t, 0.9, 1.7), 20, ink);
+  label('brightening fast', 740, 400, on(t, 'brightening fast', 1) || ease(t, 2.5, 3.2), 26, coral);
+  label('ESA & NASA/SOHO/LASCO/Qicheng Zhang', 640, 650, ease(t, 0.5, 1.5), 16, muted, 'center');
+}
+
 // ── 14 Behind the Sun ─────────────────────────────────────────────────────
 function behindSun(t: number, g: number) {
   deep(g, 120, 49);
@@ -801,15 +898,16 @@ function fleet(t: number, g: number) {
 function alienCard(t: number, g: number) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
-  c.globalAlpha = 0.45;
-  framed(P.hj, 640, 360, W + 80, H + 80, 1.3 + 0.03 * t, 0.42, 0.52);
-  c.globalAlpha = 1;
-  c.fillStyle = grad(0, 0, 0, H, ['#0d0a1e55', '#0d0a1eaa', '#0d0a1e55']);
+  // The object itself behind the question.
+  framed(P.gn, 640, 360, W + 80, H + 80, 1.25 + 0.035 * t, 0.53, 0.47);
+  c.fillStyle = grad(0, 0, 0, H, ['#0d0a1e00', '#0d0a1e99', '#0d0a1ecc']);
   c.fillRect(-40, -40, W + 80, H + 80);
-  label('“alien technology?”', 640, 320, ease(t, 0.5, 1.5), 64, coral, 'center', 'italic');
-  label('the question in a July 2025 preprint', 640, 390, ease(t, 1, 2), 22, muted, 'center');
-  label('most astronomers: unconvinced', 640, 590, on(t, 'most astronomers', 1), 24, ink, 'center');
+  label('“alien technology?”', 640, 430, ease(t, 0.5, 1.5), 64, coral, 'center', 'italic');
+  label('the question in a July 2025 preprint', 640, 490, ease(t, 1, 2), 22, ink, 'center');
+  label('most astronomers: unconvinced', 640, 600, on(t, 'most astronomers', 1), 24, ink, 'center');
+  label('3I/ATLAS · Gemini North', 80, 670, ease(t, 0.5, 1.5), 16, muted);
 }
+const gbtPhoto = photoShot(() => P.gbt, 0.35, 0.5, 'Green Bank Telescope, West Virginia · NRAO/AUI/NSF, CC BY 4.0', 1.08, 0.03);
 function evidence(t: number, g: number) {
   dusk(g, 0.3);
   framed(P.mv, 330, 330, 440, 440, 1.0 + 0.02 * t, 0.5, 0.5);
@@ -848,8 +946,8 @@ function radioQuiet(t: number, g: number) {
   c.strokeRect(x0, y0, x1 - x0, y1 - y0);
   label('frequency →', x1, y1 + 32, 1, 18, muted, 'right');
   label('Green Bank Telescope, 18 December 2025', 640, 120, ease(t, 0.5, 1.5), 22, ink, 'center');
-  label('stripes: human radio interference', 640, 590, on(t, 'our own radio', 1) || ease(t, 2, 3), 20, coral, 'center');
-  label('no transmitter stronger than ≈ 0.1 W', 640, 636, ease(t, 3, 4), 22, lime, 'center');
+  label('stripes: human radio interference', 640, 590, on(t, 'our own radio', 1) || ease(t, 0.6, 1.4), 20, coral, 'center');
+  label('no transmitter stronger than ≈ 0.1 W', 640, 636, ease(t, 1, 1.8), 22, lime, 'center');
   void g;
 }
 
@@ -964,7 +1062,7 @@ function waterDH(t: number, g: number) {
   dusk(g, 0.3);
   label('heavy hydrogen in water', 640, 160, ease(t, 0.2, 1), 28, ink, 'center', 'title');
   bar(400, 290, 560, 0.05, 'our comets', '≈ 0.03–0.05%', ease(t, 0.5, 1.4));
-  bar(400, 390, 560, 0.95, '3I/ATLAS', '≈ 0.95%', ease(t, 1, 2.2));
+  bar(400, 390, 560, 1, '3I/ATLAS', '≈ 0.98%', ease(t, 1, 2.2));
   label('at least ten times more · Cordiner et al., Nature, June 2026', 640, 520, ease(t, 2, 3), 20, muted, 'center');
 }
 function carbonAge(t: number, g: number) {
@@ -989,9 +1087,9 @@ function carbonAge(t: number, g: number) {
 function methaneBars(t: number, g: number) {
   dusk(g, 0.3);
   label('heavy hydrogen in methane', 640, 150, ease(t, 0.2, 1), 28, ink, 'center', 'title');
-  bar(400, 280, 560, 0.07, 'comet 67P', '≈ 0.24%', on(t, 'fourteen times', 1) || ease(t, 4, 5));
-  bar(400, 380, 560, 1, '3I/ATLAS', '≈ 3.3%', ease(t, 0.6, 1.8));
-  label('≈ 14 × · Roth et al., Nature Astronomy, October 2026', 640, 500, ease(t, 5, 6), 20, muted, 'center');
+  bar(400, 280, 560, 0.075, 'comet 67P', '≈ 0.24%', on(t, '13 times', 1) || ease(t, 4, 5));
+  bar(400, 380, 560, 1, '3I/ATLAS', '≈ 3.2%', ease(t, 0.6, 1.8));
+  label('≈ 13 × · Roth et al., Nature Astronomy, October 2026', 640, 500, ease(t, 5, 6), 20, muted, 'center');
 }
 const c67pPhoto = photoShot(() => P.cp, 0.5, 0.45, 'Comet 67P from Rosetta, 19 September 2014 · ESA/Rosetta/NAVCAM, CC BY-SA 3.0 IGO', 1.05, 0.03);
 function coldScale(t: number, g: number) {
@@ -1069,7 +1167,7 @@ function outbound(t: number, g: number) {
     cx = 380,
     cy = 380;
   orbit(9.54, s, cx, cy, '#c9b6ff33');
-  const u = mix(0.8, 0.95, ease(t, 0, 26));
+  const u = 0.8 + 0.17 * clamp(t / 28);
   const nu = nuAt3(u);
   const [hx, hy] = hyp3(nuAt3(0.8));
   const ja = Math.atan2(hy, hx) - 0.18;
@@ -1095,10 +1193,17 @@ function interceptor(t: number, g: number) {
   const L2 = [620, 380];
   const ship = [L2[0] + 420 * go, L2[1] - 180 * go * (2 - go)];
   label('waiting beyond the Moon (Sun–Earth L2)', 620, 450, wait * ease(t, 1, 2), 18, muted, 'center');
-  dot(ship[0] + 3 * Math.sin(t * 2) * wait, ship[1], 4, '#ffffff');
+  // Parked at L2, the probe loops slowly around the point while it waits.
+  ship[0] += 16 * Math.cos(t * 0.9) * wait;
+  ship[1] += 7 * Math.sin(t * 0.9) * wait;
+  c.strokeStyle = `rgba(201,185,221,${0.35 * wait})`;
+  c.beginPath();
+  c.ellipse(L2[0], L2[1], 16, 7, 0, 0, tau);
+  c.stroke();
+  dot(ship[0], ship[1], 4, '#ffffff');
   lensGlow(ship[0], ship[1], 10, '#ffffff', 0.6);
-  const tx = 1120 - 80 * go,
-    ty = 100 + 180 * go;
+  const tx = 1160 - 2.5 * t - 80 * go,
+    ty = 90 + 1.8 * t + 180 * go;
   comet(tx, ty, 11, 160, 380, ease(t, 2, 3), 0.7);
   label('Comet Interceptor (ESA) · launch planned 2029', 640, 120, on(t, 'comet interceptor', 1) || ease(t, 1, 2), 24, ink, 'center', 'title');
   label('a visitor from another star?', 1100, 600, on(t, 'with luck', 1), 22, coral, 'right');
@@ -1144,6 +1249,14 @@ function clues(t: number, g: number) {
     label(b, 240 + i * 400, 296, k * (1 - meet), 20, muted, 'center');
   });
   lensGlow(640, 300, 160 * meet, '#ffd9c9', 0.6 * meet);
+  // The nursery keeps turning: cold dust motes spiral in towards the young star.
+  for (let i = 0; i < 90; i++) {
+    const r = 40 + ((hash(i) * 260 - t * 14 * (0.5 + hash(i + 1))) % 260 + 260) % 260,
+      a = hash(i + 2) * tau + t * (0.6 + 30 / r);
+    c.globalAlpha = meet * 0.6 * clamp(r / 80);
+    dot(640 + Math.cos(a) * r, 300 + Math.sin(a) * r * 0.38, 1.6, '#c9b6ff');
+  }
+  c.globalAlpha = 1;
   label('a cold, quiet nursery around another star', 640, 470, meet, 30, ink, 'center', 'title');
   label('quite possibly older than our own', 640, 530, on(t, 'older than our own', 1), 22, coral, 'center', 'italic');
 }
@@ -1188,11 +1301,12 @@ function credits(t: number) {
     'Hubble · NASA, ESA, D. Jewitt, M.-T. Hui, J. DePasquale · Webb · NASA, ESA, CSA, STScI, M. Cordiner',
     'SPHEREx, Lucy, MAVEN, MRO HiRISE, Perseverance · NASA/JPL-Caltech and partners · ATLAS discovery · ATLAS/UH/NASA',
     'ExoMars TGO CaSSIS, Rosetta NAVCAM · ESA, CC BY-SA 3.0 IGO · Rubin · NSF–DOE Rubin Observatory',
+    'SOHO LASCO · ESA & NASA/SOHO/LASCO/Q. Zhang · Green Bank Telescope · NRAO/AUI/NSF, CC BY 4.0',
     'ʻOumuamua: artist’s impression, ESO/M. Kornmesser · Orbits, bars and diagrams are schematic',
   ];
   text('Not From Here', 80, 200, 46, ink, 'left', 'title');
   rows.forEach((r, i) => label(r, 82, 270 + i * 44, ease(t, 0.5 + i * 0.4, 1.2 + i * 0.4), 16));
-  text('Mysteries of the Sky', 82, 530, 20, lilac, 'left', 'caps');
+  text('Mysteries of the Sky', 82, 560, 20, lilac, 'left', 'caps');
 }
 
 
@@ -1203,7 +1317,22 @@ const lucyD = photoShot(() => P.lu, 0.5, 0.5, '', 2.1, 0.03);
 const hubbleJulyD = photoShot(() => P.hj, 0.42, 0.52, '', 2.1, 0.035);
 const hiriseD = photoShot(() => P.hi, 0.5, 0.5, '', 1.9, 0.03);
 const geminiSouthD = photoShot(() => P.gs, 0.52, 0.47, '', 1.9, 0.035);
-const hubbleNovD = photoShot(() => P.hn, 0.5, 0.46, '', 1.45, 0.03);
+function hubbleNovD(t: number, g: number) {
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  // Pulled out to the lower left, where the tracked stars left short trails.
+  const z = 1.3 + 0.02 * t;
+  framed(P.hn, W / 2, H / 2, W + 80, H + 80, z, 0.4, 0.6);
+  const [ax, ay] = framedPoint(P.hn, W / 2, H / 2, W + 80, H + 80, z, 0.4, 0.6, 0.235, 0.79);
+  const k = on(t, 'stars streaked', 1) || ease(t, 0.4, 1.2);
+  c.strokeStyle = `rgba(240,135,143,${0.85 * k})`;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.ellipse(ax + 14, ay - 6, 100, 28, -0.4, 0, tau);
+  c.stroke();
+  label('a star, streaked as Hubble tracked the comet', ax + 10, ay - 56, k, 22, ink, 'left');
+  void g;
+}
 const hubbleNovD2 = photoShot(() => P.hn, 0.55, 0.49, '', 2.2, 0.03);
 const rubinD = photoShot(() => P.rubin, 0.33, 0.42, '', 2.2, 0.025);
 function webbAugD(t: number, g: number) {
@@ -1240,7 +1369,7 @@ function marsTrio(t: number, g: number) {
     ['pe', 'Perseverance, Jezero Crater', 0.632, 0.579, 2.2],
   ];
   items.forEach(([k, name, fx, fy, z], i) => {
-    const a = ease(t, 0.2 + i * 0.5, 1.2 + i * 0.5);
+    const a = i === 0 ? 1 : ease(t, 0.1 + i * 0.35, 0.6 + i * 0.35);
     const x = 230 + i * 410;
     c.globalAlpha = a;
     framed(P[k], x, 320, 360, 360, z + 0.02 * t, fx, fy);
@@ -1251,7 +1380,7 @@ function marsTrio(t: number, g: number) {
 }
 
 const scenes: Record<string, (t: number, g: number) => void> = {
-  atlasD, lucyD, hubbleJulyD, hiriseD, geminiSouthD, hubbleNovD, hubbleNovD2, rubinD, webbAugD, tgoD, persevD, marsTrio,
+  atlasD, lucyD, hubbleJulyD, hiriseD, geminiSouthD, hubbleNovD, hubbleNovD2, rubinD, sohoPhoto, gbtPhoto, webbAugD, tgoD, persevD, marsTrio,
   openPlate: (t) => openPlate(t),
   moneyShot: (t) => moneyShot(t),
   nucleusTease,

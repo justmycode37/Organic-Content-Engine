@@ -8,7 +8,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|just below its=crownRing|in february=flareCrown|astronomers have been=lateClock|welcome to=title',
+  1: 'openPlate|just below its=crownRing|in february=flareCrown|by the best estimates=lateClock|this is the story=title',
   2: 'todayPhoto|in this film=threeThreads',
   3: 'skyMap|start with arcturus=bootesPhoto|then find vega=lyraPhoto|roughly a third=skyMap|its brightest star=fieldPhoto',
   4: 'uraniaCard|he noticed=chart1866|then just as quickly=fadeWeek',
@@ -27,7 +27,7 @@ const plan = {
   18: 'fourPoints|the dip in=dipCompare',
   19: 'fuelGauge|before=highStates|on that reasoning=fuelForecast',
   20: 'odds|the star had also=renewed',
-  21: 'sunSky',
+  21: 'twilightSky',
   22: 'crownBefore|a new star will=crownAfter|it will not last=visibility',
   23: 'glastPhoto|nasas fermi telescope=gammaSky|it had a red giant=v407Art|since then=fermiNovae',
   24: 'rsophPhoto|fermi caught=shockDiagram|closer and brighter=distanceCompare',
@@ -86,7 +86,6 @@ const framings = {
   highStates: ['1.12:600:300', '1.1:600:460'],
   massLimit: ['1.12:900:360'],
   orbitDiagram: ['1.12:640:360'],
-  odds: ['1.1:380:360', '1.1:900:360'],
   dipCompare: ['1.12:640:330'],
   layerBuild: ['1.12:640:420'],
 };

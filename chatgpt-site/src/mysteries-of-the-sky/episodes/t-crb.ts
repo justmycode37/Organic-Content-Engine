@@ -158,8 +158,8 @@ function crownView(t: number, zoom: number, fx: number, fy: number, opts: { ring
 
 // ── Light curves: schematics traced from AAVSO visual and V-band data ─────
 const curve1946: [number, number][] = [
-  [1944.4, 9.8], [1944.9, 9.8], [1945.2, 9.9], [1945.3, 10.0], [1945.38, 10.5], [1945.43, 10.8], [1945.5, 10.6], [1945.6, 10.35],
-  [1945.75, 10.15], [1945.95, 10.0], [1946.1, 10.0], [1946.107, 3.0], [1946.115, 3.9], [1946.125, 5.2], [1946.14, 7.0], [1946.16, 8.6],
+  [1944.4, 9.8], [1944.9, 9.8], [1945.2, 9.85], [1945.32, 9.95], [1945.42, 10.35], [1945.5, 10.45], [1945.65, 10.4],
+  [1945.8, 10.32], [1945.95, 10.28], [1946.1, 10.25], [1946.107, 3.0], [1946.115, 3.9], [1946.125, 5.2], [1946.14, 7.0], [1946.16, 8.6],
   [1946.19, 9.4], [1946.25, 9.8], [1946.33, 9.9], [1946.4, 9.4], [1946.45, 8.6], [1946.5, 8.1], [1946.58, 8.0], [1946.66, 8.4],
   [1946.75, 9.0], [1946.85, 9.4], [1947.0, 9.7], [1947.4, 9.8], [1947.85, 9.7],
 ];
@@ -206,11 +206,26 @@ function openPlate(t: number) {
   const z = 1.6 + 0.04 * t;
   framed(P.crown, 820, 360, 560, 560, z, 0.53, 0.62);
   const [x, y] = framedPoint(P.crown, 820, 360, 560, 560, z, 0.53, 0.62, TX, TY);
-  ring(x, y, 24, ease(t, 1.2, 2.2), '#fff4ea', 2);
+  // The thumbnail's promise: a simulated eruption inside the circle, gone on "It hasn't".
+  const h = Math.min(cueAt('it hasnt'), 4.5);
+  const fl = ease(t, 0.2, 0.7) * (1 - ease(t, h - 0.05, h + 0.12));
+  if (fl > 0) {
+    c.save();
+    c.beginPath();
+    c.rect(540, 80, 560, 560);
+    c.clip();
+    lensGlow(x, y, 110 * fl, '#fff4ea', 0.8 * fl);
+    lensGlow(x, y, 30 * fl, '#ffffff', fl);
+    for (const a of [0, Math.PI / 2]) line([[x - Math.cos(a) * 80 * fl, y - Math.sin(a) * 80 * fl], [x + Math.cos(a) * 80 * fl, y + Math.sin(a) * 80 * fl]], `rgba(255,244,234,${0.6 * fl})`, 1.5);
+    c.restore();
+  }
+  ring(x, y, 24, ease(t, 0.1, 0.5), '#fff4ea', 2.5);
+  label('simulated eruption', x + 36, y - 30, fl, 18, '#fff4ea');
+  label('still waiting', x + 36, y - 30, ease(t, h + 0.2, h + 0.9) * (1 - ease(t, h + 2.5, h + 3.2)), 18, '#fff4ea');
   label('Corona Borealis', 110, 500, ease(t, 0.4, 1.4), 40, plateInk, 'left', 'title');
   label('the Northern Crown', 112, 548, ease(t, 0.8, 1.8), 22, plateInk);
   const size = W / 16,
-    fill = ease(t, 2.5, 5) * 0.3 + ease(t, 5.5, 8.5) * 0.7;
+    fill = ease(t, h + 0.6, h + 2) * 0.3 + ease(t, h + 2.2, h + 3.6) * 0.7;
   for (let i = 0; i < 16 * 9; i++) {
     const a2 = hash(i * 3 + 11),
       kind = hash(i * 7 + 5);
@@ -265,7 +280,7 @@ function lateClock(t: number, g: number) {
   ring(Xf(2026.1), yy - 60, 16, ex, coral, 2);
   const now = Xf(2026.95);
   line([[now, yy - 200], [now, yy + 80]], `rgba(244,236,246,${0.8 * ease(t, 4, 5)})`, 2);
-  label('today: still waiting', now + 14, yy + 110, on(t, 'it has not', 1) || ease(t, 5, 6), 24, ink, 'left');
+  label('today: still waiting', now + 14, yy + 110, on(t, 'by now', 1) || ease(t, 5, 6), 24, ink, 'left');
 }
 function title(t: number) {
   night();
@@ -423,24 +438,30 @@ function uraniaCard(t: number, g: number) {
   label('Tuam, Ireland', 102, 196, ease(t, 0.9, 1.9), 22, muted);
   label('Urania’s Mirror, 1824 · Sidney Hall', 102, 650, ease(t, 1, 2), 18, muted);
 }
-function chart1866(t: number) {
-  creamPaper();
-  // An observer's chart, inked: the crown and a new star beside it.
-  const pts = arcStars.map(([u, v]) => [640 + (u - 0.54) * 3200, 360 + (v - 0.6) * 3200] as [number, number]);
+function chart1866(t: number, g: number) {
+  c.fillStyle = grad(0, 0, 0, H, ['#0b0a20', '#1a1438', '#2e1d2d']);
+  c.fillRect(-40, -40, W + 80, H + 80);
+  stars(g, 90, 33, 0.3);
+  // An observer's chart: the crown, and a new star just outside its eastern end.
+  const pts = arcStars.map(([u, v]) => [640 + (u - 0.54) * 3200, 320 + (v - 0.6) * 3200] as [number, number]);
   const draw = ease(t, 0.3, 3);
-  line(pts.slice(0, Math.max(1, Math.ceil(draw * pts.length))), '#2a1d3a88', 1.5);
+  c.save();
+  c.globalAlpha = 0.6;
+  line(pts.slice(0, Math.max(1, Math.ceil(draw * pts.length))), '#c9b9dd', 1.5);
+  c.restore();
   pts.forEach(([x, y], i) => {
-    c.fillStyle = plateInk;
-    c.beginPath();
-    c.arc(x, y, i === 2 ? 7 : 4.5, 0, tau);
-    c.fill();
+    lensGlow(x, y, i === 2 ? 26 : 16, '#e9e2ff', 0.5);
+    dot(x, y, i === 2 ? 5.5 : 3.6, '#f4ecf6');
   });
+  label('Alphecca', pts[2][0] + 18, pts[2][1] + 30, ease(t, 1, 2), 20, muted, 'left', 'italic');
+  label('12 May 1866', 100, 150, ease(t, 0.3, 1.2), 40, ink, 'left', 'title');
   const tx = 640 + (TX - 0.54) * 3200,
-    ty = 360 + (TY - 0.6) * 3200;
+    ty = 320 + (TY - 0.6) * 3200;
   const nw = on(t, 'should not', 1) || ease(t, 2.5, 3.5);
+  lensGlow(tx, ty, 90 * nw, '#fff4ea', 0.7 * nw);
   c.save();
   c.globalAlpha = nw;
-  c.fillStyle = '#873f40';
+  c.fillStyle = '#fff4ea';
   c.translate(tx, ty);
   c.beginPath();
   for (let i = 0; i < 10; i++) {
@@ -451,10 +472,9 @@ function chart1866(t: number) {
   c.closePath();
   c.fill();
   c.restore();
-  label('new star', tx - 28, ty + 8, nw, 24, '#873f40', 'right', 'italic');
-  label('Alphecca', pts[2][0] + 18, pts[2][1] + 30, ease(t, 1, 2), 20, plateInk, 'left', 'italic');
-  label('as bright as the North Star', 1180, 600, on(t, 'north star', 1), 24, plateInk, 'right');
-  label('magnitude ≈ 2', 1180, 640, on(t, 'north star', 1), 24, '#5d6b1a', 'right');
+  label('new star', tx + 30, ty - 4, nw, 24, ink, 'left');
+  label('≈ magnitude 2, as bright as the North Star', tx + 30, ty + 30, on(t, 'north star', 1), 22, lime, 'left');
+  label('positions from the photograph · schematic', 1180, 680, 1, 16, muted, 'right');
 }
 function fadeWeek(t: number, g: number) {
   dusk(g, 0.3);
@@ -499,10 +519,10 @@ function prism(t: number, g: number) {
   c.lineWidth = 1.5;
   c.stroke();
   const fan = ease(t, 1.5, 3.5);
-  const cols = ['#5b3fd0', '#3f6be0', '#2fb6c9', '#7fd65b', '#e8d35a', '#f09a4a', '#e0484a'];
+  const cols = ['#3b3c9a', '#6d5fc4', '#9a6bc8', '#b073c4', '#d27a9e', '#f0878f', '#ffd9c9'];
   cols.forEach((col, i) => {
     c.save();
-    c.globalAlpha = 0.8 * fan;
+    c.globalAlpha = 0.85 * fan;
     line([[640, 340], [mix(640, 1180, fan), 210 + i * 36]], col, 5);
     c.restore();
   });
@@ -511,8 +531,12 @@ function prism(t: number, g: number) {
 }
 function spectrum66(t: number, g: number) {
   dusk(g, 0.25);
-  rainbowRow(250, ease(t, 0.2, 1));
-  // Cool-star absorption bands (dark), then glowing hydrogen lines on top.
+  // The spectrum in the channel's palette (short wavelengths left, long right).
+  c.save();
+  c.globalAlpha = ease(t, 0.2, 1);
+  c.fillStyle = grad(nmX(400), 0, nmX(700) - nmX(400), 0, ['#1e1f55', '#3b3c9a', '#6d5fc4', '#b073c4', '#f0878f', '#ffd9c9']);
+  c.fillRect(nmX(400), 250, nmX(700) - nmX(400), 44);
+  c.restore();
   for (let i = 0; i < 16; i++) {
     const nm = 420 + hash(i + 40) * 270,
       w = 2 + 8 * hash(i + 41);
@@ -525,12 +549,13 @@ function spectrum66(t: number, g: number) {
     c.fillStyle = `rgba(255,255,255,${em})`;
     c.fillRect(nmX(nm) - 2, 244, 4, 56);
   }
+  label('shorter wavelengths', nmX(400), 330, ease(t, 0.5, 1.5), 16, muted);
+  label('longer', nmX(700), 330, ease(t, 0.5, 1.5), 16, muted, 'right');
   label('cool star: dark bands', nmX(400), 230, ease(t, 0.5, 1.5), 20, muted);
-  label('plus bright hydrogen lines', nmX(656), 350, em, 22, ink, 'center');
+  label('plus bright hydrogen lines', nmX(656), 380, em, 22, ink, 'center');
   label('the first spectrum of an exploding star · 16 May 1866', 640, 560, on(t, 'first time', 1), 24, ink, 'center');
   label('schematic', 1180, 650, 1, 16, muted, 'right');
 }
-
 // ── 06 Eighty years later ─────────────────────────────────────────────────
 function flare46(t: number) {
   const up = ease(t, 2.5, 3.6),
@@ -541,31 +566,37 @@ function flare46(t: number) {
 }
 function twoEruptions(t: number, g: number) {
   dusk(g, 0.3);
-  const x0 = 140,
-    x1 = 1140,
+  const x0 = 180,
+    x1 = 1120,
+    y0 = 150,
     y1 = 520;
-  const Xf = (y: number) => mix(x0, x1, (y - 1850) / (1960 - 1850));
-  line([[x0, y1], [x1, y1]], '#c9b9dd88', 1.5);
-  for (let y = 1850; y <= 1960; y += 10) label(String(y), Xf(y), y1 + 30, 0.7, 15, muted, 'center');
-  [1866.36, 1946.11].forEach((y, i) => {
-    const a = ease(t, 0.4 + i * 0.8, 1.4 + i * 0.8);
+  const Xf = (y: number) => mix(x0, x1, (y - 1850) / (1960 - 1850)),
+    Ym = (m: number) => mix(y0, y1, (m - 1.5) / 9);
+  axes(x0, y0, x1, y1, 'year →', 'brightness (magnitude)');
+  for (const m of [2, 4, 6, 8, 10]) label(String(m), x0 - 14, Ym(m) + 6, 1, 16, muted, 'right');
+  for (let y = 1860; y <= 1950; y += 10) label(String(y), Xf(y), y1 + 30, 0.7, 15, muted, 'center');
+  line([[x0, Ym(10)], [x1, Ym(10)]], '#c9b9dd66', 1.2);
+  ([[1866.36, 2.0], [1946.11, 3.0]] as [number, number][]).forEach(([y, pk], i) => {
+    const a = ease(t, 0.4 + i * 0.8, 1.2 + i * 0.8);
     c.save();
     c.globalAlpha = a;
-    line([[Xf(y) - 30, y1], [Xf(y), 160 + i * 40], [Xf(y) + 4, y1 - 120], [Xf(y) + 40, y1]], coral, 2.6);
+    // At this scale an eruption is a needle: up in a day, gone within weeks.
+    line([[Xf(y) - 1, Ym(10)], [Xf(y), Ym(pk)], [Xf(y) + 2, Ym(8.5)], [Xf(y) + 4, Ym(10)]], coral, 2.6);
     c.restore();
-    lensGlow(Xf(y), 160 + i * 40, 20, '#fff4ea', a);
+    lensGlow(Xf(y), Ym(pk), 20, '#fff4ea', a);
+    label(`${i ? '1946' : '1866'} · peak ≈ magnitude ${pk}`, Xf(y) + (i ? -14 : 14), Ym(pk) + 6, a, 20, lime, i ? 'right' : 'left');
   });
   const k = on(t, 'recurrent nova', 1.2);
   c.save();
   c.globalAlpha = k;
   c.setLineDash([6, 8]);
-  line([[Xf(1866.4), 140], [Xf(1946.1), 140]], '#a99cf0', 2);
+  line([[Xf(1866.4), Ym(1.0)], [Xf(1946.1), Ym(1.0)]], '#a99cf0', 2);
   c.setLineDash([]);
   c.restore();
-  label('≈ 80 years', mix(Xf(1866), Xf(1946), 0.5), 126, k, 26, lime, 'center');
-  label('a recurrent nova: one star, erupting again and again', 640, 640, k, 24, ink, 'center');
+  label('≈ 80 years', mix(Xf(1866), Xf(1946), 0.5), Ym(1.0) - 14, k, 26, lime, 'center');
+  label('a recurrent nova: one star, erupting again and again', 640, 620, k, 24, ink, 'center');
+  label('schematic', 1180, 680, 1, 16, muted, 'right');
 }
-
 // ── 07 Two stars, not one ─────────────────────────────────────────────────
 const artBinary = photoShot(() => P.binary, 0.6, 0.5, 'Artist’s impression: red giant and white dwarf with its disc · NASA/GSFC', 1.05, 0.03);
 function binaryScale(t: number, g: number) {
@@ -757,28 +788,45 @@ function ignition(t: number, g: number) {
 }
 function runawayLoop(t: number, g: number) {
   dusk(g, 0.4);
-  const sp = 0.6 + 2.5 * ease(t, 0.5, 6);
+  stars(g, 60, 73, 1);
   const cx = 640,
-    cy = 350,
-    R = 170;
-  const nodes: [string, number][] = [
-    ['fusion', -Math.PI / 2],
-    ['heat', Math.PI / 6],
-    ['faster fusion', (5 * Math.PI) / 6],
-  ];
-  nodes.forEach(([s, a], i) => {
-    const x = cx + Math.cos(a) * R,
-      y = cy + Math.sin(a) * R;
-    card(x - 110, y - 32, 220, 64, ease(t, 0.3 + i * 0.6, 1 + i * 0.6));
-    label(s, x, y + 8, ease(t, 0.3 + i * 0.6, 1 + i * 0.6), 24, ink, 'center');
-  });
-  for (let i = 0; i < 18; i++) {
-    const a = ((g * sp + (i / 18) * tau) % tau) - Math.PI;
-    dot(cx + Math.cos(a) * (R - 60), cy + Math.sin(a) * (R - 60), 3, '#f0878f');
+    cy = 380,
+    R = 200;
+  sphere(cx, cy, R, ['#ffffff', '#e9e2ff', '#6d5fc4', '#1e1f55']);
+  // One spot ignites; heat speeds fusion; the burning front races round the star.
+  const run = Math.min(cueAt('runs away'), 7.5);
+  const hx = cx - 110,
+    hy = cy - 120;
+  const grow = 26 * ease(t, 0.8, 1.6) + 70 * ease(t, 1.6, run) + 520 * ease(t, run, run + 1.8);
+  if (grow > 0) {
+    c.save();
+    c.beginPath();
+    c.arc(cx, cy, R, 0, tau);
+    c.clip();
+    const gr = c.createRadialGradient(hx, hy, 0, hx, hy, grow);
+    gr.addColorStop(0, '#ffffff');
+    gr.addColorStop(0.55, '#fff4ea');
+    gr.addColorStop(0.85, '#f0878fcc');
+    gr.addColorStop(1, '#f0878f00');
+    c.fillStyle = gr;
+    c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    c.strokeStyle = `rgba(255,225,207,${0.9 * (1 - ease(t, run + 1.6, run + 2.2))})`;
+    c.lineWidth = 6;
+    c.beginPath();
+    c.arc(hx, hy, grow * 0.86, 0, tau);
+    c.stroke();
+    c.restore();
+    lensGlow(hx, hy, 40 + grow * 0.3, '#fff4ea', 0.5 * ease(t, 0.8, 1.6));
   }
-  const boom = ease(t, 6, 8);
-  lensGlow(cx, cy, 700 * boom, '#fff4ea', 0.8 * boom);
-  label('runaway', cx, 640, on(t, 'runs away', 1) || ease(t, 4, 5), 32, coral, 'center', 'title');
+  const shell = ease(t, run + 1.8, run + 6);
+  if (shell > 0) {
+    ring(cx, cy, R + 260 * shell, 1 - shell, '#ffd9c9', 4);
+    lensGlow(cx, cy, R * 1.6, '#fff4ea', 0.6 * (1 - shell));
+  }
+  label('one spot ignites', hx - 30, hy - 40, ease(t, 1, 2) * (1 - ease(t, run, run + 0.6)), 22, ink, 'right');
+  label('heat → faster fusion → more heat', 640, 110, on(t, 'heat makes fusion', 1) || ease(t, 3.5, 4.5), 24, ink, 'center');
+  label('the burning front races around the whole star', 640, 650, on(t, 'runs away', 1), 24, coral, 'center');
+  label('schematic', 1180, 690, 1, 16, muted, 'right');
 }
 const artBlast = photoShot(() => P.blast, 0.42, 0.5, 'Artist’s impression: the eruption · NASA/GSFC', 1.05, 0.04);
 function blastSpeed(t: number, g: number) {
@@ -804,26 +852,57 @@ function compareSN(t: number, g: number) {
   sphere(940, 330, 22, ['#ffffff', '#f4ecf6', '#c9b6ff', '#6d5fc4']);
   ring(940, 330, 22 + 120 * ease(t, Math.min(cueAt('in a nova'), 3), Math.min(cueAt('in a nova'), 3) + 3), nb * 0.8, '#ffd9c9', 3);
   label('nova: only the surface layer explodes', 940, 600, nb, 22, ink, 'center');
-  label('the white dwarf survives', 940, 640, on(t, 'survives', 1), 22, lime, 'center');
+  label('the white dwarf survives', 940, 640, on(t, 'survives', 1), 22, ink, 'center');
 }
 function cycleDiagram(t: number, g: number) {
   dusk(g, 0.3);
-  const cx = 640,
-    cy = 350,
-    R = 190;
-  const steps = ['giant feeds the dwarf', 'hydrogen layer builds', 'surface eruption', 'dwarf survives'];
-  steps.forEach((s, i) => {
-    const a = -Math.PI / 2 + (i / 4) * tau,
-      x = cx + Math.cos(a) * R * 2.0,
-      y = cy + Math.sin(a) * R;
-    const al = ease(t, 0.3 + i * 0.5, 1 + i * 0.5);
-    card(x - 140, y - 30, 280, 60, al);
-    label(s, x, y + 8, al, 22, ink, 'center');
-  });
-  const u = (t * 0.25) % 1;
-  const a = -Math.PI / 2 + u * tau;
-  lensGlow(cx + Math.cos(a) * R * 1.5, cy + Math.sin(a) * R * 0.62, 18, '#ffd9c9', 0.9);
-  label('≈ 80 years per cycle', cx, cy + 8, on(t, 'eighty years', 1) || ease(t, 4, 5), 28, lime, 'center');
+  stars(g, 60, 75, 1);
+  // The binary keeps turning while the layer gauge fills, flashes and resets.
+  const per = 5.2,
+    u = (t % per) / per,
+    n = Math.floor(t / per);
+  const cx = 470,
+    cy = 360;
+  const ph = t * 0.9;
+  const gx = cx - Math.cos(ph) * 70,
+    gy = cy - Math.sin(ph) * 22,
+    wx = cx + Math.cos(ph) * 210,
+    wy = cy + Math.sin(ph) * 66;
+  const behind = Math.sin(ph) < 0;
+  const drawWD = () => {
+    c.save();
+    c.globalAlpha = 0.7;
+    c.fillStyle = grad(wx - 60, wy, 120, 0, ['#f0878f00', '#ffd9c999', '#f0878f00']);
+    c.beginPath();
+    c.ellipse(wx, wy, 60, 12, 0, 0, tau);
+    c.fill();
+    c.restore();
+    lensGlow(wx, wy, 26, '#e9e2ff', 0.9);
+    dot(wx, wy, 5, '#ffffff');
+  };
+  if (behind) drawWD();
+  sphere(gx, gy, 140, ['#ffe1cf', '#f0878f', '#873f40', '#2a1520']);
+  if (!behind) drawWD();
+  const flash = u > 0.92 ? 1 - (u - 0.92) / 0.08 : u < 0.12 && n > 0 ? 1 - u / 0.12 : 0;
+  if (flash > 0) {
+    lensGlow(wx, wy, 220 * flash, '#fff4ea', flash);
+    ring(wx, wy, 30 + 180 * (1 - flash), flash, '#ffd9c9', 3);
+  }
+  const bx = 960,
+    by = 160,
+    bw = 70,
+    bh = 380;
+  card(bx, by, bw, bh, 1);
+  const lev = u < 0.92 ? u / 0.92 : 1;
+  c.fillStyle = grad(bx, by + bh, 0, -bh, ['#3b3c9a', '#6d5fc4', '#ffd9c9']);
+  c.fillRect(bx + 8, by + bh - 8 - (bh - 16) * lev, bw - 16, (bh - 16) * lev);
+  line([[bx - 20, by + 14], [bx + bw + 20, by + 14]], '#ffffff', 2);
+  label('ignition', bx + bw + 26, by + 22, 1, 20, ink);
+  label('hydrogen layer', bx + bw / 2, by + bh + 40, 1, 20, muted, 'center');
+  label('each fill ≈ 80 years', bx + bw / 2, by - 24, on(t, 'eighty years', 1) || ease(t, 3, 4), 22, ink, 'center');
+  label('eruption, the dwarf survives, the cycle restarts', 470, 640, ease(t, 1, 2), 22, ink, 'center');
+  label(`cycle ${n + 1}`, 470, 130, 0.8, 20, muted, 'center');
+  label('schematic', 1180, 690, 1, 16, muted, 'right');
 }
 function recurrentList(t: number, g: number) {
   c.fillStyle = '#07061a';
@@ -907,8 +986,13 @@ function lc1946(t: number, g: number) {
   for (const y of [1945, 1946, 1947]) label(String(y), mix(200, 1100, (y - 1944.3) / 3.6), 594, 1, 16, muted, 'center');
   const { Xf, Yf } = lightCurve(curve1946, box, [1944.3, 1947.9], [2.5, 11.5], ease(t, 0.3, 9));
   const dip = on(t, 'the year before', 1.2) || ease(t, 4, 5);
-  ring(Xf(1945.45), Yf(10.7), 46, dip, lime, 2);
-  label('the pre-eruption dip', Xf(1945.45), Yf(10.7) - 60, dip, 22, lime, 'center');
+  c.save();
+  c.globalAlpha = 0.22 * dip;
+  c.fillStyle = '#a99cf0';
+  c.fillRect(Xf(1945.38), Yf(9.6), Xf(1946.1) - Xf(1945.38), Yf(10.7) - Yf(9.6));
+  c.restore();
+  label('the pre-eruption dip', 220, Yf(8.4), dip, 22, lilac);
+  label('≈ 0.5 mag fainter, held for months', 220, Yf(8.4) + 30, dip, 20, lilac);
   const sec = on(t, 'second fainter peak', 1.2) || ease(t, 12, 13);
   ring(Xf(1946.55), Yf(8.0), 50, sec, lilac, 2);
   label('second, fainter peak', Xf(1946.55) + 70, Yf(8.0) - 40, sec, 22, lilac);
@@ -938,8 +1022,9 @@ function modernCurve(t: number, g: number, mode: 'wake' | 'dip' | 'predict' | 'r
     label('fed ≈ 28 × faster than in quiet times', mix(Xf(2015.1), Xf(2023.2), 0.5), 196, on(t, '20 times faster', 1), 22, lime, 'center');
   } else if (mode === 'dip' || mode === 'predict') {
     const k = mode === 'dip' ? on(t, 'about a quarter', 1.2) || ease(t, 3, 4) : 1;
-    ring(Xf(2023.6), Yf(10.22), 50, k, lime, 2);
-    label('dimmer by ≈ 0.35 mag (≈ 28%), mid-2023', Xf(2023.6), Yf(10.22) + 80, k, 22, lime, 'center');
+    ring(Xf(2023.6), Yf(10.22), 40, k, lilac, 2);
+    line([[Xf(2023.6) - 30, Yf(10.22) - 34], [Xf(2023.6) - 120, 250]], `rgba(169,156,240,${0.8 * k})`, 1.5);
+    label('dimmer by ≈ 0.35 mag (≈ 28%), mid-2023', Xf(2023.6) - 120, 236, k, 22, lime, 'right');
     if (mode === 'predict') {
       const p = ease(t, 0.5, 2);
       c.save();
@@ -952,8 +1037,8 @@ function modernCurve(t: number, g: number, mode: 'wake' | 'dip' | 'predict' | 'r
     }
   } else {
     const k = on(t, 'dim again', 1.2) || ease(t, 5, 6);
-    ring(Xf(2026.4), Yf(10.2), 44, k, lime, 2);
-    label('renewed fading, 2026', Xf(2026.4) - 30, Yf(10.2) + 74, k, 22, lime, 'center');
+    ring(Xf(2026.4), Yf(10.2), 44, k, lilac, 2);
+    label('renewed fading, 2026', Xf(2026.4) - 30, Yf(10.2) - 64, k, 22, lilac, 'center');
     label('AAVSO data used to July 2026', Xf(2026.5), 170, ease(t, 1, 2), 18, muted, 'right');
   }
   label('schematic traced from AAVSO observations', 1100, 660, 1, 16, muted, 'right');
@@ -997,6 +1082,10 @@ const dates: [number, string, string][] = [
   [2025.86, '10 Nov 2025', '10th of november'],
   [2026.48, '25 Jun 2026', '25th of june'],
 ];
+const ahead: [number, string, string][] = [
+  [2027.107, '8 Feb 2027 ± 8 d · J. Schneider', '8th of february'],
+  [2027.17, '≈ 5 Mar 2027 · Binder & Graun, Oct 2026', '8th of february'],
+];
 function calendar(t: number, g: number, full: boolean) {
   dusk(g, 0.3);
   const x0 = 140,
@@ -1015,6 +1104,15 @@ function calendar(t: number, g: number, full: boolean) {
     line([[Xf(d) - 60, y - 6], [Xf(d) - 60 + 120 * x, y - 6]], coral, 2.5);
     label('passed', Xf(d), y + 28, x, 16, coral, 'center');
   });
+  if (full)
+    ahead.forEach(([d, s2, ph], i) => {
+      const a = on(t, ph, 1 + i * 0.8);
+      const y = yy - 220 - i * 72;
+      line([[Xf(d), yy], [Xf(d), y + 10]], `rgba(169,156,240,${0.8 * a})`, 1.5);
+      ring(Xf(d), yy, 8, a, lilac, 2);
+      label(s2, Xf(d) - 12, y, a, 20, lilac, 'right');
+      label('still ahead', Xf(d) - 12, y + 26, a, 16, lilac, 'right');
+    });
   const now = Xf(2026.95);
   line([[now, yy - 260], [now, yy + 70]], `rgba(244,236,246,${0.8 * ease(t, 0.5, 1.5)})`, 2);
   label('Dec 2026', now, yy + 100, ease(t, 0.5, 1.5), 20, ink, 'center');
@@ -1070,7 +1168,7 @@ function fourPoints(t: number, g: number) {
       c.restore();
     }
     label(s, x, 400, a, 32, sure ? ink : muted, 'center', 'title');
-    label(sub, x, 440, a, 20, sure ? lime : muted, 'center');
+    label(sub, x, 440, a, 20, sure ? ink : muted, 'center');
   });
   label('the whole clock rests on four eruptions', 640, 600, on(t, 'very little', 1) || ease(t, 3, 4), 24, ink, 'center');
 }
@@ -1081,12 +1179,13 @@ function dipCompare(t: number, g: number) {
   // 1945 dip and 2023 dip on a common clock (schematic, from AAVSO data).
   const old = curve1946.filter(([y]) => y < 1946.05).map(([y, m]) => [y - 1945.3, m - 9.9] as [number, number]);
   const now = curveNow.filter(([y]) => y > 2022 && y < 2025).map(([y, m]) => [y - 2023.15, m - 9.9] as [number, number]);
-  lightCurve(old, box, [-1, 1.7], [-0.4, 1.0], ease(t, 0.3, 4), coral);
-  lightCurve(now, box, [-1, 1.7], [-0.4, 1.0], ease(t, 2, 6), lilac);
+  lightCurve(old, box, [-1, 1.7], [-0.2, 0.75], ease(t, 0.3, 4), coral);
+  lightCurve(now, box, [-1, 1.7], [-0.2, 0.75], ease(t, 2, 6), lilac);
+  label('1945: stays low until the eruption', 1080, 300, ease(t, 3, 4), 18, coral, 'right');
   label('1945 (visual estimates, photographs)', 1080, 190, ease(t, 0.5, 1.5), 20, coral, 'right');
   label('2023 (modern photometry)', 1080, 226, ease(t, 2, 3), 20, lilac, 'right');
-  label('“not a reliable eruption clock” · Merc et al. 2025', 640, 640, on(t, 'one study', 1), 22, ink, 'center');
-  label('schematic', 1100, 680, 1, 16, muted, 'right');
+  label('the dip is not a reliable eruption clock · Pei et al. 2026, after Merc et al. 2025', 640, 640, on(t, 'one study', 1), 20, ink, 'center');
+  label('schematic', 1100, 110, 1, 16, muted, 'right');
 }
 
 // ── 19 Counting the fuel ──────────────────────────────────────────────────
@@ -1129,73 +1228,75 @@ function fuelForecast(t: number, g: number) {
   line([[x0, yy], [x1, yy]], '#c9b9dd88', 2);
   for (let y = 2026; y <= 2032; y++) label(String(y), Xf(y), yy + 40, 0.8, 18, muted, 'center');
   const k = ease(t, 0.3, 2);
-  c.fillStyle = `rgba(240,135,143,${0.3 * k})`;
-  c.fillRect(Xf(2027), yy - 120, Xf(2031) - Xf(2027), 120);
-  label('fuel-based estimate: ≈ 2027–2031', mix(Xf(2027), Xf(2031), 0.5), yy - 140, k, 24, ink, 'center');
-  ring(Xf(2029.4), yy - 60, 12, k, coral, 2.5);
-  label('central value ≈ 2029', Xf(2029.4), yy + 90, k, 20, coral, 'center');
-  label('Pei et al. 2026, MNRAS · an estimate, not a forecast', 640, 640, ease(t, 1, 2), 20, muted, 'center');
+  c.fillStyle = grad(Xf(2029.37), 0, x1 - Xf(2029.37), 0, [`rgba(240,135,143,${0.35 * k})`, 'rgba(240,135,143,0)']);
+  c.fillRect(Xf(2029.37), yy - 110, x1 - Xf(2029.37), 110);
+  line([[Xf(2029.37), yy - 130], [Xf(2029.37), yy + 10]], `rgba(240,135,143,${k})`, 3);
+  arrow(Xf(2029.37) + 10, yy - 60, Xf(2029.37) + 190 * k + 12, yy - 60, '#f0878f', 2.5);
+  label('earliest ≈ May 2029', Xf(2029.37), yy - 150, k, 26, ink, 'center');
+  label('if the star stays below its 2014–23 high state', Xf(2029.37), yy + 90, ease(t, 1, 2), 20, coral, 'center');
+  label('a lower limit, not a forecast · Pei et al. 2026, MNRAS', 640, 640, ease(t, 1.5, 2.5), 20, muted, 'center');
 }
-
 // ── 20 The odds ───────────────────────────────────────────────────────────
 function odds(t: number, g: number) {
   dusk(g, 0.35);
   stars(g, 70, 91, 1);
-  const a = on(t, '30 chance', 1) || ease(t, 4, 5),
-    b = on(t, '57 within', 1) || ease(t, 7, 8);
-  label('Pei et al., July 2026', 640, 130, ease(t, 0.3, 1.3), 26, muted, 'center');
-  label('≈ 30%', 380, 350, a, 96, ink, 'center', 'title');
-  label('before the end of 2026', 380, 410, a, 22, muted, 'center');
-  label('≈ 57%', 900, 350, b, 96, ink, 'center', 'title');
-  label('within the following 12 months', 900, 410, b, 22, muted, 'center');
-  label('from past eruptions alone · “not physical prediction probabilities”', 640, 620, ease(t, 9, 10), 20, muted, 'center');
+  const inA = ease(t, 0.2, 1.0);
+  const a = 0.55 + 0.45 * (on(t, '30 chance', 1) || ease(t, 9, 10)),
+    b = 0.55 + 0.45 * (on(t, '57 within', 1) || ease(t, 12, 13));
+  label('Pei et al., July 2026: chance of an eruption', 640, 150, inA, 24, muted, 'center');
+  label('≈ 30%', 380, 350, inA * a, 96, ink, 'center', 'title');
+  label('before the end of 2026', 380, 410, inA * a, 22, muted, 'center');
+  label('≈ 57%', 900, 350, inA * b, 96, ink, 'center', 'title');
+  label('within the following 12 months', 900, 410, inA * b, 22, muted, 'center');
+  label('from past eruptions alone · “not physical prediction probabilities”', 640, 600, ease(t, 1.5, 2.5), 20, muted, 'center');
 }
-
 // ── 21 Hidden by the Sun ──────────────────────────────────────────────────
-function sunSky(t: number, g: number) {
+function twilightSky(t: number, g: number) {
   c.fillStyle = '#07061a';
   c.fillRect(-40, -40, W + 80, H + 80);
-  stars(g, 80, 101, 0.3);
-  const cx = 640,
-    cy = 320,
-    R = 190;
-  // T CrB lies far off in one direction (up the frame).
-  label('toward T CrB ↑', cx, 90, ease(t, 0.3, 1.3), 22, ink, 'center');
-  lensGlow(cx, cy, 90, '#ffe1cf', 0.9);
-  sphere(cx, cy, 34, ['#ffffff', '#fffbe8', '#ffd9a8', '#c46d65']);
-  c.save();
-  c.globalAlpha = 0.5;
-  c.strokeStyle = '#c9b9dd';
-  c.setLineDash([4, 8]);
-  c.beginPath();
-  c.arc(cx, cy, R, 0, tau);
-  c.stroke();
-  c.setLineDash([]);
-  c.restore();
-  // The hidden stretch: Earth behind the Sun as seen from T CrB's direction.
-  const hid = on(t, 'late november', 1) || ease(t, 2, 3);
-  c.save();
-  c.globalAlpha = 0.35 * hid;
-  c.fillStyle = '#f0878f';
-  c.beginPath();
-  c.moveTo(cx, cy);
-  c.arc(cx, cy, R + 30, Math.PI / 2 - 0.55, Math.PI / 2 + 0.55);
-  c.closePath();
-  c.fill();
-  c.restore();
-  label('hidden in the Sun’s glare', cx, 620, hid, 22, coral, 'center');
-  const months = ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'];
-  months.forEach((m, i) => {
-    const a = Math.PI / 2 + 0.55 * 2.4 - (i / 7) * 0.55 * 4.8;
-    label(m, cx + Math.cos(a) * (R + 46), cy + Math.sin(a) * (R + 46) + 6, 0.8, 16, muted, 'center');
-  });
-  const u = (ease(t, 0.5, 14) * 7) / 7;
-  const ea = Math.PI / 2 + 0.55 * 2.4 - u * 0.55 * 4.8;
-  globe('earth', cx + Math.cos(ea) * R, cy + Math.sin(ea) * R, 16, { lon: t });
-  label('morning sky early 2027 · evening sky by spring', 1150, 180, on(t, 'climb back', 1), 20, ink, 'right');
-  label('schematic', 1180, 220, 1, 16, muted, 'right');
+  // Two views from about 50° N: late-November evenings, and December–January mornings.
+  const panel = (px: number, evening: boolean, a: number, alt: number, glow: number) => {
+    const w = 540,
+      h = 430,
+      py = 130,
+      hz = py + h - 70;
+    c.save();
+    c.globalAlpha = a;
+    c.beginPath();
+    c.rect(px, py, w, h);
+    c.clip();
+    c.fillStyle = grad(px, py, 0, h, evening ? ['#0b0a20', '#2e1d2d', '#873f40', '#c46d65'] : ['#07061a', '#0b0a20', '#1a1438', '#2e1d2d']);
+    c.fillRect(px, py, w, h);
+    lensGlow(px + w * (evening ? 0.35 : 0.6), hz + 40, 260, evening ? '#f0878f' : '#c46d65', glow);
+    for (let i = 0; i < 70; i++) dot(px + hash(i + (evening ? 1 : 300)) * w, py + hash(i + 77) * (hz - py), 1.1, '#e8e4ff');
+    const s = 4.6,
+      ax = px + w * 0.5,
+      ay = hz - alt * s;
+    const pts = arcStars.map(([u, v]) => [ax + (u - 0.54) * 520, ay + (v - 0.6) * 520] as [number, number]);
+    line(pts, '#c9b9dd88', 1.2);
+    pts.forEach(([x, y]) => dot(x, y, 2.4, '#f4ecf6'));
+    const tx = ax + (TX - 0.54) * 520,
+      ty = ay + (TY - 0.6) * 520;
+    ring(tx, ty, 12, 1, coral, 2);
+    c.fillStyle = '#05040f';
+    c.fillRect(px, hz, w, h);
+    line([[px, hz], [px + w, hz]], '#c9b9dd55', 1.5);
+    c.restore();
+    c.save();
+    c.globalAlpha = a;
+    c.strokeStyle = '#c9b9dd55';
+    c.strokeRect(px, py, w, h);
+    c.restore();
+    label(evening ? 'late November · after sunset · west' : 'December–January · before dawn · east', px + w / 2, py - 18, a, 20, ink, 'center');
+    label(`T CrB ≈ ${Math.round(alt)}° up`, tx + 18, ty - 14, a, 18, coral);
+  };
+  const ev = on(t, 'late november', 1) || ease(t, 1, 2),
+    mo = on(t, 'before dawn', 1) || ease(t, 9, 10);
+  panel(70, true, 0.35 + 0.65 * ev, 22 - 10 * ease(t, 3, 12), 0.55);
+  panel(670, false, 0.35 + 0.65 * mo, 25 + 15 * ease(t, 10, 22), 0.15 + 0.35 * ease(t, 14, 24));
+  label('never closer than ≈ 45° to the Sun · altitudes for about 50° N · schematic', 640, 645, ease(t, 1.5, 2.5), 18, muted, 'center');
+  label('best chance this winter: just before sunrise, low in the east', 640, 602, on(t, 'just before sunrise', 1), 22, ink, 'center');
 }
-
 // ── 22 What you will see ──────────────────────────────────────────────────
 function crownBefore(t: number) {
   crownView(t, 1.25 + 0.02 * t, 0.5, 0.62, { ring: 0.9, arc: 0.5, caption: 'Corona Borealis today · NOIRLab/E. Slawik' });
@@ -1305,7 +1406,7 @@ function massBudget(t: number, g: number) {
   label('gathered, 1866–1946', 340, 450, ease(t, 0.5, 1.5), 22, lilac, 'center');
   label('thrown off in 1946', 940, 500, ease(t, 1, 2), 22, coral, 'center');
   label('if so, the white dwarf is slowly losing weight', 640, 640, on(t, 'losing weight', 1) || ease(t, 4, 5), 24, ink, 'center');
-  label('one recent estimate (Schaefer 2025) · schematic', 1180, 110, 1, 16, muted, 'right');
+  label('Schaefer 2025 (ApJ 991, 111), as summarised by Pei et al. 2026 · schematic', 1180, 110, 1, 16, muted, 'right');
 }
 
 // ── 26 The open question ──────────────────────────────────────────────────
@@ -1313,6 +1414,7 @@ function crownQuiet(t: number) {
   crownView(t, 1.3 + 0.02 * t, 0.5, 0.62, { ring: ease(t, 0.5, 1.5), arc: 0.6, caption: 'Corona Borealis · NOIRLab/E. Slawik' });
   label('what we know: what it is, how it works', 100, 150, ease(t, 1, 2), 24, ink);
   label('what we do not: the night', 100, 194, on(t, 'what we do not', 1), 24, coral);
+  label('next dates to watch: 8 Feb 2027 (± 8 days) · ≈ 5 Mar 2027', 100, 238, on(t, 'next dates', 1), 22, ink);
 }
 function lightTravel(t: number, g: number) {
   c.fillStyle = '#07061a';
@@ -1363,7 +1465,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   lyraPhoto: (t) => lyraPhoto(t),
   fieldPhoto: (t) => fieldPhoto(t),
   uraniaCard,
-  chart1866: (t) => chart1866(t),
+  chart1866,
   fadeWeek,
   prism,
   spectrum66,
@@ -1402,7 +1504,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   highStates,
   fuelForecast,
   odds,
-  sunSky,
+  twilightSky,
   crownBefore: (t) => crownBefore(t),
   crownAfter: (t) => crownAfter(t),
   visibility,
@@ -1422,6 +1524,6 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   credits: (t) => credits(t),
 };
 void blush;
-arriveByMosaic(['title', 'todayPhoto', 'bootesPhoto', 'lyraPhoto', 'fieldPhoto', 'uraniaCard', 'artBinary', 'siriusPhoto', 'artDisc', 'blastSpeed', 'nightWatch', 'glastPhoto', 'gammaSky', 'fermiNovae', 'v407Art', 'rsophPhoto', 'tpyxPhoto', 'gkperPhoto', 'crownBefore', 'crownQuiet']);
+arriveByMosaic(['title', 'todayPhoto', 'bootesPhoto', 'lyraPhoto', 'fieldPhoto', 'uraniaCard', 'artBinary', 'glastPhoto', 'gammaSky', 'fermiNovae', 'v407Art', 'rsophPhoto', 'tpyxPhoto', 'gkperPhoto', 'crownBefore', 'crownQuiet']);
 cutTo(['lateClock']);
 Object.assign(window, { tCrbFrame: episodeFrame(scenes) });

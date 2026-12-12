@@ -26,7 +26,7 @@ credit as listed); diagrams in the film are schematic.
 | 15 | Esperance (2013): clay-rich, altered by near-neutral water | [PIA16929](https://images.nasa.gov/details/PIA16929), [PIA17074](https://images.nasa.gov/details/PIA17074), [Wikipedia: Timeline of Opportunity](https://en.wikipedia.org/wiki/Timeline_of_Opportunity) |
 | 17 | Passed Lunokhod 2 record (2014); marathon distance 42.195 km on 24 March 2015; Marathon Valley | [PIA18404](https://images.nasa.gov/details/PIA18404), [PIA19155](https://images.nasa.gov/details/PIA19155), [PIA19157](https://images.nasa.gov/details/PIA19157), [NASA mission page](https://science.nasa.gov/mission/mer-opportunity/) |
 | 18 | Ageing: arm shoulder, steering, flash-memory "amnesia", RAM-only operations | [Wikipedia: Opportunity (rover)](https://en.wikipedia.org/wiki/Opportunity_(rover)) |
-| 19 | Perseverance Valley, 2017; origin question (water, wind, debris flow); winter on sun-facing slope | [PIA21723](https://images.nasa.gov/details/PIA21723), [PIA22074](https://images.nasa.gov/details/PIA22074) |
+| 19 | Perseverance Valley, 2017; origin question (water, wind, debris flow); winter on sun-facing slope; the rover never finished the descent and did not settle the origin (the 2018 storm ended the mission partway down) | [PIA21723](https://images.nasa.gov/details/PIA21723), [PIA22074](https://images.nasa.gov/details/PIA22074) |
 | 20 | Storm first detected 30 May 2018; one of the most intense observed; planet-encircling; feedback loop | [JPL: Opportunity hunkers down](https://www.jpl.nasa.gov/news/opportunity-hunkers-down-during-dust-storm), [JPL: Perfect storm for science](https://www.jpl.nasa.gov/news/nasa-encounters-the-perfect-storm-for-science), [PIA22329](https://images.nasa.gov/details/PIA22329) |
 | 21 | Tau ~10.8 on 10 June 2018; 2007 storm tau above 5.5; last two Sun thumbnails; 22 Wh | [PIA22930](https://images.nasa.gov/details/PIA22930), [JPL: Opportunity hunkers down](https://www.jpl.nasa.gov/news/opportunity-hunkers-down-during-dust-storm), [Wikipedia: Opportunity (rover)](https://en.wikipedia.org/wiki/Opportunity_(rover)) |
 | 22 | Last image relayed via MRO, received ~10:05 a.m. PDT | [PIA22929](https://images.nasa.gov/details/PIA22929) |
@@ -45,12 +45,14 @@ credit as listed); diagrams in the film are schematic.
 - [PIA22929 Opportunity's last message](https://images.nasa.gov/details/PIA22929) · NASA/JPL-Caltech/Cornell/ASU
 - [PIA22521 Shades of Martian darkness (simulation)](https://images.nasa.gov/details/PIA22521) · NASA/JPL-Caltech/TAMU — labelled "simulated" on screen
 - [PIA22329 Dust storm covers Opportunity (MRO MARCI)](https://images.nasa.gov/details/PIA22329) · NASA/JPL-Caltech/MSSS
-- [PIA22549 Opportunity after the dust storm (HiRISE)](https://images.nasa.gov/details/PIA22549) · NASA/JPL-Caltech/Univ. of Arizona
+- [PIA22549 Opportunity after the dust storm (HiRISE)](https://images.nasa.gov/details/PIA22549), shown as NASA's annotated Figure 1 ([science.nasa.gov](https://science.nasa.gov/photojournal/opportunity-after-the-dust-storm/)); the rover is at the centre of NASA's square · NASA/JPL-Caltech/Univ. of Arizona
 - [KSC-03pd2091 Delta II launch of Opportunity](https://images.nasa.gov/details/KSC-03pd2091) · NASA
 - [PIA05156 Airbag seams](https://images.nasa.gov/details/PIA05156) · NASA/JPL
 - [PIA05633 Eagle crater, sol 56 (left-eye channel of the stereo anaglyph)](https://images.nasa.gov/details/PIA05633) · NASA/JPL/Cornell
 - [PIA21494 Landing hardware at Eagle crater (HiRISE)](https://images.nasa.gov/details/PIA21494) · NASA/JPL-Caltech/Univ. of Arizona
 - [PIA05273 "Berries" on the ground](https://images.nasa.gov/details/PIA05273) · NASA/JPL/Cornell/USGS
+- [PIA19113 Martian concretions near Fram crater](https://images.nasa.gov/details/PIA19113) (colour view, 3 cm across, April 2004) · NASA/JPL-Caltech
+- [PIA05153 Hematite deposits at Opportunity landing site](https://images.nasa.gov/details/PIA05153) (geologic map, cropped, shown ungraded) · NASA/JPL/MSSS
 - [PIA05492 El Capitan](https://images.nasa.gov/details/PIA05492) · NASA/JPL/Cornell
 - [PIA07110 Burns Cliff colour panorama](https://images.nasa.gov/details/PIA07110) · NASA/JPL/Cornell
 - [PIA07999 Looking back at Purgatory dune](https://images.nasa.gov/details/PIA07999) · NASA/JPL
@@ -60,7 +62,7 @@ credit as listed); diagrams in the film are schematic.
 - [PIA17759 Self-portrait, January 2014](https://images.nasa.gov/details/PIA17759) · NASA/JPL-Caltech/Cornell/ASU
 - [PIA18079 Self-portrait, freshly cleaned, March 2014](https://images.nasa.gov/details/PIA18079) · NASA/JPL-Caltech/Cornell/ASU
 - [PIA23178 Opportunity's final traverse map](https://images.nasa.gov/details/PIA23178) · NASA/JPL-Caltech/MSSS/Univ. of Arizona
-- [PIA16923 Opportunity shadow and Endeavour vista](https://images.nasa.gov/details/PIA16923) · NASA/JPL-Caltech
+- [PIA16923 Opportunity shadow and Endeavour vista](https://images.nasa.gov/details/PIA16923) (sol 3,020, 22 July 2012, captioned as July 2012; the 9 August 2011 arrival date is labelled separately) · NASA/JPL-Caltech
 - [PIA15035 Homestake vein](https://images.nasa.gov/details/PIA15035) · NASA/JPL-Caltech/Cornell/USGS
 - [PIA16929 Esperance after abrasion](https://images.nasa.gov/details/PIA16929) · NASA/JPL-Caltech/Cornell/USGS
 - [PIA19155 Approach to Marathon Valley](https://images.nasa.gov/details/PIA19155) · NASA/JPL-Caltech

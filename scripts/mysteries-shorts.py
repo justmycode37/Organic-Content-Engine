@@ -18,6 +18,9 @@ import tempfile
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mots_captions import display, scripted, sections  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 READY = Path.home() / "Movies/Mysteries of the Sky/Ready to Post"
 OUT = READY / "Shorts"
@@ -106,7 +109,8 @@ SHORTS = [
      ["A record in the methane", "A frozen birthplace"]),
     ("tcrb-warning", "t-crb", "It dimmed a year before it exploded in 1946. In 2023, it dimmed again",
      ["The warning sign", "The star wakes up"]),
-    # ("tcrb-behind-sun", ...) removed: "hidden behind the Sun" was wrong (Opus r1); pick a new pair after r2.
+    ("tcrb-twilight", "t-crb", "When T CrB finally erupts, here is where to look",
+     ["Low in the twilight", "What you will see"]),
 ]
 
 
@@ -133,7 +137,9 @@ def episode_info(slug):
 
 def words_for(slug, number):
     data = json.loads((ROOT / "artifacts/mysteries-of-the-sky" / slug / "work" / f"{number:02}.words.json").read_text())
-    return [w for w in data["words"] if w["type"] == "word"]
+    words = [w for w in data["words"] if w["type"] == "word"]
+    script = (ROOT / "docs/mysteries-of-the-sky/episodes" / slug / "narration.md").read_text()
+    return display(scripted(words, sections(script).get(number, "")))
 
 
 def tidy(text):

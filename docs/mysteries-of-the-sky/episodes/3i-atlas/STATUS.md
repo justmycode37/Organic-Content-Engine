@@ -1,46 +1,29 @@
 # 3I/ATLAS ("Not From Here"): production status
 
-**Blocked on the voice.** On 2026-12-12 the ElevenLabs creator plan was used up
-(121,026 of 121,026 characters), and it resets on **2026-12-24 at 19:57 CET**. The monid
-fallback holds $0.24, which is not enough for about 13k characters. Script, sources, images,
-scenes, plan and thumbnail are done. Every chapter has a full draft render that uses a
-placeholder macOS `say` voice with proportional word timings (`artifacts/mysteries-of-the-sky/3i-atlas/draft/`),
-for layout review only. Do not ship it.
+**r2 shipped 2026-12-12 (712.3 s), not posted.** r1 (705.8 s) was reviewed by Opus at 80/100; r2 applies that review (see `reviews/r1/review-opus.md`). Re-voiced for r2: ch22 (methane ≈ 3.2 %, ≈ 13×) and ch23 ("Both teams suggest"). Review copies: `reviews/r1/r1.mp4`, `reviews/r2/r2.mp4`.
 
-## Finish once the quota resets (repo root)
+r1 notes: Titan voice (via monid): 25 chapters, 686 s.
+Final cut is 705.8 s (11:46) at 1280×720 with audio.
 
-```
-ELEVENLABS_API_KEY="$(grep '^ELEVENLABS_API_KEY=' "/Users/benajaheger/Documents/museum of failures/Organic Content Engine/chatgpt-site/.env.motion" | cut -d= -f2- | tr -d '"' | tr -d "'")" \
-  python3 scripts/mysteries-episode-voices.py 3i-atlas artifacts/mysteries-of-the-sky/3i-atlas/work
-# expect ≈ 640 s of Titan (2,191 words); must be ≥ 600
-cd chatgpt-site && node scripts/sky-3i-atlas.mjs ../artifacts/mysteries-of-the-sky/3i-atlas/work 99   # writes words.json, then errors on 99.mp3 (expected)
-cd .. && python3 scripts/mysteries-cuecheck.py chatgpt-site/src/mysteries-of-the-sky/episodes/3i-atlas/words.json chatgpt-site/src/mysteries-of-the-sky/episodes/3i-atlas.ts
-```
+- mp4: `~/Movies/Mysteries of the Sky/Ready to Post/Not From Here/Not From Here.mp4`
+- review copy: `artifacts/mysteries-of-the-sky/3i-atlas/reviews/r1/r1.mp4`
+- thumbnail: `~/Movies/Mysteries of the Sky/Ready to Post/Not From Here/Not From Here - Thumbnail.png`
+  (re-made after the ship step: "NOT|FROM|HERE" on Gemini North)
+- YouTube title: Everything We Now Know About 3I/ATLAS
 
-The scene file has alternate cue spellings for the real take ("10000 to", "14 times", "5%"),
-next to the spelled-out forms. After the cue check, delete whichever form is MISSING.
-The plan's cut phrases avoid numbers, "ATLAS" and UK spellings, but check them in the
-real take's words.json (e.g. "nasas perseverance", "reconnaissance orbiter",
-"the comet that europes").
+## Review (real take)
 
-Then render through the slot lock, review the sheets, and ship:
+The cue check against the real words.json is clean (alternate digit cues removed).
+All chapters were checked on contact sheets (`~/.cache/mots-tools/3i-atlas/sheets/real/`).
+Long photo holds (10–20 s) were broken up with detail crops (`*D` scenes) and a three-photo
+`marsTrio` panel, plus framings on `orbitSnap`, `threeVisitors` and `earthPass`.
+Four diagram shots still run 8.5–10 s (`hubbleJuly`, `alienCard`, `nucleusReveal`, `birthplace`);
+each has labels appearing during the shot.
+The renderer skips existing `video-NN.mp4` files: move a chapter's file aside before re-rendering it.
+Pre-fix chapter renders are in `~/.cache/mots-tools/3i-atlas/before-fix/`.
+`episodeFrame()` is fixed upstream, so this episode now uses it directly.
 
-```
-cd chatgpt-site && zsh ../scripts/mysteries-renderslot.sh node scripts/sky-3i-atlas.mjs ../artifacts/mysteries-of-the-sky/3i-atlas/work
-cd .. && zsh scripts/mysteries-renderslot.sh zsh scripts/mysteries-ship.sh 3i-atlas "Not From Here" 6
-python3 scripts/mysteries-thumbnail.py chatgpt-site/src/mysteries-of-the-sky/episodes/3i-atlas/gemini-north.jpg "$HOME/Movies/Mysteries of the Sky/Ready to Post/Not From Here/Not From Here - Thumbnail.png" "NOT|FROM|HERE" 0.53 0.47 1.5
-```
+## Shorts candidates (real chapter durations)
 
-(The ship step overwrites the thumbnail with a frame grab, so re-run the thumbnail command afterwards.)
-
-## Review state (2026-12-12)
-
-All 26 draft chapters (25 voiced + credits) were rendered and checked on contact sheets in
-`~/.cache/mots-tools/3i-atlas/sheets/`. Fixes made: cut-off labels, the Perseverance frame
-(now NASA's crosshair frame), the fleet layout, the alien-claim chapter structure, and two
-added scenes (`earlyWarning`, `clues`). The draft cut with the placeholder voice is
-`~/.cache/mots-tools/3i-atlas/draft-preview-PLACEHOLDER-VOICE.mp4` (730 s at `say` pace; Titan will run about 640 s).
-Once the real take exists, look at every chapter again: shot lengths change with real timing.
-
-`3i-atlas.ts` wraps `episodeFrame()` because the shared helper shrinks the cue-search window
-across alternate framings (`left + t − T`), which made labels vanish after reframing cuts.
+- "A rover on Mars photographed a visitor from another star." [A view from Mars, Ten thousand times fainter]: 26.5 + 30.5 = 57.0 s
+- "Its ice holds more heavy hydrogen than any methane ever measured around the Sun." [A record in the methane, A frozen birthplace]: 27.5 + 28.8 = 56.3 s (r2 takes)

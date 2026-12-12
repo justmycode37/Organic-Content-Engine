@@ -1,22 +1,10 @@
 # Beyond Pluto
 
-Long-form script, about 2,250 words, about 11½ minutes. Titan narrates every chapter.
+Long-form script, about 2,000 words, about 10½ minutes. Titan narrates every chapter.
 
 ## 01 · One day after nine years
 
-On the fourteenth of July, twenty fifteen, a spacecraft about the size of a grand piano swept past Pluto at almost fourteen kilometres per second. It had travelled for nine and a half years to get there, and its closest look lasted barely a day. What it saw was a world that should have been frozen and dead, and was not. Then it kept going, deeper into the dark, and found something nobody had ever seen. By the end of this film, you will know what that was, and why its newest readings suggest the Solar System may not end where we thought. Welcome to Mysteries of the Sky. This is what New Horizons found beyond Pluto.
-
-## 02 · The fastest launch ever
-
-New Horizons left Cape Canaveral on the nineteenth of January, two thousand and six, on top of an Atlas Five rocket with five strap-on boosters and an extra upper stage. It was the fastest launch of any spacecraft: about sixteen kilometres per second relative to Earth, fast enough to cross the orbit of the Moon in nine hours. The Apollo astronauts had needed three days. Even so, Pluto was so far away that the trip would take almost a decade. Out there, sunlight is too weak for solar panels, so the spacecraft carried its own power: the steady heat of decaying plutonium.
-
-## 03 · A planet that stopped being one
-
-Seven months after launch, while New Horizons was still crossing the space between Mars and Jupiter, astronomers voted on what a planet is. Pluto, discovered in nineteen thirty by Clyde Tombaugh, did not make the cut. It became a dwarf planet, one of many icy bodies in a vast ring beyond Neptune called the Kuiper belt. On board, in a small container, travelled a portion of Tombaugh's ashes. The mission had not changed. If anything, it had become more interesting. It would be the first visit to a whole new kind of world.
-
-## 04 · A slingshot and a long sleep
-
-In February two thousand and seven, New Horizons swung past Jupiter. The giant planet's gravity added about fourteen thousand kilometres per hour and bent its path toward Pluto, cutting three years off the journey. On the way through, its cameras caught a volcano on the moon Io throwing a plume of gas and dust hundreds of kilometres into space. Then came the long quiet. To save wear on its systems, the spacecraft spent about two thirds of its cruise asleep, in eighteen separate hibernations, waking every few months so the team could check that it was healthy.
+Pluto should have been a frozen, dead world. It was not. On the fourteenth of July, twenty fifteen, a spacecraft about the size of a grand piano swept past it at almost fourteen kilometres per second. It had travelled for nine and a half years to get there, and its closest look lasted barely a day. Then it kept going, deeper into the dark, and found something nobody had ever seen. By the end of this film, you will know what that was, and why the newest readings suggest the Kuiper belt may not end where we thought. This is what New Horizons found beyond Pluto.
 
 ## 05 · Ten days to go
 
@@ -50,6 +38,10 @@ Pluto's largest moon, Charon, about half its width, had a surprise of its own: a
 
 All of this came home slowly. At that distance, the radio signal reaching Earth was unimaginably faint, and the data arrived at just a few thousand bits per second, slower than an old dial-up modem. During the flyby, New Horizons had recorded far more than it could send. So it sent the most important pictures first, and the rest trickled home for over fifteen months. The last of the flyby data reached Earth in October twenty sixteen. Some of the sharpest images arrived more than a year after they were taken.
 
+## 02 · The fastest launch ever
+
+Getting there had taken a journey of its own. New Horizons left Cape Canaveral in January two thousand and six, on the fastest launch of any spacecraft, crossing the orbit of the Moon in just nine hours. On board travelled a portion of the ashes of Clyde Tombaugh, who discovered Pluto. Seven months later, astronomers voted Pluto out of the planets. It became a dwarf planet, one of many icy bodies in a vast ring beyond Neptune called the Kuiper belt. A swing past Jupiter added speed and cut three years off the trip. Then, powered by the steady heat of decaying plutonium, the spacecraft slept through most of the cruise.
+
 ## 13 · A target in the dark
 
 The mission was built for Pluto, but it still had fuel, and it was already heading deeper into the Kuiper belt. The problem was finding something it could reach. Telescopes on the ground searched and failed. Then, in June twenty fourteen, a year before the Pluto flyby, the Hubble Space Telescope spotted a few faint candidates. One of them, a body perhaps thirty kilometres wide, lay close enough to the spacecraft's path. In the autumn of twenty fifteen, a series of engine burns turned New Horizons toward it.
@@ -64,7 +56,7 @@ On the first of January twenty nineteen, New Horizons flew within three and a ha
 
 ## 15 · Two worlds that touched gently
 
-Arrokoth is about thirty-five kilometres long. Its two lobes once circled each other as a pair, slowly drawing closer until they touched at no more than walking pace. There are no fractures and no signs of a violent crash. They simply pressed together and stayed. And they have stayed that way for more than four billion years, almost untouched, in the deep cold beyond Neptune. Arrokoth is not just old. It is a preserved sample of the moment when the building blocks of planets first came together.
+Arrokoth is about thirty-five kilometres long. Its two lobes once circled each other as a pair, slowly drawing closer until they touched at about walking pace, or slower. There are no fractures and no signs of a violent crash. They simply pressed together and stayed. And they have stayed that way for more than four billion years, almost untouched, in the deep cold beyond Neptune. Arrokoth is not just old. It is a preserved sample of the moment when the building blocks of planets first came together.
 
 ## 18 · How planets are born
 
@@ -72,7 +64,7 @@ For decades, there were two main ideas about how those first building blocks gre
 
 ## 19 · Frozen since the beginning
 
-Arrokoth is one of the reddest objects ever seen in the Solar System. Its spectrum shows frozen methanol and complex organic compounds, slowly cooked by billions of years of faint radiation. Unlike Pluto, it is far too small to hold an atmosphere or keep any warmth inside. Nothing about it has changed much since it formed. Pluto showed us what a small world can still do after four and a half billion years. Arrokoth showed us what the raw material looked like before anything happened at all.
+Arrokoth is the reddest object any spacecraft has visited in the outer Solar System, redder even than Pluto. Its spectrum shows frozen methanol and complex organic compounds, slowly cooked by billions of years of faint radiation. Unlike Pluto, it is far too small to hold an atmosphere or keep any warmth inside. Nothing about it has changed much since it formed. Pluto showed us what a small world can still do after four and a half billion years. Arrokoth showed us what the raw material looked like before anything happened at all.
 
 ## 20 · How dark is space?
 
@@ -96,4 +88,4 @@ New Horizons is still flying. In twenty twenty-five, a proposed budget would hav
 
 ## 25 · The edge nobody has found
 
-So, what did New Horizons find beyond Pluto? A snowman made in one gentle collapse, the clearest record we have of how planets began. A sky dark enough to weigh the light of every galaxy. And dust that refuses to thin out where the Solar System was supposed to fade away. Its dust counter is still counting. Somewhere ahead, the Kuiper belt either ends, or it keeps going, and the spacecraft that showed us Pluto's heart may be the one that tells us which. The next mystery lies even farther out, where the wind from the Sun finally gives way to the space between the stars.
+So, what did New Horizons find beyond Pluto? A snowman made in one gentle collapse, the clearest record yet of how planets began. A sky dark enough to weigh the light of every galaxy. And dust that refuses to thin out where the Kuiper belt was supposed to end. Its dust counter is still counting. Somewhere ahead, the Kuiper belt either ends, or it keeps going, and the spacecraft that showed us Pluto's heart may be the one that tells us which. The next mystery lies even farther out, where the wind from the Sun finally gives way to the space between the stars.

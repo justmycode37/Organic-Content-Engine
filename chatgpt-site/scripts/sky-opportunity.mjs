@@ -8,11 +8,11 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|a journalist later=quoteCard|but it did leave=panoPan|welcome to=title',
+  1: 'openPlate|the sky above=coldSun|a journalist later=quoteCard|but it did leave=panoPan|these are the=title',
   2: 'panoBuild|you can see=valleyPhoto|a few frames=greyPhoto',
   3: 'launchPhoto|engineers expected=plans',
   4: 'bounce|the team named=eagleOrbit|right in front=eaglePhoto',
-  5: 'fromOrbit',
+  5: 'fromOrbit|a large deposit=hematiteMap',
   6: 'berriesPhoto|and they were spread=concretions',
   7: 'elcapPhoto|some layers showed=crossBed',
   8: 'toEndurance|the team took a risk=burnsPhoto|the same story=strata',
@@ -29,7 +29,7 @@ const plan = {
   20: 'marciPhoto|storms like this=feedback|over perseverance valley=darkSky',
   21: 'tauSimPhoto|on a clear=tauScale|last two pictures=lastSunPhoto',
   22: 'relay|among them=lastMsgPhoto|with its batteries=silence',
-  23: 'hirisePhoto|the team listened=calls',
+  23: 'clearing|there was opportunity=hirisePhoto|the team listened=calls',
   24: 'lastCommands|the next day=tally',
   25: 'panoPan|at the lower left=greyPhoto|below a corner=panelPhoto|up the slope=tour|and close by=tabularPhoto',
   26: 'proofs|and it showed that=siteChoice',

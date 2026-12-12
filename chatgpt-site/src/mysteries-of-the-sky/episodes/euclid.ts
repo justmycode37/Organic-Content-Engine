@@ -116,8 +116,8 @@ const gradeOpts: Record<string, Parameters<typeof duskGrade>[1]> = {
   dfs: { gamma: 0.7 },
   dfn: { gamma: 0.7 },
   dfsZoom: { gamma: 0.75 },
-  mosaic: { gamma: 0.7 },
-  horologium: { gamma: 0.7 },
+  mosaic: { gamma: 1, crush: 0.05, own: 0.15 },
+  horologium: { gamma: 0.95, crush: 0.04 },
   skymap: { own: 0.7, gamma: 1, hiCut: 0.002 },
 };
 Object.assign(window, {
@@ -239,8 +239,9 @@ function openPlate(t: number) {
   for (let x = 0; x <= W; x += W / 24) line([[x, 0], [x, H]], '#b9b0a230', 1);
   for (let y = 0; y <= H; y += W / 24) line([[0, y], [W, y]], '#b9b0a230', 1);
   framed(P.a3128, 800, 360, 700, 520, 1.03 + 0.03 * t, 0.6, 0.45);
-  label('Euclid · 12 November 2026', 110, 520, ease(t, 0.3, 1.1), 34, plateInk, 'left', 'title');
-  label('900 million galaxies, one map', 112, 566, Math.max(on(t, '900 million', 0.8), ease(t, 1.3, 2.1)), 22, plateInk);
+  label('Euclid', 110, 470, ease(t, 0.3, 1.1), 40, plateInk, 'left', 'title');
+  label('12 November 2026', 112, 516, ease(t, 0.6, 1.4), 22, plateInk);
+  label('900 million galaxies', 112, 556, Math.max(on(t, '900 million', 0.8), ease(t, 1.3, 2.1)), 22, plateInk);
   const size = W / 16,
     fill = ease(t, 2.4, 3.6) * 0.3 + ease(t, 3.8, 5.6) * 0.85;
   for (let i = 0; i < 16 * 9; i++) {
@@ -659,7 +660,7 @@ function soundRuler(t: number, g: number) {
   const centres: [number, number][] = [[420, 360], [860, 340]];
   centres.forEach(([cx, cy], k) => {
     lensGlow(cx, cy, 60, '#f0878f', 0.6);
-    c.strokeStyle = freeze > 0 ? `rgba(221,246,94,${0.3 + 0.5 * freeze})` : '#f0878faa';
+    c.strokeStyle = freeze > 0 ? `rgba(255,225,207,${0.3 + 0.5 * freeze})` : '#f0878faa';
     c.lineWidth = 2.5;
     c.beginPath();
     c.arc(cx, cy, R * grow, 0, tau);
@@ -713,7 +714,7 @@ function twoMethods(t: number, g: number) {
   c.strokeRect(40, 140, 580, 440);
   c.strokeRect(660, 140, 580, 440);
   for (const [cx, cy] of [[860, 330], [1060, 420]] as [number, number][]) {
-    c.strokeStyle = '#ddf65e88';
+    c.strokeStyle = '#ffe1cf88';
     c.lineWidth = 2;
     c.beginPath();
     c.arc(cx, cy, 110, 0, tau);
@@ -799,7 +800,7 @@ function timeline(t: number, g: number) {
     [2011.8, 'selected', 'selected the mission'],
     [2012.5, 'adopted', 'formally adopted'],
     [2023.5, 'launch', 'building it took'],
-    [2026.9, 'the map', '@12'],
+    [2026.9, 'the map', '@1.5'],
   ];
   marks.forEach(([yr, name, ph], i) => {
     const a = ph.startsWith('@') ? ease(t, Number(ph.slice(1)), Number(ph.slice(1)) + 0.8) : on(t, ph, 1);
@@ -816,7 +817,7 @@ function timeline(t: number, g: number) {
   c.stroke();
   c.globalAlpha = 1;
   label('12 years to build', (X(2011.8) + X(2023.5)) / 2, y - 170, span, 30, coral, 'center', 'title');
-  const more = ease(t, 12, 12.8);
+  const more = on(t, 'building it took', 2);
   c.globalAlpha = more * tail();
   line([[X(2023.5), y - 14], [X(2023.5) + (X(2026.9) - X(2023.5)) * more, y - 14]], '#ffe1cf', 4);
   c.globalAlpha = 1;
@@ -836,7 +837,9 @@ function cleanroomPhoto(t: number, g: number) {
   const tag = (s: string, ly: number, px: number, py: number, a: number, col = ink) => {
     const [x, y] = at(px, py);
     c.globalAlpha = a * tail();
-    line([[102 + s.length * 24 * 0.52 + 14, ly - 8], [x, y]], '#ffe1cfcc', 1.6);
+    line([[102 + s.length * 24 * 0.52 + 14, ly - 8], [x, y]], '#04040fcc', 4.5);
+    line([[102 + s.length * 24 * 0.52 + 14, ly - 8], [x, y]], '#ffe1cf', 1.8);
+    dot(x, y, 8, '#04040f');
     dot(x, y, 5, '#ffe1cf');
     c.globalAlpha = 1;
     label(s, 102, ly, a, 24, col);
@@ -1087,7 +1090,7 @@ const skymapPhoto = photo('skymap', 0.72, 0.6, 'The 2024 mosaic (yellow) on the 
 
 // ── 15 The ring no one noticed ────────────────────────────────────────────
 /** NGC 6505 from the full view into its core, where the ring sits (marked once it can be seen). */
-function ringPush(caption: string, note: string, z0: number, z1: number, dur: number) {
+function ringPush(caption: string, note: string, z0: number, z1: number, dur: number, inset = false) {
   return (t: number) => {
     c.fillStyle = '#04040f';
     c.fillRect(-40, -40, W + 80, H + 80);
@@ -1097,6 +1100,27 @@ function ringPush(caption: string, note: string, z0: number, z1: number, dur: nu
     const [x, y] = framedPoint(P.ring, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5, 0.5, 0.5);
     const r = 0.0105 * P.ring.width * ((W + 80) / P.ring.width) * z;
     const m = ease(t, dur - 0.8, dur + 0.4) * tail();
+    if (inset) {
+      // The sharper close-up of the core, matched to the same ring size, fades in over it.
+      const q = ease(t, dur - 1.6, dur);
+      if (q > 0) {
+        const w = r / 0.27;
+        c.save();
+        c.globalAlpha = q;
+        c.beginPath();
+        c.arc(x, y, w * 0.48, 0, tau);
+        c.clip();
+        c.drawImage(P.ringClose, x - w / 2, y - w / 2, w, w);
+        c.restore();
+        // A loupe: the sharper close-up of the same core, drawn as an inset.
+        c.strokeStyle = `rgba(255,225,207,${0.9 * q * tail()})`;
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.arc(x, y, w * 0.48, 0, tau);
+        c.stroke();
+        label('sharper close-up', x, y + w * 0.48 + 34, q, 18, ink, 'center');
+      }
+    }
     if (m > 0) {
       c.strokeStyle = `rgba(255,225,207,${0.85 * m})`;
       c.lineWidth = 2;
@@ -1179,7 +1203,7 @@ function ringWeigh(t: number, g: number) {
   arrow(640, 310, 640 + r * k, 310, '#ffd9c9', 2);
   label('ring size → mass inside, dark matter included', 640, 636, on(t, 'weighs the lensing', 1) || ease(t, 2, 3), 22, ink, 'center');
 }
-const ringWide2 = ringPush('The Einstein ring in NGC 6505 · ESA/Euclid, February 2025', '', 1.2, 5.5, 4.5);
+const ringWide2 = ringPush('The Einstein ring in NGC 6505 · ESA/Euclid, February 2025', '', 1.2, 4.2, 4.5, true);
 
 // ── 18 Twenty-six million in one week ─────────────────────────────────────
 function dfsPhoto(t: number) {
@@ -1428,7 +1452,7 @@ function deChange(t: number, g: number) {
   const Y = (v: number) => mix(y1, y0, v);
   const flat = ease(t, 0.3, 3);
   line([[x0, Y(0.55)], [mix(x0, x1, flat), Y(0.55)]], '#ffe1cf', 3);
-  label('constant (Einstein’s Λ)', x0 + 14, Y(0.55) - 18, flat, 24, ink);
+  label('constant (Einstein’s Λ)', x0 + 14, Y(0.55) + 36, flat, 24, ink);
   const k = on(t, 'weakening over time', 3);
   const curve = (u: number): [number, number] => [mix(x0, x1, u), Y(0.55 + 0.25 * Math.sin(u * 2.3) * (u < 0.65 ? 1 : 1 - (u - 0.65) * 2.6))];
   const pts = path(curve, 100).slice(0, 1 + Math.floor(100 * k));
