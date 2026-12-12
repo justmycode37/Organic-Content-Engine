@@ -1,0 +1,45 @@
+SCORE: 72/100
+
+# Review — opus · eclipse-1919 "The Eclipse That Bent Starlight" · r1
+
+Reviewer: Opus (claude-opus-5-5). Inputs: `r1.mp4` (10:19, 1280×720, 24 fps) against the owner-approved style reference, episode 01 "The Star That Kept Its Appointment" (10:40). Method: contact sheets every 15 s for both films, dense 5 s sheets across the whole of ours, 4 fps strips at 10 moments in ours (0:01, 0:04, 0:13, 1:27, 2:15, 4:05, 5:30, 6:24, 7:52, 9:32) and 6 in the reference (0:02, 1:00, 3:20, 5:30, 7:30, 9:20), full-resolution stills of the suspect moments, the subtitle track compared with the visuals, and a 2 fps frame-difference scan. The scan found one low-motion run of 4 s or more in ours (6:00, 4 s) and many in the reference. The reference holds still more than we do, so ours never freezes. The problems are motion that does no work, scenes that are too sparse, and a few visuals that contradict the narration.
+
+## Sub-scores
+
+| Area | Score | Notes |
+|---|---|---|
+| Pace & continuous motion | 19/25 | Nothing freezes, and builds arrive on the word. But several 20–30 s scenes run on ambient drift alone (5:27–5:52, 7:45–8:10, 8:45–9:12), and there are almost no cuts. The frame-difference scene detector found only 2 hard cuts, against 37 in the reference, so the edit rhythm feels slow. |
+| Animation craft & richness | 17/25 | The tile-wipe bookends, the graded 1919 plate, the corona, the Gaia sky and the Eddington and Einstein portraits are strong. Too many diagrams are a small primitive in a big empty frame: the "your eye" ball, the stick-and-arc radio dishes, the Shapiro row of planets, the Einstein ring. There are no camera pushes or depth moves, and the Einstein Cross is a blotchy upscale. |
+| Explanatory clarity | 13/20 | Captions are mostly on time. But the key "compare two plates" visual shows two different star fields. The radio-bending and the fitting steps are never shown. Príncipe is never labelled, and captions collide in the cold open. |
+| Style & palette | 11/15 | The gradients and the serif/sans split match the reference. The grade leans saturated periwinkle/indigo (the map, the radio sky, the portraits) more than the owner's plum/wine/brick dusk. Chartreuse is spent on non-measurements ("10 cm lens · sharp", "16 plates", "Einstein: exactly 43″"), so it stops being a surprise. |
+| Continuity & transitions | 12/15 | Good recurring motifs: the eclipse disc, the outward-shift rays from the cold open called back at 2:30, the results chart reprised and extended at 7:15, and tile wipes at the open and at 6:20. One hard cut lands at 4:05 (portrait to map). The plate layouts are inconsistent between 3:00, 5:15 and 5:27. |
+
+## Weakest moments (timestamps)
+
+1. **3:00–3:12, "Compare the two plates".** The "during the eclipse" plate and the "months later, at night" plate show completely different star patterns. The whole method depends on the *same* stars appearing on both plates, slightly displaced, so this visual teaches the wrong idea at the episode's central moment.
+2. **5:27–5:52, measuring machines.** The "eclipse plate over night plate" sits still for about 25 s while a red crosshair wanders, mostly over empty plate rather than over star pairs. The paired dots are a few pixels apart and never magnified. "Then the shifts were fitted… scale and orientation" gets no visual. This is the measurement the whole story builds to, and the episode never shows it.
+3. **7:45–8:10, radio and quasars.** The Sun drifts a little toward a labelled quasar point over four semicircle-on-stick dishes. No bending is drawn: no ray path, no displaced apparent position, no interferometer baseline linking the dishes. "Its radio waves are bent, exactly as Einstein predicted" lands on nothing. The dishes are the crudest asset in the film.
+4. **0:15–0:19, cold-open captions.** Two captions fade over each other ("push… stars appear in darkness …rated"), and at 0:15 the overlap is illegible.
+5. **4:05–4:30, the voyage map.** It hard-cuts in from the Eddington portrait. Liverpool and "Sobral, Brazil" are labelled, but **Príncipe is never labelled**, although Titan names it at 4:11 and the story's first scene happens there. The Sobral label and the caption crowd the bottom edge, and the Liverpool dot touches the top edge.
+6. **9:13–9:30, the Einstein Cross.** The image is upscaled into blotchy, posterised blobs. Its caption says "one quasar", while the narration says "a more distant galaxy". It is the weakest piece of real imagery.
+7. **9:30–9:40, "arcs" / Einstein ring.** A small faint ring sits in a mostly empty dark frame with a tiny grey "arcs" word. The narration lists several copies, arcs and a ring, but only the ring is drawn, and the lens galaxy and the source galaxy are never shown as separate objects.
+8. **2:18–2:30, coin analogy.** About 2 s of an almost empty frame ("your eye" drawn as a pink planet sphere and one dot). Then a straight line marked "≈ 3 km", with no angle wedge, so the angle 1.75″ is never visualised.
+9. **3:12–3:37, Hyades.** The "Hyades, in Taurus" stars are a near-symmetric ring around the eclipse disc. They do not resemble the Hyades' V. A palette-graded real star chart, or the real 1919 star positions, would add both fidelity and richness.
+10. **4:30–4:55, Príncipe.** There is no storm or cloud imagery behind "a heavy storm passed over Príncipe", only faint haze over the generic eclipse disc. The telegram card's "THROUGH CLOUD." also runs into its right edge.
+
+## Factual accuracy of what is shown
+
+- Wrong: the plate pair at 3:00 (see 1).
+- Mismatch: "one quasar" at 9:13 against narration that speaks of a galaxy. The caption is true of the Einstein Cross, but it fights the voice-over.
+- Checked and correct: Soldner ≈0.84″; 0.87 and 1.75; 43″ per century, with Vulcan inside Mercury's orbit; 16 plates with 2 usable; coelostat → lens geometry; the results chart (1.98 ±0.12, 1.61 ±0.30, 0.93 set aside, Australia 1922 1.72); 6 November 1919 and Thomson's quote; the Times and NYT headlines; Shapiro 1964 and the ≈200 µs delay; Cassini at 1 in 10⁵; Gaia ≈0.004″ at 90°. The credits label the exaggerated schematics.
+
+## Top 8 changes, ranked by score gain
+
+1. **Rebuild the plate comparison (3:00).** Use one identical star field on both plates. Then overlay them and animate the near-Sun stars sliding outward by an exaggerated, labelled amount, with chartreuse only on the shift vectors. Reuse the same field at 5:15 and 5:27 so the three plate scenes agree.
+2. **Make the measurement visible (5:27–5:52).** Push in on one star pair, show the two images side by side with a chartreuse gap readout ("≈ 0.02 mm"), and lock the crosshair to stars rather than empty plate. Then show the "fit": many small shift vectors resolving into a radial pattern that falls off with distance, while a scale/rotation grid is subtracted. This turns a 25 s hold into the film's best explanatory beat.
+3. **Redo the radio section (7:45–8:10).** Draw quasar rays reaching the dishes, bending as the Sun nears, with the apparent quasar position sliding away from the Sun (chartreuse offset). Link the dishes with baseline arcs across a palette-graded globe to sell "thousands of km apart". Replace the stick-and-arc dishes with silhouettes based on real dishes (for example, graded VLBA imagery).
+4. **Fix the cold-open caption collision (0:15–0:19)** and audit every caption crossfade, so the outgoing caption has gone before the next appears.
+5. **Label Príncipe and give the voyage a push.** Add the "Príncipe" label on the word at 4:11, keep labels and the caption inside safe margins, and replace the 4:05 hard cut with a dissolve or zoom from the portrait. Ideally push from Earth down to the island. That also delivers the owner's "deep push, Earth" opening beat, which the cold open currently skips: plate on cream → tiles → eclipse, without ever showing West Africa.
+6. **Enrich the sparse diagrams.** Coin: draw the angle wedge and zoom on it. Lensing at 9:30: show a foreground galaxy, a background source, bending rays, and arcs forming before the ring closes, sized to fill the frame. Shapiro: animate the outbound and returning radar pulse with a visible lag. Hyades: use the real cluster positions. Swap the Einstein Cross for a clean, higher-resolution Hubble crop, or let a pan/zoom hide the resolution, and caption it in the narration's terms.
+7. **Re-grade toward the owner palette and ration chartreuse.** Shift the map, radio sky and portrait duotones from saturated periwinkle toward plum/wine with coral highlights, and keep indigo for the deep sky. Use chartreuse only for measured values (0.84″, 1.75″, 43″, the data points, 200 µs, 0.004″) and drop it from "10 cm lens · sharp", "16 plates" and similar.
+8. **Tighten edit rhythm.** Break the 20–30 s scenes (results chart 5:53–6:20, radio, Gaia 8:45–9:12) with one or two reframes or cuts each, such as pushes onto individual data points or an inset of the real 1919 plate. Add a storm/cloud layer at 4:30, and run the telegram as a typed card with proper padding.

@@ -48,6 +48,26 @@ SHORTS = [
      ["A galaxy that should fly apart", "The curve that stayed flat"]),
     ("dark-matter-rubin", "dark-matter", "Vera Rubin weighed the invisible",
      ["Vera Rubin", "A telescope with her name"]),
+    ("leavitt-30-cents", "leavitt", "Paid 30 cents an hour, she found how to measure the universe",
+     ["Henrietta Leavitt", "Two clouds in the south"]),
+    ("leavitt-andromeda", "leavitt", "The night the Milky Way stopped being everything",
+     ["A star in Andromeda", "Island universes"]),
+    ("eclipse-einstein-number", "eclipse-1919", "Does light fall? Einstein said: twice as much",
+     ["Does light fall?", "Einstein's number"]),
+    ("eclipse-fame", "eclipse-1919", "1919: the eclipse that made Einstein famous overnight",
+     ["The announcement", "Overnight fame"]),
+    ("51peg-wobble", "51-pegasi", "How to find a planet you cannot see",
+     ["The wobble", "A barcode in starlight"]),
+    ("51peg-furnace", "51-pegasi", "A giant planet with a four-day year should not exist",
+     ["Too fast to be real", "A world in the furnace"]),
+    ("oumuamua-first", "oumuamua", "The first object we ever saw from another star",
+     ["Found on the way out", "An orbit with no return"]),
+    ("oumuamua-push", "oumuamua", "Something pushed ʻOumuamua, and nobody knows what",
+     ["An unexplained push", "Not like a comet"]),
+    ("dark-energy-faint", "dark-energy", "The universe is speeding up, and no one knows why",
+     ["Too faint", "Speeding up"]),
+    ("dark-energy-worst", "dark-energy", "The worst prediction in the history of physics",
+     ["The energy of empty space", "The worst prediction"]),
 ]
 
 
@@ -67,8 +87,9 @@ def episode_info(slug):
     video = READY / title / f"{title}.mp4"
     chapters = json.loads(run("ffprobe", "-v", "error", "-show_chapters", "-of", "json", str(video), capture=True))["chapters"]
     receipt = video.with_suffix(".youtube.json")
-    url = json.loads(receipt.read_text()).get("url") if receipt.exists() else None
-    return title, order, video, chapters, url
+    posted = json.loads(receipt.read_text()) if receipt.exists() else {}
+    # Refer to the episode by the title it was published under on YouTube, when it differs.
+    return posted.get("title", title), order, video, chapters, posted.get("url")
 
 
 def words_for(slug, number):
@@ -98,11 +119,12 @@ def frame_overlay(hook, episode_title):
     d = ImageDraw.Draw(img)
     kicker = font("Avenir Next.ttc", 30, 5)
     text = "M Y S T E R I E S   O F   T H E   S K Y"
-    d.text((W / 2, 300), text, font=kicker, fill=CREAM + (170,), anchor="mm")
     big = font("Georgia Bold.ttf", 68)
     words = [{"text": t} for t in hook.split()]
     lines = wrap(d, words, big, W - 140)
     y = 560 - len(lines) * 82
+    # keep the kicker clear of a three-line hook
+    d.text((W / 2, min(300, y - 90)), text, font=kicker, fill=CREAM + (170,), anchor="mm")
     for line in lines:
         d.text((W / 2, y), " ".join(w["text"] for w in line), font=big, fill=CREAM + (255,), anchor="mm")
         y += 82
