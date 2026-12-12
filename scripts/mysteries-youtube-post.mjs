@@ -3,8 +3,10 @@
 //   POSTIZ_API_KEY=... [POST_AT=<ISO time>] node scripts/mysteries-youtube-post.mjs <short.json> <short.mp4>
 // A .json first argument (written by scripts/mysteries-shorts.py) supplies the Short's title and description.
 // POST_AT schedules the post instead of publishing now (e.g. after YouTube's daily upload limit).
+// YT_TITLE overrides the episode title (the narration's first heading) for YouTube packaging.
 // The description is built from the episode's narration (opening) and source ledger.
 // A receipt is written next to the video; an existing receipt prevents a second post.
+import { execFileSync } from 'node:child_process';
 import { existsSync, openAsBlob } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
@@ -37,7 +39,11 @@ async function upload(file, type) {
 const short = docDir.endsWith('.json') ? JSON.parse(await readFile(docDir, 'utf8')) : undefined;
 const narration = short ? '' : await readFile(join(docDir, 'narration.md'), 'utf8');
 const sources = short ? '' : await readFile(join(docDir, 'sources.md'), 'utf8').catch(() => '');
-const title = short ? short.title : narration.split('\n')[0].replace(/^#\s*/, '').trim();
+const title = short ? short.title : (process.env.YT_TITLE?.trim() || narration.split('\n')[0].replace(/^#\s*/, '').trim());
+// YouTube chapters (key moments) from the film's own chapter marks.
+const stamp = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const marks = short ? [] : JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_chapters', '-of', 'json', video], { encoding: 'utf8' })).chapters ?? [];
+const chapterLines = marks.length >= 3 ? marks.map((m, i) => `${i ? stamp(Number(m.start_time)) : '0:00'} ${m.tags?.title ?? `Part ${i + 1}`}`) : [];
 // The hook: the first chapter's opening sentences.
 const firstChapter = narration.split(/\n## /)[1]?.split('\n').slice(1).join(' ').replace(/\*\*/g, '').trim() ?? '';
 const hook = firstChapter.split(/(?<=[.?!])\s+/).slice(0, 3).join(' ');
@@ -47,8 +53,11 @@ for (const [, label, url] of sources.matchAll(/\[([^\]]+)\]\((https:\/\/[^)\s]+)
 const description = short ? short.description : [
   hook,
   '',
-  'Narrated by Titan, with Professor Rowan Ellery, a fictional AI presenter. Diagrams are schematic illustrations of the measurements described.',
+  /Ellery/.test(narration)
+    ? 'Narrated by Titan, with Professor Rowan Ellery, a fictional AI presenter. Diagrams are schematic illustrations of the measurements described.'
+    : 'Narrated by Titan (AI voice). Real images from NASA, ESA, ESO and other observatories; diagrams are schematic illustrations of the measurements described.',
   '',
+  ...(chapterLines.length ? ['Chapters', ...chapterLines, ''] : []),
   links.length ? 'Sources' : '',
   ...links.slice(0, 20).map((l) => `${l.label} — ${l.url}`),
   '',
@@ -106,6 +115,12 @@ for (let i = 0; i < 80; i++) {
     end = new Date(Date.now() + 86400000).toISOString();
   const list = await call(`/posts?${new URLSearchParams({ startDate: start, endDate: end })}`).catch(() => ({}));
   const post = list.posts?.find((p) => p.id === postId);
+  // YouTube accepts the video but refuses custom thumbnails until the channel is phone-verified;
+  // the post is live, so record it as published and keep the warning.
+  if (post?.releaseURL && /thumbnail/i.test(post.error ?? '')) {
+    Object.assign(state, { state: 'published', url: post.releaseURL, thumbnailError: post.error });
+    break;
+  }
   if (post?.state === 'ERROR' || post?.error) {
     Object.assign(state, { state: 'error', error: post.error ?? 'error' });
     break;
