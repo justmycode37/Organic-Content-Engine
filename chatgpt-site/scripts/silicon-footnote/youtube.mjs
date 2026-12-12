@@ -10,8 +10,8 @@ const pack=action==='publish'?JSON.parse(await readFile(join(dir,'publication.js
 if(action==='publish'){
  const directoryRound=dir.match(/(?:^|[\/])evaluation[\/]r(\d+)(?:[\/]|$)/)?.[1];
  if(directoryRound||Object.hasOwn(pack,'round')){
-  // Owner-authorized YouTube releases: rounds 11 and 12 (Nov 24) and 9, 10, 13-20 (Nov 26, 2026) and 21-25 (Nov 28, 2026) and 26-27 (Dec 3, 2026) and 28-32 (Dec 5, 2026).
-  if(![9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32].includes(pack.round)||(directoryRound&&Number(directoryRound)!==pack.round)){
+  // Owner-authorized YouTube releases: rounds 11 and 12 (Nov 24) and 9, 10, 13-20 (Nov 26, 2026) and 21-25 (Nov 28, 2026) and 26-27 (Dec 3, 2026) and 28-32 (Dec 5, 2026) and 33-41 (Dec 12, 2026).
+  if(![9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41].includes(pack.round)||(directoryRound&&Number(directoryRound)!==pack.round)){
    throw Error('This round is not authorized for publication. Keep it in videos/.');
   }
  }
