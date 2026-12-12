@@ -102,10 +102,10 @@ All of this lands within 30–60 s. Context and mechanism come only after the vi
 | r32 | Boeing 737 MAX / MCAS | 15M ceiling; script and footage already prepared |
 | r33 | Stuxnet: the code that destroyed centrifuges | Hacker/cyberweapon demand (4.9M median) |
 | r34 | Theranos: the blood machine that never worked | 13M ceiling; abundant footage |
-| r35 | Therac-25: the software that overdosed patients | 7.1M outlier; deadliest software story |
-| r36 | Microsoft Tay: the AI that went rogue in 16 hours | AI-gone-wrong demand (9.5M) |
-| r37 | Post Office Horizon: the software that convicted hundreds | Human stakes, a public inquiry, a recent TV drama |
+| r35 | Toyota unintended acceleration: the "spaghetti code" verdict | 10.7M ceiling; abundant news and trial footage (Therac-25 has little footage) |
+| r36 | Samsung Galaxy Note 7: the phone recalled twice | 8M ceiling; strong physical footage (Tay swapped out: saturated, offensive footage) |
+| r37 | Nikola: the $30 billion truck that rolled downhill | 6.4M ceiling (ColdFusion); fraud + visual hook (Post Office swapped out: ~0.5M ceiling) |
 | r38 | FTX: the "allow negative" code behind an $8B hole | 7.3M median; a code-level angle nobody leads with |
 | r39 | WannaCry and the hacker who stopped it | "The hacker who…" demand (11.6M median) |
-| r40 | Air France 447: when the autopilot handed back control | 9.4M ceiling; automation paradox |
-| r41 | Humane AI Pin: the $700 AI gadget that died in a year | Recent AI product failure (9.6M ceiling) |
+| r40 | Air France 447: when the autopilot handed back control | 9.4M ceiling; automation paradox; timely (appeal-court guilty verdict, 21 May 2026) |
+| r41 | Silk Road: the untraceable market undone by one Gmail address | 13.7M/8.8M/6.1M outliers (Humane AI Pin swapped out: its 9.6M is a product review; story videos are flooded by ~0-view channels) |
