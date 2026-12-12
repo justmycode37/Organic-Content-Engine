@@ -38,7 +38,54 @@ function priorTakes(dir,voice,beats,settings){
  return found;
 }
 
+// Monid relays the same ElevenLabs voice from a prepaid wallet when the direct plan is out of characters.
+function monid(args){
+ for(let attempt=0;;attempt++){
+  try{return JSON.parse(execFileSync('monid',[...args,'-j'],{encoding:'utf8',timeout:90000,maxBuffer:16*1024*1024}));}
+  catch(error){if(attempt>=3)throw error;execFileSync('sleep',[String(2**attempt)]);}
+ }
+}
+function monidRun(endpoint,body){
+ const started=monid(['run','-p','elevenlabs','-e',endpoint,'-i',JSON.stringify(body)]);
+ if(!started.runId)throw Error('Monid could not start '+endpoint+': '+String(started.error??started.message??'no run id').slice(0,300));
+ for(let i=0;i<40;i++){
+  const run=monid(['runs','get','-r',started.runId,'-w','35']);
+  if(run.status==='COMPLETED')return run.output;
+  if(['FAILED','CANCELED','CANCELLED','EXPIRED'].includes(run.status))throw Error('Monid '+endpoint+' ended '+run.status);
+ }
+ throw Error('Monid '+endpoint+' still pending');
+}
+export function charTimes(text,aligned){
+ const chars=aligned.characters??[];
+ if(chars.map(c=>c.text).join('')===text)
+  return {characters:chars.map(c=>c.text),character_start_times_seconds:chars.map(c=>c.start),character_end_times_seconds:chars.map(c=>c.end)};
+ const characters=[...text],starts=Array(characters.length).fill(null),ends=Array(characters.length).fill(null);
+ let pos=0;
+ for(const w of aligned.words??[]){
+  const word=String(w.text??'').trim();if(!word)continue;
+  const at=text.indexOf(word,pos);if(at<0)throw Error('Forced alignment word not found in passage: '+word);
+  const n=[...word].length,first=[...text.slice(0,at)].length,step=(w.end-w.start)/n;
+  for(let k=0;k<n;k++){starts[first+k]=w.start+k*step;ends[first+k]=w.start+(k+1)*step;}
+  pos=at+word.length;
+ }
+ for(let k=0;k<characters.length;k++){
+  if(starts[k]!==null)continue;
+  const prev=k?ends[k-1]:0;let next=null;for(let j=k+1;j<characters.length;j++)if(starts[j]!==null){next=starts[j];break;}
+  starts[k]=prev;ends[k]=next??prev;
+ }
+ return {characters,character_start_times_seconds:starts,character_end_times_seconds:ends};
+}
+async function monidTake(text,voice,settings){
+ const spoken=monidRun('/text-to-speech',{text,model_id:MODEL,voice_id:voice,voice_settings:settings});
+ const link=spoken.audio?.download_link;
+ const audio=link?Buffer.from(await (await fetch(link,{signal:AbortSignal.timeout(120000)})).arrayBuffer()):Buffer.from(spoken.audio?.audio_base64??'','base64');
+ if(!audio.length)throw Error('Monid returned no audio');
+ const aligned=monidRun('/v1/forced-alignment',{audio_url:link,text,expected_duration_minutes:Math.max(1,Math.ceil(text.length/700))});
+ return {audio_base64:audio.toString('base64'),alignment:charTimes(text,aligned),via:'monid'};
+}
+
 export async function narrate(dir,beats,voice,key,reuseDir,settings=TITAN_SETTINGS){
+ let viaMonid=process.env.SF_VOICE==='monid';
  const prior=priorTakes(reuseDir,voice,beats,settings);
  const lines=beats.map(b=>b.narration.trim()),segments=[];
  let group=[];
@@ -61,9 +108,16 @@ export async function narrate(dir,beats,voice,key,reuseDir,settings=TITAN_SETTIN
     try{linkSync(seg.prior.file,file);}catch(e){if(e.code!=='EXDEV')throw e;copyFileSync(seg.prior.file,file);}
    }
    if(!existsSync(file)){
-    const resp=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+voice+'/with-timestamps?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':key,'content-type':'application/json'},body:JSON.stringify({text,model_id:MODEL,voice_settings:settings,previous_text:segments[i-1]?.lines.at(-1),next_text:segments[i+1]?.lines[0]}),signal:AbortSignal.timeout(120000)});
-    if(!resp.ok)throw Error('ElevenLabs passage '+(i+1)+' HTTP '+resp.status);
-    const response=await resp.json();
+    let response;
+    if(!viaMonid){
+     const resp=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+voice+'/with-timestamps?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':key,'content-type':'application/json'},body:JSON.stringify({text,model_id:MODEL,voice_settings:settings,previous_text:segments[i-1]?.lines.at(-1),next_text:segments[i+1]?.lines[0]}),signal:AbortSignal.timeout(120000)});
+     if(resp.status===401||resp.status===402||resp.status===429&&/quota/i.test(await resp.clone().text()))viaMonid=true;
+     else{
+      if(!resp.ok)throw Error('ElevenLabs passage '+(i+1)+' HTTP '+resp.status);
+      response=await resp.json();
+     }
+    }
+    if(viaMonid)response=await monidTake(text,voice,settings);
     if(!response.audio_base64||!response.alignment)throw Error('ElevenLabs returned incomplete timed narration');
     save(file,{...response,voice,model:MODEL,voice_settings:settings});
    }
