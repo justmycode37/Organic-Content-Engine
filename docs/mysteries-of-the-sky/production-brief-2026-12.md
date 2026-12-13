@@ -108,7 +108,7 @@ Best templates: `dark-energy` (diagram-heavy cosmology) and `oumuamua` (object +
     `artifacts/mysteries-of-the-sky/<slug>/reviews/r1/r1.mp4`. Check the printed duration ≥ 600.
 11. **Thumbnail** (replaces the frame grab the ship step wrote):
     `python3 scripts/mysteries-thumbnail.py <image> "~/Movies/Mysteries of the Sky/Ready to Post/<Title>/<Title> - Thumbnail.png" "WORD|WORD|WORD" <fx> <fy> <zoom> [--accent WORD] [--note "artist's impression"]`
-    The subject lands on the right; 1–3 words on the left. `--accent` only for a measured number.
+    The subject lands on the right; 1–3 words on the left. `--accent` (red; several lines as "A;B") only for a key number or word. No channel-name label on thumbnails.
     Look at the result.
 12. **Do not post.** Report back.
 
