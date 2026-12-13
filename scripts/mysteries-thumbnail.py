@@ -1,12 +1,12 @@
 """Make a Mysteries of the Sky YouTube thumbnail: one graded real image plus 1-3 bold words.
 
-    python3 scripts/mysteries-thumbnail.py <image> <out.png> "<WORDS>" [focus-x focus-y zoom] [--accent "<word>"] [--note "<text>"]
+    python3 scripts/mysteries-thumbnail.py <image> <out.png> "<WORDS>" [focus-x focus-y zoom] [--accent "<line>[;<line>]"] [--note "<text>"]
 
 The image is cropped to 16:9 so the focus point (0-1 fractions, zoom >= 1) sits on the right,
 graded into the channel's dusk palette (night, plum, wine, coral, cream) while
 keeping some of its own colour, vignetted, and captioned with large white words
-on the left third. An --accent word is drawn in chartreuse (#ddf65e), the channel's
-measurement accent. --note adds a small corner label (e.g. "artist's impression"). The layout is the same every week so the series reads at a glance.
+on the left third. An --accent line is drawn in red; there is no channel-name label
+(owner preference, 2026-12-13). --note adds a small corner label (e.g. "artist's impression"). The layout is the same every week so the series reads at a glance.
 """
 from pathlib import Path
 import sys
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 W, H = 1280, 720
 STOPS = [(0.0, (4, 4, 17)), (0.25, (46, 29, 45)), (0.5, (99, 55, 74)), (0.72, (196, 109, 101)), (1.0, (255, 241, 234))]
-LIME = (221, 246, 94)
+RED = (236, 46, 46)
 FONTS = [Path("/System/Library/Fonts/Supplemental/Futura.ttc"), Path("/System/Library/Fonts/Avenir Next.ttc")]
 
 
@@ -56,7 +56,7 @@ def main(argv):
             i = argv.index(flag)
             opts[flag] = argv[i + 1]
             argv = argv[:i] + argv[i + 2:]
-    accent = opts.get("--accent", "").upper() or None
+    accent = {a.strip() for a in opts.get("--accent", "").upper().split(";") if a.strip()}
     src, out, words = argv[:3]
     fx, fy, zoom = (float(v) for v in (argv[3:6] + ["0.5", "0.5", "1"][len(argv[3:6]):]))
     img = crop(ImageOps.exif_transpose(Image.open(src)).convert("RGB"), fx, fy, zoom)
@@ -85,7 +85,7 @@ def main(argv):
     d = ImageDraw.Draw(layer)
     y = (H - len(lines) * size * 0.98) / 2 + size * 0.08
     for t in lines:
-        d.text((64, y), t, font=f, fill=(LIME if accent and t == accent else (255, 248, 242)) + (255,))
+        d.text((64, y), t, font=f, fill=(RED if t in accent else (255, 248, 242)) + (255,))
         y += size * 0.98
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shadow.putalpha(layer.getchannel("A").filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.8)))
@@ -93,7 +93,6 @@ def main(argv):
     img.alpha_composite(shadow)
     img.alpha_composite(layer)
     kick = ImageFont.truetype(str(FONTS[1]), 22, index=5) if FONTS[1].exists() else ImageFont.load_default()
-    ImageDraw.Draw(img).text((68, H - 58), "M Y S T E R I E S   O F   T H E   S K Y", font=kick, fill=(255, 241, 234, 170))
     if "--note" in opts:
         ImageDraw.Draw(img).text((W - 32, H - 40), opts["--note"], font=kick, fill=(255, 241, 234, 150), anchor="rm")
     img.convert("RGB").save(out)
