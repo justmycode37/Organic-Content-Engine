@@ -38,7 +38,7 @@ function priorTakes(dir,voice,beats,settings){
  return found;
 }
 
-// Monid relays the same ElevenLabs voice from a prepaid wallet when the direct plan is out of characters.
+// Monid relays the same ElevenLabs voice from a prepaid wallet; used only when SF_VOICE=monid.
 function monid(args){
  for(let attempt=0;;attempt++){
   try{return JSON.parse(execFileSync('monid',[...args,'-j'],{encoding:'utf8',timeout:90000,maxBuffer:16*1024*1024}));}
@@ -85,7 +85,7 @@ async function monidTake(text,voice,settings){
 }
 
 export async function narrate(dir,beats,voice,key,reuseDir,settings=TITAN_SETTINGS){
- let viaMonid=process.env.SF_VOICE==='monid';
+ const viaMonid=process.env.SF_VOICE==='monid';
  const prior=priorTakes(reuseDir,voice,beats,settings);
  const lines=beats.map(b=>b.narration.trim()),segments=[];
  let group=[];
@@ -111,11 +111,12 @@ export async function narrate(dir,beats,voice,key,reuseDir,settings=TITAN_SETTIN
     let response;
     if(!viaMonid){
      const resp=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+voice+'/with-timestamps?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':key,'content-type':'application/json'},body:JSON.stringify({text,model_id:MODEL,voice_settings:settings,previous_text:segments[i-1]?.lines.at(-1),next_text:segments[i+1]?.lines[0]}),signal:AbortSignal.timeout(120000)});
-     if(resp.status===401||resp.status===402||resp.status===429&&/quota/i.test(await resp.clone().text()))viaMonid=true;
-     else{
-      if(!resp.ok)throw Error('ElevenLabs passage '+(i+1)+' HTTP '+resp.status);
-      response=await resp.json();
-     }
+     // ElevenLabs direct is the narrator route (owner, 2026-12-15). A spent plan stops the run
+     // instead of silently switching to monid; SF_VOICE=monid opts into the relay explicitly.
+     if(resp.status===401||resp.status===402||resp.status===429&&/quota/i.test(await resp.clone().text()))
+      throw Error('ElevenLabs passage '+(i+1)+' HTTP '+resp.status+': plan or key rejected; top up ElevenLabs or rerun with SF_VOICE=monid');
+     if(!resp.ok)throw Error('ElevenLabs passage '+(i+1)+' HTTP '+resp.status);
+     response=await resp.json();
     }
     if(viaMonid)response=await monidTake(text,voice,settings);
     if(!response.audio_base64||!response.alignment)throw Error('ElevenLabs returned incomplete timed narration');
