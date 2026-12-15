@@ -20,10 +20,11 @@ export async function produce(dir,{topic='',sourceFile,reuseVoice}={}){
   const request={topic,sourceFile:sourceFile?resolve(sourceFile):null,...(reuseVoice?{reuseVoice:resolve(reuseVoice)}:{})},requestFile=join(dir,'request.json');
   if(existsSync(requestFile)&&JSON.stringify(request)!==JSON.stringify(read(requestFile)))throw Error('Use a new output directory for a different episode');
   save(requestFile,request);
-  const key=process.env.ELEVENLABS_API_KEY;
-  if(!key)throw Error('Set ELEVENLABS_API_KEY on the production machine');
+  const key=process.env.ELEVENLABS_API_KEY,viaMcp=process.env.SF_VOICE==='mcp';
+  if(!key&&!viaMcp)throw Error('Set ELEVENLABS_API_KEY on the production machine (or SF_VOICE=mcp)');
   const plan=await prepare(dir,topic,sourceFile),timing=[],tracks=[];
   const continuous=plan.beats.every(beat=>beat.art);
+  if(viaMcp&&!continuous)throw Error('SF_VOICE=mcp supports continuous narration only');
   if(continuous){
    const pages=plan.beats.flatMap(b=>[b,...(b.cutaways??[]).map(c=>({...c,source:c.source??b.source}))]).filter(b=>['document','quote'].includes(b.kind)).map(b=>b.kind==='quote'&&b.quote&&!/\/status\/\d+/.test(read(join(dir,'sources.json')).sources[b.source].url)?{source:b.source,quote:b.quote}:b.source);
    await capturePress(dir,read(join(dir,'sources.json')).sources,pages);
