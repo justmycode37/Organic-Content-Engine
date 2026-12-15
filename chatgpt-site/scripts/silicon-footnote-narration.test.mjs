@@ -15,3 +15,11 @@ test('word timings fill every character, including spaces and punctuation', () =
  assert.ok(a.character_start_times_seconds.every((t, i, all) => i === 0 || t >= all[i - 1]));
  assert.equal(a.character_start_times_seconds[6], 1.5);
 });
+
+test('MCP word timings map onto the passage words', async () => {
+ const {alignFromTimes} = await import('./silicon-footnote/narration.mjs');
+ const a = alignFromTimes('For $10.69, one domain.', '0-.151 .197-1.927 1.973-2.2 2.3-2.9');
+ assert.equal(a.characters.join(''), 'For $10.69, one domain.');
+ assert.equal(a.character_start_times_seconds[4], .197);
+ assert.throws(() => alignFromTimes('two words', '0-1'), /Expected 2/);
+});
