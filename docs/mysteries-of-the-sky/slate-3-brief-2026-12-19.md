@@ -142,3 +142,15 @@ If the ElevenLabs MCP tools are not available in your session, stop after the na
   - Shorts candidates.
   - Anything unverified.
 - Do not post. Do not commit. Touch only your own files (production brief, "Your files").
+
+## Owner rule (2026-12-19): dynamic video cold open
+
+Never begin a video with a static shot. Frame 0 is **real video footage** that is already in strong motion. Examples:
+- NASA/ESA/JAXA mission video
+- a launch
+- SDO/SOHO time-lapse
+- a spacecraft approach or flyby sequence
+- rover/lander descent footage
+- a Webb/Hubble pan or zoom video
+
+Do not use a still photo with a slow push, a title card, a cream plate or a fade from black. Keep the first 10–15 s fast: several real-footage cuts while the anomaly sentence lands. Thumbnail A is graded from a frame inside the first 3 s of that footage, so the thumbnail and the opening still match. Download the footage from the agencies' public-domain or credited video pages (for example svs.gsfc.nasa.gov, images.nasa.gov or esa.int videos). Credit it on screen and in sources.md.
