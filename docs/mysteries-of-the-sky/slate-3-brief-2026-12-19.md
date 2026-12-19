@@ -154,3 +154,11 @@ Never begin a video with a static shot. Frame 0 is **real video footage** that i
 - a Webb/Hubble pan or zoom video
 
 Do not use a still photo with a slow push, a title card, a cream plate or a fade from black. Keep the first 10–15 s fast: several real-footage cuts while the anomaly sentence lands. Thumbnail A is graded from a frame inside the first 3 s of that footage, so the thumbnail and the opening still match. Download the footage from the agencies' public-domain or credited video pages (for example svs.gsfc.nasa.gov, images.nasa.gov or esa.int videos). Credit it on screen and in sources.md.
+
+## Owner rule (2026-12-19): heavy work in series, keep the Mac usable
+
+`scripts/mysteries-renderslot.sh` now has ONE machine-wide slot and runs at nice 10.
+- Every CPU- or memory-heavy command goes through it: renders, ships, footage transcodes, ffmpeg jobs longer than a few seconds, 4K decodes, scoring.
+- ffmpeg uses `-threads 4` at most. Scale 4K sources down to 720p first.
+- Outside the slot, only single-frame grabs are allowed.
+- The aim is to leave at least 2 of the 10 cores free.
