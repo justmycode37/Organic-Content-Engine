@@ -1,0 +1,2217 @@
+// "The First Close-Up of a Star in Another Galaxy Is Changing" (WOH G64). Real, palette-graded
+// images: ESO (VLTI/GRAVITY, VISTA, ALMA, Paranal), NOIRLab/SMASH, NASA SDO, Hubble and Webb.
+// The eso2417 illustration is shown as an artist's impression. The light curves are traced from
+// public OGLE-III photometry; every other ladder, spectrum, orbit and map diagram is schematic.
+import { c, W, H } from './stage.ts';
+import { preparePlanets } from '../index.ts';
+import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, load, setTimeline, episodeFrame, arriveByMosaic, cutTo, continuous, lockCamera } from './aurora-core.ts';
+import { path, dot } from './aurora-scenes.ts';
+import { lime, hash, on, cue, dusk, sphere, framed, framedPoint, label, stars, scrim, grad, line, lensGlow, arrow, globe } from './sky-kit.ts';
+import words from './woh-g64/words.json';
+import ogle from './woh-g64/ogle.json';
+import eggUrl from './woh-g64/egg.jpg';
+import eggPairUrl from './woh-g64/eggPair.jpg';
+import eggArtUrl from './woh-g64/eggArt.jpg';
+import paranalEggUrl from './woh-g64/paranalEgg.jpg';
+import paranalSkyUrl from './woh-g64/paranalSky.jpg';
+import lmcVistaUrl from './woh-g64/lmcVista.jpg';
+import vistaCropUrl from './woh-g64/vistaCrop.jpg';
+import lmcSmashUrl from './woh-g64/lmcSmash.jpg';
+import sunUrl from './woh-g64/sun.jpg';
+import rdor1Url from './woh-g64/rdor1.jpg';
+import rdor2Url from './woh-g64/rdor2.jpg';
+import rdor3Url from './woh-g64/rdor3.jpg';
+import betelAlmaUrl from './woh-g64/betelAlma.jpg';
+import betelHubbleUrl from './woh-g64/betelHubble.jpg';
+import antaresUrl from './woh-g64/antares.jpg';
+import vycmaUrl from './woh-g64/vycmaHst.jpg';
+import sn87Url from './woh-g64/sn87.jpg';
+import n11Url from './woh-g64/n11.jpg';
+import tarantulaUrl from './woh-g64/tarantula.jpg';
+import almaMCUrl from './woh-g64/almaMC.jpg';
+
+setTimeline(words as [string, number][]);
+const raw = {
+  egg: load(eggUrl),
+  eggPair: load(eggPairUrl),
+  eggArt: load(eggArtUrl),
+  paranalEgg: load(paranalEggUrl),
+  paranalSky: load(paranalSkyUrl),
+  lmcVista: load(lmcVistaUrl),
+  vistaCrop: load(vistaCropUrl),
+  lmcSmash: load(lmcSmashUrl),
+  sun: load(sunUrl),
+  rdor1: load(rdor1Url),
+  rdor2: load(rdor2Url),
+  rdor3: load(rdor3Url),
+  betelAlma: load(betelAlmaUrl),
+  betelHubble: load(betelHubbleUrl),
+  antares: load(antaresUrl),
+  vycma: load(vycmaUrl),
+  sn87: load(sn87Url),
+  n11: load(n11Url),
+  tarantula: load(tarantulaUrl),
+  almaMC: load(almaMCUrl),
+};
+const P: Record<string, HTMLCanvasElement> = {};
+// Warm grade: night, plum, wine, brick, coral, cream. `keep` mixes back some of the photo's own
+// colour where the story depends on it (the orange dust, the red Sun, the colour of a nebula).
+const warmRamp = ['#040411', '#2e1d2d', '#63374a', '#873f40', '#c46d65', '#f3b9a2', '#fff1ea'].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+function warmGrade(img: HTMLImageElement, lift = 1, keep = 0) {
+  const g2 = document.createElement('canvas');
+  g2.width = img.width;
+  g2.height = img.height;
+  const x = g2.getContext('2d')!;
+  x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, g2.width, g2.height),
+    p2 = d.data;
+  for (let i = 0; i < p2.length; i += 4) {
+    const lum = clamp((((0.3 * p2[i] + 0.55 * p2[i + 1] + 0.15 * p2[i + 2]) / 255) ** 0.85) * lift),
+      f = lum * (warmRamp.length - 1),
+      k = Math.min(warmRamp.length - 2, Math.floor(f)),
+      u = f - k;
+    for (let j = 0; j < 3; j++) {
+      const v = warmRamp[k][j] + (warmRamp[k + 1][j] - warmRamp[k][j]) * u;
+      p2[i + j] = v + (Math.min(255, p2[i + j] * lift) - v) * keep;
+    }
+  }
+  x.putImageData(d, 0, 0);
+  return g2;
+}
+const looks: Record<string, [number, number]> = {
+  egg: [1.0, 1],
+  eggPair: [1.0, 1],
+  eggArt: [1.0, 0.85],
+  paranalEgg: [1.15, 0.5],
+  paranalSky: [1.15, 0.45],
+  lmcVista: [1.1, 0.45],
+  vistaCrop: [1.15, 0.45],
+  lmcSmash: [1.1, 0.4],
+  sun: [1.05, 0.65],
+  rdor1: [1.1, 0.55],
+  rdor2: [1.1, 0.55],
+  rdor3: [1.1, 0.55],
+  betelAlma: [1.05, 0.55],
+  betelHubble: [1.0, 0.45],
+  antares: [1.05, 0.5],
+  vycma: [1.15, 0.35],
+  sn87: [1.05, 0.5],
+  n11: [1.05, 0.5],
+  tarantula: [1.05, 0.5],
+  almaMC: [1.1, 0.45],
+};
+Object.assign(window, {
+  motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['moon', 'earth'])]).then(() => {
+    for (const [k, img] of Object.entries(raw)) P[k] = warmGrade(img, looks[k][0], looks[k][1]);
+  }),
+});
+
+// ── Shared pieces ─────────────────────────────────────────────────────────
+const lim = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
+const night = '#0d0a1e',
+  plum = '#2e1d2d',
+  wine = '#63374a',
+  brick = '#873f40',
+  rust = '#c46d65',
+  cream = '#fff1ea',
+  paperInk = '#2a1d3a';
+function fill(col = night) {
+  c.fillStyle = col;
+  c.fillRect(-40, -40, W + 80, H + 80);
+}
+function deep(g: number, warm = 0.35, n = 120) {
+  dusk(g, warm);
+  stars(g, n, 5, 1);
+}
+function cap(s: string, t: number, a = 1) {
+  scrim();
+  label(s, 80, 670, ease(t, 0.5, 1.5) * a, 18, muted);
+}
+function tag(t: number, s = 'schematic', x = 110, y = 640) {
+  label(s, x, y, ease(t, 0.5, 1.5), 16, muted, 'left', 'caps');
+}
+function artist(t: number) {
+  label("artist's impression", W - 110, 120, ease(t, 0.2, 1), 18, blush, 'right', 'caps');
+}
+/** A measured number: lime while it is spoken, then ink. */
+function num(s: string, x: number, y: number, t: number, phrase: string, size = 30, align: CanvasTextAlign = 'left', style: 'sans' | 'title' | 'italic' | 'caps' = 'title') {
+  const a = on(t, phrase, 0.6);
+  if (a <= 0.01) return;
+  const hot = 1 - ease(t, cue(phrase) + 3, cue(phrase) + 4);
+  label(s, x, y, a * (1 - hot), size, ink, align, style);
+  label(s, x, y, a * hot, size, lime, align, style);
+}
+function ringAt(x: number, y: number, r: number, k: number, color = blush, w = 2.5, dash: number[] = []) {
+  if (k <= 0.01) return;
+  c.save();
+  c.setLineDash(dash);
+  c.strokeStyle = color;
+  c.lineWidth = w;
+  c.beginPath();
+  c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + tau * Math.min(1, k));
+  c.stroke();
+  c.restore();
+}
+function ellipse(cx: number, cy: number, a: number, b: number, rot: number, color: string, w = 1.5, dash: number[] = [], k = 1) {
+  if (k <= 0.01) return;
+  c.save();
+  c.setLineDash(dash);
+  c.strokeStyle = color;
+  c.lineWidth = w;
+  c.beginPath();
+  c.ellipse(cx, cy, a, b, rot, 0, tau * Math.min(1, k));
+  c.stroke();
+  c.restore();
+}
+function hexMix(a: string, b: string, f: number) {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a),
+    B = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(f)).toString(16).padStart(2, '0')).join('');
+}
+/** A photo shot that fills the frame and pushes in slowly; d* pans the focus over time. */
+function photo(key: string, fx: number, fy: number, caption: string, zoom = 1.04, rate = 0.012, dfx = 0, dfy = 0) {
+  return (t: number) => {
+    fill();
+    framed(P[key], W / 2, H / 2, W + 80, H + 80, zoom + rate * t, fx + dfx * t, fy + dfy * t);
+    cap(caption, t);
+  };
+}
+// A drawn supergiant: hue 0 is a cool red surface (~3,400 K), 1 a warmer yellow one (~4,800 K).
+// Convection cells drift on the face; the limb darkens. Not to scale unless a ruler says so.
+const redStops = ['#ffe0c2', '#f59a6a', '#cf5a40', '#8a2f2c', '#3a1420'],
+  yellowStops = ['#fffbe6', '#ffe39a', '#f2b955', '#b9772f', '#4a2c18'];
+function giantStar(x: number, y: number, r: number, t: number, hue = 0, a = 1, halo = 1) {
+  if (a <= 0.01 || r <= 0.3) return;
+  const cols = redStops.map((s, i) => hexMix(s, yellowStops[i], hue));
+  c.save();
+  c.globalAlpha *= a;
+  lensGlow(x, y, r * 3.2, cols[3], 0.32 * halo);
+  lensGlow(x, y, r * 1.9, cols[2], 0.34 * halo);
+  sphere(x, y, r, [cols[0], cols[1], cols[2], cols[3]], -0.15, -0.2);
+  if (r > 18) {
+    c.save();
+    c.beginPath();
+    c.arc(x, y, r, 0, tau);
+    c.clip();
+    for (let i = 0; i < 26; i++) {
+      const ang = hash(i * 3.1) * tau + 0.05 * t * (hash(i) - 0.5),
+        d = r * 0.85 * Math.sqrt(hash(i * 7.7)),
+        cx = x + Math.cos(ang) * d,
+        cy = y + Math.sin(ang) * d,
+        s = r * (0.16 + 0.22 * hash(i * 5.3)) * (1 + 0.12 * Math.sin(t * 0.6 + i));
+      lensGlow(cx, cy, s, i % 2 ? cols[0] : cols[1], i % 2 ? 0.12 : 0.2);
+    }
+    const limb = c.createRadialGradient(x, y, r * 0.55, x, y, r);
+    limb.addColorStop(0, cols[3] + '00');
+    limb.addColorStop(0.75, cols[3] + '66');
+    limb.addColorStop(1, cols[4] + 'ee');
+    c.fillStyle = limb;
+    c.fillRect(x - r, y - r, 2 * r, 2 * r);
+    c.restore();
+  }
+  c.restore();
+}
+/** A small, hot, blue-white companion. */
+function hotStar(x: number, y: number, r = 9, a = 1) {
+  if (a <= 0.01) return;
+  c.save();
+  c.globalAlpha *= a;
+  lensGlow(x, y, r * 7, '#a99cf0', 0.75);
+  sphere(x, y, r, ['#ffffff', '#ece8ff', '#a99cf0', '#3b3c9a'], -0.3, -0.3);
+  c.restore();
+}
+/** A drawn dust cocoon: a soft, elongated glow (schematic stand-in for the GRAVITY image). */
+function cocoon(x: number, y: number, a: number, b: number, rot: number, alpha = 1) {
+  if (alpha <= 0.01) return;
+  c.save();
+  c.globalAlpha *= alpha;
+  c.translate(x, y);
+  c.rotate(rot);
+  c.scale(1, b / a);
+  lensGlow(0, 0, a * 1.5, brick, 0.5);
+  lensGlow(0, 0, a, '#e0905f', 0.7);
+  lensGlow(0, 0, a * 0.55, '#ffd9a8', 0.8);
+  c.restore();
+}
+
+// ── The ladder: every star in suns, the planets' orbits as rulers ─────────
+const AU = 215; // solar radii in one astronomical unit
+const planets: [string, number][] = [
+  ['Mercury', 0.387],
+  ['Venus', 0.723],
+  ['Earth', 1],
+  ['Mars', 1.524],
+  ['Jupiter', 5.2],
+  ['Saturn', 9.58],
+];
+const rungNames: [string, string][] = [
+  ['Sun', '1'],
+  ['R Doradus', '≈ 350'],
+  ['Betelgeuse', '≈ 760'],
+  ['RW Cephei', '900–1,760'],
+  ['WOH G64', '1,540–1,730'],
+];
+const LX = 300,
+  LY = 400;
+/** The orbit ruler: a star of radius R (suns) at the left, planets' orbits at k px per AU. */
+function ruler(t: number, g: number, k: number, R: number, o: { hue?: number; labels?: number; ghost?: number; ghostLabel?: string; inside?: string[]; band?: [number, number] } = {}) {
+  deep(g, 0.25, 90);
+  const r = (R / AU) * k;
+  if (o.band) {
+    const [r0, r1] = o.band.map((v) => (v / AU) * k);
+    c.save();
+    c.fillStyle = '#c46d6522';
+    c.beginPath();
+    c.arc(LX, LY, r1, 0, tau);
+    c.arc(LX, LY, r0, 0, tau, true);
+    c.fill();
+    c.restore();
+    ringAt(LX, LY, r0, 1, '#f3b9a2aa', 1.5, [6, 6]);
+    ringAt(LX, LY, r1, 1, '#f3b9a2aa', 1.5, [6, 6]);
+  }
+  if (r < 3) {
+    lensGlow(LX, LY, 26, '#ffe8b0', 0.9);
+    dot(LX, LY, 2.2, '#fffbea');
+  } else giantStar(LX, LY, r, t, o.hue ?? 0);
+  if (o.ghost) ringAt(LX, LY, (o.ghost / AU) * k, 1, '#fff1eacc', 2, [8, 7]);
+  if (o.ghostLabel && o.ghost) label(o.ghostLabel, LX + (o.ghost / AU) * k * 0.72 + 12, LY - (o.ghost / AU) * k * 0.72 - 8, ease(t, 0.5, 1.5), 18, cream);
+  planets.forEach(([name, a], i) => {
+    const rr = a * k;
+    if (rr < 6 || rr > 1500) return;
+    const isIn = rr < r,
+      named = (o.inside ?? []).includes(name);
+    c.save();
+    c.globalAlpha = isIn ? 0.75 : 0.6;
+    ringAt(LX, LY, rr, 1, isIn ? '#fff1ea' : '#c9b9dd', isIn ? 1.6 : 1.2, isIn ? [5, 6] : []);
+    c.restore();
+    const ang = -0.5 + 0.18 * i + (0.02 * g) / Math.sqrt(a),
+      px = LX + rr * Math.cos(ang),
+      py = LY + rr * Math.sin(ang);
+    if (px > W - 60 || py < 60) return;
+    dot(px, py, isIn ? 3 : 4.5, isIn ? '#fff1ea' : '#e8e4ff');
+    if (rr > 34) label(name, px + 10, py - 10, (o.labels ?? 1) * (named ? 1 : 0.85), 18, named ? cream : muted);
+  });
+}
+/** The mini ladder at the right: the five rungs, the current one lit. */
+function rungs(cur: number, a: number, shrink = 0) {
+  if (a <= 0.01) return;
+  const x0 = 900,
+    x1 = 1180,
+    yb = 590,
+    step = 86;
+  c.save();
+  c.globalAlpha *= a;
+  line([[x0, yb + 20], [x0, yb - 4 * step - 30]], '#c9b9dd66', 2);
+  line([[x1, yb + 20], [x1, yb - 4 * step - 30]], '#c9b9dd66', 2);
+  rungNames.forEach(([n, v], i) => {
+    const y = yb - i * step,
+      lit = i === cur;
+    line([[x0, y], [x1, y]], lit ? '#fff1ea' : '#c9b9dd55', lit ? 3 : 1.5);
+    c.globalAlpha = a * (lit ? 1 : 0.6);
+    text(n, x0 + 12, y - 12, 18, lit ? ink : muted, 'left', 'sans');
+    text(v, x1 - 8, y - 12, 18, lit ? blush : muted, 'right', 'sans');
+    c.globalAlpha = a;
+  });
+  if (shrink > 0) {
+    const y = mix(yb - 4 * step, yb - 2 * step + 30, shrink);
+    arrow(x0 - 26, yb - 4 * step, x0 - 26, y, coral, 2.5);
+  }
+  text('radius, in suns', x0, yb - 4 * step - 46, 16, muted, 'left', 'caps');
+  c.restore();
+}
+
+// ── 01 Cold open ──────────────────────────────────────────────────────────
+// Frame 0:00 is the GRAVITY image itself, framed exactly as the thumbnail.
+const EGG = { z: 1.0, fx: 0.5, fy: 0.5 };
+function openPlate(t: number) {
+  fill();
+  framed(P.egg, W / 2, H / 2, W + 80, H + 80, EGG.z + 0.018 * t, EGG.fx, EGG.fy);
+  label('WOH G64', 104, 560, on(t, 'it is called', 0.8), 54, ink, 'left', 'title');
+  label('VLTI / GRAVITY · infrared · December 2020', 106, 604, ease(t, 1.2, 2.2), 18, blush, 'left', 'caps');
+  label('ESO/K. Ohnaka et al.', W - 104, 640, ease(t, 1.2, 2.2), 18, muted, 'right');
+  label('a star in another galaxy', W - 104, 150, ease(t, 2.4, 3.4) * (1 - ease(t, 7, 8)), 22, cream, 'right', 'caps');
+}
+function ladderFlash(t: number, g: number) {
+  deep(g, 0.3, 90);
+  const r = 330 * (0.85 + 0.15 * ease(t, 0, 3));
+  giantStar(860, 380, r, t + 20, 0);
+  lensGlow(170, 380, 30, '#ffe8b0', 0.9);
+  dot(170, 380, 2, '#fffbea');
+  ringAt(170, 380, 22, ease(t, 0.3, 1.2), cream, 1.5);
+  label('the Sun, to the same scale', 120, 440, ease(t, 0.4, 1.2), 18, cream);
+  label('among the largest stars known', 110, 170, ease(t, 0.6, 1.4), 30, ink, 'left', 'title');
+  tag(t, 'schematic · radius ≈ 1,500 suns');
+}
+function verdicts(t: number, g: number, end = false) {
+  deep(g, 0.3, 80);
+  const turn = end ? 0.5 + 0.5 * Math.sin(t * 0.9) : ease(t, cue('has turned yellow'), cue('has turned yellow') + 2.2);
+  const enter = ease(t, 0, 1.2);
+  line([[640, 120], [640, 600]], '#c9b9dd44', 1.5);
+  giantStar(330, 360, 175 * enter, t, turn);
+  giantStar(950, 360, 175 * enter, t + 9, end ? 1 - turn : 0);
+  if (!end) {
+    label('one team', 330, 150, Math.max(on(t, 'one says'), ease(t, 1.5, 2.5)), 22, muted, 'center', 'caps');
+    label('the other team', 950, 150, Math.max(on(t, 'the other says'), ease(t, 1.5, 2.5)), 22, muted, 'center', 'caps');
+    label('red supergiant', 330, 590, ease(t, 1, 2) * (1 - turn), 26, coral, 'center', 'title');
+    label('now a yellow hypergiant', 330, 590, turn, 26, '#f0c271', 'center', 'title');
+    label('still red, for now', 950, 590, on(t, 'still red'), 26, coral, 'center', 'title');
+    label('almost never caught in the act', 330, 640, on(t, 'almost never'), 18, cream, 'center');
+  } else {
+    const veil = ease(t, 1, 3);
+    for (let i = 0; i < 40; i++) {
+      const x = ((hash(i) * 1400 + g * 18 * (0.4 + hash(i + 3))) % 1400) - 60,
+        y = 200 + hash(i + 9) * 330;
+      lensGlow(x, y, 50 + 40 * hash(i + 2), '#2e1d2d', 0.5 * veil);
+    }
+    label('red?', 330, 590, ease(t, 0.5, 1.5), 30, coral, 'center', 'title');
+    label('yellow?', 950, 590, ease(t, 0.8, 1.8), 30, '#f0c271', 'center', 'title');
+    label('the star itself, or only its veil?', 640, 150, on(t, 'only its veil'), 24, cream, 'center', 'title');
+  }
+  tag(t);
+}
+function eggQuestion(t: number) {
+  fill();
+  const z = 1.25 + 0.02 * t;
+  framed(P.egg, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+  const [x, y] = framedPoint(P.egg, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5, 0.5, 0.5);
+  ellipse(x, y, 230, 180, -0.25, '#fff1eaaa', 2, [8, 8], ease(t, 0.8, 3));
+  label('weigh the evidence on both sides', 104, 150, ease(t, 0.4, 1.4) * (1 - on(t, 'what is really')), 22, cream, 'left', 'caps');
+  label('What is hiding inside the egg?', 640, 610, on(t, 'what is really', 1), 40, ink, 'center', 'title');
+}
+function title(t: number) {
+  fill();
+  framed(P.lmcVista, 860, 360, 900, 820, 1.25 + 0.02 * t, 0.5, 0.48);
+  c.fillStyle = grad(0, 0, W * 0.72, 0, ['#0d0a1ef0', '#0d0a1e88', '#0d0a1e00']);
+  c.fillRect(-40, -40, W * 0.82, H + 80);
+  label('Mysteries of the Sky', 80, 250, ease(t, 0.2, 1), 20, muted, 'left', 'caps');
+  label('The First Close-Up', 76, 340, ease(t, 0.4, 1.4), 64, ink, 'left', 'title');
+  label('of a Star in', 76, 414, ease(t, 0.6, 1.6), 64, ink, 'left', 'title');
+  label('Another Galaxy', 76, 488, ease(t, 0.8, 1.8), 64, ink, 'left', 'title');
+}
+
+// ── 02 One dot among billions ─────────────────────────────────────────────
+function eggToDot(t: number, g: number) {
+  fill();
+  const k = ease(t, 0, 5.2);
+  // A zoom out: the field's stars stream in from the edges as the cocoon shrinks to a point.
+  for (let i = 0; i < 220; i++) {
+    const ang = hash(i) * tau,
+      d0 = 40 + hash(i + 50) * 900,
+      d = d0 * mix(3.2, 1, k),
+      x = 640 + Math.cos(ang) * d,
+      y = 360 + Math.sin(ang) * d * 0.7;
+    if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
+    c.globalAlpha = 0.4 + 0.5 * hash(i + 3);
+    dot(x, y, 0.8 + 1.6 * hash(i + 9) ** 3, '#e8e4ff');
+  }
+  c.globalAlpha = 1;
+  const a = mix(300, 5, k ** 0.7);
+  cocoon(640, 360, a, a * 0.75, -0.3, 1);
+  label('one star', 640, 420, ease(t, 4.2, 5), 20, cream, 'center', 'caps');
+  label('where does it live?', 640, 600, on(t, 'start with where'), 30, ink, 'center', 'title');
+  void g;
+}
+function paranalSkyScene(t: number) {
+  fill();
+  const k = ease(t, 0, 11),
+    z = mix(1.04, 1.16, k),
+    fx = mix(0.62, 0.74, k),
+    fy = mix(0.4, 0.3, k);
+  framed(P.paranalSky, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
+  const [lx, ly] = framedPoint(P.paranalSky, W / 2, H / 2, W + 80, H + 80, z, fx, fy, 0.745, 0.24);
+  const [sx, sy] = framedPoint(P.paranalSky, W / 2, H / 2, W + 80, H + 80, z, fx, fy, 0.795, 0.52);
+  ringAt(lx, ly, 70, on(t, 'two faint clouds', 1.4));
+  ringAt(sx, sy, 42, on(t, 'two faint clouds', 1.4), '#c9b9dd');
+  label('Large Magellanic Cloud', lx - 80, ly + 104, on(t, 'the larger one'), 22, blush, 'right', 'caps');
+  label('Small', sx + 52, sy + 8, on(t, 'two faint clouds', 1.4) * (1 - on(t, 'the larger one')), 20, muted);
+  num('160,000 light years away', 104, 160, t, '160000', 30);
+  cap('Paranal Observatory, Chile · ESO/N. Schafer', t);
+}
+function smashWhere(t: number) {
+  fill();
+  const z = 1.06 + 0.02 * t,
+    fx = 0.6,
+    fy = 0.28;
+  framed(P.lmcSmash, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
+  const [wx, wy] = framedPoint(P.lmcSmash, W / 2, H / 2, W + 80, H + 80, z, fx, fy, 0.787, 0.227);
+  ringAt(wx, wy, 34, ease(t, 0.3, 1.3), cream, 2.5);
+  label('WOH G64', wx - 50, wy + 8, ease(t, 0.5, 1.5), 22, cream, 'right', 'caps');
+  cap('Large Magellanic Cloud · CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever', t);
+}
+function lightTrip(t: number, g: number) {
+  deep(g, 0.25, 120);
+  // Left: the LMC as a small barred cloud; right: our galaxy's disk, seen edge-on.
+  cocoonCloud(220, 330, 1);
+  for (let i = 0; i < 70; i++) {
+    const u = hash(i + 4),
+      v = hash(i + 40) - 0.5;
+    lensGlow(mix(900, 1200, u), 330 + v * 30 * (1 - Math.abs(u - 0.5)), 40, '#c9b9dd', 0.06);
+  }
+  lensGlow(1050, 330, 120, '#f3b9a2', 0.35);
+  label('LMC', 220, 430, 1, 20, muted, 'center', 'caps');
+  label('Milky Way · us', 1050, 430, 1, 20, muted, 'center', 'caps');
+  const k = ease(t, 0.2, 3.6),
+    x = mix(260, 1000, k);
+  for (let j = 0; j < 12; j++) lensGlow(x - j * 14, 330, 18 - j, '#fff1ea', 0.5 * (1 - j / 12));
+  dot(x, 330, 3, '#fffbea');
+  const yrs = Math.round((160000 * k) / 1000) * 1000;
+  label(yrs.toLocaleString('en-US') + ' years', 640, 560, ease(t, 0.2, 0.8), 34, ink, 'center', 'title');
+  tag(t);
+}
+function cocoonCloud(x: number, y: number, a: number) {
+  for (let i = 0; i < 50; i++) {
+    const u = hash(i + 100) - 0.5,
+      v = hash(i + 200) - 0.5;
+    lensGlow(x + u * 220, y + v * 90 + u * 30, 26 + 30 * hash(i), i % 4 ? '#c9b9dd' : '#f3b9a2', 0.08 * a);
+  }
+  lensGlow(x, y, 110, '#c9b9dd', 0.25 * a);
+}
+function vistaDot(t: number) {
+  fill();
+  const z = 1.02 + 0.01 * t;
+  framed(P.vistaCrop, W / 2, H / 2, W + 80, H + 80, z, 0.62, 0.5);
+  const [x, y] = framedPoint(P.vistaCrop, W / 2, H / 2, W + 80, H + 80, z, 0.62, 0.5, 0.748, 0.5);
+  ringAt(x, y, 26, on(t, 'wohg64', 1.2), cream, 2.5);
+  label('WOH G64', x + 36, y - 30, on(t, 'wohg64', 1.2), 22, cream, 'left', 'caps');
+  label('one dot among billions', 104, 150, on(t, 'one dot', 1), 28, ink, 'left', 'title');
+  cap('Large Magellanic Cloud in infrared · ESO/VMC Survey (VISTA)', t);
+}
+
+// ── 03 A telescope with most of its mirror missing ───────────────────────
+function paranalUTs(t: number) {
+  fill();
+  const k = ease(t, 0, 11),
+    z = mix(1.16, 1.06, k),
+    fx = mix(0.55, 0.5, k),
+    fy = mix(0.45, 0.72, k);
+  framed(P.paranalSky, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
+  label('combine telescopes', 104, 150, ease(t, 0.5, 1.5) * (1 - on(t, 'called gravity')), 26, ink, 'left', 'title');
+  label('GRAVITY', 104, 150, on(t, 'called gravity', 1), 34, ink, 'left', 'title');
+  label('light from four telescopes, combined', 106, 192, on(t, 'four telescopes', 1), 20, cream);
+  // Two wavefronts meeting: an interference pattern rises in the corner.
+  const a = on(t, 'interfere', 1.2);
+  if (a > 0.01) {
+    c.save();
+    c.globalAlpha = a;
+    c.fillStyle = '#0d0a1ebb';
+    c.fillRect(880, 120, 300, 170);
+    for (let i = 0; i < 300; i += 2) {
+      const v = 0.5 + 0.5 * Math.cos(i * 0.16 - t * 2) * Math.exp(-(((i - 150) / 110) ** 2));
+      line([[880 + i, 140], [880 + i, 270]], `rgba(255,241,234,${0.85 * v})`, 2);
+    }
+    c.restore();
+    label('fringes', 1030, 320, a, 18, muted, 'center', 'caps');
+  }
+  cap('Telescopes of the Very Large Telescope, Paranal · ESO/N. Schafer', t);
+}
+function dome(x: number, y: number, s = 1) {
+  c.save();
+  c.fillStyle = '#d9cfc0';
+  c.beginPath();
+  c.arc(x, y, 34 * s, Math.PI, 0);
+  c.lineTo(x + 34 * s, y + 40 * s);
+  c.lineTo(x - 34 * s, y + 40 * s);
+  c.closePath();
+  c.fill();
+  c.fillStyle = '#2a1d3a';
+  c.fillRect(x - 6 * s, y - 32 * s, 12 * s, 30 * s);
+  c.restore();
+  lensGlow(x, y - 10 * s, 50 * s, '#f3b9a2', 0.2);
+}
+function baselines(t: number, g: number) {
+  deep(g, 0.4, 70);
+  const B = mix(170, 760, ease(t, 0.3, 3.6)),
+    xa = 640 - B / 2,
+    xb = 640 + B / 2;
+  dome(xa, 520);
+  dome(xb, 520);
+  arrow(640, 600, xb - 20, 600, cream, 2);
+  arrow(640, 600, xa + 20, 600, cream, 2);
+  label('distance apart', 640, 640, ease(t, 0.3, 1), 18, muted, 'center', 'caps');
+  // The fringe spacing shrinks as the telescopes move apart: finer detail.
+  const period = 9000 / B;
+  c.save();
+  c.beginPath();
+  c.rect(240, 130, 800, 230);
+  c.clip();
+  for (let x = 240; x < 1040; x += 2) {
+    const v = 0.5 + 0.5 * Math.cos(((x - 640) / period) * tau + g);
+    line([[x, 130], [x, 360]], `rgba(255,217,201,${0.75 * v})`, 2);
+  }
+  c.restore();
+  line([[xa, 480], [640, 365]], '#c9b9dd55', 1.5);
+  line([[xb, 480], [640, 365]], '#c9b9dd55', 1.5);
+  label('finer detail', 1040, 112, on(t, 'finer'), 22, cream, 'right', 'caps');
+  tag(t);
+}
+// UT1–UT4 positions, schematic, inside a virtual mirror about 130 m across.
+const uts: [number, number][] = [
+  [-0.78, 0.38],
+  [-0.15, -0.12],
+  [0.3, 0.42],
+  [0.82, -0.2],
+];
+function virtualMirror(t: number, g: number) {
+  deep(g, 0.3, 80);
+  const R = 270,
+    cx = 640,
+    cy = 360,
+    k = ease(t, 0, 1.6);
+  c.save();
+  c.globalAlpha = 0.35 * k;
+  c.fillStyle = '#3b2a3a';
+  c.beginPath();
+  c.arc(cx, cy, R, 0, tau);
+  c.fill();
+  c.restore();
+  ringAt(cx, cy, R, k, '#fff1ea', 2, [10, 8]);
+  for (const [u, v] of uts) {
+    const x = cx + u * R * 0.95,
+      y = cy + v * R * 0.95;
+    lensGlow(x, y, 50, '#f3b9a2', 0.5 * k);
+    sphere(x, y, 16, ['#fff1ea', '#f3b9a2', '#873f40', '#2e1d2d']);
+  }
+  for (let i = 0; i < uts.length; i++)
+    for (let j = i + 1; j < uts.length; j++)
+      line([[cx + uts[i][0] * R * 0.95, cy + uts[i][1] * R * 0.95], [cx + uts[j][0] * R * 0.95, cy + uts[j][1] * R * 0.95]], '#c9b9dd44', 1.2);
+  label('one virtual telescope, more than 100 m across', 640, 112, ease(t, 0.3, 1.3), 24, ink, 'center', 'title');
+  label('most of the mirror is missing', 640, 676, on(t, 'most of its', 1), 22, coral, 'center', 'caps');
+  tag(t, 'schematic', 110, 600);
+}
+function uvFill(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const cx = 380,
+    cy = 370,
+    R = 230;
+  line([[cx - R - 20, cy], [cx + R + 20, cy]], '#c9b9dd44', 1);
+  line([[cx, cy - R - 20], [cx, cy + R + 20]], '#c9b9dd44', 1);
+  label('what the pairs have measured', cx, 120, ease(t, 0.3, 1.2), 20, muted, 'center', 'caps');
+  const k = ease(t, 0.6, 7.2);
+  for (let i = 0; i < uts.length; i++)
+    for (let j = i + 1; j < uts.length; j++) {
+      const bx = (uts[j][0] - uts[i][0]) * R * 0.55,
+        by = (uts[j][1] - uts[i][1]) * R * 0.55;
+      for (const sgn of [1, -1]) {
+        const pts = path((u) => {
+          const h = (u - 0.5) * 2.2 * k;
+          return [cx + sgn * (bx * Math.cos(h) - by * Math.sin(h) * 0.4), cy + sgn * (by * Math.cos(h) * 0.7 + bx * Math.sin(h) * 0.55)];
+        }, 60);
+        line(pts, sgn > 0 ? '#ffd9c9' : '#f3b9a2', 3);
+      }
+    }
+  // Right: the image sharpens as the coverage grows.
+  const blur = mix(26, 2, k);
+  c.save();
+  c.filter = `blur(${blur.toFixed(1)}px)`;
+  cocoon(930, 370, 120, 90, -0.3, 0.4 + 0.6 * k);
+  c.restore();
+  ellipse(930, 370, 230, 230, 0, '#c9b9dd33', 1);
+  label('rebuilt image', 930, 120, ease(t, 0.3, 1.2), 20, muted, 'center', 'caps');
+  label('as the Earth turns', cx, 650, on(t, 'as the earth turns'), 20, cream, 'center');
+  tag(t, 'schematic', 760, 640);
+  void g;
+}
+
+// ── 04 Smaller than a bus on the Moon ─────────────────────────────────────
+const EGGD = { z: 1.15, fx: 0.5, fy: 0.5 };
+function eggPt(z: number, px: number, py: number) {
+  return framedPoint(P.egg, W / 2, H / 2, W + 80, H + 80, z, EGGD.fx, EGGD.fy, px, py);
+}
+function eggData(t: number) {
+  fill();
+  const z = EGGD.z + 0.012 * t;
+  framed(P.egg, W / 2, H / 2, W + 80, H + 80, z, EGGD.fx, EGGD.fy);
+  label('15 & 26 December 2020', 104, 150, on(t, 'in december 2020'), 22, cream, 'left', 'caps');
+  label('infrared, 2.0–2.45 µm', 106, 186, on(t, 'infrared light'), 20, muted);
+  const [x0, y0] = eggPt(z, 0.385, 0.66),
+    [x1] = eggPt(z, 0.615, 0.66),
+    k = on(t, 'the whole glowing', 1.5);
+  if (k > 0.01) {
+    line([[x0, y0], [mix(x0, x1, k), y0]], cream, 2.5);
+    line([[x0, y0 - 12], [x0, y0 + 12]], cream, 2.5);
+    if (k > 0.98) line([[x1, y0 - 12], [x1, y0 + 12]], cream, 2.5);
+  }
+  num('≈ 0.004 arcseconds', (x0 + x1) / 2, y0 + 52, t, 'fourthousandths', 30, 'center');
+  cap('WOH G64 · VLTI/GRAVITY · ESO/K. Ohnaka et al.', t);
+}
+function busMoon(t: number, g: number) {
+  deep(g, 0.2, 80);
+  const r = 230;
+  globe('moon', 430, 380, r, { lon: 0.2 + 0.01 * g, light: [-0.4, -0.2, 0.9] });
+  // The magnifier: a 12 m bus on the lunar surface.
+  const k = ease(t, 0.3, 1.2),
+    bx = 470,
+    by = 330;
+  ringAt(bx, by, 8, k, cream, 2);
+  line([[bx + 8, by - 4], [880, 220]], '#fff1ea88', 1.5);
+  c.save();
+  c.globalAlpha = k;
+  c.fillStyle = '#1a1424ee';
+  c.fillRect(880, 150, 300, 160);
+  c.strokeStyle = '#fff1ea88';
+  c.strokeRect(880, 150, 300, 160);
+  c.fillStyle = '#e8e2d6';
+  c.fillRect(940, 210, 180, 50);
+  c.fillStyle = '#2a1d3a';
+  for (let i = 0; i < 6; i++) c.fillRect(952 + i * 27, 220, 18, 16);
+  dot(975, 262, 10, '#2a1d3a');
+  dot(1085, 262, 10, '#2a1d3a');
+  c.restore();
+  label('a bus, 12 m long', 1030, 344, k, 18, muted, 'center');
+  label('the bus, seen from Earth: 0.006″', 880, 430, ease(t, 1.2, 2.2), 20, cream);
+  label('the whole egg: 0.004″', 880, 470, ease(t, 1.8, 2.8), 20, cream);
+  tag(t, 'schematic');
+}
+function eggSolar(t: number) {
+  fill();
+  const z = EGGD.z + 0.012 * (t + 16.7);
+  framed(P.egg, W / 2, H / 2, W + 80, H + 80, z, EGGD.fx, EGGD.fy);
+  const [x0, y0] = eggPt(z, 0.385, 0.5),
+    [x1] = eggPt(z, 0.615, 0.5),
+    pxPerAU = (x1 - x0) / 200,
+    [cx, cy] = eggPt(z, 0.5, 0.5);
+  const k = ease(t, 0.4, 2);
+  ringAt(cx, cy, 30.1 * pxPerAU, k, '#fff1ea', 2);
+  ringAt(cx, cy, 9.58 * pxPerAU, k, '#c9b9dd', 1.5);
+  label("Neptune's orbit, to scale", cx + 30.1 * pxPerAU * 0.7 + 16, cy - 30.1 * pxPerAU * 0.7 - 10, k, 18, cream);
+  label('≈ 200 × the Earth–Sun distance, end to end', 640, 150, on(t, 'roughly 200'), 26, ink, 'center', 'title');
+  cap('Overlay to scale at 160,000 light years · image ESO/K. Ohnaka et al.', t);
+}
+function eggPress(t: number) {
+  fill();
+  framed(P.eggPair, W / 2, H / 2, W + 80, H + 80, 1.02 + 0.01 * t, 0.5, 0.5);
+  label('the image', 330, 130, ease(t, 0.4, 1.2), 18, cream, 'center', 'caps');
+  label("artist's impression", 960, 130, ease(t, 0.6, 1.4), 18, blush, 'center', 'caps');
+  label('first close-up of a star outside our galaxy', 640, 590, on(t, 'the observatory called', 1), 26, ink, 'center', 'title');
+  cap('ESO press release, 21 November 2024 · ESO/K. Ohnaka et al., L. Calçada', t);
+}
+
+// ── 05 Not the star's face ────────────────────────────────────────────────
+function eggTruth(t: number) {
+  fill();
+  const z = EGGD.z + 0.25 + 0.015 * t;
+  framed(P.egg, W / 2, H / 2, W + 80, H + 80, z, EGGD.fx, EGGD.fy);
+  const [cx, cy] = eggPt(z, 0.5, 0.5),
+    [ex] = eggPt(z, 0.6, 0.5),
+    semi = ex - cx;
+  label('not the star’s surface', 104, 150, on(t, 'is not the surface') * (1 - on(t, 'hot freshly')), 26, ink, 'left', 'title');
+  label('hot, freshly made dust', 104, 150, on(t, 'hot freshly'), 26, ink, 'left', 'title');
+  ellipse(cx, cy, semi * 1.08, semi * 0.82, -0.18, '#fff1eacc', 2, [8, 8], on(t, 'eggshaped', 2));
+  label('egg-shaped cocoon', cx + semi * 1.1, cy - semi * 0.9, on(t, 'eggshaped'), 20, cream, 'left', 'caps');
+  // The star would be ~13 times smaller than the cocoon's long half-axis.
+  const sr = Math.max(7, semi / 13),
+    k = on(t, 'does not clearly', 1);
+  ringAt(cx, cy, sr, k, cream, 2, [4, 4]);
+  label('the star: not clearly seen', cx, cy + semi * 1.05, k, 20, cream, 'center', 'caps');
+  label('too faint, or buried?', cx, cy + semi * 1.05 + 34, on(t, 'too faint'), 18, muted, 'center');
+  cap('WOH G64 · VLTI/GRAVITY · ESO/K. Ohnaka et al.', t);
+}
+function twoShapers(t: number, g: number) {
+  deep(g, 0.3, 70);
+  const L = 320,
+    R = 960,
+    y = 370;
+  const a1 = on(t, 'opposite directions', 1),
+    a2 = on(t, 'unseen companion', 1),
+    focus = on(t, 'keep that second', 1);
+  // Left: a two-sided outflow stretches the dust along one axis.
+  c.save();
+  c.globalAlpha = 0.35 + 0.65 * a1 * (1 - 0.6 * focus);
+  cocoon(L, y, 150, 90, 0, 0.8);
+  for (let i = 0; i < 24; i++) {
+    const u = (hash(i) + t * 0.18) % 1,
+      s = i % 2 ? 1 : -1;
+    dot(L + s * mix(20, 200, u), y + (hash(i + 4) - 0.5) * 40 * u, 2.5, '#ffd9c9');
+  }
+  giantStar(L, y, 22, t, 0, 1, 0.5);
+  arrow(L + 30, y, L + 210, y, cream, 2.5);
+  arrow(L - 30, y, L - 210, y, cream, 2.5);
+  c.restore();
+  label('outflow in two directions', L, 600, Math.max(a1, ease(t, 0.5, 1.5)) * (1 - 0.5 * focus), 22, ink, 'center', 'title');
+  // Right: a companion on a close orbit pulls the dust towards itself.
+  const th = t * 0.6,
+    bx = R + 120 * Math.cos(th),
+    by = y + 50 * Math.sin(th);
+  c.save();
+  c.globalAlpha = 0.35 + 0.65 * Math.max(a2, focus);
+  cocoon(R + 18 * Math.cos(th), y + 8 * Math.sin(th), 140, 95, 0.4 * Math.sin(th) * 0.3 + Math.atan2(by - y, bx - R) * 0.25, 0.8);
+  giantStar(R, y, 22, t, 0, 1, 0.5);
+  hotStar(bx, by, 7, 1);
+  c.restore();
+  label('an unseen companion', R, 600, Math.max(a2, ease(t, 0.5, 1.5)), 22, ink, 'center', 'title');
+  ringAt(R, y, 250, focus, '#fff1eaaa', 2, [8, 8]);
+  label('keep this one in mind', R, 130, focus, 20, cream, 'center', 'caps');
+  line([[640, 150], [640, 590]], '#c9b9dd33', 1.5);
+  tag(t);
+}
+
+// ── 06 The first rung ─────────────────────────────────────────────────────
+function ladderOpen(t: number, g: number) {
+  deep(g, 0.35, 90);
+  // A ladder climbing out of frame; each rung carries a bigger star (sizes not to scale).
+  const k = ease(t, 0, 3.8);
+  line([[150, 700], [760, -40]], '#c9b9dd66', 3);
+  line([[330, 760], [940, 20]], '#c9b9dd66', 3);
+  const sizes = [6, 18, 40, 70, 130];
+  rungNames.forEach(([n], i) => {
+    const u = 0.12 + i * 0.2,
+      xa = mix(150, 760, u),
+      ya = mix(700, -40, u),
+      xb = mix(330, 940, u),
+      yb = mix(760, 20, u),
+      a = ease(k, i * 0.16, i * 0.16 + 0.3);
+    c.save();
+    c.globalAlpha = a;
+    line([[xa, ya], [xb, yb]], '#fff1eaaa', 3);
+    c.restore();
+    const sx = xb + 60 + sizes[i],
+      sy = yb - sizes[i] * 0.5;
+    if (i === 0) {
+      lensGlow(sx, sy, 30, '#ffe8b0', a);
+      dot(sx, sy, 5, '#fffbea');
+    } else giantStar(sx, sy, sizes[i], t + i, 0, a, 0.7);
+    label(n, sx + sizes[i] + 16, sy + 8, a, 20, ink, 'left', 'caps');
+  });
+  tag(t, 'not to scale');
+}
+function sunPhoto(t: number) {
+  fill();
+  const z = 1.0 + 0.012 * t;
+  framed(P.sun, 640, 360, 720, 720, z, 0.513, 0.51);
+  const [cx, cy] = framedPoint(P.sun, 640, 360, 720, 720, z, 0.513, 0.51, 0.513, 0.51),
+    r = 0.42 * 720 * z * (720 / 720),
+    k = on(t, '14 million', 1.2);
+  if (k > 0.01) {
+    arrow(cx, cy + r + 26, cx - r * k, cy + r + 26, cream, 2);
+    arrow(cx, cy + r + 26, cx + r * k, cy + r + 26, cream, 2);
+  }
+  num('1.4 million km', cx + r + 40, cy, t, '14 million', 30);
+  label('the Sun', cx - r - 40, cy, ease(t, 0.3, 1.2), 26, ink, 'right', 'title');
+  cap('The Sun, 19 December 2026 · NASA/SDO (AIA 304 Å)', t);
+}
+function earthsRow(t: number) {
+  fill();
+  const z = 1.0 + 0.012 * (t + 4.7);
+  framed(P.sun, 640, 360, 720, 720, z, 0.513, 0.51);
+  const [cx, cy] = framedPoint(P.sun, 640, 360, 720, 720, z, 0.513, 0.51, 0.513, 0.51),
+    r = 0.42 * 720 * z,
+    d = (2 * r) / 109,
+    n = Math.round(109 * ease(t, 0.2, cue('109') + 0.3));
+  c.save();
+  c.fillStyle = '#0d0a1e88';
+  c.fillRect(cx - r - 6, cy - d, 2 * r + 12, 2 * d);
+  c.restore();
+  for (let i = 0; i < n; i++) {
+    const x = cx - r + d * (i + 0.5);
+    c.fillStyle = '#a9c4ff';
+    c.beginPath();
+    c.arc(x, cy, d * 0.46, 0, tau);
+    c.fill();
+  }
+  label(n + ' Earths', cx, cy + 70, ease(t, 0.2, 0.8), 30, ink, 'center', 'title');
+  cap('The Sun · NASA/SDO; Earths drawn to scale', t);
+}
+function rulerIntro(t: number, g: number) {
+  const z = ease(t, cue('on this ladder') - 0.5, cue('on this ladder') + 3.5),
+    k = mix(330, 34, z);
+  ruler(t, g, k, 1, { labels: ease(t, 0.3, 1.2), inside: ['Earth'] });
+  label('Earth’s orbit: 215 × the Sun’s radius', 640, 150, on(t, '215') * (1 - z), 26, ink, 'center', 'title');
+  label('the planets’ orbits are our rulers', 640, 150, z, 26, ink, 'center', 'title');
+  rungs(0, z);
+  tag(t, 'to scale');
+}
+
+// ── 07 A star we watched boil ─────────────────────────────────────────────
+function rdorPhoto(t: number) {
+  fill();
+  deep(0, 0.2, 60);
+  const ims = ['rdor1', 'rdor2', 'rdor3'],
+    dates = ['18 July', '27 July', '2 August 2023'];
+  ims.forEach((key, i) => {
+    const a = ease(t, 0.3 + i * 0.6, 1.2 + i * 0.6),
+      x = 240 + i * 400;
+    c.save();
+    c.globalAlpha = a;
+    framed(P[key], x, 340, 380, 380, 1.15 + 0.01 * t, 0.5, 0.5);
+    c.restore();
+    label(dates[i], x, 568, a, 18, muted, 'center', 'caps');
+  });
+  label('R Doradus · ALMA', 104, 130, ease(t, 0.3, 1.2), 26, ink, 'left', 'title');
+  label('about 180 light years away', 104, 166, on(t, '180'), 20, cream);
+  label('our Sun, in about 5 billion years?', 1176, 130, on(t, 'what our sun', 1), 20, cream, 'right');
+  cap('ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al.', t);
+}
+function rungRdor(t: number, g: number) {
+  const k = mix(110, 150, ease(t, 0, 2.5));
+  ruler(t, g, k, 350, { hue: 0.1, inside: ['Earth'] });
+  rungs(1, ease(t, 0, 1));
+  num('≈ 350 × the Sun', 640, 150, t, '350', 30, 'center');
+  tag(t, 'to scale');
+}
+function rdorBubbles(t: number) {
+  fill();
+  deep(0, 0.2, 50);
+  const keys = ['rdor1', 'rdor2', 'rdor3'],
+    u = (t / 2.1) % 3,
+    i0 = Math.floor(u),
+    f = ease(u - i0, 0.6, 1);
+  framed(P[keys[i0]], 640, 360, 480, 480, 1.25, 0.5, 0.5);
+  c.save();
+  c.globalAlpha = f;
+  framed(P[keys[(i0 + 1) % 3]], 640, 360, 480, 480, 1.25, 0.5, 0.5);
+  c.restore();
+  ringAt(612, 330, 24, on(t, 'bubbles of hot gas', 1.2), cream, 2);
+  num('each ≈ 75 × the Sun', 900, 300, t, '75', 26);
+  label('rising and sinking', 900, 340, on(t, 'rise and sink'), 20, cream);
+  label(['18 July', '27 July', '2 August 2023'][i0], 640, 640, 1, 18, muted, 'center', 'caps');
+  cap('R Doradus over one month · ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al.', t);
+}
+function almaSky(t: number) {
+  fill();
+  framed(P.almaMC, W / 2, H / 2, W + 80, H + 80, 1.04 + 0.012 * t, 0.55, 0.55);
+  label('ALMA', 104, 150, ease(t, 0.3, 1.2), 34, ink, 'left', 'title');
+  label('Chajnantor plateau, Chile', 106, 190, ease(t, 0.6, 1.5), 20, cream);
+  cap('ALMA antennas · ESO/C. Malin', t);
+}
+function rungRdorEarth(t: number, g: number) {
+  ruler(t, g, 150, 350, { hue: 0.1, inside: ['Earth', 'Mars'] });
+  rungs(1, 1);
+  label('Earth’s orbit lies inside the star', 640, 150, ease(t, 0.5, 1.5), 26, ink, 'center', 'title');
+  tag(t, 'to scale');
+}
+
+// ── 08 The giant in Orion ─────────────────────────────────────────────────
+const betelAlma = photo('betelAlma', 0.48, 0.5, 'Betelgeuse · ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella', 1.1, 0.012);
+function betelAlmaScene(t: number) {
+  betelAlma(t);
+  label('Betelgeuse', 104, 150, ease(t, 0.3, 1.2), 34, ink, 'left', 'title');
+  label('about 550 light years away, in Orion', 106, 190, on(t, '550'), 20, cream);
+}
+function betelHst(t: number) {
+  fill();
+  framed(P.betelHubble, W / 2, H / 2, W + 80, H + 80, 1.02 + 0.012 * t, 0.51, 0.51);
+  label('Hubble, 1996', 104, 150, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
+  label('the first direct image of another star’s disk', 106, 190, on(t, 'the first star', 1), 20, cream);
+  cap('Betelgeuse · NASA, ESA, A. Dupree (CfA), R. Gilliland (STScI)', t);
+}
+function rungBetel(t: number, g: number) {
+  const k = mix(150, 62, ease(t, 0, 2.5));
+  ruler(t, g, k, 760, { hue: 0.05, inside: ['Mercury', 'Venus', 'Earth', 'Mars'].filter((n) => t > cue(n.toLowerCase()) - 0.2) });
+  rungs(2, 1);
+  num('≈ 760 × the Sun', 640, 150, t, '760', 30, 'center');
+  const a = on(t, 'twothirds', 1);
+  if (a > 0.01) {
+    const jr = 5.2 * 62;
+    arrow(LX, LY + 8, LX + jr - 8, LY + 8, '#fff1ea', 2);
+    label('two-thirds of the way to Jupiter', LX + jr * 0.3, LY + 50, a, 20, cream);
+  }
+  tag(t, 'to scale');
+}
+function lightCross(t: number, g: number, hours = 1) {
+  deep(g, 0.3, 80);
+  const R = 250;
+  giantStar(640, 380, R, t, 0.05);
+  const k = ease(t, 0.3, hours === 1 ? 2.6 : 1.9),
+    x = mix(640 - R, 640 + R, k);
+  for (let j = 0; j < 14; j++) lensGlow(x - j * 10, 380, 20 - j, '#fffbea', 0.6 * (1 - j / 14));
+  arrow(640 - R, 680 - 60, 640 + R, 680 - 60, cream, 2);
+  label(hours === 1 ? 'light needs ≈ 1 hour to cross' : 'light needs ≈ 2 hours to cross', 640, 150, ease(t, 0.2, 0.9), 28, ink, 'center', 'title');
+  tag(t);
+}
+
+// ── 09 A range this wide ──────────────────────────────────────────────────
+function monsters(t: number, g: number) {
+  deep(g, 0.4, 80);
+  const names = ['Antares', 'RW Cephei', 'WOH G64'];
+  names.forEach((n, i) => {
+    const x = 260 + i * 380,
+      r = 120 + i * 20,
+      wob = r * (1 + 0.12 * Math.sin(t * 2.3 + i * 2));
+    giantStar(x, 360, wob, t + i * 5, 0, ease(t, i * 0.4, i * 0.4 + 0.8), 0.7);
+    ringAt(x, 360, r * 0.86, ease(t, 0.8 + i * 0.3, 1.6 + i * 0.3), '#fff1ea88', 1.5, [6, 6]);
+    ringAt(x, 360, r * 1.18, ease(t, 0.8 + i * 0.3, 1.6 + i * 0.3), '#fff1ea88', 1.5, [6, 6]);
+    label(n, x, 580, ease(t, i * 0.4, i * 0.4 + 0.8), 22, ink, 'center', 'caps');
+  });
+  label('the numbers start to wobble', 640, 140, on(t, 'numbers start'), 26, ink, 'center', 'title');
+  tag(t);
+}
+function antaresPhoto(t: number) {
+  fill();
+  deep(0, 0.2, 60);
+  framed(P.antares, 400, 360, 400, 400, 1.0 + 0.012 * t, 0.49, 0.49);
+  label('Antares', 680, 230, ease(t, 0.3, 1.2), 40, ink, 'left', 'title');
+  label('the heart of Scorpius', 682, 270, ease(t, 0.6, 1.4), 20, cream);
+  num('≈ 700 × wider than the Sun', 680, 340, t, '700', 28);
+  label('2017: VLTI maps gas moving', 682, 410, on(t, '2017'), 20, cream);
+  label('across its surface', 682, 444, on(t, '2017'), 20, cream);
+  cap('Antares · VLTI · ESO/K. Ohnaka', t);
+}
+function rwCep(t: number, g: number) {
+  deep(g, 0.35, 70);
+  const R = 230,
+    x = 500,
+    y = 370;
+  giantStar(x, y, R, t, 0);
+  // One hemisphere darkened by a passing dust cloud (schematic after the CHARA images).
+  c.save();
+  c.beginPath();
+  c.arc(x, y, R + 2, 0, tau);
+  c.clip();
+  const sh = c.createLinearGradient(x - R, y - R, x + R * 0.2, y + R * 0.2);
+  sh.addColorStop(0, '#0d0a1ef4');
+  sh.addColorStop(0.55, '#0d0a1eb0');
+  sh.addColorStop(1, '#0d0a1e00');
+  c.globalAlpha = ease(t, 0.8, 3);
+  c.fillStyle = sh;
+  c.fillRect(x - R, y - R, 2 * R, 2 * R);
+  c.restore();
+  label('RW Cephei', 820, 250, ease(t, 0.3, 1.2), 36, ink, 'left', 'title');
+  label('in our own galaxy', 822, 288, ease(t, 0.6, 1.4), 20, cream);
+  label('CHARA Array, California', 822, 340, on(t, 'chara array'), 20, cream);
+  label('one side strangely dark', 822, 392, on(t, 'one side', 1), 22, coral);
+  tag(t, 'schematic, after Anugu et al. 2023');
+}
+function rungRw(t: number, g: number) {
+  const k = mix(62, 36, ease(t, 0, 2.5)),
+    R = 1330 + 430 * Math.sin(t * 1.4);
+  ruler(t, g, k, R, { band: [900, 1760] });
+  rungs(3, 1);
+  num('900 – 1,760 suns', 640, 150, t, '900', 30, 'center');
+  label('a range this wide', 1176, 620 - 30, on(t, 'notice how wide'), 22, coral, 'right', 'caps');
+  tag(t, 'to scale');
+}
+
+// ── 10 The top rung ───────────────────────────────────────────────────────
+function rungWoh(t: number, g: number) {
+  const k = 36,
+    R1 = 1730,
+    R2 = 1540,
+    show2 = on(t, '1540', 1),
+    R = mix(R1, R2, show2);
+  ruler(t, g, k, R * ease(t, 0, 2), { ghost: show2 > 0.01 ? R1 : 0 });
+  rungs(4, ease(t, 0, 1));
+  label('WOH G64', 104, 150, ease(t, 0.3, 1.2), 34, ink, 'left', 'title');
+  label('Ohnaka et al. 2008', 704, 300 - 116, on(t, 'in 2008'), 18, muted);
+  num('≈ 1,730 suns', 704, 300 - 80, t, '1730', 28);
+  label('Levesque et al. 2009', 704, 300 - 20, on(t, 'emily levesque'), 18, muted);
+  num('≈ 1,540 suns', 704, 300 + 16, t, '1540', 28);
+  tag(t, 'to scale');
+}
+function paperQ(t: number) {
+  // A journal title page, set on cream paper.
+  fill('#e9e2d6');
+  const pg = c.createLinearGradient(0, 0, W, H);
+  pg.addColorStop(0, '#efe7da');
+  pg.addColorStop(1, '#d9cfc0');
+  c.fillStyle = pg;
+  c.fillRect(-40, -40, W + 80, H + 80);
+  label('THE ASTRONOMICAL JOURNAL · 2009', 160, 170, ease(t, 0, 0.6), 18, '#5b4a63', 'left', 'caps');
+  label('The Physical Properties of the', 160, 260, ease(t, 0.1, 0.8), 40, paperInk, 'left', 'title');
+  label('Red Supergiant WOH G64:', 160, 316, ease(t, 0.2, 0.9), 40, paperInk, 'left', 'title');
+  label('The Largest Star Known', 160, 372, ease(t, 0.3, 1.0), 40, paperInk, 'left', 'title');
+  const qx = 160 + 'The Largest Star Known'.length * 40 * 0.5 + 6;
+  label('?', qx, 372, ease(t, 0.3, 1.0), 40, paperInk, 'left', 'title');
+  ringAt(qx + 10, 358, 34, on(t, 'the largest star', 1), '#b0303c', 3);
+  label('E. M. Levesque, P. Massey, B. Plez, K. A. G. Olsen', 160, 440, ease(t, 0.5, 1.2), 20, '#5b4a63');
+}
+function rungWohOrbits(t: number, g: number) {
+  ruler(t, g, 36, 1540, { inside: ['Jupiter'] });
+  rungs(4, 1);
+  label('beyond the orbit of Jupiter', 640, 150, ease(t, 0.3, 1.2), 28, ink, 'center', 'title');
+  tag(t, 'to scale');
+}
+function sunsInside(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const R = 270,
+    cx = 640,
+    cy = 380;
+  giantStar(cx, cy, R, t, 0, 0.45);
+  const n = Math.floor(2400 * ease(t, 0, 2.2));
+  for (let i = 0; i < n; i++) {
+    const a = i * 2.39996,
+      d = R * Math.sqrt(i / 2400);
+    dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 2, '#ffe8b0');
+  }
+  label('several billion Suns would fit inside', 640, 150, ease(t, 0.2, 0.9), 28, ink, 'center', 'title');
+  tag(t, 'schematic · dots not to scale');
+}
+function lumLamp(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const n = Math.round(280 * ease(t, 0.2, cue('280000') + 0.4)),
+    cols = 28;
+  for (let i = 0; i < n; i++) {
+    const x = 270 + (i % cols) * 27,
+      y = 250 + Math.floor(i / cols) * 34;
+    lensGlow(x, y, 13, '#ffe8b0', 0.5);
+    dot(x, y, 4, '#fffbea');
+  }
+  label('each dot = 1,000 Suns of light', 640, 640, ease(t, 0.3, 1), 20, muted, 'center', 'caps');
+  num('≈ 280,000 × the Sun’s light', 640, 170, t, '280000', 30, 'center');
+  tag(t, 'schematic', 110, 600);
+}
+
+// ── 11 Why biggest is slippery ────────────────────────────────────────────
+function noEdge(t: number, g: number) {
+  deep(g, 0.35, 70);
+  const cx = 520,
+    cy = 380,
+    R = 200;
+  for (let i = 0; i < 9; i++) lensGlow(cx, cy, R * (1 + i * 0.28), i % 2 ? brick : wine, 0.22);
+  giantStar(cx, cy, R, t, 0, 1, 0.5);
+  for (let i = 0; i < 60; i++) {
+    const a = hash(i) * tau + 0.02 * t,
+      d = R * (1.3 + 0.9 * hash(i + 7));
+    dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 1.6, '#c46d65');
+  }
+  const radii: [number, string, string][] = [
+    [0.85, 'edge in one kind of light', 'no sharp edge'],
+    [1.15, 'edge in another', 'which light'],
+    [1.6, 'edge of the dust', 'how you model it'],
+  ];
+  radii.forEach(([f, s], i) => {
+    const a = ease(t, cue('no sharp edge') + i * 1.3, cue('no sharp edge') + i * 1.3 + 1);
+    ringAt(cx, cy, R * f, a, '#fff1eacc', 2, [7, 7]);
+    label(s, cx + R * f * 0.71 + 14, cy - R * f * 0.71 - 4, a, 18, cream);
+  });
+  label('the biggest star ever photographed?', 640, 140, ease(t, 0.3, 1.2) * (1 - on(t, 'no one can say')), 26, ink, 'center', 'title');
+  label('no one can say', 640, 140, on(t, 'no one can say'), 30, ink, 'center', 'title');
+  tag(t);
+}
+function vyPhoto(t: number) {
+  fill();
+  deep(0, 0.2, 60);
+  framed(P.vycma, 420, 360, 600, 560, 1.0 + 0.012 * t, 0.5, 0.52);
+  label('VY Canis Majoris', 760, 260, ease(t, 0.3, 1.2), 34, ink, 'left', 'title');
+  label('estimates around 1,400 suns', 762, 300, ease(t, 0.7, 1.5), 20, cream);
+  cap('VY Canis Majoris · Hubble · NASA, ESA and R. Humphreys (Univ. of Minnesota)', t);
+}
+function dustNotStar(t: number, g: number) {
+  deep(g, 0.3, 70);
+  cocoon(640, 370, 260, 190, -0.25, 1);
+  ringAt(640, 370, 16, ease(t, 0.6, 1.4), cream, 2, [4, 4]);
+  label('what the close-up shows: dust', 640, 140, ease(t, 0.2, 1), 26, ink, 'center', 'title');
+  label('the star, hidden inside', 660, 410, ease(t, 0.8, 1.6), 18, cream, 'left', 'caps');
+  tag(t);
+}
+function vistaRank(t: number) {
+  fill();
+  const z = 1.02 + 0.012 * t;
+  framed(P.vistaCrop, W / 2, H / 2, W + 80, H + 80, z, 0.75, 0.5);
+  const [x, y] = framedPoint(P.vistaCrop, W / 2, H / 2, W + 80, H + 80, z, 0.75, 0.5, 0.748, 0.5);
+  ringAt(x, y, 26, ease(t, 0.2, 1.2), cream, 2.5);
+  label('one of the largest stars known', x - 40, y - 46, ease(t, 0.6, 1.5), 24, ink, 'right', 'title');
+  cap('WOH G64 in the LMC · ESO/VMC Survey (VISTA)', t);
+}
+function rungTease(t: number, g: number) {
+  ruler(t, g, 36, 1540, { ghost: 800 });
+  rungs(4, 1);
+  label('nowhere near this big anymore?', 640, 150, ease(t, 0.3, 1.2), 28, ink, 'center', 'title');
+  tag(t, 'to scale');
+}
+
+// ── 12 How a star gets this big ───────────────────────────────────────────
+function massBirth(t: number, g: number) {
+  deep(g, 0.3, 70);
+  const tilt = 0.06 * Math.sin(t * 0.8) * (1 - ease(t, 2, 4));
+  c.save();
+  c.translate(640, 300);
+  c.rotate(tilt);
+  line([[-420, 0], [420, 0]], '#d9cfc0', 6);
+  c.restore();
+  line([[640, 300], [640, 600]], '#d9cfc0', 6);
+  line([[560, 600], [720, 600]], '#d9cfc0', 6);
+  // Left pan: Suns stacked as a pyramid, appearing one by one.
+  const n = Math.round(28 * ease(t, 0.5, 4.5));
+  let i = 0;
+  for (let row = 0; row < 7 && i < n; row++)
+    for (let j = 0; j < 7 - row && i < n; j++, i++) {
+      const x = 220 + 23 + j * 46 + row * 23,
+        y = 300 - 30 - row * 40;
+      sphere(x, y, 20, ['#fffbea', '#ffe8b0', '#f0c271', '#7a4a2e']);
+    }
+  giantStar(1060, 230, 60, t, 0, 1, 0.6);
+  label(n + ' Suns', 360, 360, ease(t, 0.5, 1.2), 26, ink, 'center', 'title');
+  label('born with 25–28 Suns of mass', 640, 650, ease(t, 1, 2), 26, ink, 'center', 'title');
+  tag(t, 'schematic', 110, 120);
+}
+function coreClock(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, 0.2, 2.2);
+  c.fillStyle = '#f0c27188';
+  c.fillRect(180, 260, 920 * k, 40);
+  label('a Sun-like star: ≈ 10 billion years', 180, 240, ease(t, 0.2, 0.9), 22, cream);
+  c.fillStyle = coral;
+  c.fillRect(180, 420, Math.max(2, 0.92 * k), 40);
+  ringAt(182, 440, 30, ease(t, 1.2, 2), cream, 2);
+  label('a 25-Sun star: less than 10 million years', 180, 400, ease(t, 0.6, 1.3), 22, cream);
+  label('a thousand times shorter', 230, 520, ease(t, 1.6, 2.4), 20, coral, 'left', 'caps');
+  tag(t);
+}
+function swell(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, 0.3, 4.5),
+    R = mix(120, 290, k),
+    rc = mix(60, 26, k);
+  giantStar(640, 380, R, t, mix(0.8, 0, k), 1, 0.6);
+  lensGlow(640, 380, rc * 2.4, '#fffbea', 0.9);
+  sphere(640, 380, rc, ['#ffffff', '#fffbea', '#ffe8b0', '#f0c271']);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * tau + 0.3;
+    arrow(640 + Math.cos(a) * (R + 10), 380 + Math.sin(a) * (R + 10), 640 + Math.cos(a) * (R + 50), 380 + Math.sin(a) * (R + 50), '#fff1ea99', 2);
+  }
+  label('core contracts and heats up', 640, 150, ease(t, 0.4, 1.2), 24, ink, 'center', 'title');
+  label('outer layers balloon and cool', 640, 690 - 40, on(t, 'outer layers', 1), 22, cream, 'center', 'caps');
+  tag(t, 'schematic', 110, 600);
+}
+// Approximate star colours by temperature (blackbody, display-graded), for the strip.
+const bbStops: [number, string][] = [
+  [2500, '#ff7a3d'],
+  [3400, '#ff9c5c'],
+  [4800, '#ffd1a0'],
+  [5800, '#fff1e0'],
+  [7500, '#f3f1ff'],
+  [10000, '#cad7ff'],
+];
+function colourTemp(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const x0 = 180,
+    x1 = 1100,
+    y = 470,
+    T0 = 2500,
+    T1 = 10000;
+  const X = (T: number) => mix(x0, x1, (T - T0) / (T1 - T0));
+  c.fillStyle = grad(x0, 0, x1 - x0, 0, bbStops.map(([T, col]) => col));
+  c.globalAlpha = ease(t, 0.2, 1);
+  c.fillRect(x0, y, x1 - x0, 22);
+  c.globalAlpha = 1;
+  label('cooler', x0, y + 60, 1, 18, muted, 'left', 'caps');
+  label('hotter', x1, y + 60, 1, 18, muted, 'right', 'caps');
+  const a1 = on(t, '3400', 1),
+    a2 = on(t, 'threefifths', 1);
+  giantStar(X(3400), 290, 110, t, 0, ease(t, 0, 1));
+  line([[X(3400), y - 8], [X(3400), y + 30]], cream, 2);
+  num('≈ 3,400 K', X(3400), y + 70, t, '3400', 26, 'center');
+  sphere(X(5772), 290, 44 * Math.max(0.01, a2), ['#ffffff', '#fffbea', '#ffe8b0', '#c4884a']);
+  if (a2 > 0.01) line([[X(5772), y - 8], [X(5772), y + 30]], cream, 2);
+  label('the Sun ≈ 5,800 K', X(5772), y + 70, a2, 22, cream, 'center');
+  label('about three-fifths as hot', 640, 140, a2 * (1 - on(t, 'that is a red')), 26, ink, 'center', 'title');
+  label('a red supergiant, near the end of its life', 640, 140, on(t, 'that is a red'), 26, ink, 'center', 'title');
+  void a1;
+  tag(t);
+}
+
+// ── 13 The slow heartbeat (OGLE-III photometry) ───────────────────────────
+type Pt = [number, number];
+const ogI = (ogle as { I: Pt[]; V: Pt[] }).I,
+  ogV = (ogle as { I: Pt[]; V: Pt[] }).V;
+function curveAxes(x0: number, x1: number, y0: number, y1: number, yr0: number, yr1: number, a: number) {
+  c.save();
+  c.globalAlpha *= a;
+  line([[x0, y1], [x1, y1]], '#c9b9dd88', 1.5);
+  line([[x0, y0], [x0, y1]], '#c9b9dd88', 1.5);
+  for (let yr = Math.ceil(yr0); yr <= yr1; yr++) {
+    const x = mix(x0, x1, (yr - yr0) / (yr1 - yr0));
+    line([[x, y1], [x, y1 + 8]], '#c9b9dd88', 1.5);
+    if (yr % 2 === 1 || yr1 - yr0 < 10) text(String(yr), x, y1 + 32, 16, muted, 'center', 'sans');
+  }
+  c.restore();
+  label('brighter ↑', x0 - 4, y0 - 16, a, 18, muted, 'left');
+}
+function plotPts(pts: Pt[], x0: number, x1: number, y0: number, y1: number, yr0: number, yr1: number, m0: number, m1: number, upto: number, color: string, r = 2.6) {
+  let prev: Pt | null = null;
+  for (const [yr, m] of pts) {
+    if (yr > upto) break;
+    const x = mix(x0, x1, (yr - yr0) / (yr1 - yr0)),
+      y = mix(y0, y1, (m - m0) / (m1 - m0));
+    if (prev && yr - prev[0] < 0.25) line([prev, [x, y]], color + '66', 1.4);
+    dot(x, y, r, color);
+    prev = [x, y];
+  }
+  return prev;
+}
+const C13 = { x0: 170, x1: 1110, y0: 170, y1: 560 };
+function oglePulse(t: number, g: number) {
+  deep(g, 0.25, 50);
+  const { x0, x1, y0, y1 } = C13;
+  curveAxes(x0, x1, y0, y1, 2001.5, 2009.6, ease(t, 0, 0.8));
+  const upto = mix(2001.5, 2009.6, ease(t, 0.4, 9));
+  const e = plotPts(ogI, x0, x1, y0, y1, 2001.5, 2009.6, 12.0, 13.9, upto, '#f3b9a2');
+  if (e) lensGlow(e[0], e[1], 18, '#fff1ea', 0.8);
+  label('WOH G64 · OGLE-III, near-infrared (I band)', x0, 130, ease(t, 0.2, 1), 20, cream, 'left', 'caps');
+  const a = on(t, 'roughly every two', 1);
+  if (a > 0.01) {
+    const xa = mix(x0, x1, (2003.0 - 2001.5) / 8.1),
+      xb = mix(x0, x1, (2005.8 - 2001.5) / 8.1);
+    c.save();
+    c.globalAlpha = a;
+    arrow((xa + xb) / 2, y0 + 4, xa, y0 + 4, cream, 2);
+    arrow((xa + xb) / 2, y0 + 4, xb, y0 + 4, cream, 2);
+    c.restore();
+    label('one slow beat', (xa + xb) / 2, y0 - 14, a, 18, cream, 'center', 'caps');
+  }
+  cap('Data: OGLE-III (Udalski et al.), Warsaw University Observatory', t);
+}
+function dustShells(t: number, g: number) {
+  deep(g, 0.3, 50);
+  const cx = 300,
+    cy = 380,
+    R = 120 * (1 + 0.06 * Math.sin(t * 2));
+  // Shells leave the star with each beat, cool, and condense into dust grains.
+  for (let s = 0; s < 6; s++) {
+    const age = (t * 0.45 + s / 6) % 1,
+      r = mix(R, 820, age);
+    ringAt(cx, cy, r, 1, `rgba(243,185,162,${0.35 * (1 - age) * (1 - ease(age, 0.3, 0.6))})`, 3);
+    if (age > 0.3)
+      for (let i = 0; i < 50; i++) {
+        const a = hash(i + s * 50) * tau;
+        dot(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.9, 1.8, `rgba(196,109,101,${0.8 * (1 - age)})`);
+      }
+  }
+  giantStar(cx, cy, R, t, 0, 1, 0.6);
+  const v = on(t, 'swallows much', 1),
+    ir = on(t, 'glows in the infrared', 1);
+  arrow(cx + R + 20, cy - 60, mix(cx + R + 300, cx + R + 120, v), cy - 60, '#fffbea', 3);
+  label('visible light, swallowed', 800, cy - 92, v, 20, cream);
+  arrow(cx + R + 20, cy + 60, cx + R + 520, cy + 60, coral, 3 * Math.max(0.01, ir));
+  label('re-emitted as infrared', 800, cy + 108, ir, 20, coral);
+  label('gas lifted off, cooled into dust', 640, 140, on(t, 'that gas cooled', 1), 26, ink, 'center', 'title');
+  tag(t);
+}
+function ogleFalter(t: number, g: number) {
+  deep(g, 0.25, 50);
+  const { x0, x1, y0, y1 } = C13,
+    yr0 = 2001.5,
+    yr1 = 2016;
+  curveAxes(x0, x1, y0, y1, yr0, yr1, 1);
+  plotPts(ogI, x0, x1, y0, y1, yr0, yr1, 12.0, 13.9, 2010, '#f3b9a2', 2.2);
+  const X = (yr: number) => mix(x0, x1, (yr - yr0) / (yr1 - yr0));
+  const a1 = on(t, 'around 2011', 1),
+    a2 = on(t, 'two years later', 1);
+  c.save();
+  c.globalAlpha = 0.35 * a1;
+  c.fillStyle = wine;
+  c.fillRect(X(2011), y0, X(2012) - X(2011), y1 - y0);
+  c.globalAlpha = 0.45 * a2;
+  c.fillStyle = '#f0c271';
+  c.fillRect(X(2013.5), y0, X(2014.5) - X(2013.5), y1 - y0);
+  c.restore();
+  label('strong dimming', X(2011.5), y0 + 30, a1, 18, cream, 'center', 'caps');
+  label('?', X(2014), (y0 + y1) / 2, a2, 60, ink, 'center', 'title');
+  label('2013–14', X(2014), y0 + 30, a2, 18, cream, 'center', 'caps');
+  label('OGLE-III data to 2009; later events as reported', x0, 130, ease(t, 0.2, 1), 18, muted, 'left', 'caps');
+  cap('Data: OGLE-III. Shaded years from Muñoz-Sánchez et al. 2026', t);
+}
+
+// ── 14 The year it changed colour (mid-point re-hook) ─────────────────────
+function paranalEggHook(t: number) {
+  fill();
+  const k = ease(t, 0, 8.5),
+    z = mix(1.03, 1.16, k),
+    fy = mix(0.45, 0.2, k);
+  framed(P.paranalEgg, W / 2, H / 2, W + 80, H + 80, z, 0.5, fy);
+  label('back to the egg', 104, 150, ease(t, 0.3, 1.2) * (1 - on(t, 'after 2009')), 26, ink, 'left', 'title');
+  label('its infrared spectrum changed after 2009', 104, 150, on(t, 'after 2009'), 24, ink, 'left', 'title');
+  cap('The LMC over Paranal, with the GRAVITY image · ESO/K. Ohnaka et al./Y. Beletsky (LCO)', t);
+}
+function ogleSurvey(t: number, g: number) {
+  deep(g, 0.25, 50);
+  const { x0, x1, y0, y1 } = C13;
+  curveAxes(x0, x1, y0, y1, 2001.5, 2009.6, ease(t, 0, 0.8));
+  const upto = mix(2001.5, 2009.6, ease(t, 0.3, 8));
+  plotPts(ogI, x0, x1, y0, mix(y0, y1, 0.42), 2001.5, 2009.6, 12.0, 13.9, upto, '#f3b9a2', 2.2);
+  plotPts(ogV, x0, x1, mix(y0, y1, 0.55), y1, 2001.5, 2009.6, 17.4, 19.1, upto, '#fff1ea', 3);
+  label('near-infrared (I)', x1, y0 + 10, ease(t, 0.6, 1.4), 18, '#f3b9a2', 'right', 'caps');
+  label('visible (V), very faint', x1, mix(y0, y1, 0.55) + 6, ease(t, 0.9, 1.7), 18, cream, 'right', 'caps');
+  label('OGLE · Las Campanas Observatory, Chile', x0, 130, ease(t, 0.2, 1), 20, cream, 'left', 'caps');
+  cap('Data: OGLE-III photometry of WOH G64 (OGLE-LMC-LPV-06819)', t);
+}
+function colourJump(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, cue('the star brightened'), cue('the star brightened') + 2.5),
+    base = 560;
+  const bars: [string, number, string][] = [
+    ['visible light', mix(50, 50 * 6.3, k), '#fff1ea'],
+    ['near-infrared', 230, '#f3b9a2'],
+  ];
+  bars.forEach(([n, h, col], i) => {
+    const x = 380 + i * 360;
+    c.fillStyle = col + 'cc';
+    c.fillRect(x - 70, base - h, 140, h);
+    label(n, x, base + 40, 1, 20, muted, 'center', 'caps');
+  });
+  label('mid-2013 → mid-2014', 640, 140, ease(t, 0.3, 1.2), 24, cream, 'center', 'caps');
+  num('+2 magnitudes', 380, base - 50 * 6.3 - 24, t, 'two magnitudes', 28, 'center');
+  label('≈ 6 × brighter', 380, base - 50 * 6.3 - 64, on(t, 'roughly six'), 22, cream, 'center');
+  label('hardly changed', 740, base - 250, on(t, 'hardly changed'), 22, cream, 'center');
+  tag(t, 'schematic · Muñoz-Sánchez et al. 2026');
+}
+function colourSwatch(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, 0.2, 2.2);
+  giantStar(640, 380, 220, t, 0.75 * k);
+  label('much bluer, in a single year', 640, 140, ease(t, 0.2, 0.9), 28, ink, 'center', 'title');
+  tag(t);
+}
+
+// ── 15 The missing teeth ──────────────────────────────────────────────────
+function prism(t: number, g: number) {
+  deep(g, 0.3, 60);
+  giantStar(180, 360, 60, t, 0, 1, 0.5);
+  const k = ease(t, 0.2, 1.5);
+  line([[240, 360], [mix(240, 560, k), 360]], '#fff1ea', 4);
+  c.save();
+  c.fillStyle = '#c9b9dd33';
+  c.strokeStyle = '#e8e4ff';
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(640, 230);
+  c.lineTo(740, 460);
+  c.lineTo(540, 460);
+  c.closePath();
+  c.fill();
+  c.stroke();
+  c.restore();
+  const s = ease(t, 1.2, 2.6);
+  if (s > 0.01) {
+    c.save();
+    c.globalAlpha = s;
+    c.fillStyle = grad(700, 0, 480, 0, ['#7d6fd0', '#a9c4ff', '#c6f0c0', '#ffe8b0', '#f3b9a2', '#c46d65']);
+    c.beginPath();
+    c.moveTo(700, 360);
+    c.lineTo(1180, 260);
+    c.lineTo(1180, 480);
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+  label('a spectrum: the star’s fingerprint', 640, 140, on(t, 'fingerprint', 1), 26, ink, 'center', 'title');
+  tag(t);
+}
+// TiO band heads (Å), schematic depths: the saw-tooth "teeth" of a cool red supergiant.
+const tio = [5167, 5448, 5847, 6159, 6651, 7054, 7589, 8432];
+function spectrum(x0: number, x1: number, y: number, h: number, teeth: number, emission: number, t: number, color = '#f3b9a2', w = 2.2, blurTeeth = 0) {
+  const pts = path((u) => {
+    const lam = mix(5000, 9000, u);
+    let f = 0.35 + 0.55 * u;
+    for (const b of tio) {
+      const d = lam - b;
+      if (d > 0 && d < 260) f -= teeth * 0.42 * (1 - d / 260) * (1 - blurTeeth * 0.6) * (blurTeeth ? 1 - Math.exp(-d / 25) : 1);
+    }
+    for (const [l, s] of [
+      [5876, 1],
+      [6563, 1.4],
+      [6678, 0.8],
+      [7065, 0.7],
+    ] as [number, number][])
+      f += emission * s * 0.55 * Math.exp(-(((lam - l) / 14) ** 2));
+    f += 0.012 * Math.sin(lam * 0.21 + t * 0.2);
+    return [mix(x0, x1, u), y - h * f];
+  }, 600);
+  line(pts, color, w);
+}
+function tioComb(t: number, g: number) {
+  deep(g, 0.25, 50);
+  const x0 = 170,
+    x1 = 1110;
+  line([[x0, 560], [x1, 560]], '#c9b9dd66', 1.5);
+  spectrum(x0, x1, 560, 380, ease(t, 0.3, 3), 0, t);
+  label('wavelength →', x1, 596, 1, 16, muted, 'right', 'caps');
+  const a = on(t, 'titanium oxide', 1);
+  tio.slice(2).forEach((b, i) => {
+    const x = mix(x0, x1, (b - 5000) / 4000);
+    line([[x, 210], [x, 240]], `rgba(255,241,234,${a})`, 2);
+  });
+  label('titanium oxide (TiO) bands', 640, 190, a, 22, cream, 'center', 'caps');
+  label('the teeth were always there', 640, 140, on(t, 'those teeth', 1), 26, ink, 'center', 'title');
+  tag(t, 'schematic');
+}
+const specYears: [string, string, string, boolean][] = [
+  ['1986', 'M7.5', '1986', true],
+  ['1995', 'M7.5e', '1995', true],
+  ['2007', 'M6', '2007', true],
+  ['2008', 'M5', '2008', true],
+  ['2016', 'B[e]', '2016', false],
+  ['2021', 'B[e]', '2021', false],
+];
+function specCards(t: number, g: number) {
+  deep(g, 0.25, 40);
+  const gone = on(t, 'titanium oxide was', 1),
+    lines = on(t, 'bright emission', 1);
+  specYears.forEach(([yr, type, ph, cool], i) => {
+    const a = on(t, ph, 0.8),
+      col = i % 3,
+      row = Math.floor(i / 3),
+      x = 130 + col * 350,
+      y = 170 + row * 230;
+    if (a <= 0.01) return;
+    c.save();
+    c.globalAlpha = a;
+    c.fillStyle = '#1a1424dd';
+    c.fillRect(x, y, 320, 200);
+    c.strokeStyle = cool ? '#c46d6588' : '#f0c27199';
+    c.strokeRect(x, y, 320, 200);
+    spectrum(x + 16, x + 304, y + 180, 140, cool ? 1 : 0, cool ? 0 : 1, t, cool ? '#f3b9a2' : '#ffe8b0', 1.8);
+    c.restore();
+    label(yr, x + 16, y + 34, a, 22, ink, 'left', 'title');
+    label(type, x + 304, y + 34, a, 18, muted, 'right', 'caps');
+    if (!cool) label(lines > 0.5 ? 'emission lines' : 'no teeth', x + 160, y + 228, Math.max(gone, lines), 18, '#f0c271', 'center', 'caps');
+  });
+  tag(t, 'schematic spectra · types from Muñoz-Sánchez et al. 2026', 110, 680);
+}
+
+// ── 17 The yellow verdict ─────────────────────────────────────────────────
+function paperCard(t: number, lines: string[], meta: string[], kicker: string) {
+  const pg = c.createLinearGradient(0, 0, W, H);
+  pg.addColorStop(0, '#efe7da');
+  pg.addColorStop(1, '#d9cfc0');
+  c.fillStyle = pg;
+  c.fillRect(-40, -40, W + 80, H + 80);
+  for (let x = 0; x <= W; x += W / 24) line([[x, 0], [x, H]], '#b9b0a222', 1);
+  label(kicker, 150, 170, ease(t, 0, 0.6), 18, '#5b4a63', 'left', 'caps');
+  lines.forEach((s, i) => label(s, 150, 250 + i * 56, ease(t, 0.1 + i * 0.12, 0.8 + i * 0.12), 40, paperInk, 'left', 'title'));
+  meta.forEach((s, i) => label(s, 150, 260 + lines.length * 56 + 20 + i * 34, ease(t, 0.6 + i * 0.2, 1.3 + i * 0.2), 20, '#5b4a63'));
+}
+function paperAthens(t: number) {
+  paperCard(
+    t,
+    ['The dramatic transition of the', 'extreme red supergiant WOH G64', 'to a yellow hypergiant'],
+    ['G. Muñoz-Sánchez et al. · National Observatory of Athens', 'Nature Astronomy, February 2026'],
+    'NATURE ASTRONOMY · 2026',
+  );
+  ringAt(946, 362, 120, on(t, 'bold claim', 1.4), '#b0303c', 3);
+}
+function redToYellow(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, 0.6, 3);
+  giantStar(640, 380, mix(250, 200, k), t, k);
+  label('red supergiant', 640, 140, 1 - k, 28, coral, 'center', 'title');
+  label('yellow hypergiant', 640, 140, k, 28, '#f0c271', 'center', 'title');
+  tag(t);
+}
+function thermo(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const x0 = 200,
+    x1 = 1080,
+    y = 420,
+    T0 = 3000,
+    T1 = 6000,
+    X = (T: number) => mix(x0, x1, (T - T0) / (T1 - T0));
+  c.fillStyle = grad(x0, 0, x1 - x0, 0, ['#ff7a3d', '#ff9c5c', '#ffd1a0', '#fff1e0']);
+  c.fillRect(x0, y, x1 - x0, 20);
+  for (let T = 3000; T <= 6000; T += 500) {
+    line([[X(T), y + 22], [X(T), y + 32]], '#c9b9dd88', 1.5);
+    label(T.toLocaleString('en-US') + ' K', X(T), y + 60, 1, 16, muted, 'center');
+  }
+  const k = ease(t, cue('4800') - 0.5, cue('4800') + 1.5),
+    xm = mix(X(3400), X(4800), k);
+  dot(X(3400), y + 10, 9, '#c46d65');
+  label('before ≈ 3,400 K', X(3400), y - 40, 1, 20, cream, 'center');
+  line([[xm, y - 10], [xm, y + 30]], ink, 3);
+  num('now ≈ 4,800 K', X(4800), y - 90, t, '4800', 28, 'center');
+  label('more than 1,000 degrees hotter', 640, 170, on(t, 'more than a thousand'), 26, ink, 'center', 'title');
+  tag(t, 'infrared spectrum fit · Muñoz-Sánchez et al. 2026');
+}
+function quoteAthens(t: number) {
+  paperCard(t, ['“the most extreme transition', 'ever seen in the optical spectral', 'features of a RSG”'], ['Muñoz-Sánchez et al. 2026 (abstract)', 'RSG = red supergiant'], 'IN THEIR WORDS');
+}
+
+// ── 18 The shrinking rung ─────────────────────────────────────────────────
+function sameLight(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, 0.5, 2.5);
+  giantStar(380, 380, 220, t, 0);
+  giantStar(930, 380, mix(220, 115, k), t + 4, k);
+  label('cooler', 380, 650, 1, 20, coral, 'center', 'caps');
+  label('hotter, same light', 930, 650, k, 20, '#f0c271', 'center', 'caps');
+  label('light ∝ radius² × temperature⁴', 640, 140, ease(t, 0.3, 1.2), 26, ink, 'center', 'title');
+  label('so it must be smaller', 930, 220, on(t, 'must be smaller'), 20, cream, 'center');
+  tag(t, 'schematic', 110, 600);
+}
+function rungShrink(t: number, g: number) {
+  const k = ease(t, cue('800') - 0.3, cue('800') + 2.5);
+  ruler(t, g, 36, mix(1540, 800, k), { hue: 0.6, ghost: on(t, 'size of betelgeuse') > 0.01 ? 760 : 0, ghostLabel: 'Betelgeuse' });
+  rungs(4, 1, k);
+  num('≈ 800 suns', 640, 150, t, '800', 30, 'center');
+  label('about half the old value', 640, 190, on(t, 'roughly half'), 20, cream, 'center');
+  tag(t, 'to scale');
+}
+function twoCauses(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const a1 = Math.max(ease(t, 0.3, 1.2), on(t, 'perhaps a companion', 1)),
+    a2 = on(t, 'or perhaps the', 1);
+  // Left: a companion inside the shared envelope; part of it is thrown off.
+  const L = 330,
+    y = 370;
+  c.save();
+  c.globalAlpha = a1;
+  const age = (t * 0.25) % 1;
+  ringAt(L, y, mix(150, 270, age), 1, `rgba(243,185,162,${0.6 * (1 - age)})`, 4);
+  giantStar(L, y, 140, t, 0.5, 1, 0.6);
+  hotStar(L + 70 * Math.cos(t * 1.2), y + 30 * Math.sin(t * 1.2), 8);
+  c.restore();
+  label('a shared envelope, partly thrown off', L, 620, a1, 20, ink, 'center', 'caps');
+  // Right: a long eruption, now settling (a timeline of more than 30 years).
+  const R = 950;
+  c.save();
+  c.globalAlpha = a2;
+  giantStar(R, y - 20, 110, t + 3, 0.6, 1, 0.6);
+  for (let i = 0; i < 5; i++) ringAt(R, y - 20, 140 + i * 24, 1, `rgba(196,109,101,${0.4 - i * 0.07})`, 3);
+  line([[R - 200, 560], [R + 200, 560]], '#c9b9dd88', 2);
+  c.fillStyle = '#c46d6588';
+  c.fillRect(R - 200, 550, 300 * ease(t, cue('or perhaps the') + 1, cue('or perhaps the') + 4), 20);
+  c.restore();
+  label('> 30 years of eruption', R, 530, on(t, 'more than 30'), 20, cream, 'center');
+  label('settling down after an eruption', R, 620, a2, 20, ink, 'center', 'caps');
+  line([[640, 150], [640, 590]], '#c9b9dd33', 1.5);
+  label('two possible causes', 640, 140, ease(t, 0.2, 1), 24, ink, 'center', 'title');
+  tag(t, 'schematic', 110, 680);
+}
+
+// ── 19 A light that should not be there ───────────────────────────────────
+function heliumLine(t: number, g: number) {
+  deep(g, 0.25, 50);
+  const x0 = 170,
+    x1 = 1110;
+  line([[x0, 520], [x1, 520]], '#c9b9dd66', 1.5);
+  spectrum(x0, x1, 520, 300, 0.2, 1, t, '#ffe8b0');
+  const a = on(t, 'come from helium', 1);
+  for (const l of [5876, 6678, 7065]) {
+    const x = mix(x0, x1, (l - 5000) / 4000);
+    ringAt(x, 520 - 300 * 0.95, 26, a, coral, 2);
+  }
+  label('helium', mix(x0, x1, (5876 - 5000) / 4000), 150, a, 22, coral, 'center', 'caps');
+  label('needs more ultraviolet than a yellow star gives', 640, 640, on(t, 'lighting up helium', 1), 22, cream, 'center');
+  tag(t, 'schematic', 110, 690 - 30);
+}
+function binaryUV(t: number, g: number) {
+  deep(g, 0.3, 60);
+  giantStar(460, 380, 210, t, 0.5);
+  const bx = 960,
+    by = 330;
+  for (let i = 0; i < 9; i++) {
+    const a = Math.PI * 0.75 + (i / 8) * Math.PI * 0.5,
+      u = (t * 0.6 + i * 0.13) % 1;
+    const x = bx + Math.cos(a) * mix(30, 330, u),
+      y = by + Math.sin(a) * mix(30, 330, u);
+    lensGlow(x, y, 14, '#a99cf0', 0.6 * (1 - u));
+  }
+  hotStar(bx, by, 14);
+  label('a much hotter partner', bx, by - 70, ease(t, 0.8, 1.6), 20, '#c9b9ff', 'center', 'caps');
+  label('a rare, massive symbiotic system', 640, 640, on(t, 'symbiotic', 1), 26, ink, 'center', 'title');
+  label('probably a binary', 640, 140, on(t, 'probably a binary'), 26, ink, 'center', 'title');
+  tag(t, 'schematic', 110, 600);
+}
+function hiddenCompanion(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const items: [string, string][] = [
+    ['too faint', 'too faint'],
+    ['hidden in dust', 'hidden in dust'],
+    ['eclipsed', 'eclipsed'],
+  ];
+  items.forEach(([n, ph], i) => {
+    const x = 260 + i * 380,
+      y = 360,
+      a = Math.max(on(t, ph, 0.8), i === 0 ? ease(t, 0.2, 1) : 0);
+    c.save();
+    c.globalAlpha = a;
+    giantStar(x - 40, y, 90, t + i, 0.5, 1, 0.4);
+    if (i === 0) hotStar(x + 90, y - 40, 3, 0.4);
+    if (i === 1) {
+      hotStar(x + 90, y - 40, 6);
+      for (let j = 0; j < 14; j++) lensGlow(x + 90 + (hash(j) - 0.5) * 80, y - 40 + (hash(j + 3) - 0.5) * 80, 30, '#2e1d2d', 0.8);
+    }
+    if (i === 2) hotStar(x - 40 + 30 * Math.sin(t), y, 6, 0.15);
+    c.restore();
+    label(n, x, 560, a, 20, ink, 'center', 'caps');
+  });
+  label('nobody has seen the companion directly', 640, 140, ease(t, 0.2, 1), 24, ink, 'center', 'title');
+  tag(t);
+}
+function eggArtCallback(t: number) {
+  fill();
+  framed(P.eggArt, W / 2, H / 2, W + 80, H + 80, 1.08 + 0.015 * t, 0.5, 0.5);
+  artist(t);
+  label('something unseen, close beside the star?', 640, 600, on(t, 'something unseen', 1), 26, ink, 'center', 'title');
+  cap('WOH G64 and its dust cocoon · ESO/L. Calçada', t);
+}
+
+// ── 20 The edge of the yellow void (H-R road map) ─────────────────────────
+function hrMap(t: number, g: number) {
+  deep(g, 0.25, 50);
+  const x0 = 170,
+    x1 = 1110,
+    y0 = 140,
+    y1 = 580;
+  const lt0 = Math.log10(40000),
+    lt1 = Math.log10(2800),
+    X = (T: number) => mix(x0, x1, (Math.log10(T) - lt0) / (lt1 - lt0)),
+    Y = (lL: number) => mix(y1, y0, (lL - 4.6) / (6.1 - 4.6));
+  c.save();
+  c.globalAlpha = ease(t, 0, 0.8);
+  line([[x0, y1], [x1, y1]], '#c9b9dd88', 1.5);
+  line([[x0, y0], [x0, y1]], '#c9b9dd88', 1.5);
+  c.restore();
+  label('← hotter      temperature      cooler →', 640, y1 + 40, ease(t, 0, 0.8), 18, muted, 'center', 'caps');
+  label('brighter ↑', x0 + 8, y0 - 8, ease(t, 0, 0.8), 18, muted, 'left');
+  // Populations as soft clouds.
+  const blue = ease(t, cue('hot blue stars') - 0.3, cue('hot blue stars') + 0.8),
+    red = Math.max(ease(t, 0.8, 2), on(t, 'red supergiants', 1));
+  for (let i = 0; i < 16; i++) lensGlow(X(3500 + 600 * hash(i)), Y(4.9 + 0.7 * hash(i + 9)), 34, '#c46d65', 0.25 * red);
+  for (let i = 0; i < 16; i++) lensGlow(X(12000 + 20000 * hash(i + 2)), Y(4.9 + 0.9 * hash(i + 5)), 34, '#a9c4ff', 0.25 * blue);
+  label('red supergiants', X(3700), Y(4.75), red, 18, coral, 'center', 'caps');
+  label('hot blue stars', X(18000), Y(4.75), blue, 18, '#c9d4ff', 'center', 'caps');
+  // The yellow void, hatched.
+  const v = on(t, 'yellow void', 1.2);
+  if (v > 0.01) {
+    c.save();
+    c.beginPath();
+    c.rect(X(9000), Y(6.1), X(6000) - X(9000), Y(5.4) - Y(6.1));
+    c.clip();
+    c.globalAlpha = v;
+    c.fillStyle = '#f0c27122';
+    c.fillRect(X(9000), Y(6.1), X(6000) - X(9000), Y(5.4) - Y(6.1));
+    for (let k = -400; k < 400; k += 16) line([[X(9000) + k, Y(6.1)], [X(9000) + k + 200, Y(5.4)]], '#f0c27155', 1.5);
+    c.restore();
+    label('the yellow void', (X(9000) + X(6000)) / 2, Y(6.1) + 24, v, 20, '#f0c271', 'center', 'caps');
+  }
+  const un = on(t, 'unstable', 1);
+  if (un > 0.01)
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * tau + t * 0.4;
+      dot((X(9000) + X(6000)) / 2 + Math.cos(a) * 60 * un, Y(5.75) + Math.sin(a) * 30 * un, 2.5, '#f0c271');
+    }
+  // Known yellow hypergiants (schematic positions).
+  const h = on(t, 'only a handful', 1);
+  dot(X(6500), Y(5.7), 7 * h, '#ffe8b0');
+  label('ρ Cassiopeiae', X(6500) + 14, Y(5.7) - 14, on(t, 'rho cassiopeiae'), 18, cream);
+  const irc = on(t, 'irc10420', 1),
+    shift = ease(t, cue('shifted from') - 0.2, cue('shifted from') + 3);
+  dot(mix(X(6200), X(8500), shift), Y(5.6), 7 * irc, '#ffe8b0');
+  if (shift > 0.01) arrow(X(6200), Y(5.6) + 22, mix(X(6200), X(8500), shift), Y(5.6) + 22, '#ffe8b0', 2);
+  label('IRC +10420: F → A in ~20 years', X(7300), Y(5.6) + 58, irc, 18, cream, 'center');
+  // WOH G64: where it was, and where the Athens team puts it now.
+  const w = ease(t, 1.5, 2.5),
+    go = on(t, 'catching a red', 2.5);
+  giantStar(X(3400), Y(5.45), 16, t, 0, w, 0.6);
+  label('WOH G64', X(3400), Y(5.45) - 30, w, 18, ink, 'center', 'caps');
+  if (go > 0.01) {
+    arrow(X(3400) - 22, Y(5.45), mix(X(3400) - 22, X(4800) + 20, go), Y(5.45), '#f0c271', 2.5);
+    giantStar(X(4800), Y(5.45), 12, t, 1, go, 0.6);
+    label('start of the journey?', X(4800), Y(5.45) + 44, go, 18, '#f0c271', 'center', 'caps');
+  }
+  tag(t, 'schematic H–R map', 110, 690 - 26);
+}
+
+// ── 21 The phoenix ────────────────────────────────────────────────────────
+function phoenixTitle(t: number) {
+  paperCard(
+    t,
+    ['A phoenix rises from the ashes:', 'WOH G64 is still a red', 'supergiant, for now'],
+    ['J. Th. van Loon (Keele University) & K. Ohnaka', 'Monthly Notices of the RAS, January 2026'],
+    'MNRAS · 2026',
+  );
+}
+function eggPairOhnaka(t: number) {
+  fill();
+  framed(P.eggPair, W / 2, H / 2, W + 80, H + 80, 1.3 + 0.012 * t, 0.27, 0.5);
+  label('Keiichi Ohnaka: the astronomer who made the close-up', 104, 150, ease(t, 0.5, 1.5), 22, cream, 'left', 'caps');
+  label('“…still a red supergiant”', 104, 600, on(t, 'is still a red', 1), 34, ink, 'left', 'title');
+  label('for now', 108, 640, on(t, 'for now', 1), 24, coral, 'left', 'caps');
+  cap('WOH G64 · VLTI/GRAVITY · ESO/K. Ohnaka et al.', t, 1 - on(t, 'is still a red'));
+}
+function saltLog(t: number, g: number) {
+  deep(g, 0.35, 70);
+  // SALT's segmented mirror: 91 hexagons.
+  const cx = 380,
+    cy = 360,
+    s = 22,
+    k = ease(t, 0, 2.5);
+  let n = 0;
+  for (let q = -5; q <= 5; q++)
+    for (let r = -5; r <= 5; r++) {
+      if (Math.abs(q + r) > 5) continue;
+      const x = cx + s * 1.5 * q,
+        y = cy + s * Math.sqrt(3) * (r + q / 2);
+      if (hash(n++) > k * 1.1) continue;
+      c.save();
+      c.beginPath();
+      for (let i = 0; i < 6; i++) c.lineTo(x + (s - 2) * Math.cos((i * tau) / 6), y + (s - 2) * Math.sin((i * tau) / 6));
+      c.closePath();
+      c.fillStyle = hexMix('#3b2a3a', '#d9cfc0', 0.4 + 0.4 * Math.sin(n * 0.7 + g * 0.6) ** 2);
+      c.fill();
+      c.restore();
+    }
+  label('Southern African Large Telescope', 380, 130, ease(t, 0.3, 1.2), 22, ink, 'center', 'caps');
+  // The observing window.
+  const x0 = 700,
+    x1 = 1150,
+    y = 380;
+  const months = ['N', 'D', 'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  months.forEach((m, i) => {
+    const x = mix(x0, x1, i / 13);
+    line([[x, y - 10], [x, y + 10]], '#c9b9dd88', 1.5);
+    label(m, x, y + 40, 1, 16, muted, 'center');
+  });
+  c.fillStyle = '#f3b9a2aa';
+  c.fillRect(x0, y - 6, (x1 - x0) * ease(t, 1, 5), 12);
+  label('Nov 2024', x0, y - 30, 1, 16, cream, 'center');
+  label('Dec 2025', x1, y - 30, ease(t, 4, 5), 16, cream, 'center');
+  label('spectra, again and again', (x0 + x1) / 2, y + 100, ease(t, 2, 3), 20, cream, 'center');
+  tag(t, 'schematic');
+}
+
+// ── 22 The teeth come back ────────────────────────────────────────────────
+function saltSpectra(t: number, g: number) {
+  deep(g, 0.25, 40);
+  for (let i = 0; i < 5; i++) {
+    const y = 230 + i * 85,
+      a = ease(t, 0.2 + i * 0.4, 0.9 + i * 0.4);
+    c.save();
+    c.globalAlpha = a;
+    spectrum(200, 1080, y, 120, 0.7, 0.5, t + i, i % 2 ? '#f3b9a2' : '#fff1ea', 1.6, 0.3);
+    c.restore();
+  }
+  label('titanium oxide in every spectrum', 640, 140, on(t, 'were there', 1), 26, ink, 'center', 'title');
+  label('still a red supergiant', 640, 660, on(t, 'currently a red', 1), 22, coral, 'center', 'caps');
+  tag(t, 'schematic', 110, 690 - 10);
+}
+function pairModel(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const a1 = Math.max(ease(t, 0.3, 1.3), on(t, 'buried behind')),
+    a2 = on(t, 'hot companion', 1),
+    a3 = on(t, 'dominate the spectrum', 1);
+  giantStar(420, 380, 200, t, 0.1, 1, 0.6);
+  for (let i = 0; i < 26; i++) lensGlow(420 + (hash(i) - 0.5) * 420, 380 + (hash(i + 3) - 0.5) * 420, 70, '#1a1018', 0.55 * a1);
+  label('red supergiant, behind more dust', 420, 640, a1, 20, coral, 'center', 'caps');
+  hotStar(900, 300, 14, a2);
+  for (let i = 0; i < 5; i++) ringAt(900, 300, 40 + i * 30 + ((t * 20) % 30), a2, `rgba(169,156,240,${0.4 - i * 0.07})`, 2);
+  label('hot companion, bright in ultraviolet', 900, 230, a2, 20, '#c9b9ff', 'center', 'caps');
+  if (a3 > 0.01) {
+    c.save();
+    c.globalAlpha = a3;
+    c.fillStyle = '#1a1424dd';
+    c.fillRect(760, 420, 380, 170);
+    spectrum(780, 1120, 570, 120, 0.15, 1, t, '#ffe8b0', 1.8);
+    c.restore();
+    label('its lines can dominate', 950, 620, a3, 18, cream, 'center', 'caps');
+  }
+  tag(t, 'schematic', 110, 120);
+}
+function lumSteady(t: number, g: number) {
+  deep(g, 0.3, 50);
+  const x0 = 200,
+    x1 = 1080,
+    y = 360;
+  line([[x0, 560], [x1, 560]], '#c9b9dd88', 1.5);
+  const k = ease(t, 0.2, 4);
+  c.save();
+  c.setLineDash([10, 8]);
+  line([[x0, y], [mix(x0, x1, k), y]], '#fff1ea', 3);
+  c.restore();
+  label('total light of the system', x0, y - 30, ease(t, 0.2, 1), 18, muted, 'left', 'caps');
+  num('≈ 300,000 suns, steady', 640, 200, t, '300000', 30, 'center');
+  label('the two stars have not merged', 640, 640, on(t, 'not merged', 1), 22, cream, 'center', 'caps');
+  tag(t, 'schematic · van Loon & Ohnaka 2026', 110, 690 - 10);
+}
+
+// ── 23 A partner on a long orbit ──────────────────────────────────────────
+function longOrbit(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const cx = 380,
+    cy = 380,
+    a = 420,
+    e = 0.7,
+    b = a * Math.sqrt(1 - e * e),
+    fx = cx + a * e;
+  ellipse(cx + a * e, cy, a, b, 0, '#c9b9dd66', 1.5, [6, 8]);
+  const M = 0.2 + t * 0.09,
+    E = M + e * Math.sin(M),
+    px = fx + a * (Math.cos(E) - e) * -1,
+    py = cy + b * Math.sin(E) * 0.999;
+  const near = ease(t, cue('as it came closer'), cue('as it came closer') + 2);
+  const sx = mix(px, cx + 170, near),
+    sy = mix(py, cy - 40, near);
+  const st = 1 + 0.12 * near * Math.sin(t * 3);
+  c.save();
+  c.translate(cx, cy);
+  c.scale(st, 1 / st);
+  giantStar(0, 0, 130, t, 0.2);
+  c.restore();
+  hotStar(sx, sy, 9);
+  label('one orbit: more than a century', 640, 140, ease(t, 0.5, 1.5), 26, ink, 'center', 'title');
+  label('stretched and stirred', cx, 600, near, 20, cream, 'center', 'caps');
+  tag(t);
+  void fx;
+}
+function shallowBands(t: number, g: number) {
+  deep(g, 0.25, 40);
+  spectrum(200, 1080, 330, 160, 1, 0, t, '#c9b9dd', 1.6);
+  spectrum(200, 1080, 580, 160, 0.55, 0.2, t, '#f3b9a2', 2.4, 1);
+  label('a typical red supergiant', 200, 160, 1, 18, muted, 'left', 'caps');
+  label('WOH G64: shallow, blurred bands', 200, 410, ease(t, 0.5, 1.3), 18, coral, 'left', 'caps');
+  label('an unusually extended atmosphere', 640, 680 - 20, on(t, 'unusually extended', 1), 22, cream, 'center');
+  tag(t, 'schematic', 900, 680 - 20);
+}
+function cocoonBinary(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const th = t * 1.2;
+  cocoon(640 + 30 * Math.cos(th), 370, 230, 160, -0.25 + 0.1 * Math.sin(th), 1);
+  hotStar(640 + 140 * Math.cos(th), 370 + 50 * Math.sin(th), 8);
+  label('the egg, shaped by a companion?', 640, 140, ease(t, 0.1, 0.7), 26, ink, 'center', 'title');
+  tag(t);
+}
+function agreement(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, 0.3, 2.2),
+    d = mix(320, 190, k);
+  for (const [x, col, name] of [
+    [640 - d / 2, '#f0c271', 'Athens team'],
+    [640 + d / 2, '#c46d65', 'Keele team'],
+  ] as [number, string, string][]) {
+    c.save();
+    c.fillStyle = col + '22';
+    c.beginPath();
+    c.arc(x, 380, 230, 0, tau);
+    c.fill();
+    c.restore();
+    ringAt(x, 380, 230, 1, col, 2);
+    label(name, x + (x < 640 ? -110 : 110), 200, 1, 20, col, 'center', 'caps');
+  }
+  label('not alone', 640, 370, on(t, 'not alone', 1), 26, ink, 'center', 'title');
+  label('something dramatic', 640, 420, on(t, 'something dramatic', 1), 22, cream, 'center');
+  tag(t);
+}
+
+// ── 24 Still changing (payoff: ≥25 s of real images) ──────────────────────
+function ogleFade(t: number, g: number) {
+  deep(g, 0.3, 60);
+  const k = ease(t, cue('faded by') - 0.2, cue('faded by') + 3),
+    h0 = 380,
+    h = mix(h0, h0 / 6.3, k);
+  c.fillStyle = '#f3b9a2cc';
+  c.fillRect(560, 580 - h, 160, h);
+  line([[540, 580 - h0], [740, 580 - h0]], '#fff1ea66', 1.5);
+  label('early 2025', 520, 580 - h0 + 6, 1, 18, muted, 'right');
+  label('10 months later', 520, 580 - h + 6, k, 18, muted, 'right');
+  label('near-infrared brightness', 640, 630, 1, 18, muted, 'center', 'caps');
+  num('−2 magnitudes', 760, 580 - h, t, 'two magnitudes', 30);
+  label('the faintest ever measured in that survey', 640, 150, on(t, 'faintest', 1), 26, ink, 'center', 'title');
+  tag(t, 'schematic · Muñoz-Sánchez et al. 2026', 110, 690 - 10);
+}
+const n11Photo = photo('n11', 0.5, 0.45, 'N11, a star-forming region in the Large Magellanic Cloud · NASA, ESA, J. Maíz Apellániz (IAA)', 1.04, 0.012, 0, 0.004);
+function eggFinal(t: number) {
+  fill();
+  const z = 1.0 + 0.025 * t;
+  framed(P.egg, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+  cap('WOH G64 · VLTI/GRAVITY · ESO/K. Ohnaka et al.', t);
+}
+const tarantulaPhoto = photo('tarantula', 0.5, 0.5, 'The Tarantula Nebula, Large Magellanic Cloud · Webb · NASA, ESA, CSA, STScI', 1.02, 0.01);
+
+// ── 25 What would settle it ───────────────────────────────────────────────
+function rvWiggle(t: number, g: number) {
+  deep(g, 0.25, 50);
+  // Top: one spectral line, sliding back and forth.
+  const sh = 60 * Math.sin(t * 0.8);
+  line([[200, 240], [1080, 240]], '#c9b9dd44', 1);
+  line(path((u) => [mix(200, 1080, u), 240 - 60 + 70 * Math.exp(-(((mix(200, 1080, u) - 640 - sh) / 26) ** 2))], 300), '#f3b9a2', 2.4);
+  line([[640, 150], [640, 320]], '#fff1ea44', 1);
+  label('one spectral line', 200, 150, ease(t, 0.3, 1.2), 18, muted, 'left', 'caps');
+  // Bottom: the shift over the years traces the orbit (schematic).
+  const k = ease(t, cue('over the years') - 0.3, cue('over the years') + 6);
+  line([[200, 520], [1080, 520]], '#c9b9dd66', 1.5);
+  line(path((u) => [mix(200, 1080, u), 520 - 70 * Math.sin(u * tau * 1.2)], 300).slice(0, Math.max(2, Math.floor(301 * k))), '#fff1ea', 2.4);
+  label('years →', 1080, 560, k, 18, muted, 'right', 'caps');
+  label('the companion’s pull', 640, 640, on(t, 'companions pull', 1), 22, cream, 'center', 'caps');
+  label('first, the orbit', 640, 110 + 30, on(t, 'first the orbit') * (1 - ease(t, 4, 5)), 24, ink, 'center', 'title');
+  tag(t, 'schematic', 110, 690 - 10);
+}
+function twoSpectra(t: number, g: number) {
+  deep(g, 0.25, 40);
+  spectrum(200, 1080, 340, 160, 1, 0, t, '#f3b9a2', 2);
+  spectrum(200, 1080, 580, 160, 0.25, 0, t, '#ffe8b0', 2);
+  num('3,400 K', 200, 170, t, '3400', 22);
+  num('4,800 K', 200, 420, t, '4800', 22);
+  label('infrared spectra that see through the dust', 640, 140 - 10, ease(t, 0.3, 1.2), 22, ink, 'center', 'title');
+  tag(t, 'schematic', 900, 690 - 10);
+}
+function eggEpochs(t: number, g: number) {
+  deep(g, 0.3, 60);
+  cocoon(420, 370, 200, 150, -0.25, 1);
+  label('2020', 420, 600, 1, 24, ink, 'center', 'title');
+  const k = ease(t, 0.8, 3);
+  cocoon(900, 370, mix(200, 170, k), mix(150, 175, k), mix(-0.25, 0.5, k), 0.4 + 0.6 * k);
+  label('next close-up', 900, 600, ease(t, 0.5, 1.3), 24, ink, 'center', 'title');
+  label('?', 900, 380, ease(t, 1.5, 2.5), 60, cream, 'center', 'title');
+  tag(t);
+}
+
+// ── 26 How it ends ────────────────────────────────────────────────────────
+function fateTree(t: number, g: number) {
+  deep(g, 0.3, 50);
+  const root: [number, number] = [210, 370];
+  giantStar(root[0], root[1], 60, t, 0.3, 1, 0.5);
+  label('a massive star, late in life', root[0], root[1] + 100, Math.max(ease(t, 0.3, 1.2), on(t, 'late stages')), 18, cream, 'center', 'caps');
+  const branches: [string, string, number, string][] = [
+    ['supernova, keeping hydrogen', 'explode as a supernova', 160, '#f3b9a2'],
+    ['hydrogen-poor supernova', 'hydrogenpoor', 290, '#f0c271'],
+    ['collapse into a black hole', 'black hole', 440, '#a99cf0'],
+    ['merge with its companion', 'merge with its', 570, '#c46d65'],
+  ];
+  branches.forEach(([s, ph, y, col], i) => {
+    const a = on(t, ph, 1.2);
+    if (a <= 0.01) return;
+    const pts = path((u) => [mix(root[0] + 70, 640, u), mix(root[1], y, ease(u, 0, 1))], 40).slice(0, Math.max(2, Math.floor(41 * a)));
+    line(pts, col, 3);
+    if (a > 0.6) {
+      dot(650, y, 8, col);
+      label(s, 676, y + 8, a, 22, ink, 'left', 'title');
+    }
+    if (i === 1) label('van Loon & Ohnaka', 676, y + 40, a, 16, muted, 'left', 'caps');
+    if (i >= 2) label('Athens team', 676, y + 40, a, 16, muted, 'left', 'caps');
+  });
+  label('depends on how much hydrogen it keeps', 640, 120, on(t, 'depends on how', 1) * (1 - on(t, 'van loon')), 22, cream, 'center');
+  tag(t, 'schematic', 110, 690 - 10);
+}
+function missingProgenitors(t: number, g: number) {
+  deep(g, 0.3, 50);
+  // Before/after pairs: the pre-explosion pictures rarely show the heaviest red supergiants.
+  for (let i = 0; i < 4; i++) {
+    const x = 220 + i * 280,
+      a = ease(t, 0.3 + i * 0.4, 1 + i * 0.4);
+    c.save();
+    c.globalAlpha = a;
+    c.fillStyle = '#1a1424dd';
+    c.fillRect(x - 110, 220, 220, 220);
+    c.strokeStyle = '#c9b9dd55';
+    c.strokeRect(x - 110, 220, 220, 220);
+    if (i < 2) giantStar(x, 330, 26 + i * 8, t, 0, 1, 0.5);
+    else label('?', x, 350, 1, 60, muted, 'center', 'title');
+    c.restore();
+    label(i < 2 ? 'lighter' : 'heaviest', x, 480, a, 18, muted, 'center', 'caps');
+  }
+  label('pictures taken before supernovae', 640, 160, ease(t, 0.2, 1), 24, ink, 'center', 'title');
+  label('the heaviest rarely turn up', 640, 560, ease(t, 2.5, 3.5), 22, coral, 'center', 'caps');
+  tag(t, 'schematic', 110, 690 - 10);
+}
+
+// ── 27 A supernova next door ──────────────────────────────────────────────
+function sn87Photo(t: number) {
+  fill();
+  const k = ease(t, 6, 17),
+    z = mix(1.0, 1.17, k),
+    fy = mix(0.38, 0.49, k);
+  framed(P.sn87, W / 2, H / 2, W + 80, H + 80, z, 0.494, fy);
+  const [x, y] = framedPoint(P.sn87, W / 2, H / 2, W + 80, H + 80, z, 0.494, fy, 0.494, 0.493);
+  ringAt(x, y, 40, on(t, 'supernova 1987a', 1.2), cream, 2.5);
+  label('February 1987', 104, 150, on(t, 'in february 1987', 1), 30, ink, 'left', 'title');
+  label('seen with the naked eye', 106, 190, on(t, 'naked eye', 1), 20, cream);
+  label('Supernova 1987A', x + 56, y + 8, on(t, 'supernova 1987a', 1.2), 22, cream, 'left', 'caps');
+  cap('SN 1987A and its surroundings · Hubble · NASA, ESA, R. Kirshner (CfA, Moore Foundation), P. Challis (CfA)', t);
+}
+function blueRed(t: number, g: number) {
+  deep(g, 0.3, 60);
+  sphere(400, 370, 70, ['#ffffff', '#e8eeff', '#a9c4ff', '#3b3c9a']);
+  lensGlow(400, 370, 200, '#a9c4ff', 0.5);
+  giantStar(900, 370, 200, t, 0, 0.35 + 0.65 * (1 - on(t, 'not a red one')));
+  label('blue supergiant', 400, 600, ease(t, 0.3, 1.2), 22, '#c9d4ff', 'center', 'caps');
+  label('expected: red', 900, 600, ease(t, 0.8, 1.6), 22, coral, 'center', 'caps');
+  if (on(t, 'not a red one') > 0.01) line([[760, 590], [1040, 590]], `rgba(255,241,234,${on(t, 'not a red one')})`, 3);
+  label('a surprise', 640, 140, on(t, 'that surprised', 1), 28, ink, 'center', 'title');
+  tag(t);
+}
+function lmcTwoMarks(t: number) {
+  fill();
+  const z = 1.06 + 0.015 * t,
+    fx = 0.58,
+    fy = 0.26;
+  framed(P.lmcSmash, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
+  const [sx, sy] = framedPoint(P.lmcSmash, W / 2, H / 2, W + 80, H + 80, z, fx, fy, 0.39, 0.2);
+  const [wx, wy] = framedPoint(P.lmcSmash, W / 2, H / 2, W + 80, H + 80, z, fx, fy, 0.787, 0.227);
+  ringAt(sx, sy, 30, ease(t, 0.3, 1.2), '#c9d4ff', 2.5);
+  label('SN 1987A', sx, sy + 64, ease(t, 0.3, 1.2), 20, '#c9d4ff', 'center', 'caps');
+  ringAt(wx, wy, 30, ease(t, 0.8, 1.8), cream, 2.5);
+  label('WOH G64', wx, wy + 64, ease(t, 0.8, 1.8), 20, cream, 'center', 'caps');
+  label('no one can predict when', 640, 600, on(t, 'no one can predict', 1), 26, ink, 'center', 'title');
+  cap('Large Magellanic Cloud · CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever', t, 1 - on(t, 'no one can predict'));
+}
+
+// ── 28 Inside the egg ─────────────────────────────────────────────────────
+function eggArtEnd(t: number) {
+  fill();
+  framed(P.eggArt, W / 2, H / 2, W + 80, H + 80, 1.25 - 0.012 * t, 0.5, 0.5);
+  artist(t);
+  label('a dying giant, most likely with a hot companion', 640, 600, ease(t, 1, 2), 24, ink, 'center', 'title');
+  cap('ESO/L. Calçada', t);
+}
+function paranalEggEnd(t: number) {
+  fill();
+  const k = ease(t, 0, 8.5),
+    z = mix(1.18, 1.02, k),
+    fy = mix(0.18, 0.5, k);
+  framed(P.paranalEgg, W / 2, H / 2, W + 80, H + 80, z, 0.5, fy);
+  label('the next time we look, it may have changed again', 640, 600, on(t, 'the next time', 1), 24, ink, 'center', 'title');
+  cap('ESO/K. Ohnaka et al./Y. Beletsky (LCO)', t, 1 - on(t, 'the next time'));
+}
+function bridge(t: number) {
+  fill();
+  framed(P.almaMC, W / 2, H / 2, W + 80, H + 80, 1.1 + 0.015 * t, 0.45, 0.4);
+  label('The next mystery is waiting in the sky', 640, 600, ease(t, 0.5, 1.5), 28, ink, 'center', 'title');
+}
+function credits(t: number) {
+  fill();
+  const rows = [
+    'Images: ESO/K. Ohnaka et al. (VLTI/GRAVITY); ESO/L. Calçada (artist’s impression); ESO/Y. Beletsky (LCO); ESO/N. Schafer',
+    'ESO/VMC Survey · CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever · ESO/C. Malin · NASA/SDO',
+    'ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al. · ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella · ESO/K. Ohnaka',
+    'Hubble: NASA, ESA, A. Dupree, R. Gilliland · R. Humphreys · R. Kirshner, P. Challis · J. Maíz Apellániz',
+    'Webb: NASA, ESA, CSA, STScI · Light curves: OGLE-III photometry (Udalski et al.)',
+    'Science: Ohnaka et al. 2024 (A&A) · Muñoz-Sánchez et al. 2026 (Nature Astronomy) · van Loon & Ohnaka 2026 (MNRAS)',
+    'Levesque et al. 2009 · Ohnaka et al. 2008 · Anugu et al. 2023 · Ladder, spectra, orbits and maps are schematic',
+  ];
+  text('The First Close-Up of a Star in Another Galaxy', 80, 190, 40, ink, 'left', 'title');
+  rows.forEach((r, i) => label(r, 82, 258 + i * 42, ease(t, 0.5 + i * 0.4, 1.2 + i * 0.4), 16));
+  text('Mysteries of the Sky', 82, 590, 20, lilac, 'left', 'caps');
+}
+
+const scenes: Record<string, (t: number, g: number) => void> = {
+  openPlate: (t) => openPlate(t),
+  ladderFlash,
+  verdicts: (t, g) => verdicts(t, g),
+  eggQuestion: (t) => eggQuestion(t),
+  title: (t) => title(t),
+  eggToDot,
+  paranalSky: (t) => paranalSkyScene(t),
+  smashWhere: (t) => smashWhere(t),
+  lightTrip,
+  vistaDot: (t) => vistaDot(t),
+  paranalUTs: (t) => paranalUTs(t),
+  baselines,
+  virtualMirror,
+  uvFill,
+  eggData: (t) => eggData(t),
+  busMoon,
+  eggSolar: (t) => eggSolar(t),
+  eggPress: (t) => eggPress(t),
+  eggTruth: (t) => eggTruth(t),
+  twoShapers,
+  ladderOpen,
+  sunPhoto: (t) => sunPhoto(t),
+  earthsRow: (t) => earthsRow(t),
+  rulerIntro,
+  rdorPhoto: (t) => rdorPhoto(t),
+  rungRdor,
+  almaSky: (t) => almaSky(t),
+  rdorBubbles: (t) => rdorBubbles(t),
+  rungRdorEarth,
+  betelAlma: (t) => betelAlmaScene(t),
+  betelHst: (t) => betelHst(t),
+  rungBetel,
+  lightCross: (t, g) => lightCross(t, g, 1),
+  monsters,
+  antaresPhoto: (t) => antaresPhoto(t),
+  rwCep,
+  rungRw,
+  rungWoh,
+  paperQ: (t) => paperQ(t),
+  rungWohOrbits,
+  lightCross2: (t, g) => lightCross(t, g, 2),
+  sunsInside,
+  lumLamp,
+  noEdge,
+  vyPhoto: (t) => vyPhoto(t),
+  dustNotStar,
+  vistaRank: (t) => vistaRank(t),
+  rungTease,
+  massBirth,
+  coreClock,
+  swell,
+  colourTemp,
+  oglePulse,
+  dustShells,
+  ogleFalter,
+  paranalEggHook: (t) => paranalEggHook(t),
+  ogleSurvey,
+  colourJump,
+  colourSwatch,
+  prism,
+  tioComb,
+  specCards,
+  paperAthens: (t) => paperAthens(t),
+  redToYellow,
+  thermo,
+  quoteAthens: (t) => quoteAthens(t),
+  sameLight,
+  rungShrink,
+  twoCauses,
+  heliumLine,
+  binaryUV,
+  hiddenCompanion,
+  eggArtCallback: (t) => eggArtCallback(t),
+  hrMap,
+  phoenixTitle: (t) => phoenixTitle(t),
+  eggPairOhnaka: (t) => eggPairOhnaka(t),
+  saltLog,
+  saltSpectra,
+  pairModel,
+  lumSteady,
+  longOrbit,
+  shallowBands,
+  cocoonBinary,
+  agreement,
+  ogleFade,
+  n11Photo: (t) => n11Photo(t),
+  eggFinal: (t) => eggFinal(t),
+  tarantulaPhoto: (t) => tarantulaPhoto(t),
+  rvWiggle,
+  twoSpectra,
+  eggEpochs,
+  fateTree,
+  missingProgenitors,
+  sn87Photo: (t) => sn87Photo(t),
+  blueRed,
+  lmcTwoMarks: (t) => lmcTwoMarks(t),
+  eggArtEnd: (t) => eggArtEnd(t),
+  verdicts2: (t, g) => verdicts(t, g, true),
+  paranalEggEnd: (t) => paranalEggEnd(t),
+  bridge: (t) => bridge(t),
+  credits: (t) => credits(t),
+};
+void lim;
+void blush;
+void rust;
+void plum;
+arriveByMosaic([
+  'title',
+  'paranalSky',
+  'smashWhere',
+  'vistaDot',
+  'paranalUTs',
+  'eggData',
+  'eggPress',
+  'sunPhoto',
+  'rdorPhoto',
+  'almaSky',
+  'betelAlma',
+  'betelHst',
+  'antaresPhoto',
+  'vyPhoto',
+  'vistaRank',
+  'paranalEggHook',
+  'eggArtCallback',
+  'eggPairOhnaka',
+  'n11Photo',
+  'eggFinal',
+  'tarantulaPhoto',
+  'sn87Photo',
+  'lmcTwoMarks',
+  'eggArtEnd',
+  'paranalEggEnd',
+  'bridge',
+]);
+// The ladder is one continuous view: the camera does not dissolve between its rungs.
+continuous(['rulerIntro', 'rungRdor', 'rungRdorEarth', 'rungBetel', 'rungRw', 'rungWoh', 'rungWohOrbits', 'rungTease', 'rungShrink']);
+continuous(['oglePulse', 'ogleFalter']);
+lockCamera(['openPlate']);
+cutTo(['ladderFlash', 'verdicts', 'paperQ', 'paperAthens', 'phoenixTitle', 'quoteAthens']);
+Object.assign(window, { wohFrame: episodeFrame(scenes) });

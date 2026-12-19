@@ -1,0 +1,88 @@
+# Sources: Uranus, the Weirdest Planet We’ve Only Visited Once
+
+Checked 2026-12-19. Primary papers first, then the agency release that reported them.
+
+## Basic facts (ch02–04)
+
+- Tilt 97.77°, orbit 84 years (30,685 days), equatorial radius 25,559 km: NASA NSSDC Uranus fact sheet, https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html ; NASA Uranus facts, https://science.nasa.gov/uranus/facts/
+- Up to 42 years of polar day and night: half the 84-year orbit (NASA Uranus facts).
+- Giant-impact tilt (one or more impactors of at least an Earth mass): Kegerreis et al. 2018, ApJ 861, 52; Morbidelli et al. 2012, Icarus 219, 737. Slow tilt by a migrating, later lost moon: Saillenfest et al. 2022, A&A 668, A108.
+
+## Heat (ch05, ch06, ch20)
+
+- Minimum temperature 49 K (−224 °C): NASA Uranus facts.
+- Uranus T_eff 59.1 ± 0.3 K, energy balance 1.06 ± 0.08 (Voyager): Pearl et al. 1990, Icarus 84, 12, DOI 10.1016/0019-1035(90)90155-3. Neptune T_eff 59.3 K, emitted/absorbed 2.61: Pearl & Conrath 1991, JGR 96, 18921.
+- Neptune at about 1.56× Uranus' distance, so receives about 0.41× the sunlight (inverse square, recomputed from the NSSDC fact sheets: 30.07 AU vs 19.19 AU).
+- 2025: Irwin, Wenkert, Simon, Dahl & Hammel, "The bolometric Bond albedo and energy balance of Uranus", MNRAS 540, 1719 (16 May 2025), DOI 10.1093/mnras/staf800: emitted/absorbed 1.15 ± 0.06. NASA release "NASA, Oxford Discover Warmer Uranus Than Once Thought".
+- 2025: Wang et al., "Internal Heat Flux and Energy Imbalance of Uranus", GRL 52(14) (14 Jul 2025), DOI 10.1029/2025GL115660: internal heat flux 0.078 ± 0.018 W/m².
+
+## Rotation (ch20)
+
+- Lamy et al., Nature Astronomy 9, 658 (7 Apr 2025), DOI 10.1038/s41550-025-02492-z: 17 h 14 min 52 s, 28 s longer than Voyager 2's 17 h 14 min 24 s. NASA/ESA release "Hubble helps determine Uranus' rotation rate with unprecedented precision"; Observatoire de Paris, https://observatoiredeparis.psl.eu/a-new-day-on-uranus.html?lang=en
+
+## Voyager 2 (ch07–ch14)
+
+- Launch 20 Aug 1977; closest approach 24 Jan 1986 at 81,500 km from the cloud tops; 10 new moons, 2 new rings: JPL, "Voyager Mission Celebrates 30 Years Since Uranus" (2016), https://www.jpl.nasa.gov/news/voyager-mission-celebrates-30-years-since-uranus/ ; "Voyager Celebrates 25 Years Since Uranus Visit" (2011).
+- About 5.5 hours of close study: NASA History, "35 Years Ago: Voyager 2 Explores Uranus", https://www.nasa.gov/history/35-years-ago-voyager-2-explores-uranus/
+- Challenger lost 28 Jan 1986; Voyager news "largely overshadowed": TIME, 10 Feb 1986, https://content.time.com/time/magazine/article/0,9171,960631,00.html
+- Blandness, methane colour, south polar haze at southern summer: PIA00032 and PIA18182 captions (NASA Photojournal).
+- Magnetic field tilted about 59–60°, offset about 0.3 R_U, corkscrew tail: Ness et al. 1986, Science 233, 85; NSSDC fact sheet (58.6°, 0.352 R_U); NASA Uranus facts ("nearly 60 degrees", offset by one-third of the radius). Surface field about 0.1 G on one side to 1.1 G on the other (ratio about 10): Ness et al. 1986.
+- Electron belts second only to Jupiter's, nearly empty of plasma: JPL 2024 release (below); Stone et al. 1986, Science 233, 93.
+- Miranda about 500 km (471.6 km mean diameter), Verona Rupes estimated up to about 20 km: NASA Miranda page, https://science.nasa.gov/uranus/moons/miranda/ ; APOD 2016 Nov 27. NASA sources conflict (5 km to 20 km); script says "estimated to be up to about twenty kilometres".
+
+## Rings (ch09, ch10, ch22)
+
+- Discovered 10 Mar 1977 from the Kuiper Airborne Observatory by stellar occultation (SAO 158687): Elliot, Dunham & Mink 1977, Nature 267, 328, https://www.nature.com/articles/267328a0
+- 13 rings; epsilon ring 20–96 km wide; albedo about 0.015–0.02: NSSDC ring fact sheet, https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranringfact.html
+- Two faint outer rings announced Dec 2005: Showalter & Lissauer 2006, Science 311, 973; NASA "Hubble discovers new rings and moons around Uranus".
+- Equinox Dec 2007 (ring-plane crossing 2007): Hubble STScI-2007-32 (opo0732).
+
+## The 2024 reanalysis (ch15, ch17, ch18, ch19)
+
+- Jasinski, Cochrane, Jia, Dunn, Roussos, Nordheim, Regoli, Achilleos, Krupp & Murphy, "The anomalous state of Uranus's magnetosphere during the Voyager 2 flyby", Nature Astronomy 9, 66–74 (11 Nov 2024), DOI 10.1038/s41550-024-02389-3, https://pmc.ncbi.nlm.nih.gov/articles/PMC11757144/
+  - solar-wind dynamic pressure about 20× its usual value, rising over about two days before the flyby;
+  - magnetopause about 28 R_U a week earlier, about 17 R_U at the flyby; dayside volume reduced by about 78% ("roughly four fifths");
+  - such conditions occur about 4% of the time;
+  - plasma loss and inward transport/energisation of electrons explain both anomalies.
+- JPL release, 11 Nov 2024, "Mining Old Data From NASA's Voyager 2 Solves Several Uranus Mysteries", https://www.jpl.nasa.gov/news/mining-old-data-from-nasas-voyager-2-solves-several-uranus-mysteries/ ("If Voyager 2 had arrived just a few days earlier, it would have observed a completely different magnetosphere").
+- Ariel CO₂ ice, possibly from the interior: Cartwright et al. 2024, ApJL 970, L29.
+- Miranda ocean at least 100 km deep within the last 100–500 Myr, possibly a thin remnant today: Strom, Nordheim, Patthoff & Fieber-Beyer 2024, PSJ 5, 226, DOI 10.3847/PSJ/ad77d7.
+
+## Seasons and Hubble (ch21)
+
+- North polar haze cap brightening since equinox; Hubble 2014 and 2022 comparison: NASA/STScI 2023, https://science.nasa.gov/image-detail/hubble-uranus-stsci-01gv3gfp5wtr8a97a9qhgac547/ ; Hubble OPAL 10-year release (heic2416), Nov 2024.
+
+## Webb (ch22–ch26)
+
+- Feb 2023 NIRCam image (observed 6 Feb 2023, about 12 minutes, 11 of 13 rings, polar cap): ESA/Webb weic2310 (6 Apr 2023), https://esawebb.org/news/weic2310/
+- Sept 2023 image with the zeta ring and 14 of 27 moons: ESA/Webb weic2332 (18 Dec 2023), https://esawebb.org/news/weic2332/
+- Ring and small-moon composition: Belyakov, Davis, Milby, Wong & Brown, "JWST Reveals the Kuiper Belt Origin of Uranus' Rings and Small Moons", ApJL 1010, L18 (9 Oct 2026), DOI 10.3847/2041-8213/aeacc0, https://iopscience.iop.org/article/10.3847/2041-8213/aeacc0 ; preprint arXiv 2609.31923. Targets: rings plus Puck, Perdita, Portia and Juliet; water ice (3.0 µm) and CO₂ ice (4.27 µm) like water-type KBOs, no 3.4 µm organic band; band depth increasing with distance from Uranus; origin either the tilting impactor's debris or a tidally disrupted KBO of several hundred km. Reported by Phys.org, 30 Nov 2026, https://phys.org/news/2026-11-uranus-small-moons-early-collision.html
+- S/2025 U1: found in Webb NIRCam data of 2 Feb 2025, ten 40-minute exposures; about 10 km; about 56,000 km from the centre, between Ophelia and Bianca; 29th moon; too faint for Voyager 2: NASA Webb blog, 19 Aug 2025, https://science.nasa.gov/blogs/webb/2025/08/19/new-moon-discovered-orbiting-uranus-using-nasas-webb-telescope/ ; https://esawebb.org/images/uranus-moon-S2025U1/
+- Upper atmosphere: Tiranti et al., GRL 53 (Feb 2026); ESA/Webb weic2602 (19 Feb 2026), https://esawebb.org/news/weic2602/ : observed 19 Jan 2025 for about 15 h with NIRSpec; two auroral bands near the magnetic poles; temperature peak at 3,000–4,000 km; cooling continuing since the early 1990s.
+
+## Uranus Orbiter and Probe (ch27)
+
+- Highest-priority new flagship: NASEM 2022, Origins, Worlds, and Life, DOI 10.17226/26522.
+- 2031 Jupiter-assisted launch no longer realistic; SEP designs for mid-2030s launches: Englander et al. 2025 (NTRS 20250004387); Simon et al. 2026, PSJ 7(6), DOI 10.3847/PSJ/ae680c.
+- Budget, no launch date: Planetary Society, 15 Jan 2026 (FY2026 enacted $10.0 M) and FY2027 President's request ($0), https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget
+
+## Images and licences
+
+| Use | Image | Credit | Licence |
+|---|---|---|---|
+| Cold open, thumbnail, ch22 | weic2310a, Webb NIRCam, 6 Feb 2023 | NASA, ESA, CSA, STScI. Image processing: J. DePasquale (STScI) | CC BY 4.0 (ESA/Webb) |
+| Title, ch22 | weic2332b (wide field, crop), Webb NIRCam, 4 Sep 2023 | NASA, ESA, CSA, STScI | CC BY 4.0 |
+| ch22 | weic2332a close-up | NASA, ESA, CSA, STScI | CC BY 4.0 |
+| ch25 | uranus-moon-S2025U1 | NASA, ESA, CSA, STScI, M. El Moutamid (SwRI), M. Hedman (University of Idaho) | CC BY 4.0 |
+| ch26 | weic2602a, NIRSpec | ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb) | CC BY 4.0 |
+| ch07, ch08 | PIA18182, PIA00032 | NASA/JPL-Caltech | Public domain |
+| ch10 | PIA00142 (backlit rings, dust lanes) | NASA/JPL | Public domain |
+| ch11 | PIA18185, PIA00038, PIA00044 (Miranda, Verona Rupes) | NASA/JPL | Public domain |
+| ch15 | PIA00143 (departing crescent, 25 Jan 1986) | NASA/JPL | Public domain |
+| ch19 | PIA01534, PIA00041 (Ariel) | NASA/JPL | Public domain |
+| ch05 | Neptune, Voyager 2 (PIA01492 colour) | NASA/JPL | Public domain |
+| ch20 | heic2503a/b (aurora, Oct 2022) | ESA/Hubble, NASA, L. Lamy, L. Sromovsky | CC BY 4.0 |
+| ch21 | heic2209a (Uranus 2021), heic2416a (OPAL 2014–2024) | NASA, ESA, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley) and the OPAL team / J. DePasquale (STScI) | CC BY 4.0 |
+| ch10, ch21 | opo0732a (rings 2003–2007, crop, no labels) | NASA, ESA, M. Showalter (SETI Institute) | Public domain (STScI/NASA) |
+
+Keck imagery is not used (no reuse without written consent). Orbits, magnetosphere, season wheel, heat ledger, spectra and orbiter drawings are schematic and labelled so on screen.
