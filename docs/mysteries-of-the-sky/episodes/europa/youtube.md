@@ -8,9 +8,11 @@ Europa: The Moon With More Water Than Earth
 
 ## Thumbnail words
 
-- Thumbnail A: `MORE WATER | THAN EARTH`, red accent on "under the ice". It uses the 0:00 image, the
-  graded Galileo colour view of Europa's cracked surface (PIA19048).
-- Thumbnail B: the same image with no text.
+- Thumbnail A: `UNDER | THE ICE?`, red accent on "THE ICE?", small corner note "real JunoCam image". Graded from a
+  real JunoCam frame of Europa's cracked ice: Gerald Eichstädt's reconstruction of Juno's 29 Sep 2022 flyby,
+  frame at 3.0 s of the source, which is ≈ 0:02 of the film. Frame 0 uses the same frame sequence with a LUT
+  fitted to this thumbnail's grade, so the click and the first second match. No CGI.
+- Thumbnail B: no text. Europa in natural colour (Galileo, PIA19048, NASA/JPL-Caltech/SETI Institute; public domain), graded with the same thumbnail grade.
 
 ## Description
 
@@ -54,5 +56,23 @@ Key sources:
 - Trumbo, Brown and Hand 2019, Science Advances 5 (sodium chloride); Villanueva et al. and Trumbo and Brown 2023, Science (Webb carbon dioxide)
 - NASA/JPL, Juno flyby of 29 Sep 2022 and the Juno microwave radiometer ice-shell result; Szalay et al. 2024 (oxygen)
 - NASA Europa Clipper mission pages and JPL, Dec 2026 Earth flyby release; ESA Juice mission pages
+- Levin et al. 2025, Nature Astronomy (Juno microwave radiometer: 29 ± 10 km shell; pores to hundreds of metres)
+- Video: JunoCam Europa flyby reconstructions by Gerald Eichstädt (NASA/JPL/SwRI/MSSS, CC BY); NASA Europa Clipper launch coverage and highlights (14 Oct 2024; onboard views NASA/SpaceX); NASA/JPL-Caltech, Europa Clipper mission animations
+- Image licences: public domain (NASA) unless noted; JunoCam processing by Kevin M. Gill, Paul Schenk, Björn Jónsson and Brian Swift (CC BY 3.0); Webb Europa image (CC BY 4.0); Juice Earth image ESA/Juice/JMC (CC BY-SA 3.0 IGO); planet globe textures Solar System Scope (CC BY 4.0)
 
 Narrated with a synthetic voice; imagery from NASA/ESA/ESO (credits in the film).
+
+## Shorts candidates
+
+Both open on moving NASA footage at frame 0 (owner rule 2026-12-19).
+
+1. **ch01 + ch02** "A sea nobody has seen" + "A moon that should be frozen solid" (≈ 49 s; ch01 cut before
+   the "This is Mysteries of the Sky" sting). Opens on the Falcon Heavy rising past the tower camera,
+   then Clipper skimming the cracked ice.
+   Hook: "There may be more water under this ice than in all of Earth's oceans."
+   Resolves: why, by every simple rule, Europa should be ice all the way down, and what first said otherwise.
+2. **ch14 + ch15** "The link that broke" + "What one broken link means" (≈ 55 s). Opens on the NASA/JPL
+   animation of Europa Clipper crossing a plume (tagged "animation").
+   Hook: "Europa's famous water plumes may not exist."
+   Resolves: why losing the plumes does not sink the ocean (the other links still hold).
+

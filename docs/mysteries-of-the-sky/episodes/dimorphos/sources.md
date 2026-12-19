@@ -40,3 +40,40 @@ Fact-check pass of `narration.md`, made on 2026-12-19. Published values preferre
 - DLR's 25 Nov release gives 570 kg and "about ten minutes" predicted; the papers give 579.4 kg and ≈ 7 min. The script uses the papers.
 - Didymos' size differs between sources (730 m, 761 m, 780 m); the script says "about three quarters of a kilometre".
 - No crater diameter in metres has been published; the script quotes the official wording only.
+
+## Images and licences
+
+| File(s) | What | Credit | Licence / note |
+|---|---|---|---|
+| open, d17km, crater1107, shadow1203, shade1214, first1105, didymosAfc, halfhidden, eclipse1123, compare (Hera half), boulders | Hera framing-camera (AFC) frames, Nov–Dec 2026; HyperScout-H long exposure | ESA | ESA Standard Licence (educational / editorial / documentary use; commercial use needs ESA permission) — **unresolved for monetised use** |
+| enl_crater1107, enl_d17km, enl_shadow1203, enl_shade1214 | Lanczos enlargements (×5–×10) of the AFC frames above, labelled "enlarged" in frame | ESA | as above |
+| deimos_afc_dlr | Deimos over Mars, Hera flyby 12 Mar 2025 | ESA (DLR copy) | ESA Standard Licence; DLR page licence CC BY-NC-ND — unresolved |
+| heraLaunch | Hera launch, 7 Oct 2024 | ESA – S. Corvaja | ESA Standard Licence |
+| heraBuilt | Hera in testing | ESA | ESA Standard Licence — photographer not confirmed |
+| cubesatsArt, juventasArt | Milani/Juventas, Juventas radar | ESA | artist's impressions, labelled in frame |
+| stacked, dracoFull, dracoPenult, dracoPair, compare (DART half) | DRACO images, 26 Sep 2022 | NASA/Johns Hopkins APL | public domain (NASA) |
+| dartArt | DART approaching the pair (PIA25329) | NASA/Johns Hopkins APL/Steve Gribben | public domain; artist's impression, labelled |
+| liciaDart | LICIACube installed on DART, 2021 | NASA/Johns Hopkins APL/Ed Whitman | public domain (Wikimedia Commons) |
+| dartLaunch | DART launch, Vandenberg, 24 Nov 2021 | NASA/Bill Ingalls | public domain |
+| controlRoom | DART mission operations, APL, 26 Sep 2022 (LRC-2022-0926-H1_P_DART-000382) | NASA | public domain |
+| aftermath | LICIACube LUKE, ~3 min after impact | ASI/NASA | public domain per Wikimedia Commons (NASA release) |
+| lc_a, lc_e, lc_f | LICIACube LEIA processed frames, 143/178/186 s (labels cropped) | Farnham et al. 2025, PSJ / ASI | CC BY 4.0 |
+| webbImpact | Webb NIRCam, impact | NASA, ESA, CSA, STScI | CC BY 4.0 (weic2215c) |
+| hubble3 | Hubble WFC3, impact sequence | NASA, ESA, J. Li (PSI) | CC BY 4.0 (heic2302c) |
+| hubbleTail | Hubble, 8 Oct 2022, double tail | NASA, ESA, Jian-Yang Li (PSI), Joe DePasquale (STScI) | CC BY 4.0 (opo22056a) |
+| hubbleBoulders | Hubble, Dec 2022 | NASA, ESA, D. Jewitt (UCLA) | CC BY 4.0 (heic2307a); the boulders are too faint to show at video scale, so the drawn swarm is labelled schematic |
+| soarTail | SOAR, 28 Sep 2022 | CTIO/NOIRLab/SOAR/NSF/AURA/T. Kareta (Lowell Observatory), M. Knight (US Naval Academy); processing T.A. Rector, M. Zamani & D. de Martin | CC BY 4.0 (noirlab2223) |
+
+Resolution note: the Hera AFC frames are 1020 px square and Dimorphos covers only 60–115 px in them, so they are shown at or below native scale on black space; close-ups of Dimorphos are labelled enlargements.
+
+## Video footage (cold open, ch08, ch21)
+
+Prepared by `chatgpt-site/scripts/sky-dimorphos-footage.sh` (graded, labels cropped, credit burned in on screen).
+
+| Clip | Source | Credit | Licence |
+|---|---|---|---|
+| clip-dracoA, clip-dracoB, clip-dracoC | "Dart impact replay stabilized" — the final 5½ minutes of DRACO images streamed live on 26 Sep 2022 ([Commons](https://commons.wikimedia.org/wiki/File:Dart_impact_replay_stabilized.webm), from dart.jhuapl.edu; same sequence as NASA SVS 31194) | NASA/Johns Hopkins APL | public domain |
+| clip-luke | LUKE ejecta sequence, 29–243 s after impact ([Commons](https://commons.wikimedia.org/wiki/File:LICIACube_video_-_Farnham_et_al._2024_Fig_2.webm)) | ASI/NASA; Farnham et al. 2025, PSJ | CC BY 4.0 |
+| clip-hubble | Hubble movie of the ejecta, 26 Sep – 11 Oct 2022 ([HubbleSite 2023/006](https://hubblesite.org/contents/media/videos/2023/006/01GSE0C4BS4R1DQSPJY5TEMY3J); Commons copy) | NASA, ESA, STScI, Jian-Yang Li (PSI); video Joseph DePasquale (STScI) | public domain per Commons |
+| clip-heraSpin | Hera AFC sequence of the pair turning, 13 Nov 2026 (ESA release GIF, 2.7 m/px label cropped) | ESA | ESA Standard Licence |
+| clip-shadow | Hera AFC animation of Dimorphos' shadow on Didymos, 10 Dec 2026 (ESA release of 14 Dec; 11 frames, blended) | ESA | ESA Standard Licence |

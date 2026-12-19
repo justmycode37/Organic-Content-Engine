@@ -100,7 +100,7 @@ function soft(img: HTMLImageElement, lift: number) {
   return cv;
 }
 Object.assign(window, {
-  motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'mercury', 'venus', 'earth', 'mars', 'moon'])]).then(() => {
+  motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'mercury', 'venus', 'earth', 'mars', 'moon', 'jupiter', 'saturn', 'uranus', 'neptune'])]).then(() => {
     for (const [k, img] of Object.entries(raw)) P[k] = natural.has(k) ? soft(img, lifts[k] ?? 1.05) : grade(img, false, lifts[k] ?? 1.05);
   }),
 });
@@ -395,7 +395,11 @@ function title(t: number) {
 // ── 02 Falling is the easy part ───────────────────────────────────────────
 function transitPhoto(t: number, g: number) {
   bg(g, 0.45, 60, 11);
-  framed(P.transit, 760, 360, 900, 506, 1.0 + 0.012 * t, 0.5, 0.5);
+  const tz = 1.0 + 0.012 * t;
+  framed(P.transit, 760, 360, 900, 506, tz, 0.5, 0.6);
+  const [dx, dy] = framedPoint(P.transit, 760, 360, 900, 506, tz, 0.5, 0.6, 0.392, 0.69);
+  ringAt(dx, dy, 26, ease(t, 1.3, 2.1), coral, 2.5);
+  label('Mercury', dx + 36, dy + 6, ease(t, 1.5, 2.3), 18, ink);
   label('Mercury crossing the Sun', 104, 160, ease(t, 0.4, 1.3), 34, ink, 'left', 'title');
   label('9 May 2016: the small black dot', 106, 200, ease(t, 0.8, 1.7), 20, muted);
   label('it only has to fall toward the Sun…', 104, 560, on(t, 'fall toward', 1), 24, ink);
@@ -659,13 +663,13 @@ function noHarder(t: number, g: number) {
 }
 function plutoPhoto(t: number, g: number) {
   bg(g, 0.4, 60, 25);
-  framed(P.truecolor, 340, 330, 520, 520, 1.12 + 0.01 * t, 0.5, 0.5);
-  framed(P.pluto, 940, 330, 520, 520, 1.05 + 0.01 * t, 0.5, 0.5);
-  label('orbiting Mercury', 340, 630, ease(t, 0.3, 1.2), 28, ink, 'center', 'title');
-  label('reaching Pluto', 940, 630, ease(t, 0.6, 1.5), 28, ink, 'center', 'title');
-  label('>', 640, 350, on(t, 'more energy', 0.8), 120, coral, 'center', 'title');
-  label('“more energy than sending a mission to Pluto” · ESA', 640, 676, on(t, 'puts it simply', 1), 18, muted, 'center');
-  label('Pluto: New Horizons, NASA/JHUAPL/SwRI', 940, 110, ease(t, 1, 2), 16, muted, 'center');
+  framed(P.truecolor, 340, 340, 430, 430, 1.12 + 0.01 * t, 0.5, 0.5);
+  framed(P.pluto, 940, 340, 430, 430, 1.05 + 0.01 * t, 0.5, 0.5);
+  label('orbiting Mercury', 340, 596, ease(t, 0.3, 1.2), 28, ink, 'center', 'title');
+  label('reaching Pluto', 940, 596, ease(t, 0.6, 1.5), 28, ink, 'center', 'title');
+  label('>', 640, 360, on(t, 'more energy', 0.8), 120, coral, 'center', 'title');
+  label('“more energy than sending a mission to Pluto” · ESA', 640, 636, on(t, 'puts it simply', 1), 18, muted, 'center');
+  label('Pluto: New Horizons, NASA/JHUAPL/SwRI', 940, 102, ease(t, 1, 2), 16, muted, 'center');
 }
 function assistTease(t: number, g: number) {
   bg(g, 0.35, 120, 27);
@@ -780,13 +784,13 @@ const marinerCraft = side('m10craft', { x: 840, w: 700, h: 560, z: 1.02 }, (t) =
   label('NASA · launched Nov 1973', 106, 350, ease(t, 0.8, 1.7), 24, ink);
   label('artist’s impression', 840, 110, 1, 18, muted, 'center');
 }, 'Mariner 10 illustration · NASA');
-const venusPhoto = photo('venus', 0.28, 0.5, 'Venus from Mariner 10, 5 Feb 1974 · NASA/JPL-Caltech (reprocessed 2020)', {
+const venusPhoto = photo('venus', 0.5, 0.5, 'Venus from Mariner 10, 5 Feb 1974 · NASA/JPL-Caltech (reprocessed 2020)', {
   z: 1.0,
   rate: 0.01,
   over: (t) => {
-    label('5 Feb 1974', 760, 300, ease(t, 0.3, 1.2), 48, ink, 'left', 'title');
-    label('first gravity assist', 762, 350, on(t, 'first time a gravity', 0.8), 26, ink);
-    label('used to reach another planet', 762, 390, on(t, 'reach another planet', 0.8), 22, muted);
+    label('5 Feb 1974', 800, 300, ease(t, 0.3, 1.2), 48, ink, 'left', 'title');
+    label('first gravity assist', 802, 350, on(t, 'first time a gravity', 0.8), 26, ink);
+    label('used to reach another planet', 802, 390, on(t, 'reach another planet', 0.8), 22, muted);
   },
 });
 function marinerRoute(t: number, g: number) {
@@ -1717,7 +1721,7 @@ function mcamCams(t: number, g: number) {
   ];
   cams.forEach(([x, y, s], i) => {
     const a = on(t, 'three small', 0.6 + i * 0.3);
-    ringAt(x, y, 18, a, lime, 2.5);
+    ringAt(x, y, 18, a, coral, 2.5);
     label(s, x + 30, y + 6, a, 18, ink);
   });
   label('science cameras: hidden inside', 900, 220, ease(t, 0.3, 1.2), 24, ink);
@@ -1981,9 +1985,9 @@ const twoAtOnce = photo('mcamPole', 0.25, 0.6, 'Mercury from BepiColombo’s mon
     label('a first', 106, 376, ease(t, 1, 2), 24, coral, 'left', 'italic');
   },
 });
-const simbio = photo('simbio', 0.5, 0.5, 'first SIMBIO-SYS image, 18 Oct 2026 · ESA & JAXA/BepiColombo/SIMBIO-SYS (E. Simioni, A. Tullo), CC BY-SA 3.0 IGO', {
-  z: 1.0,
-  rate: 0.012,
+const simbio = photo('simbio', 0.74, 0.62, 'first SIMBIO-SYS image, 18 Oct 2026 · ESA & JAXA/BepiColombo/SIMBIO-SYS, CC BY-SA 3.0 IGO', {
+  z: 1.3,
+  rate: 0.014,
   over: (t) => {
     label('as BepiColombo sees it', 104, 120, on(t, 'this is mercury', 0.8), 34, ink, 'left', 'title');
   },
@@ -2067,8 +2071,8 @@ function laserMap(t: number, g: number) {
   c.fill();
   const sx = 120 + ((t * 120) % 1000);
   bepi(sx, 150, 0.35, 0);
-  line([[sx, 170], [sx, prof(sx)]], lime, 2);
-  dot(sx, prof(sx), 5, lime);
+  line([[sx, 170], [sx, prof(sx)]], coral, 2);
+  dot(sx, prof(sx), 5, coral);
   line(path((u) => [120 + u * (sx - 120), prof(120 + u * (sx - 120)) - 6], 120), '#ffd9c9cc', 2);
   label('a laser maps the heights', 104, 120, on(t, 'a laser', 0.8) || ease(t, 1, 2), 30, ink, 'left', 'title');
   label('scarps: how much it shrank', 380, 400, on(t, 'shrunk', 0.8), 22, ink, 'center');
@@ -2164,15 +2168,19 @@ function credits(t: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   const rows = [
     'MESSENGER images · NASA/Johns Hopkins APL/Carnegie Institution of Washington',
-    'Mariner 10, Venus (reprocessed), SDO transit · NASA/JPL-Caltech, NASA/SDO · Pluto · NASA/JHUAPL/SwRI',
+    'Opening footage · NASA/JHUAPL/CIW · ESA/BepiColombo/MTM (G. Jones), CC BY-SA 3.0 IGO',
+    'MESSENGER flyby animation · Andrea Luck, CC BY 2.0',
+    'Mariner 10, Venus (reprocessed) · NASA/JPL-Caltech · Mercury transit photo · NASA/Bill Ingalls',
+    'Pluto · NASA/JHUAPL/SwRI · polar radar · NAIC Arecibo',
     'BepiColombo monitoring cameras · ESA/BepiColombo/MTM · stack photos · ESA (all CC BY-SA 3.0 IGO)',
-    'SIMBIO-SYS · ESA & JAXA/BepiColombo/SIMBIO-SYS, E. Simioni & A. Tullo, CC BY-SA 3.0 IGO · polar radar · NAIC Arecibo',
-    'Facts: ESA BepiColombo updates (to 10 Dec 2026), NASA, JHUAPL, Science 2011–2013, Nature Geosci. 2014/2016, AGU Adv. 2025',
+    'SIMBIO-SYS · ESA & JAXA/BepiColombo/SIMBIO-SYS, E. Simioni & A. Tullo, CC BY-SA 3.0 IGO',
+    'Facts: ESA BepiColombo updates (to 10 Dec 2026), NASA, JHUAPL, Science 2011–2013,',
+    'Nature Geoscience 2014/2016, AGU Advances 2025',
     'Orbits, speeds, bowl, fuel, assists, fields, cores, faults and capture diagrams are schematic',
   ];
-  text('Mercury, the Hardest Planet to Reach', 80, 200, 44, ink, 'left', 'title');
-  rows.forEach((r, i) => label(r, 82, 270 + i * 44, ease(t, 0.5 + i * 0.4, 1.2 + i * 0.4), 17));
-  text('Mysteries of the Sky', 82, 570, 20, lilac, 'left', 'caps');
+  text('Mercury, the Hardest Planet to Reach', 80, 180, 44, ink, 'left', 'title');
+  rows.forEach((r, i) => label(r, 82, 240 + i * 34, ease(t, 0.5 + i * 0.3, 1.2 + i * 0.3), 17));
+  text('Mysteries of the Sky', 82, 620, 20, lilac, 'left', 'caps');
 }
 
 const scenes: Record<string, (t: number, g: number) => void> = {

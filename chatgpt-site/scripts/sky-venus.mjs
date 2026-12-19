@@ -8,7 +8,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|built to last=bigClock|in that time=panoColor|four days later=v14First|in more than=noCamera|its clock will=clockIntro|before it stops=promise|this is mysteries=title',
+  1: 'hmi@16|a soviet lander=topo1@7|four days later=v14First|since then=wispr@0|the first was built=bigClock|and sent home=panoColor|what the last photos=flashPano|why everything that lands=flashCook|and why the ground=flashGround|this is mysteries=title',
   2: 'lookHere|and the horizon=scanGeom',
   10: 'coverPop|then two cameras=scanBuild|one camera first=programs|every picture=scanBuild',
   11: 'colorTrue|that is mostly the light=skyFilter|that is why the lander=chartCrop|even so the true=balance',
@@ -16,13 +16,13 @@ const plan = {
   13: 'micTrace|up at the cloud tops=superRotation|pictures taken about=dustRing',
   14: 'clock32|outside its sensors=gauges|every minute from here=twinApproach|to understand why=rewind',
   3: 'marinerGlobe|it is nearly=sizeCompare|in 1967=venera4',
-  4: 'landerLine|in december 1970=venera7|then on the 22nd=v9Strip|one of its two=halfView|the rocks are=v9Strip',
+  4: 'landerLine|in december 1970=venera7|then on the 22nd=v9Strip',
   5: 'v10Strip|venera 9 sent data=durations|each one talked=relay',
   6: 'oven|the air pressure=depth|that air is almost=fluid|high above=cloudDeck',
-  7: 'orbits|and its bright clouds=albedo|and yet its surface=hotter|the reason is the air=greenhouse',
+  7: 'aia@4.2|and its bright clouds=albedo|and yet its surface=hotter|the reason is the air=greenhouse',
   8: 'thermos|on our clock=clock60',
-  9: 'descent|that should sound fatal=raindrop',
-  15: 'v14Probe|one of its own camera=lensCap',
+  9: 'topo9@10.5|venera 14 fell=descent|that should sound fatal=touchdown14',
+  15: 'twinMap|it found very little=v14Probe|one of its own camera=lensCap',
   17: 'payoff',
   18: 'radarDiagram|nasas magellan=stripMap|in october 1994=magellanEnd',
   19: 'eistlaPhoto|flat pancake=pancakePhoto|and giants like=maatPhoto|but the craters=craterMap',
@@ -32,12 +32,26 @@ const plan = {
   23: 'phosphine|then the doubts=ppbChart|none of it=disputed',
   24: 'tempProfile|but those clouds=acidDrop|in 2026 headlines=abstractCard',
   25: 'davinci|nasas veritas=missions|but in washington=budget',
-  26: 'clock127|venera 13s signal=signalNoise|but remember venera 9=relay13|down on the=lastStripes|and the open question=openQuestion',
-  27: 'gallery|but far beyond=titanTease',
+  26: 'clock127|venera 13s signal=signalNoise|its relay was=flyby13|down on the=lastStripes|and the open question=openQuestion',
+  27: 'sites|but far beyond=titanTease',
   16: 'credits',
 };
-const archives = {};
-const pads = { 4: 1.6, 17: 2.2, 21: 1.6, 22: 1.6, 26: 2.0 };
+// Cold open: real footage, already moving at frame 0 (owner rule 2026-12-19). Cropped so the
+// burned-in dates/timestamps fall outside the frame; credit lines are overlaid on each cut.
+// 0:00 is the HMI transit clip (Thumbnail A's source), sped up 2x with a drifting crop so it is
+// already moving at frame 0. WISPR uses only its first 1.8 s (before the second detector tile
+// enters frame), slowed to fill the line, cropped clear of the burned-in timestamp.
+const archives = { aia: 'arc-aia171', hmi: 'arc-hmi', wispr: 'arc-wispr', topo1: 'arc-topo', topo9: 'arc-topo' };
+const zoomCrop = (x, y) => `crop=iw*0.8:ih*0.8:iw*${x}:ih*${y},scale=1280:720`;
+const archiveFilters = {
+  aia: zoomCrop(0.2, 0) + ",crop=iw*0.9:ih*0.9:x='iw*0.08-t*14':y='ih*0.02+t*4',scale=1280:720",
+  hmi: "setpts=PTS/2,fps=24,crop=iw*0.72:ih*0.72:x='iw*0.2-t*26':y='t*6',scale=1280:720",
+  wispr: 'setpts=1.75*PTS,fps=24,crop=iw*0.5:ih*0.5:0:ih*0.25,scale=1280:720',
+  topo1: zoomCrop(0.1, 0.1),
+  topo9: zoomCrop(0.1, 0.1),
+};
+const archiveOverlays = Object.fromEntries(Object.keys(archives).map((k) => [k, join(work, 'credit-' + k + '.png')]));
+const pads = { 1: 1.4, 4: 1.6, 17: 2.2, 21: 1.6, 22: 1.6, 26: 2.0 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -74,16 +88,22 @@ for (const [key, spec] of Object.entries(plan)) {
 // being discussed), cut on word boundaries about every six seconds. The scene's
 // own clock keeps running across these cuts.
 const framings = {
-  venera4: ['1.1:640:420', '1.08:760:300'],
+  venera4: ['1.08:700:380', '1.06:760:300'],
   thermos: ['1.12:560:360', '1.1:760:340'],
   greenhouse: ['1.1:640:300', '1.08:640:440'],
-  descent: ['1.1:520:300', '1.1:560:480'],
+  descent: ['1.08:640:300', '1.08:640:460'],
   oxideBars: ['1.08:640:380'],
   relay: ['1.1:700:360'],
   tubeSection: ['1.1:640:420'],
   scanGeom: ['1.1:460:380'],
   samplePath: ['1.1:640:360'],
   programs: ['1.08:640:360'],
+  venera7: ['1.08:640:380'],
+  ventChange: ['1.08:640:360'],
+  ppbChart: ['1.08:640:420'],
+  missions: ['1.06:640:360'],
+  budget: ['1.06:640:330'],
+  tempProfile: ['1.08:700:380'],
 };
 for (const [key, spec] of Object.entries(edits)) {
   const n = Number(key);
@@ -138,12 +158,18 @@ for (const n of order) {
 }
 writeFileSync(fileURLToPath(new URL('../src/mysteries-of-the-sky/episodes/venus/words.json', import.meta.url)), JSON.stringify(timeline));
 writeFileSync(fileURLToPath(new URL('../src/mysteries-of-the-sky/episodes/venus/chapters.json', import.meta.url)), JSON.stringify(order.map((n) => [n, +offsets[n].toFixed(3)])));
+// Every cut in episode time, so labels can clear before a cut (never sliced by the tiles).
+const cutList = [];
+for (const n of order) for (const c of edits[n].split(',')) { const [at, key] = c.split(' '); cutList.push([+(offsets[n] + Number(at)).toFixed(3), key]); }
+writeFileSync(fileURLToPath(new URL('../src/mysteries-of-the-sky/episodes/venus/cuts.json', import.meta.url)), JSON.stringify(cutList));
 const ids = process.argv.length > 3 ? process.argv.slice(3).map(Number) : order;
 await renderSkyChapters({
   work,
   ids,
   edit: edits,
   archives,
+  archiveFilters,
+  archiveOverlays,
   entry: 'venus',
   frameMethod: 'venusFrame',
   offsets,

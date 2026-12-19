@@ -8,7 +8,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|getting into orbit=plutoGap|on the 21st=arrival|by the end of this film=heatIce|this is mysteries=title',
+  1: 'oc@0|and the hardest=ofb4@0|getting into orbit=om2@0|a probe all=ofb6@0|on the 21st=arrival|by the end of this film=heatIce|this is mysteries=title',
   2: 'transitPhoto|the earth carries=sideways|to drop inward=dropIn|like a marble=bowl',
   3: 'hohmann|and mercury cannot help=smallWorld|it has no thick atmosphere=airless|whatever speed=racePast',
   4: 'fuelBar|for that nearly=fuelTank|counted by the change=noHarder|the european space agency=plutoPhoto|so engineers stopped=assistTease',
@@ -35,7 +35,7 @@ const plan = {
   26: 'prokofiev2|most likely from=delivery|yet some of it=solarWind|nobody knows=mixQ|now that we are=heroEnd',
   16: 'credits',
 };
-const archives = {};
+const archives = { oc: 'op-colors', ofb4: 'op-fb4', om2: 'op-m2', ofb6: 'op-fb6' };
 const pads = { 12: 2.2, 14: 2.2, 21: 1.2, 23: 2.0, 24: 2.5 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';

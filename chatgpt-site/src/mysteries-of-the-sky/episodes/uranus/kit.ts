@@ -3,7 +3,7 @@ import { c, W, H } from '../stage.ts';
 import { tau, ease, mix, ink, muted, grade, load } from '../aurora-core.ts';
 import { dot } from '../aurora-scenes.ts';
 import { dusk, stars, framed, label as kitLabel, grad, line, lensGlow, globe, sphere, hash } from '../sky-kit.ts';
-import { cue as shotCue } from '../aurora-core.ts';
+import { cue as shotCue, hud } from '../aurora-core.ts';
 import { preparePlanets } from '../../index.ts';
 import webb2023 from './webb2023.jpg';
 import webbwide from './webbwide.jpg';
@@ -25,13 +25,21 @@ import hstaurora1 from './hstaurora1.jpg';
 import hstaurora2 from './hstaurora2.jpg';
 import hst2021 from './hst2021.jpg';
 import hst2007 from './hst2007.jpg';
-import opal2014 from './opal2014.jpg';
-import opal2018 from './opal2018.jpg';
+import hst2014 from './hst2014.jpg';
+import hst2022 from './hst2022.jpg';
+import v2approach from './v2approach.jpg';
+import webbfield from './webbfield.jpg';
+import oberon from './oberon.jpg';
+import titania from './titania.jpg';
+import umbriel from './umbriel.jpg';
+import mirandacolor from './mirandacolor.jpg';
+import kao from './kao.jpg';
 import neptune from './neptune.jpg';
 
 const urls: Record<string, string> = {
   webb2023, webbwide, webbclose, webbaurora, newmoon, v2disc, v2pair, v2crescent, v2rings, miranda, mirandaclose, verona, ariel, arielcolor,
-  hstaurora, hstaurora0, hstaurora1, hstaurora2, hst2021, hst2007, opal2014, opal2018, neptune,
+  hstaurora, hstaurora0, hstaurora1, hstaurora2, hst2021, hst2007, neptune,
+  hst2014, hst2022, v2approach, webbfield, oberon, titania, umbriel, mirandacolor, kao,
 };
 const raw = Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, load(u)]));
 /** Palette-graded images. */
@@ -41,6 +49,7 @@ export const O: Record<string, HTMLCanvasElement> = {};
 const lifts: Record<string, number> = {
   webb2023: 1.05, webbwide: 1.25, webbclose: 1.1, webbaurora: 1.05, newmoon: 1.15, v2disc: 0.85, v2pair: 1.0, v2crescent: 1.35, v2rings: 1.1,
   miranda: 1.05, mirandaclose: 1.0, verona: 1.0, ariel: 1.05, arielcolor: 1.1, hstaurora: 1.0, hst2021: 0.85, hst2007: 1.05, neptune: 1.0,
+  hst2014: 1.0, hst2022: 1.0, v2approach: 1.0, webbfield: 1.2, oberon: 1.0, titania: 1.0, umbriel: 1.25, mirandacolor: 1.0, kao: 1.0,
 };
 export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune', 'moon'])]).then(() => {
   for (const [k, img] of Object.entries(raw)) {
@@ -56,12 +65,67 @@ export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), 
 /** The frame being drawn, set by the episode's frame wrapper. */
 export const frameNow = { key: '', t: 0, prev: '' as string | undefined };
 export const mosaicKeys = new Set<string>();
-/** Captions: the outgoing shot's captions fade out the moment a mosaic arrival begins. */
+/**
+ * Captions are laid out where the scene puts them, but drawn on the HUD layer, unzoomed, so every
+ * caption stays inside the 104 px safe margin whatever the camera does.
+ * - The outgoing shot's captions fade out at the start of any transition.
+ * - An incoming mosaic shot keeps its captions back until its tiles have landed.
+ * - Text in {braces} takes `color` (e.g. lime on a spoken number); the rest of that line is ink.
+ */
 export function label(s: string, x: number, y: number, a: number, size = 22, color = muted, align: CanvasTextAlign = 'left', style: 'sans' | 'title' | 'italic' | 'caps' = 'sans') {
   let f = 1;
-  const outgoing = shotCue.key === frameNow.prev && shotCue.key !== frameNow.key;
-  if (outgoing && mosaicKeys.has(frameNow.key.split('~')[0]) && frameNow.t < 1.1) f = 1 - ease(frameNow.t, 0, 0.12);
-  kitLabel(s, x, y, a * f, size, color, align, style);
+  const base = frameNow.key.split('~')[0];
+  const outgoing = shotCue.key === frameNow.prev && shotCue.key !== frameNow.key && frameNow.prev?.split('~')[0] !== base;
+  if (outgoing) f = 1 - ease(frameNow.t, 0, mosaicKeys.has(base) ? 0.12 : 0.18);
+  else if (frameNow.prev && mosaicKeys.has(base) && frameNow.prev.split('~')[0] !== base) f = ease(frameNow.t, 1.0, 1.3);
+  const alpha = a * f * c.globalAlpha;
+  if (alpha <= 0.01) return;
+  const m = c.getTransform(),
+    sx = m.a * x + m.c * y + m.e,
+    sy = m.b * x + m.d * y + m.f;
+  // bottom-left credit lines get a scrim, so bright rings behind them don't wash them out
+  if (sy >= 620 && align === 'left' && sx < 160 && size <= 18) scrimLeft(alpha);
+  hud(() => {
+    c.save();
+    c.globalAlpha = 1;
+    if (!s.includes('{')) {
+      kitLabel(s, sx, sy, alpha, size, color, align, style);
+    } else {
+      // A highlighted number inside a sentence: measure the runs and lay them out in a row.
+      const runs = s.split(/[{}]/).map((t, i) => [t, i % 2 ? color : ink] as [string, string]);
+      const px = style === 'caps' || size >= 26 ? size : Math.round(size * 1.15);
+      c.font = style === 'title' ? px + 'px Georgia, serif' : style === 'italic' ? 'italic ' + px + 'px Georgia, serif' : '500 ' + px + 'px "Helvetica Neue", Arial, sans-serif';
+      const widths = runs.map(([t]) => c.measureText(t).width),
+        total = widths.reduce((p, q) => p + q, 0);
+      let left = align === 'left' ? sx : align === 'center' ? sx - total / 2 : sx - total;
+      left = Math.min(Math.max(left, 104), W - 104 - total);
+      const yy = Math.min(Math.max(sy, 84 + size), H - 84);
+      c.globalAlpha = Math.min(1, alpha);
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      runs.forEach(([t, col], i) => {
+        c.fillStyle = col;
+        c.fillText(t, left, yy);
+        left += widths[i];
+      });
+    }
+    c.restore();
+  });
+}
+/** A soft dark band under the bottom-left credit, so it reads over bright pictures. */
+export function scrimLeft(a = 1) {
+  if (a <= 0.01) return;
+  hud(() => {
+    c.save();
+    c.globalAlpha = 0.6 * a;
+    const g = c.createLinearGradient(0, 560, 0, 690);
+    g.addColorStop(0, '#0d0a1e00');
+    g.addColorStop(0.55, '#0d0a1ee0');
+    g.addColorStop(1, '#0d0a1e00');
+    c.fillStyle = g;
+    c.fillRect(0, 560, W, 130);
+    c.restore();
+  });
 }
 export const lim = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 export const bg = '#0d0a1e';
@@ -91,6 +155,7 @@ export function photo(key: string, zoom: number, fx = 0.5, fy = 0.5, natural = 0
   }
 }
 /** A dark-sky image shown whole, at or below its native size, so it stays sharp. */
+const ROUND: Record<string, number> = { v2disc: 0.425 };
 export function skyImage(key: string, cx: number, cy: number, size: number, zoom = 1, fx = 0.5, fy = 0.5, natural = 0) {
   const img = P[key],
     w = size * (img.width >= img.height ? 1 : img.width / img.height),
@@ -101,6 +166,17 @@ export function skyImage(key: string, cx: number, cy: number, size: number, zoom
     c.globalAlpha = natural;
     framed(O[key], cx, cy, w, h, zoom, fx, fy);
     c.restore();
+  }
+  // a disc that nearly fills its square gets a round feather, so no straight edge cuts the planet
+  const round = ROUND[key];
+  if (round) {
+    const s = Math.min(w, h),
+      e = c.createRadialGradient(cx, cy, s * round, cx, cy, s * 0.5);
+    e.addColorStop(0, bg + '00');
+    e.addColorStop(1, bg);
+    c.fillStyle = e;
+    c.fillRect(cx - w / 2 - 1, cy - h / 2 - 1, w + 2, h + 2);
+    return;
   }
   // a wide feather so the square of dark sky melts into the backdrop
   const f = Math.min(170, w * 0.22);

@@ -4,7 +4,7 @@ Long-form script, about 2,400 words, about 12½ minutes. Titan narrates every ch
 
 ## 01 · One visit, one strange day
 
-Only one spacecraft has ever flown past Uranus, and we now know it arrived on a very strange day. This is the planet, seen by the Webb telescope. It is tipped onto its side. It is as cold as Neptune, which is half again as far from the Sun. Its magnetic field is tilted, and pushed off-centre. And almost everything we know about it up close comes from a few days in January, nineteen eighty-six. By the end of this film, you will know which of those oddities are real, which one was a fluke of timing, and what Webb has found since. This is Mysteries of the Sky.
+Only one spacecraft has ever flown past Uranus, and we now think it arrived on one of its rarest days, the kind that comes only about four percent of the time. This is the planet, seen by the Webb telescope. It is tipped onto its side. It is as cold as Neptune, which is half again as far from the Sun. Its magnetic field is tilted, and pushed off-centre. And almost everything we know about it up close comes from a few days in January, nineteen eighty-six. By the end of this film, you will know which of those oddities are real, which one may have been a fluke of timing, and what Webb has found since. This is Mysteries of the Sky.
 
 ## 02 · A planet that rolls
 
@@ -12,7 +12,7 @@ What would a year be like on a planet that rolls around the Sun? Most planets sp
 
 ## 03 · Forty-two years of night
 
-That tilt gives Uranus the strangest seasons in the solar system. For part of each orbit, one pole points almost straight at the Sun. The Sun circles in its sky for years on end, and never sets. Half an orbit later, the same pole faces away, into the dark. Near the poles, that means up to forty-two years of daylight, followed by up to forty-two years of night. Someone born at the north pole at sunset would be middle-aged before the next sunrise. Only near the equinoxes does the whole planet get an ordinary day and night, one every seventeen hours.
+That tilt gives Uranus the strangest seasons in the solar system. For part of each orbit, one pole points almost straight at the Sun. The Sun circles in its sky for years on end, and never sets. Half an orbit later, the same pole faces away, into the dark. Near the poles, that means roughly forty-two years of daylight, followed by roughly forty-two years of night. Someone born at the north pole at sunset would be middle-aged before the next sunrise. Only near the equinoxes does the whole planet get an ordinary day and night, one every seventeen hours.
 
 ## 04 · What knocked it over?
 
@@ -64,11 +64,11 @@ Unless Voyager had simply arrived at the wrong moment. This is one of the last p
 
 ## 17 · The squeeze
 
-The answer was in the solar wind. Voyager two had measured it on the way in, and for two days before the flyby, its pressure kept rising. When Voyager arrived, the wind was pushing about twenty times harder than it otherwise would have. It had squashed the magnetosphere. A week earlier, Voyager would have crossed its outer edge about twenty-eight Uranus radii from the planet. Instead, it met that edge at about seventeen. On the side facing the Sun, the bubble had lost roughly four fifths of its volume.
+The answer was in the solar wind. Voyager two had measured it on the way in, and for two days before the flyby, its pressure kept rising, almost fourfold. When Voyager arrived, the wind was pushing about twenty times harder than it had a week or so earlier. It had squashed the magnetosphere. A week earlier, by the team's estimate, Voyager would have crossed its outer edge about twenty-eight Uranus radii from the planet. Instead, it met that edge at about seventeen. On the side facing the Sun, the bubble had lost roughly four fifths of its volume.
 
 ## 18 · Four days in a hundred
 
-How unusual was that? The team estimated that Uranus is squeezed this hard only about four percent of the time. A squeeze like that can push plasma out of the magnetosphere, which would explain the missing gas. It can also drive electrons inward and energise them, which would explain the fierce radiation belts. If Voyager two had arrived just a few days earlier, the team wrote, it would have seen a completely different magnetosphere. One of the strangest things about Uranus may have been a matter of timing.
+How unusual was that? The team estimated that Uranus is squeezed this hard only about four percent of the time. A squeeze like that could push plasma out of the magnetosphere, which might explain the missing gas. It could also drive electrons inward and energise them, which might explain the fierce radiation belts. If Voyager two had arrived just a few days earlier, the team wrote, it would have seen a completely different magnetosphere. One of the strangest things about Uranus may have been a matter of timing.
 
 ## 19 · Moons that may be alive
 
@@ -84,11 +84,11 @@ There is one more reason Voyager's Uranus looked so dull: the season. In ninetee
 
 ## 22 · Webb's Uranus
 
-Then came the James Webb Space Telescope. In infrared light, Uranus is no longer a blank ball. In February twenty twenty-three, a twelve-minute look showed eleven of its thirteen rings, glowing, and a bright cap over the sunlit north pole, with storms at its edge. Later that year, a longer look caught the faint, diffuse zeta ring, the closest to the planet, and fourteen of its moons in a single frame. Rings that were once found only by a star blinking out can now be photographed in minutes.
+Then came the James Webb Space Telescope. In infrared light, Uranus is no longer a blank ball. In February twenty twenty-three, a twelve-minute look showed eleven of its thirteen rings, glowing, and a bright cap over the sunlit north pole, with storms at its edge. Later that year, a second look, in four colours, brought out the faint, diffuse zeta ring, the closest to the planet, and fourteen of its moons in a single frame. Rings that were once found only by a star blinking out can now be photographed in minutes.
 
 ## 23 · What the rings are made of
 
-In twenty twenty-six, a team at Caltech pointed Webb's spectrograph at the rings, and at four of the small moons that orbit among them. Reflected sunlight carries the fingerprints of what a surface is made of. The team found water ice and carbon dioxide ice, in a pattern that closely matches water-rich bodies in the Kuiper belt, the icy zone beyond Neptune. And the ice signatures grow deeper farther from the planet. These rings and moons look less like local material, and more like the pieces of a visitor.
+In twenty twenty-six, a team at Caltech published what Webb's spectrograph saw when it was aimed at the rings, and at four of the small moons that orbit among them. Reflected sunlight carries the fingerprints of what a surface is made of. The team found water ice and carbon dioxide ice, in a pattern that closely matches water-rich bodies in the Kuiper belt, the icy zone beyond Neptune. And the ice signatures grow deeper farther from the planet. To the team, these rings and moons look less like local material, and more like the pieces of a visitor.
 
 ## 24 · The shattered visitor
 
@@ -96,7 +96,7 @@ Where could that visitor have come from? The team offers two possibilities. Perh
 
 ## 25 · Moon number twenty-nine
 
-Webb is still finding pieces. On the second of February, twenty twenty-five, in a series of ten forty-minute exposures, it caught a faint dot moving with Uranus. It was a new moon, so far known only by a catalogue number, and probably only about ten kilometres across. It circles about fifty-six thousand kilometres from the planet's centre, between the orbits of two other small moons, Ophelia and Bianca. Voyager two flew through this region, but the moon was far too faint for its cameras. It is the twenty-ninth known moon of Uranus.
+Webb is still finding pieces. On the second of February, twenty twenty-five, in a series of ten forty-minute exposures, it caught a faint dot moving with Uranus. It was a new moon, so far known only by a catalogue number, and probably only about ten kilometres across. It circles about fifty-six thousand kilometres from the planet's centre, between the orbits of two other small moons, Ophelia and Bianca. Even at its closest, Voyager two stayed about twice as far out, and the moon was far too small and faint for its cameras. It is the twenty-ninth known moon of Uranus.
 
 ## 26 · The air above the clouds
 
@@ -108,4 +108,4 @@ Every one of these results came from a distance, or from one quick pass. That is
 
 ## 28 · One strange day
 
-So, was Uranus as weird as Voyager made it look? Mostly, yes. It really does lie on its side. Its magnetic field really is tilted and off-centre. But the empty, radiation-soaked magnetosphere that puzzled scientists for decades was largely bad timing: one spacecraft, one pass, on a day when the solar wind was blowing hard. What Uranus is like on an ordinary day, and what really knocked it over, we still do not know. Uranus has a twin, even farther out, that we have also visited only once. But that planet was found with a pen.
+So, was Uranus as weird as Voyager made it look? Mostly, yes. It really does lie on its side. Its magnetic field really is tilted and off-centre. But the empty, radiation-soaked magnetosphere that puzzled scientists for decades may have been largely bad timing: one spacecraft, one pass, on a day when the solar wind was blowing hard. What Uranus is like on an ordinary day, and what really knocked it over, we still do not know. Uranus has a twin, even farther out, that we have also visited only once. But that planet was found with a pen.

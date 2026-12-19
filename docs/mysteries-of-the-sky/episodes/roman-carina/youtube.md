@@ -2,15 +2,17 @@
 
 ## Title
 
-Webb's Most Famous Photo Is Hiding in This One
+One of Webb's Most Famous Photos Is Hiding in This One
 
 (Alternative: The Carina Nebula in a Billion Pixels)
 
 ## Thumbnail words
 
-- Thumbnail A: `WEBB'S CLIFF | IS IN | HERE`, with the accent on "HERE". It is built from the 0:00 frame,
-  the graded Gum 31 bubble.
-- Thumbnail B: the same image with no text.
+- Thumbnail A: `WHERE'S | WEBB'S | PHOTO?`, with the accent on "PHOTO?". It poses a
+  challenge rather than repeating the title. It is graded from frame 0:00, the first frame of
+  NASA's moving Roman footage of the Cosmic Cliffs region, so the thumbnail and the opening
+  match.
+- Thumbnail B: the same frame and grade with no text.
 
 ## Description
 
@@ -35,16 +37,16 @@ revealing ones that were already there?
 5:50 Every telescope signs its stars
 6:18 Level four: the jets Webb found
 6:47 Level five: one pixel
-7:13 What a zoom cannot tell you
-7:40 A jet in a braid of dust
-8:05 Strangers in the picture
-8:32 Reading ages in infrared light
-9:00 The test, and its trap
-9:26 Eta Carinae, just out of frame
-9:52 The whole nebula, next
-10:18 What Roman cannot see
-10:44 Back out to a billion
-11:12 Making stars, or revealing them?
+7:14 What a zoom cannot tell you
+7:42 A jet in a braid of dust
+8:08 Strangers in the picture
+8:35 Reading ages in infrared light
+9:02 The test, and its trap
+9:28 Eta Carinae, just out of frame
+9:54 The whole nebula, next
+10:22 What Roman cannot see
+10:48 Back out to a billion
+11:17 Making stars, or revealing them?
 
 Key sources:
 - NASA, "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex" (7 Dec 2026), and the narrated tour of the Carina Nebula Complex
@@ -59,15 +61,13 @@ Narrated with a synthetic voice; imagery from NASA/ESA/ESO (credits in the film)
 
 ## Shorts candidates
 
-1. **"Webb's most famous photo is hiding in this one"**, 4:24–5:21 (ch 10 and 11, about 56 s).
-   Level three dives to the Cosmic Cliffs, Webb's 2022 picture is laid on its place in the Roman
-   mosaic, which pulls back to show it covers less than 1% of the frame, and then the
-   Hubble/Webb/Roman triptych.
-   - Hook: "This is Webb's most famous photo. Now watch where it actually sits."
-2. **"Our whole solar system fits inside one pixel"**, 6:47–7:13 plus 5:50–6:18 (ch 14 and 12,
-   about 53 s).
-   - Ch 14 runs the level-five dive into Roman's native pixels and Neptune's orbit drawn inside
-     one 250-AU pixel; ch 12 is the 4/8/12-spike "every telescope signs its stars".
-   - Hook: "Every planet and its orbit would fit inside one pixel of this photo, with room to
-     spare."
-   - Alternative pair: 9:26–10:18, Eta Carinae plus "the whole nebula, next" (about 51 s).
+Both are consecutive chapters, in `mysteries-shorts.py` form `(id, slug, title, [chapter titles])`.
+
+1. `("carina-webb-sliver", "roman-carina", "One of Webb's best-known photos is hiding in this one", ["Level three: the famous sliver", "Three telescopes, one cliff"])`
+   - 4:24–5:21, ch 10 + 11, 57.5 s.
+   - Frame 0 is moving NASA footage of Roman's view of the Cosmic Cliffs, then the level-three dive. Webb's 2022 picture is laid on its place in the Roman mosaic, which pulls back to show it covers less than 1% of the frame. Then the Hubble 2008 / Webb 2022 / Roman 2026 triptych of the same cliff.
+   - Hook: "This is one of Webb's best-known photos. Now watch where it actually sits."
+2. `("carina-one-pixel", "roman-carina", "Zoom in until one pixel holds a whole planetary system", ["Level four: the jets Webb found", "Level five: one pixel"])`
+   - 6:18–7:14, ch 13 + 14, 56.4 s.
+   - Frame 0 is moving NASA/ESA/CSA/STScI footage panning across Webb's Cosmic Cliffs, then the dive into the cliff (level four: Webb's 24 newly found jets, the knot that moved in 16 years), then down to one native Roman pixel with Neptune's orbit drawn inside it, and the pull-out to 1.3 billion pixels.
+   - Hook: "Zoom in until a single pixel could hold every planet's orbit around a star."

@@ -1,6 +1,6 @@
 # The Moon With More Water Than Earth (Europa): source ledger
 
-Fact-check pass of `narration.md`, made 2026-12-19. Each claim is checked against the release,
+Fact-check pass of `narration.md`, made 2026-12-19; r2 corrections (same day, after the three r1 reviews) are marked "r2". Each claim is checked against the release,
 paper or catalogue page in its row. Rounded spoken numbers are noted. "Not fetched" marks a claim
 taken from memory of the paper rather than re-read this round.
 
@@ -21,7 +21,11 @@ taken from memory of the paper rather than re-read this round.
 | PAGANINI-19 | Paganini et al. 2019, *Nature Astronomy* 4, 266: Keck, water vapour on 1 of 17 nights (2016–17) |
 | WEBB-23 | [ESA/Webb weic2323](https://esawebb.org/news/weic2323/) · [NASA: Webb finds carbon source on Europa](https://science.nasa.gov/missions/webb/nasas-webb-finds-carbon-source-on-surface-of-jupiters-moon-europa) (CO2 concentrated in Tara Regio, likely from the ocean, recent; no plume seen in the Nov 2022 observation; Villanueva et al. and Trumbo & Brown 2023, *Science*) |
 | ROTH-26 | [SwRI: "SwRI findings reconsider the existence of Europa's vapor plumes" (May 2026)](https://www.swri.org/newsroom/press-releases/swri-findings-reconsider-the-existence-of-europa-s-vapor-plumes) · [EurekAlert release](https://www.eurekalert.org/news-releases/1128508) · [phys.org](https://phys.org/news/2026-05-reconsider-europa-vapor-plumes.html) · [Science News](https://www.sciencenews.org/article/europa-moon-no-water-plumes-space): Hubble STIS 1999 and 2012–2020; pointing/geometry errors can mimic plumes; confidence from 99.9% to below 90% |
-| AGU-26 | [Science: "New telescope data complicate search for life on Saturn's moon"](https://www.science.org/content/article/new-telescope-data-complicate-search-life-saturn-s-moon) (AGU, Dec 2026, abstract P42A-06; JWST: Enceladus vapour may be mostly sublimated near-surface ice; not yet peer-reviewed) |
+| AGU-26 | r2: claim **cut**. The AGU26 abstract P42A-06 (Brown, Trumbo, Nimmo, 10 Dec 2026; [abstract](https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2092244)) reports plume vapour varying much less than the particle jets and says models "require serious reevaluation"; it does not claim sublimation. The sublimation wording appeared only in news coverage, so the film no longer mentions Enceladus. |
+| TEMP | r2: [NASA Europa FAQ/facts](https://science.nasa.gov/jupiter/jupiter-moons/europa/) — surface "as high as approximately 140 Kelvin" in dark equatorial material; 140 K ≈ −133 °C, spoken "about minus one hundred and thirty degrees" |
+| LEVIN-25 | r2: Levin et al., "Europa's ice thickness and subsurface structure characterized by the Juno microwave radiometer", *Nature Astronomy*, online 17 Dec 2025 (Jan 2026 issue, pp. 84–91), [doi:10.1038/s41550-025-02718-0](https://doi.org/10.1038/s41550-025-02718-0): conductive shell 29 ± 10 km; "cracks, pores or other scatterers extending to depths of hundreds of metres … smaller than a few centimetres in radius" |
+| SZALAY-24 | r2: Szalay et al. 2024, *Nature Astronomy* (published 4 Mar 2024) from Juno's 29 Sep 2022 flyby: ≈ 12 kg/s O₂ ≈ 1,000 t/day |
+| GANYMEDE-NASA | r2: [NASA: Hubble observations suggest underground ocean on Jupiter's largest moon (2015)](https://www.nasa.gov/news-release/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon/): ocean "thought to have more water than all the water on Earth's surface", "buried under a 95-mile (150-kilometer) crust of mostly ice" |
 | SALT-19 | [Caltech: "Table salt compound spotted on Europa"](https://www.caltech.edu/about/news/table-salt-compound-spotted-europa) · [JPL version](https://www.jpl.nasa.gov/news/table-salt-compound-spotted-on-europa/) · Trumbo, Brown & Hand 2019, [*Science Advances* 5, eaaw7123](https://www.science.org/doi/10.1126/sciadv.aaw7123) (450 nm absorption; Kevin Hand's irradiated salt turns yellow; Tara Regio) |
 | JUNO-22 | [NASA: Juno shares first images from flyby of Europa](https://www.nasa.gov/solar-system/nasas-juno-shares-first-images-from-flyby-of-jupiters-moon-europa/) (29 Sep 2022, 352 km) · [PIA25330](https://photojournal.jpl.nasa.gov/catalog/PIA25330) · [PIA26331](https://photojournal.jpl.nasa.gov/catalog/PIA26331) (terrain older than ~90 Myr erased) · [PIA25694](https://photojournal.jpl.nasa.gov/catalog/PIA25694) (eruption search, none identified) |
 | JUNO-O2 | [SwRI: Juno measures oxygen production at Europa](https://www.swri.org/press-release/juno-spacecraft-measures-oxygen-production-jupiter-s-moon-europa) · Szalay et al. 2024, *Nature Astronomy* (~12 kg/s ≈ 1,000 t/day, low end of estimates) |
@@ -38,7 +42,7 @@ taken from memory of the paper rather than re-read this round.
 |---|---|---|
 | 01, 09, 26 | "twice as much liquid water as all Earth's oceans" | NASA-FACTS. Recomputed: Earth's oceans 1.335 × 10⁹ km³; Europa shell 15–25 km over an ocean 60–150 km deep gives ≈ 1.8–4 × 10⁹ km³; mid estimate ≈ 2.8 × 10⁹ km³ ≈ 2.1×. Spoken as "may", "roughly", "probably about twice". |
 | 09 | Earth's water as one ball ≈ 1,370 km | (6 × 1.335e9 / π)^(1/3) = 1,366 km. Europa's ≈ 1,700 km (range ≈ 1,500–2,000 km) from the volume range above. On screen as an estimate with a range. |
-| 02 | slightly smaller than the Moon; ~800 million km from the Sun; ~27× weaker sunlight; max ≈ −160 °C at the equator | NASA-FACTS (diameter 3,122 km vs 3,474 km). Jupiter 5.2 AU ≈ 778 million km; 5.2² = 27. Europa equatorial maximum ≈ −160 °C (NASA). |
+| 02 | slightly smaller than the Moon; ~800 million km from the Sun; ~27× weaker sunlight; warmest ice ≈ −130 °C at the equator at noon | NASA-FACTS (diameter 3,122 km vs 3,474 km). Jupiter 5.2 AU ≈ 778 million km; 5.2² = 27. r2: TEMP (≈ 140 K ≈ −133 °C maximum; r1's −160 °C was wrong). |
 | 03 | Voyager 2 flew past in July 1979; long dark lines; almost no craters | PIA00459 (9 Jul 1979). |
 | 04 | 1:2:4 resonance; orbit kept slightly eccentric; tidal flexing heats; Io most volcanic | NASA-FACTS. |
 | 05 | Galileo arrived 1995; double ridges; chaos; Conamara rafts several km, rotated | PIA01127, PIA01403, PIA01641 captions. |
@@ -48,16 +52,18 @@ taken from memory of the paper rather than re-read this round.
 | 11 | 2011, Britney Schmidt et al., Thera Macula, lens of water a few km down, Great Lakes volume | SCHMIDT-11 (lens ~3 km down; spoken as "a few kilometres"). |
 | 27 | 2022, Riley Culberg's team, Greenland double ridge over a refreezing water pocket | CULBERG-22 (not fetched; matches the published abstract as remembered). The Greenland photo is a generic IceBridge view, labelled "not the studied ridge". |
 | 12 | Dec 2012 Hubble UV, Lorenz Roth, H and O over the south pole, plumes ~200 km | ROTH-14. |
-| 13 | Sparks: 3 of 10 transits, one candidate in 2014 and 2016 in the same place; Galileo data reanalysis; Keck 1 night of 17 | SPARKS, JIA-18, PAGANINI-19. |
-| 14 | Webb late 2022 saw none; Juno 2022 searched, none; May 2026 Roth reanalysis of 1999 and 2012–2020; confidence 99.9% → below 90% | WEBB-23, PIA25694, ROTH-26. |
-| 15 | AGU Dec 2026 Enceladus sublimation argument, not peer-reviewed | AGU-26. |
+| 13 | Sparks: 3 of 10 transits showed possible plumes; a 2016 candidate in the same place as one of them; Galileo reanalysis found a field bend plus radio (plasma-wave) noise; Keck 1 night of 17 | SPARKS (2016 paper = the 10 transits of 2014–15; the 2016 observation is Sparks 2017), JIA-18 (magnetometer + plasma-wave data). r2 wording separates the two. The magnetometer curves at ch06 and ch13 are drawn shapes, labelled "schematic, not data". |
+| 14 | Webb late 2022 saw none; Juno 2022 searched, detected none; May 2026 Roth reanalysis of 1999 and 2012–2020; confidence 99.9% → below 90% | WEBB-23, PIA25694, ROTH-26. r2: the bar animates from 99.9% to just under the 90% mark and the label reads "below 90%" (no invented endpoint; the region below 90% is drawn as a fading range). |
+| 15 | Not proof of no plumes; small or rare plumes could go unnoticed | ROTH-26 (authors' own caveat). r2: Enceladus/AGU sentences cut (see AGU-26). |
 | 17 | Tara Regio yellowish; JPL lab salt turned yellow; 2019 Hubble 450 nm; NaCl | SALT-19. |
-| 18 | 2023 Webb: CO2 concentrated in Tara Regio, likely from the ocean, recent; later Webb: ice still changing | WEBB-23; Cartwright et al. 2025 (crystalline ice in Tara Regio). |
-| 19 | 2024 Juno oxygen ≈ 1,000 t/day, low end; salt may point to water–rock circulation | JUNO-O2 (12 kg/s × 86,400 s = 1,037 t/day). |
+| 18 | 2023 Webb: CO2 concentrated in Tara Regio, likely from inside (probably the ocean), recent; transport to the surface uncertain; later Webb: ice still changing | WEBB-23; Cartwright et al. 2025 (crystalline ice in Tara Regio). r2 adds the "likely" and the transport caveat. |
+| 19 | Juno measured oxygen on its 2022 flyby, published 2024: ≈ 1,000 t/day, low end; salt may point to water–rock circulation; "potentially habitable" | JUNO-O2, SZALAY-24 (12 kg/s × 86,400 s = 1,037 t/day). |
 | 20 | Juno 29 Sep 2022 at 352 km; features traced across Galileo maps; terrain older than ~90 Myr erased | JUNO-22. |
-| 21 | MWR: cold rigid shell ≈ 29 ± 10 km in the region studied; thicker if warm ice convects below; pores a few cm reaching ~100 m | JUNO-MWR. Lime used only for "29 km" while spoken. |
+| 21 | MWR: cold rigid shell ≈ 29 ± 10 km in the region studied; thicker if warm ice convects below; still more water than Earth's oceans, at least about a third more; pores a few cm reaching hundreds of metres | LEVIN-25, JUNO-MWR. r2: "hundreds of metres" (r1 said ~100 m). Reconciling "twice": ocean volume 4/3π[(R−s)³ − (R−s−D)³], R = 1,561 km. Thin end (s = 29–39 km, D = 60 km): 1.68–1.70 × 10⁹ km³ ≈ 1.26–1.27× Earth's 1.335 × 10⁹ km³; mid (s = 29, D = 100): ≈ 2.1×. Spoken "at least about a third more" (≈ 1.3×, rounded). Lime used only for "29 km" while "kilometres" is spoken. |
 | 23 | Clipper launch 14 Oct 2024, Falcon Heavy; largest planetary spacecraft; ~30 m; Mars 1 Mar 2025; Earth 3 Dec 2026; Earth in infrared and a crescent | CLIPPER, CLIPPER-EARTH. |
 | 24 | arrives April 2030; won't orbit Europa (radiation); 49 flybys, as low as 25 km; radar; magnetometer depth and salinity | CLIPPER. |
+| 26 | Ganymede next door may hide an ocean with more water than all of Earth's surface, under ≈ 150 km of ice | GANYMEDE-NASA (verified on the NASA page, 2026-12-19). |
+| 27 | Culberg: radar found water inside the ice beneath the ridge; refreezing pressure inferred to push up the twin crests | CULBERG-22. r2 marks the mechanism as the team's inference ("refreezing → twin crests (inferred)" on screen). |
 | 25 | Juice launched April 2023; Earth flyby Sep 2026 with Africa; Jupiter July 2031; Europa twice in 2032; Ganymede orbit; Hubble 2015 aurora evidence | JUICE, GANYMEDE-15. |
 
 ## Images
@@ -71,21 +77,24 @@ taken from memory of the paper rather than re-read this round.
 | rafts.jpg | PIA01127 | NASA/JPL/University of Arizona |
 | chaos.jpg | PIA01403 | NASA/JPL |
 | thera.jpg | PIA02099 | NASA/JPL/University of Arizona |
-| ridges.jpg | PIA01641 | NASA/JPL/DLR |
-| deploy.jpg | NASA s34-72-070 | NASA |
+| ridges.jpg | PIA01641 | NASA/JPL/DLR (r2: shown in a smaller window, ≥ 1.7 source pixels per screen pixel) |
+| ridgesSru.jpg | PIA26332 (cropped clear of the white corner wedges, 3,320 × 2,180 → 2,600 px) | NASA/JPL-Caltech/SwRI |
+| seaIce.jpg | GSFC_20171208_Archive_e001613, "Refrozen lead", Bellingshausen Sea, 19 Oct 2012 | NASA/George Hale |
+| galileoBay.jpg | s34-71-000ak, STS-34: Galileo/IUS tilted up in Atlantis's payload bay, Oct 1989 | NASA |
+| deploy.jpg | NASA s34-72-070 (r2: no longer on screen; replaced by galileoBay.jpg) | NASA |
 | plumes.jpg | PIA21443 | NASA/ESA/W. Sparks (STScI)/USGS Astrogeology; in-image "Plume" labels, arrows and years removed and redrawn in the film's style |
 | plumeGfx.jpg | PIA17660 | NASA/ESA/L. Roth (SwRI/University of Cologne) |
 | junoStrip.jpg | PIA25330 | NASA/JPL-Caltech/SwRI/MSSS |
 | junoNight.jpg | PIA25694 | NASA/JPL-Caltech/SwRI/MSSS, processing Brian Swift, CC BY 3.0 |
 | junoGill.jpg | PIA25695 | NASA/JPL-Caltech/SwRI/MSSS, processing Kevin M. Gill, CC BY 3.0 |
 | junoClose.jpg | PIA25696 | NASA/JPL-Caltech/SwRI/MSSS, processing Paul Schenk, CC BY 3.0 |
-| junoBjorn.jpg | PIA26331 | NASA/JPL-Caltech/SwRI/MSSS, processing Björn Jónsson, CC BY 3.0 |
-| junoCres.jpg | PIA25334 | NASA/JPL-Caltech/SwRI/MSSS |
+| junoBjorn.jpg | PIA26331 | "Image data: NASA/JPL-Caltech/SwRI/MSSS, Image processing: Björn Jónsson (CC BY 3.0)" (confirmed on the Photojournal page). Credited on screen at the ch19 and ch22 uses. |
 | sru.jpg | PIA26332 | NASA/JPL-Caltech/SwRI |
 | saltLab.jpg | PIA23273 | NASA/JPL-Caltech |
 | webbEuropa.jpg | weic2323a | NASA, ESA, CSA, G. Villanueva (NASA/GSFC), S. Trumbo (Cornell), A. Pagan (STScI), CC BY 4.0 |
 | clipperRoom.jpg | PIA26061 | NASA/JPL-Caltech |
-| launchV.jpg, launchH.jpg | KSC-20241014 launch photos | NASA |
+| launchH.jpg | KSC-20241014 launch photo | NASA |
+| launchV.jpg | KSC-20241014 launch photo (no longer on screen; the cold open now uses launch video) | NASA |
 | marsIR.jpg | PIA26565 | NASA/JPL-Caltech/ASU |
 | earthIR.jpg | PIA26821 | NASA/JPL-Caltech/ASU |
 | crescent.jpg | PIA26822 | NASA/JPL-Caltech |
@@ -96,6 +105,27 @@ taken from memory of the paper rather than re-read this round.
 | ../cassini/geysers.jpg | Cassini Enceladus jets | NASA/JPL/SSI |
 | ../hubble-sts125.jpg | Hubble, STS-125 | NASA |
 | ../hubble-tension/webbspace.jpg | Webb after separation | Arianespace, ESA, NASA, CSA, CNES |
+| planet globes (Earth, Moon, Jupiter, Sun, Mars) | shared renderer textures | Solar System Scope, Solar System Textures, CC BY 4.0 (adapted); credited on screen at the ch09 water comparison and in the end credits |
+
+r2 licence fix: PIA25334 ("junoCres", processing Björn Jónsson, **CC BY-NC-SA**) is removed from the film and the folder.
+Its two uses are replaced by PIA19048 (`surface.jpg`, public domain, ch20) and PIA25330 (`junoStrip.jpg`, ch26).
+
+## Video (cold open, 0:00–0:24, and ch14)
+
+Owner rule 2026-12-19: frame 0 is real, moving footage. r2 opens on real JunoCam imagery of Europa. Clips are cut to
+1280×720 / 24 fps (4K sources scaled down in the first step). JunoCam cuts carry a 3D LUT fitted to the Thumbnail A
+grade (`~/.cache/mots-tools/europa/junothumb.cube`), so frame 0 matches the thumbnail; launch cuts get a mild grade.
+Each cut carries a credit line on a PNG overlay with a dark scrim.
+
+| Clip | Source | Used | Credit on screen / licence |
+|---|---|---|---|
+| fx-j30 (frame 0) | Gerald Eichstädt, "Juno's Perijove 45 Europa flyby seen by JunoCam, 30-fold time-lapsed" ([missionjuno id 14005](https://www.missionjuno.swri.edu/junocam/processing?id=14005), [YouTube E-K4lWJCi0w](https://www.youtube.com/watch?v=E-K4lWJCi0w)) | 4 cuts, 0:00–0:16 | NASA/JPL/SwRI/MSSS/Gerald Eichstädt, CC BY (YouTube licence field). Real JunoCam frames (JNCE_2022272_45C00001–04) reprojected along Juno's trajectory; only the camera motion is synthesised. |
+| fx-jrt | Eichstädt, "Juno PJ 45 Europa real-time flyby" ([id 14076](https://www.missionjuno.swri.edu/junocam/processing?id=14076), [YouTube Xv7PghiF2CY](https://www.youtube.com/watch?v=Xv7PghiF2CY)), source 24–74 s | 3 cuts | NASA/JPL/SwRI/MSSS/Gerald Eichstädt, CC BY 3.0 |
+| fx-lc-earth, fx-lc-lift, fx-lc-boost, fx-lc-fair | KSC-20241014-VP-CDC01-0001 "NASA's SpaceX Europa Clipper Live Launch Coverage – 4K" (images.nasa.gov), file times ≈ 3983–3997, 4176–4184, 4260–4278, 4280–4292 s, cropped clear of the burned-in broadcast graphics | 4 cuts, 0:03 and 0:16–0:24 | NASA; onboard rocket views are SpaceX camera feeds inside NASA's broadcast, credited "NASA/SpaceX" |
+| fx-lift (tower camera) | JPL-20241014-CLIPPRf-0002 "NASA's Europa Clipper Mission Launches From Kennedy Space Center (Highlights)", ≈ 0:13 | 1 cut | NASA |
+| fx-plume | JPL-20220310-CLIPPRf-0001 "NASA's Europa Clipper Mission Animations", ≈ 9:43–9:58 of the source | ch14 opening ("But nobody saw a plume clearly") | NASA/JPL-Caltech; tagged ANIMATION in frame |
+
+fx-anim, fx-pad and fx-stage2 (r1 cold open) are no longer used. Jónsson's own PJ45 flyby animations are CC BY-NC-SA and were not used.
 
 Drawn globes use the USGS map. Chains, cross-sections, the compass, the conductors, water balls,
 trajectories, flyby petals and spacecraft are labelled "schematic" in frame; plumes are labelled
@@ -105,5 +135,5 @@ trajectories, flyby petals and spacecraft are labelled "schematic" in frame; plu
 
 - Culberg 2022 and Jia 2018 details are from memory of the papers (not re-fetched this round).
 - Webb CO2 map itself was not obtained; the CO2 patch on the drawn globe is a labelled schematic.
-- PIA25334 (junoCres) processing credit not re-checked; credited to NASA/JPL-Caltech/SwRI/MSSS.
+- r2: PIA25334 removed (CC BY-NC-SA). Eichstädt's 30× clip licence is from the YouTube licence field ("Creative Commons Attribution"); the missionjuno page shows no badge.
 - The ±10 km on 29 km is the published uncertainty; the "thicker still" clause is the paper's caveat.

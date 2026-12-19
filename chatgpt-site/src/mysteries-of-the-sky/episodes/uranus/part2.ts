@@ -79,7 +79,7 @@ function windGauge(t: number, g: number) {
   label('1×', gx - R, gy + 44, 1, 20, muted, 'center');
   label('20×', gx + R, gy + 44, 1, 20, muted, 'center');
   label('solar-wind pressure', gx, gy - R - 40, ease(t, 0.3, 1), 22, muted, 'center');
-  label('about 20× harder', gx, gy + 110, on(t, 'about 20', 0.6), 32, t < cue('about 20') + 2.6 ? lime : ink, 'center', 'title');
+  label('about {20×} harder', gx, gy + 110, on(t, 'about 20', 0.6), 32, t < cue('about 20') + 2.6 ? lime : ink, 'center', 'title');
   label('rising for two days before the flyby', 104, 590, on(t, 'for two days', 1), 24, ink);
   tag('schematic');
 }
@@ -108,7 +108,7 @@ function squeeze(t: number, g: number) {
   }
   label('Uranus radii →', px - 30 * ru, 580, 1, 18, muted);
   label('a week earlier: 28', px - 28 * ru, 180, on(t, 'a week earlier', 1), 24, ink, 'center');
-  label('flyby day: 17', px - 17 * ru, 230, on(t, 'at about 17', 0.6), 28, t < cue('at about 17') + 2.4 ? lime : ink, 'center', 'title');
+  label('flyby day: {17}', px - 17 * ru, 230, on(t, 'at about 17', 0.6), 28, t < cue('at about 17') + 2.4 ? lime : ink, 'center', 'title');
   label('squashed', 1176, 150, on(t, 'squashed', 1), 26, coral, 'right');
   tag('schematic');
 }
@@ -160,7 +160,7 @@ function calendar100(t: number, g: number) {
   c.globalAlpha = 1;
   label('100 days at Uranus', x0, y0 - 24, ease(t, 0.2, 1), 22, muted);
   label('squeezed this hard', 700, 260, on(t, 'squeezed this hard', 1), 28, ink, 'left', 'title');
-  label('about 4% of the time', 700, 320, on(t, 'about 4', 0.6), 34, t < cue('about 4') + 2.6 ? lime : ink, 'left', 'title');
+  label('about {4%} of the time', 700, 320, on(t, 'about 4', 0.6), 34, t < cue('about 4') + 2.6 ? lime : ink, 'left', 'title');
   tag('schematic');
 }
 function plasmaOut(t: number, g: number) {
@@ -276,7 +276,7 @@ function mirandaOcean(t: number, g: number) {
 // ── 20 Other numbers, revised ──────────────────────────────────────────
 const ledgerRevised: Scene = (t, g) => {
   const k = ease(t, cue('about 15 more') - 0.4, cue('about 15 more') + 0.8);
-  ledger(t, g, 'Uranus · revised 2025', mix(1.06, 1.15, k), 0.06, [['about 15% more than it absorbs', 'about 15 more'], ['Irwin et al. 2025 · decades of observations', 'two teams']], k, 1.35);
+  ledger(t, g, 'Uranus · revised 2025', mix(1.06, 1.15, k), 0.06, [['about {15%} more than it absorbs', 'about 15 more'], ['Irwin et al. 2025 · decades of observations', 'two teams']], k, 1.35);
 };
 function fluxCard(t: number, g: number) {
   night(g, 0.4, 271);
@@ -344,23 +344,22 @@ function equinox2007(t: number) {
 }
 function opalStrip(t: number) {
   black();
-  const items: [string, string][] = [
-    ['opal2014', '2014'],
-    ['opal2018', '2018'],
-    ['hst2021', '2021'],
+  const items: [string, string, number][] = [
+    ['hst2014', 'Nov 2014', 340],
+    ['hst2022', 'Nov 2022', 940],
   ];
-  items.forEach(([k, y], i) => {
-    const a = ease(t, 0.1 + i * 0.6, 0.8 + i * 0.6),
-      x = 260 + i * 380;
+  items.forEach(([k, y, x], i) => {
+    const a = ease(t, 0.1 + i * 0.8, 0.9 + i * 0.8);
     c.save();
     c.globalAlpha = a;
-    window2(k, x, 330, 340, 340, k === 'hst2021' ? 1.9 : 1.05, 0.5, k === 'hst2021' ? 0.47 : 0.5);
+    skyImage(k, x, 340, 560, 1.15 + 0.02 * t);
     c.restore();
-    label(y, x, 550, a, 30, ink, 'center', 'title');
+    label(y, x, 600, a, 30, ink, 'center', 'title');
   });
-  arrow(450, 330, 470, 330, '#fff4e8', 2);
-  label('the polar haze cap grows and brightens', 640, 120, on(t, 'cap growing', 1), 26, ink, 'center');
-  label('Hubble · NASA, ESA, A. Simon, M. H. Wong, J. DePasquale, OPAL team', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  const [cx, cy] = framedPoint(P.hst2022, 940, 340, 560, 560, 1.15 + 0.02 * t, 0.5, 0.5, 0.6, 0.47);
+  ringAt(cx, cy, 70, on(t, 'cap growing', 1), '#fff4e8', 2.5);
+  label('the polar haze cap grows and brightens', 640, 112, on(t, 'cap growing', 1), 26, ink, 'center');
+  label('Hubble · NASA, ESA, STScI, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley), J. DePasquale (STScI) · CC BY 4.0', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 const northSummer: Scene = (t, g) => {
   wheel(t, g, 0.75 + 0.2 * ease(t, 0, 4), 0, [['northern summer is almost here', 'northern summer'], ['no longer bland', 'no longer']]);
@@ -660,7 +659,7 @@ function moonOrbits(t: number, g: number) {
   });
   c.fillStyle = grad(0, 520, 0, 200, ['#0d0a1e00', '#0d0a1ee0']);
   c.fillRect(-40, 520, W + 80, 240);
-  label('about 56,000 km from the centre', 640, 590, on(t, '56000 kilometers', 0.6), 32, t < cue('56000 kilometers') + 2.6 ? lime : ink, 'center', 'title');
+  label('about {56,000 km} from the centre', 640, 590, on(t, '56000 kilometers', 0.6), 32, t < cue('56000 kilometers') + 2.6 ? lime : ink, 'center', 'title');
   label('between the orbits of Ophelia and Bianca', 640, 636, on(t, 'between the orbits', 1), 22, ink, 'center');
   tag('schematic · orbits to scale');
 }

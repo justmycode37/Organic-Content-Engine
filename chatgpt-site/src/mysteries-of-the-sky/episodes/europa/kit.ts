@@ -21,7 +21,9 @@ import junoNightUrl from './junoNight.jpg';
 import junoGillUrl from './junoGill.jpg';
 import junoCloseUrl from './junoClose.jpg';
 import junoBjornUrl from './junoBjorn.jpg';
-import junoCresUrl from './junoCres.jpg';
+import seaIceUrl from './seaIce.jpg';
+import galileoBayUrl from './galileoBay.jpg';
+import ridgesSruUrl from './ridgesSru.jpg';
 import sruUrl from './sru.jpg';
 import saltLabUrl from './saltLab.jpg';
 import webbEuropaUrl from './webbEuropa.jpg';
@@ -56,7 +58,9 @@ const raw = {
   junoGill: load(junoGillUrl),
   junoClose: load(junoCloseUrl),
   junoBjorn: load(junoBjornUrl),
-  junoCres: load(junoCresUrl),
+  seaIce: load(seaIceUrl),
+  galileoBay: load(galileoBayUrl),
+  ridgesSru: load(ridgesSruUrl),
   sru: load(sruUrl),
   saltLab: load(saltLabUrl),
   webbEuropa: load(webbEuropaUrl),
@@ -80,11 +84,13 @@ let mapPix = new Uint8Array(1),
   mapH = 1;
 // Lifts per image: dark spacecraft photos and the faint telescope frames need more.
 const lifts: Record<string, number> = {
-  surface: 1.05, deploy: 1.25, webbEuropa: 1.2, crescent: 1.4, marsIR: 1.1, plumeGfx: 1.05, junoNight: 1.0,
+  surface: 1.05, deploy: 1.25, webbEuropa: 1.2, crescent: 0.72, marsIR: 1.1, plumeGfx: 1.05, junoNight: 0.74,
   launchV: 1.05, launchH: 1.05, clipperRoom: 1.12, saltLab: 1.12, hubble: 1.1, webbSpace: 1.1, ganymede: 1.1,
 };
 export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), mapImg.decode(), preparePlanets(['jupiter', 'moon', 'earth', 'sun', 'mars'])]).then(() => {
   for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.05);
+  // The irradiated salt must read yellow: keep most of the lab photo's own colour.
+  P.saltLab = blendOver(P.saltLab, raw.saltLab, 0.75);
   P.map = grade(mapImg, false, 1.15);
   const m = document.createElement('canvas');
   m.width = mapW = mapImg.width;
@@ -95,6 +101,32 @@ export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), 
   mapPix = new Uint8Array(mapW * mapH);
   for (let i = 0; i < mapPix.length; i++) mapPix[i] = d[i * 4];
 });
+
+function blendOver(base: HTMLCanvasElement, img: HTMLImageElement, a: number) {
+  const x = base.getContext('2d')!;
+  x.globalAlpha = a;
+  x.drawImage(img, 0, 0, base.width, base.height);
+  x.globalAlpha = 1;
+  return base;
+}
+/** Episode look: pull the indigo shadows toward plum and wine (as in episode 01); highlights untouched. */
+export function warmShadows() {
+  const cv = c.canvas,
+    d = c.getImageData(0, 0, cv.width, cv.height),
+    p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const r = p[i],
+      g = p[i + 1],
+      b = p[i + 2];
+    const lum = (0.3 * r + 0.55 * g + 0.15 * b) / 255;
+    if (lum >= 0.55 || b <= r) continue;
+    const w = Math.min(1, (0.55 - lum) / 0.3) * Math.min(1, (b - r) / 30);
+    p[i] = r + (0.4 * r + 0.5 * b - r) * w;
+    p[i + 1] = g + (0.92 * g - g) * w;
+    p[i + 2] = b + (0.35 * r + 0.35 * b - b) * w;
+  }
+  c.putImageData(d, 0, 0);
+}
 
 // ── Labels that leave before the cut ──────────────────────────────────────
 /** 0 on the outgoing side of a transition, and fading over a shot's last half second. */
@@ -112,6 +144,11 @@ export function lab(s: string, x: number, y: number, a: number, size = 22, color
   label(s, x, y, k, size, color, align, style);
   c.restore();
 }
+/** Dark label for text drawn over bright ice; no glow, so it stays crisp. */
+export function iceLab(s: string, x: number, y: number, a: number, size = 22, align: CanvasTextAlign = 'center') {
+  const k = a * capA();
+  if (k > 0.01) label(s, x, y, k, size, '#2a1440', align, 'sans');
+}
 /** Headline at ~590 and credit at ~636, bottom left. */
 export function caption(t: number, head: string, credit = '', d = 0.4) {
   if (head) lab(head, 104, credit ? 590 : 636, ease(t, d, d + 0.9), 26, ink);
@@ -119,7 +156,7 @@ export function caption(t: number, head: string, credit = '', d = 0.4) {
 }
 /** Small corner tag for non-photos. */
 export function tag(s = 'schematic', a = 1) {
-  lab(s, W - 104, 112, a * 0.85, 16, muted, 'right', 'caps');
+  lab(s, W - 104, 112, a * 0.9, 18, muted, 'right', 'caps');
 }
 export const plum = '#2a1430';
 export function night(g: number, warm = 0.4, n = 120, seed = 3) {
@@ -230,7 +267,7 @@ export function wedge(x: number, y: number, r: number, layers: Layer[], a0 = -Ma
 }
 
 // ── The evidence chain ────────────────────────────────────────────────────
-export type Link = { name: string; a: number; glow?: number; crack?: number; dim?: number; note?: string };
+export type Link = { name: string; a: number; glow?: number; crack?: number; dim?: number; note?: string; edge?: boolean };
 function ring(x: number, y: number, rx: number, ry: number, lw: number, from: number, to: number, hot: number, dim: number) {
   c.save();
   c.lineCap = 'round';
@@ -270,7 +307,7 @@ export function chain(links: Link[], cx: number, cy: number, span: number, g: nu
   links.forEach((l, i) => {
     if (l.a <= 0.01) return;
     const x = xs[i],
-      edge = i % 2 === 1,
+      edge = l.edge ?? i % 2 === 1,
       bob = 3 * Math.sin(g * 1.1 + i * 1.7) * (1 - (l.crack ?? 0));
     const s = 0.75 + 0.25 * l.a,
       dim = l.dim ?? 0,

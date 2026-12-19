@@ -8,7 +8,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|in 400 years=archive|the poles stayed=rimSliver|to look at them=climbTease|by the end=promise|this is mysteries=title',
+  1: 'coldPole@0|and until 2025=coldSdo@6|nobody had ever=coldLaunch@10.5|from outside the plane=coldClimb@3|in over 400 years=archive|the poles stayed=rimSliver|to look at them=climbTease|by the end=promise|this is mysteries=title',
   2: 'eclipticPlane|so from earth=viewFromEarth|measuring the magnetic=coinRim',
   3: 'velocityTurn|doing it with=deltaV|they borrowed=slingTease',
   4: 'ulyssesDeploy|it flew out=ulyssesRoute|ulysses became the=ulyssesArt',
@@ -17,15 +17,15 @@ const plan = {
   7: 'cycleCurve|at the quiet end=barMagnet|nasa calls it=seedPole',
   8: 'sunspotPairs|when the spots break=conveyor',
   9: 'flipCaps|astronomers have tracked=rimPixels|which raises a question=flipQuestion',
-  10: 'solarMax|months earlier=may2024|storms like these=spaceWeather|forecasting them=polesForecast',
+  10: 'solarMax|months earlier=may2024|storms like these=spaceWeather|no one can forecast=polesForecast',
   11: 'closerOrHigher|nasas parker=parkerPhoto|it passed about=parkerPerihelion|but parkers orbit=parkerFlat',
   12: 'wispr|the thin boundary=currentSheet|parker can fly=sheetFly',
-  13: 'soloLaunch|its front is=soloShield|because at its closest=perihelionMap|its telescopes look=campfires',
+  13: 'footLaunch@13.5|it launched=footRise@11|its front is=soloShield|because at its closest=perihelionMap|its telescopes look=soloDoors|getting close was=campfires',
   14: 'soloVenus|each time it swings=venusLadder|through all of that=oldAngle',
   15: 'mosaicHero|but look at the top=mosaicPoles|400 years of solar=archiveEcho',
-  17: 'flyby2025|but for the first=viewLift|in midmarch=pointing',
-  18: 'tiltHero|where every older=southPoleZoom|in visible light=phiVisible|in the magnetic map=magPeek|and a month later=northPole',
-  19: 'magnetogram|as the european=messQuote|that is exactly=midReversal',
+  17: 'flyby2025|but for the first=viewLift|in midmarch=pointing|and solar orbiter took=tiltHero',
+  18: 'footPole@3.6|where every older=southPoleZoom|in visible light=phiVisible|in the magnetic map=magPeek|and a month later=northPole',
+  19: 'footMag@0|made by the=magnetogram',
   20: 'bothPoles|another team tracked=networkDrift|the conveyor had been=conveyorEnd',
   21: 'slantView|the best views=orbitWindow|the fast wind=openList',
   22: 'flyby2026|each step trades=viewLadder',
@@ -34,7 +34,12 @@ const plan = {
   25: 'recap|our star is not=sphereTurn|the next mystery=venusBridge',
   16: 'credits',
 };
-const archives = {};
+// Real footage, already moving at frame 0 (owner rule 2026-12-19): the cold open, the launch,
+// the first look at the pole and the moving magnetic map. Clips are pre-cut and graded to
+// 1280x720/24 fps in the work folder (foot-*.mp4); captions and credits ride on PNG overlays.
+const FOOT = ['coldPole', 'coldSdo', 'coldLaunch', 'coldClimb', 'footLaunch', 'footRise', 'footPole', 'footMag'];
+const archives = { coldPole: 'foot-coldPole', coldSdo: 'foot-coldSdo', coldLaunch: 'foot-launchRise', coldClimb: 'foot-venus', footLaunch: 'foot-launchPad', footRise: 'foot-ascent', footPole: 'foot-footPole', footMag: 'foot-mag' };
+const archiveOverlays = Object.fromEntries(FOOT.map((k) => [k, join(work, 'ov-' + k + '.png')]));
 // music-only holds after the big reveals: title sting, the first polar image, the mess, the bridge
 const pads = { 1: 2.0, 17: 1.8, 18: 2.3, 19: 2.0, 25: 2.5 };
 const clean = (s) =>
@@ -71,11 +76,11 @@ for (const [key, spec] of Object.entries(plan)) {
 // Long diagram beats are broken into alternate framings (push-ins on the part
 // being discussed), cut on word boundaries about every six seconds. The scene's
 // own clock keeps running across these cuts. Photo scenes keep their own push.
-const photoScenes = new Set(['openPlate', 'archive', 'rimSliver', 'title', 'ulyssesDeploy', 'ulyssesArt', 'coronalHole', 'may2024', 'parkerPhoto', 'wispr', 'soloLaunch', 'campfires', 'soloVenus', 'mosaicHero', 'mosaicPoles', 'tiltHero', 'southPoleZoom', 'phiVisible', 'magPeek', 'northPole', 'magnetogram', 'stormySun', 'venusBridge', 'recap', 'credits']);
+const photoScenes = new Set(['soloDoors', 'seedPole', 'viewFromEarth', 'oldAngle', 'bothPoles', 'slantView', 'openList', 'archiveEcho', 'archive', 'rimSliver', 'title', 'ulyssesDeploy', 'ulyssesArt', 'coronalHole', 'may2024', 'parkerPhoto', 'wispr', 'soloLaunch', 'campfires', 'soloVenus', 'mosaicHero', 'mosaicPoles', 'tiltHero', 'southPoleZoom', 'phiVisible', 'magPeek', 'northPole', 'magnetogram', 'stormySun', 'venusBridge', 'recap', 'credits']);
 const framings = Object.fromEntries(
   Object.values(plan)
     .flatMap((s) => s.split('|').map((p) => p.split('=').at(-1)))
-    .filter((k) => !photoScenes.has(k))
+    .filter((k) => !photoScenes.has(k) && !k.includes('@'))
     .map((k) => [k, ['1.02:620:350', '1.02:660:370']]),
 );
 for (const [key, spec] of Object.entries(edits)) {
@@ -132,6 +137,18 @@ for (const n of order) {
   for (const w of raw) if (w.type === 'word') timeline.push([clean(w.text), +(offsets[n] + w.start).toFixed(3)]);
 }
 writeFileSync(fileURLToPath(new URL('../src/mysteries-of-the-sky/episodes/sun-poles/words.json', import.meta.url)), JSON.stringify(timeline));
+// Every cut with its episode time and whether a canvas shot comes before it, so the
+// scenes can fade their type out ahead of a tile transition.
+const cutList = [];
+for (const n of order) {
+  if (!voiced(n)) continue;
+  const list = edits[n].split(',').map((c) => c.split(' '));
+  list.forEach(([at, key], i) => {
+    const before = i ? list[i - 1][1] : leads[n]?.key;
+    cutList.push([+(offsets[n] + Number(at)).toFixed(3), key, before && !before.includes('@') ? 1 : 0]);
+  });
+}
+writeFileSync(fileURLToPath(new URL('../src/mysteries-of-the-sky/episodes/sun-poles/cuts.json', import.meta.url)), JSON.stringify(cutList));
 const ids = (process.argv.length > 3 ? process.argv.slice(3).map(Number) : order).filter((n) => {
   if (!voiced(n)) console.log('skipping chapter ' + n + ': not voiced yet');
   return voiced(n);
@@ -141,6 +158,7 @@ await renderSkyChapters({
   ids,
   edit: edits,
   archives,
+  archiveOverlays,
   entry: 'sun-poles',
   frameMethod: 'sunPolesFrame',
   offsets,

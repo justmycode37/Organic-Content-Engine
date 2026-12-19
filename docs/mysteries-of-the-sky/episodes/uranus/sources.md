@@ -70,7 +70,7 @@ Checked 2026-12-19. Primary papers first, then the agency release that reported 
 
 | Use | Image | Credit | Licence |
 |---|---|---|---|
-| Cold open, thumbnail, ch22 | weic2310a, Webb NIRCam, 6 Feb 2023 | NASA, ESA, CSA, STScI. Image processing: J. DePasquale (STScI) | CC BY 4.0 (ESA/Webb) |
+| ch22 | weic2310a, Webb NIRCam, 6 Feb 2023 | NASA, ESA, CSA, STScI. Image processing: J. DePasquale (STScI) | CC BY 4.0 (ESA/Webb) |
 | Title, ch22 | weic2332b (wide field, crop), Webb NIRCam, 4 Sep 2023 | NASA, ESA, CSA, STScI | CC BY 4.0 |
 | ch22 | weic2332a close-up | NASA, ESA, CSA, STScI | CC BY 4.0 |
 | ch25 | uranus-moon-S2025U1 | NASA, ESA, CSA, STScI, M. El Moutamid (SwRI), M. Hedman (University of Idaho) | CC BY 4.0 |
@@ -84,5 +84,15 @@ Checked 2026-12-19. Primary papers first, then the agency release that reported 
 | ch20 | heic2503a/b (aurora, Oct 2022) | ESA/Hubble, NASA, L. Lamy, L. Sromovsky | CC BY 4.0 |
 | ch21 | heic2209a (Uranus 2021), heic2416a (OPAL 2014–2024) | NASA, ESA, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley) and the OPAL team / J. DePasquale (STScI) | CC BY 4.0 |
 | ch10, ch21 | opo0732a (rings 2003–2007, crop, no labels) | NASA, ESA, M. Showalter (SETI Institute) | Public domain (STScI/NASA) |
+
+### Video footage
+
+| Use | Video | Credit | Licence |
+|---|---|---|---|
+| Cold open 0:00–0:03 (thumbnail A frame), ch22 opening | ESA/Webb video weic2310a, "Webb shares new image of Uranus" (pan and dissolve to close-up), https://esawebb.org/videos/weic2310a/ | NASA, ESA, CSA, STScI, J. DePasquale (STScI), N. Bartmann | CC BY 4.0 (music not used) |
+| Cold open 0:03–0:06 | ESA/Webb video weic2602c, "Uranus time-lapse rotation (January 2025, clean video)", sped up 6×, https://esawebb.org/videos/weic2602c/ | ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb) | CC BY 4.0 |
+| Cold open 0:06–0:09, ch15 opening | ESA/Webb video weic2332a, "Pan of Uranus (NIRCam)", https://esawebb.org/videos/weic2332a/ | NASA, ESA, CSA, STScI, N. Bartmann (ESA/Webb) | CC BY 4.0 (music not used) |
+
+All footage is graded through the episode palette, shown without sound, and credited on screen while it plays.
 
 Keck imagery is not used (no reuse without written consent). Orbits, magnetosphere, season wheel, heat ledger, spectra and orbiter drawings are schematic and labelled so on screen.

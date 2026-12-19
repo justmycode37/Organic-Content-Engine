@@ -8,7 +8,7 @@ Under this cracked shell of ice there may be twice as much liquid water as in al
 
 ## 02 · A moon that should be frozen solid
 
-So why would anyone expect water here? Europa is slightly smaller than our Moon. It circles Jupiter nearly eight hundred million kilometres from the Sun, where sunlight is about twenty-seven times weaker than on Earth. At its equator, the surface never gets warmer than about minus one hundred and sixty degrees Celsius. By every simple rule, it should be ice all the way down. The first clue that it is not came from a spacecraft that was only passing through.
+So why would anyone expect water here? Europa is slightly smaller than our Moon. It circles Jupiter nearly eight hundred million kilometres from the Sun, where sunlight is about twenty-seven times weaker than on Earth. Even at noon on its equator, the warmest ice reaches only about minus one hundred and thirty degrees Celsius. By every simple rule, it should be ice all the way down. The first clue that it is not came from a spacecraft that was only passing through.
 
 ## 03 · The cracked egg
 
@@ -52,7 +52,7 @@ The next link came from the chaos regions. In two thousand eleven, Britney Schmi
 
 ## 27 · A ridge in Greenland
 
-There is an echo of this on Earth. In twenty twenty-two, Riley Culberg's team studied a double ridge on the Greenland ice sheet, a small copy of the paired ridges that run across Europa. Radar showed what lay beneath it: a pocket of water inside the ice, refreezing and pushing the surface up into twin crests. If Europa's double ridges formed the same way, shallow pockets of water may be common all across the moon.
+There is an echo of this on Earth. In twenty twenty-two, Riley Culberg's team studied a double ridge on the Greenland ice sheet, a small copy of the paired ridges that run across Europa. Radar found a pocket of water inside the ice beneath it. The team inferred that as the water refroze, pressure built up and pushed the surface into twin crests. If Europa's double ridges formed the same way, shallow pockets of water may be common all across the moon.
 
 ## 12 · Vapour at the south pole
 
@@ -60,15 +60,15 @@ Then came a bigger claim. In December two thousand twelve, the Hubble Space Tele
 
 ## 13 · Shadows against Jupiter
 
-Other teams joined the hunt. William Sparks used Hubble to watch Europa pass in front of Jupiter, looking for dark fingers against the bright planet. In ten passes, three showed what could be plumes, and one candidate appeared twice in the same place, in twenty fourteen and twenty sixteen. A reanalysis of old Galileo data found a blip that a plume could explain. And with the Keck telescope, a team saw water vapour on one night out of seventeen.
+Other teams joined the hunt. William Sparks used Hubble to watch Europa pass in front of Jupiter, looking for dark fingers against the bright planet. In ten passes, three showed what could be plumes. Two years later, in twenty sixteen, another candidate turned up in the same place as one of them. A reanalysis of old Galileo data found a bend in the magnetic field and a burst of radio noise, both of which a plume could explain. And with the Keck telescope, a team saw water vapour on one night out of seventeen.
 
 ## 14 · The link that broke
 
-But nobody saw a plume clearly. When Webb looked, in late twenty twenty-two, it saw none. Juno flew past in twenty twenty-two and searched the edge of the moon for eruptions. There were none. Then, in May this year, Roth's team published a reanalysis of Hubble's ultraviolet data from nineteen ninety-nine and twenty twelve to twenty twenty. Small errors in where Europa sat on the detector could mimic a plume. Their own confidence fell from ninety-nine point nine per cent to below ninety.
+But nobody saw a plume clearly. When Webb looked, in late twenty twenty-two, it saw none. Juno flew past in twenty twenty-two and searched the edge of the moon for eruptions. Juno detected none. Then, in May this year, Roth's team published a reanalysis of Hubble's ultraviolet data from nineteen ninety-nine and twenty twelve to twenty twenty. Small errors in where Europa sat on the detector could mimic a plume. Their own confidence fell from ninety-nine point nine per cent to below ninety.
 
 ## 15 · What one broken link means
 
-That does not prove that Europa has no plumes. Plumes that are small, or rare, could still go unnoticed. It does mean that the easy sample may not be waiting for us. Plumes are under pressure elsewhere too. This month, at a scientific meeting, a team suggested that even the jets of Saturn's moon Enceladus may be mostly vapour from ice near the surface rather than spray from its ocean. That work is not yet peer-reviewed. Either way, the ocean never rested on plumes alone.
+That does not prove that Europa has no plumes. Plumes that are small, or rare, could still go unnoticed. It does mean that the easy sample may not be waiting for us. Either way, the ocean never rested on plumes alone.
 
 ## 17 · The yellow salt
 
@@ -76,11 +76,11 @@ Back to the surface. A young chaos region called Tara Regio has a yellowish tint
 
 ## 18 · Carbon in the same place
 
-In twenty twenty-three, the James Webb Space Telescope mapped carbon dioxide frozen into Europa's surface. It was not spread evenly. It was concentrated in Tara Regio, the same young chaos region that holds the salt. The teams concluded that the carbon most likely came up from inside, from the ocean, and arrived recently in geological terms. Later Webb observations found the ice there is still changing. One patch of ice, three clues stacked on top of each other: broken terrain, ocean salt and carbon.
+In twenty twenty-three, the James Webb Space Telescope mapped carbon dioxide frozen into Europa's surface. It was not spread evenly. It was concentrated in Tara Regio, the same young chaos region that holds the salt. The teams concluded that the carbon likely came from inside, probably from the ocean, and arrived recently in geological terms, though how it reached the surface intact is still uncertain. Later Webb observations found the ice there is still changing. One patch of ice, three clues stacked on top of each other: broken terrain, ocean salt and carbon.
 
 ## 19 · Ingredients, not life
 
-Life as we know it needs three things: liquid water, the right chemistry, and a source of energy. Europa may have all three. Tides supply heat. Salt and carbon hint at a chemistry like our oceans. Radiation at the surface makes oxygen and other reactive molecules, and if they are carried down through the ice, the ocean could receive them. In twenty twenty-four, Juno measured the oxygen made this way: about a thousand tonnes a day, at the low end of earlier estimates. Salt may even point to warm water circulating through the rocky sea floor. None of this is life. It is a habitable address.
+Life as we know it needs three things: liquid water, the right chemistry, and a source of energy. Europa may have all three. Tides supply heat. Salt and carbon hint at a chemistry like our oceans. Radiation at the surface makes oxygen and other reactive molecules, and if they are carried down through the ice, the ocean could receive them. Juno measured the oxygen made this way during its twenty twenty-two flyby. The result, published in twenty twenty-four, was about a thousand tonnes a day, at the low end of earlier estimates. Salt may even point to warm water circulating through the rocky sea floor. None of this is life. It is a potentially habitable address.
 
 ## 20 · Three hundred and fifty kilometres
 
@@ -88,7 +88,7 @@ In September twenty twenty-two, NASA's Juno spacecraft flew three hundred and fi
 
 ## 21 · Twenty-nine kilometres of ice
 
-Juno also measured something no camera could. Its microwave radiometer listened to the warmth of the ice at different depths. In the region it studied, the cold, rigid outer shell came out at about twenty-nine kilometres thick, give or take ten. If the deeper ice is warmer and slowly churning, the whole shell is thicker still. The ice is also riddled with tiny cracks and pores, only a few centimetres across, reaching down a hundred metres or so.
+Juno also measured something no camera could. Its microwave radiometer listened to the warmth of the ice at different depths. In the region it studied, the cold, rigid outer shell came out at about twenty-nine kilometres thick, give or take ten. If the deeper ice is warmer and slowly churning, the whole shell is thicker still. Even then, the ocean below should hold more water than all of Earth's oceans, at least about a third more. The ice is also riddled with tiny cracks and pores, only a few centimetres across, reaching down hundreds of metres.
 
 ## 22 · The case so far
 
@@ -108,4 +108,4 @@ It will not be alone. Europe's Juice spacecraft launched in April twenty twenty-
 
 ## 26 · The only ocean we know
 
-So the chain holds, but it is not closed. Is there an ocean under Europa's ice? Almost certainly. Does it hold more water than Earth? Probably about twice as much. Is anything alive in it? No one knows, and nothing we have sent yet could tell. Clipper and Juice will not land, and they cannot look for life directly. They can tell us whether the water is really there, how deep it runs, and whether it is the kind of place where life could exist. As both spacecraft left home this year, they looked back at the only ocean world where we know life exists. The next mystery is waiting in the dark, under the ice.
+So the chain holds, but it is not closed. Is there an ocean under Europa's ice? Almost certainly. Does it hold more water than Earth? Probably, perhaps twice as much. Is anything alive in it? No one knows, and nothing we have sent yet could tell. Clipper and Juice will not land, and they cannot look for life directly. They can tell us whether the water is really there, how deep it runs, and whether it is the kind of place where life could exist. As both spacecraft swung past Earth this year, they looked back at the only ocean world where we know life exists. And next door, Ganymede may hide an ocean of its own, with more water than all of Earth's surface, under about a hundred and fifty kilometres of ice. How would anyone ever reach it?

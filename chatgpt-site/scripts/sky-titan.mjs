@@ -8,37 +8,55 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'stonesOpen|the only photographs=onlyGround|a probe called=hazeFall|half of the pictures=halfLost|by the end=promise|this is mysteries=title',
-  2: 'voyagerBall|titan is bigger=sizeCompare|its air is=airColumn|high above sunlight=hazeMaker|from space the=blankDisc',
-  3: 'kscLift|it was a disc=probeCutaway|it had no engine=kscInterior|for seven years=mounted',
+  1: 'surf@0.6|saturns largest=appr@80|they are in=desc@142|ever taken=appr@84.5|of a world=desc@145|a probe called=appr@88|fell for=fallClock|half of the pictures=halfLost|by the end=promise|this is mysteries=title',
+  2: 'descgap@186|huygens sent them=deafReceiver|no one would=desc@124|when voyager one=voyagerBall|bigger than the=sizeCompare|wrapped in thick=hazeMaker|from space the=blankDisc',
+  3: 'kscLift|it was a disc=probeCutaway|and six instruments=instruments|it had no engine=kscInterior|for seven years=launch@0.5|it would get exactly=mounted',
   4: 'smedsTest|he played=dopplerPitch|the receivers software=flybyChange',
   5: 'release|cassini looked back=probeDotShot|then huygens coasted=coast|nothing could be=sealed',
-  6: 'entryClock|huygens hit=entryPlunge|within a few=decel|no one could=delay67',
-  7: 'chuteSequence|from here the=descentClock|but 15 minutes=chuteSwap|a slower fall=batteryBudget',
+  6: 'entryShield|huygens hit=entryPlunge|within a few=decel|no one could=delay67',
+  7: 'desc@112|a small pilot=chuteSequence|from the first parachute=descentClock|but fifteen minutes=chuteSwap|a slower fall=batteryBudget|so huygens dropped=desc@130',
   8: 'cameraSweep|at first there=hazeAll|the probe was swinging=swingSpin|the light was dim=lightLevel',
-  9: 'twoChannels|but to send=splitImages|cassinis receiver for=deafReceiver|about 350=halfMosaic',
-  10: 'windExperiment|on earth radio=gbtListen|the 100meter=dishNetwork',
+  9: 'twoChannels|but to send=splitImages|cassinis receiver for=deafReceiver|about three hundred=halfMosaic',
+  10: 'windExperiment|on earth radio=gbtListen|the 100metre=gbtShot|and parkes=parkesShot',
   11: 'windLadder|over the whole=driftTrack',
-  12: 'emerge|then shapes=shapesAppear|haze still hung=orangeGlass|but the pictures kept=sharper',
+  12: 'desc12@100|then shapes=shapesAppear|haze still hung=orangeGlass|but the pictures kept=sharper',
   13: 'shoreShot|pale highlands=shoreLabels|huygens had been=floatProbe|but the plain=dryPlain',
-  14: 'lampOn|the probe was sinking=finalApproach|at 1138=touchdown',
-  15: 'impact|a penetrometer=penetrometer|huygens dug=digBounce|later lab tests=dampSand',
+  14: 'desc14@193|it was a=lampOn|the probe was sinking=finalApproach|at 1138=touchdown',
+  15: 'desc@199|roughly the speed=impact|a penetrometer=penetrometer|huygens dug=digBounce|later lab tests=dampSand|@29.45=stonesReturn',
   17: 'stonesReturn|the largest one=bigStone|the stones are probably=iceStones|huygens had landed=riverbed',
-  18: 'notDry|its gas analyzer=methaneJump|the temperature was=coldGauge|huygens had found=floodplain',
+  18: 'notDry|its gas analyser=methaneJump|the temperature was=coldGauge|huygens had found=floodplain',
   19: 'cassiniListens|but on earth=stillTalking|when parkes stopped=silent',
   20: 'mercView|many of the gaps=mercGaps|huygens had answered=bigQuestion',
   21: 'rainCycle|but the tropics=tropicsDry|in late september=delugeShot|over the following=fadeBack',
-  22: 'northSeas|lakes and seas=seasRadar|the largest kraken=krakenSize|the second ligeia=ligeiaDepth|titan is the only=openLiquid',
+  22: 'northSeas|lakes and seas=lakes@12|the largest kraken=krakenSize|the second ligeia=ligeiaDepth|so clear that=ligeiaEcho|titan is the only=openLiquid',
   23: 'duneRadar|they are dunes=duneProfile|but they are not=organicSand|one of the great=shangriMap',
   24: 'tidalFlex|the best explanation=oceanModel|then in december=petricca|titans bulge lags=bulgeLag|an open ocean=slush',
-  25: 'hcnCrystal|in 2026 the james=webbDip|and in december=almaDetect',
+  25: 'hcnCrystal|in twenty twentysix the james=webbDip|and in december=almaDetect',
   26: 'webbKeckShot|a strong sign=convection|webb also made=methyl',
-  27: 'dfArt|in 2026 engineers=dfBuild|it is scheduled=dfLaunch|it will land=dfRoute',
-  28: 'dfOverviewShot|huygens landed on=recap|what titan is=openQ|for now these=stonesEnd',
+  27: 'dfly@0.5|nasas dragonfly=dfArt|in 2026 engineers=dfBuild|it is scheduled=dfLaunch|it will land=dfRoute',
+  28: 'soar@0|huygens landed on=recap|what titan is=openQ|for now these=stonesEnd|and that unnamed=plutoBridge',
   16: 'credits',
 };
-const archives = {};
-const pads = { 1: 2.2, 14: 1.2, 17: 2.2, 20: 1.6, 28: 2.6 };
+// Owner rule 2026-12-19: frame 0 is real footage, already moving, with fast real cuts
+// through the first ~15 s. The Karkoschka clips were prepared in the render slot
+// (footage-prep-r2.sh): HUD dots removed, altitude readout cropped, channel grade baked in.
+// Each clip carries its credit as a PNG overlay ("reconstruction from Huygens DISR images").
+const archives = {
+  desc: 'titan-desc2', descgap: 'titan-desc2', desc12: 'titan-desc2', desc14: 'titan-desc2',
+  appr: 'titan-appr2', surf: 'titan-surf2', lakes: 'titan-lakes', dfly: 'titan-dfly', soar: 'titan-soar', launch: 'titan-launch',
+};
+const footageGrade = 'noise=alls=2:allf=t';
+const archiveFilters = {
+  lakes: 'crop=1152:648:64:36,scale=1280:720,eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
+  dfly: 'eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
+  soar: 'eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
+  // The NASA TV frame has thin black edges: crop them so the clip is full-bleed.
+  launch: 'crop=1232:693:24:4,scale=1280:720,eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
+};
+for (const k of ['desc', 'descgap', 'desc12', 'desc14', 'appr', 'surf']) archiveFilters[k] = footageGrade;
+const ov = (name) => join(work, 'ov-' + name + '.png');
+const archiveOverlays = Object.fromEntries(Object.keys(archives).map((k) => [k, ov(k)]));
+const pads = { 1: 2.2, 14: 1.2, 15: 2.45, 17: 2.2, 20: 1.6, 28: 2.6 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -50,6 +68,7 @@ const clean = (s) =>
 const probe = (f) =>
   Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }));
 
+const requested = process.argv.length > 3 ? process.argv.slice(3).map(Number) : undefined;
 const edits = {};
 for (const [key, spec] of Object.entries(plan)) {
   const n = Number(key),
@@ -62,9 +81,20 @@ for (const [key, spec] of Object.entries(plan)) {
     let last = -1;
     for (const cut of cuts) {
       const [phrase, scene] = cut.split('=');
+      if (phrase.startsWith('@')) {
+        times.push(phrase.slice(1) + ' ' + scene);
+        continue;
+      }
       const terms = clean(phrase).split(' ');
       const at = said.findIndex((_, i) => i > last && terms.every((w, j) => said[i + j] === w));
-      if (at < 0) throw new Error('Chapter ' + tag + ' has no recorded cue for ' + phrase);
+      if (at < 0) {
+        // A chapter that is not being rendered may wait for a new take: warn and skip the cut.
+        if (requested && !requested.includes(n)) {
+          console.warn('Chapter ' + tag + ' (not rendered now) has no recorded cue for ' + phrase);
+          continue;
+        }
+        throw new Error('Chapter ' + tag + ' has no recorded cue for ' + phrase);
+      }
       times.push(raw[at].start + ' ' + scene);
       last = at;
     }
@@ -108,6 +138,11 @@ const framings = {
   methyl: ['1.08:640:380'],
   stonesEnd: ['1.06:640:400'],
 };
+// The shot camera already pushes and drifts up to the label safe margin, so any extra
+// zoom crops edge labels (r1 review). Each alternate framing is a slight pull-back
+// from the centre that eases back in: a visible reframe that never crops.
+// r2: no automatic reframing of long beats (reviewers: a hack); scenes build on instead.
+for (const k of Object.keys(framings)) delete framings[k];
 for (const [key, spec] of Object.entries(edits)) {
   const n = Number(key);
   if (n === 16) continue;
@@ -166,6 +201,8 @@ await renderSkyChapters({
   ids,
   edit: edits,
   archives,
+  archiveFilters,
+  archiveOverlays,
   entry: 'titan',
   frameMethod: 'titanFrame',
   offsets,

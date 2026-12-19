@@ -4,7 +4,7 @@ Long-form script, about 2,400 words, about 12½ minutes. Titan narrates every ch
 
 ## 01 · The view nobody had
 
-This is the south pole of the Sun, and until twenty twenty-five, nobody had ever seen it. In four hundred years of telescopes, every picture of our star was taken from almost the same angle, close to its equator. The poles stayed on the rim, seen edge-on, although the Sun's magnetic cycle seems to keep its memory there. To look at them, a spacecraft had to climb out of the plane of the planets, and the first one that made it there was blind. By the end of this film, you will know how we finally looked, what the pole was hiding, and how much higher we are about to go. This is Mysteries of the Sky.
+This is the south pole of the Sun, and until twenty twenty-five, nobody had ever seen it from outside the plane of the planets. In over four hundred years of telescopes, every picture of our star was taken from almost the same angle, close to its equator. The poles stayed on the rim, seen edge-on, although the Sun's magnetic cycle seems to keep its memory there. To look at them, a spacecraft had to climb out of that plane, and the first one that made it there was blind. By the end of this film, you will know how we finally looked, what the pole was hiding, and how much higher we are about to go. This is Mysteries of the Sky.
 
 ## 02 · A star seen from one side
 
@@ -24,7 +24,7 @@ What it had were instruments that touched the wind. The solar wind is the stream
 
 ## 06 · Three passes in the dark
 
-Ulysses kept looping over the poles for more than eighteen years. Its second pair of passes, in two thousand and two thousand and one, came near solar maximum, and the tidy picture was gone. Fast and slow wind were mixed at every latitude, and coronal holes could appear anywhere. On its third pair, in two thousand and seven and two thousand and eight, it found the solar wind's pressure twenty percent lower than in the nineties. In June two thousand and nine, the mission ended. For nearly two decades, humanity had felt the poles, and never once seen them.
+Ulysses kept working for more than eighteen years, seventeen of them looping over the poles. Its second pair of passes, in two thousand and two thousand and one, came near solar maximum, and the tidy picture was gone. Fast and slow wind were mixed at every latitude, and coronal holes could appear anywhere. On its third pair, in two thousand and seven and two thousand and eight, it found the solar wind's pressure twenty percent lower than in the nineties. In June two thousand and nine, the mission ended. For nearly two decades, humanity had felt the poles, and never once seen them.
 
 ## 07 · Why the poles keep the score
 
@@ -40,7 +40,7 @@ That is why, roughly once every eleven years, near solar maximum, the Sun's magn
 
 ## 10 · A star at full strength
 
-The Sun is close to the peak of its current cycle. In October twenty twenty-four, NASA and NOAA announced that it had reached its solar maximum period, and the sunspot count, averaged over a year, peaked that same month. Months earlier, in May twenty twenty-four, a series of eruptions struck Earth with the strongest geomagnetic storm in more than twenty years, the first of the most extreme class since two thousand and three. Storms like these can damage satellites, disturb navigation signals and stress power grids. Forecasting them, years ahead, begins at the poles.
+The Sun is now past the peak of its current cycle. In October twenty twenty-four, NASA and NOAA announced that it had reached its solar maximum period, and the sunspot count, averaged over a year, peaked that same month. Months earlier, in May twenty twenty-four, a series of eruptions struck Earth with the strongest geomagnetic storm in more than twenty years, the first of the most extreme class since two thousand and three. Storms like these can damage satellites, disturb navigation signals and stress power grids. No one can forecast a single storm years ahead. But how strong the next cycle will be can be estimated years in advance, and that estimate begins at the poles.
 
 ## 11 · Closer, but still flat
 
@@ -72,7 +72,7 @@ Here it is. The Sun's south pole, seen by the Extreme Ultraviolet Imager, in lig
 
 ## 19 · A pole in pieces
 
-So what was the pole hiding? In the magnetic map, made by the Polarimetric and Helioseismic Imager, there is no tidy magnet at the south pole. Patches of north polarity and south polarity sit side by side, a patchwork of opposite signs. As the European Space Agency put it, the Sun's magnetic field there is currently a mess. That is exactly what the conveyor belt predicts near solar maximum. Solar Orbiter reached the pole in the middle of a reversal, while the old field was being cancelled and the new one was not yet built.
+So what was the pole hiding? In the magnetic map, made by the Polarimetric and Helioseismic Imager, there is no tidy magnet at the south pole. Patches of north polarity and south polarity sit side by side, a patchwork of opposite signs. As the European Space Agency put it, the Sun's magnetic field there is currently a mess. That is what the conveyor belt predicts around solar maximum. Overall, the pole had already switched sign, but up close, patches of old and new field were still jostling side by side.
 
 ## 20 · Caught in the act
 
@@ -96,4 +96,4 @@ And some of the biggest questions are still open. Where exactly does the Sun gen
 
 ## 25 · The other side of the Sun
 
-Look again at where we started. For four hundred years, we saw the Sun from one side. Ulysses climbed over the poles and felt the wind there, blind. Parker dived close enough to fly through the boundary the poles create. And in twenty twenty-five, Solar Orbiter finally looked, and found a pole caught halfway through its flip. Our star is not a flat disc in the sky. It is a sphere with a top and a bottom, and we have only just started to see them. The next mystery is the planet Solar Orbiter keeps borrowing from: Venus, and the last photographs ever taken on its surface.
+Look again at where we started. For more than four hundred years, we saw the Sun from one side. Ulysses climbed over the poles and felt the wind there, blind. Parker dived close enough to fly through the boundary the poles create. And in twenty twenty-five, Solar Orbiter finally looked, and found a pole that had just flipped, still in pieces. Our star is not a flat disc in the sky. It is a sphere with a top and a bottom, and we have only just started to see them. The next mystery is the planet Solar Orbiter keeps borrowing from: Venus, and the last photographs ever taken on its surface.

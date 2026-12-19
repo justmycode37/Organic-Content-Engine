@@ -4,7 +4,7 @@ import { c, W, H } from '../stage.ts';
 import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush } from '../aurora-core.ts';
 import { dot } from '../aurora-scenes.ts';
 import { on, cue, framed, globe, sphere, chartStrip, arrow, hash } from '../sky-kit.ts';
-import { P, lab, caption, tag, night, eGlobe, ePoint, lonFacing, wedge, chain, photo, ringAt, capA, grad, line, lensGlow, type Link } from './kit.ts';
+import { P, lab, caption, tag, night, eGlobe, ePoint, lonFacing, wedge, chain, photo, ringAt, capA, iceLab, grad, line, lensGlow, type Link } from './kit.ts';
 import { craft } from './craft.ts';
 
 type Scene = (t: number, g: number) => void;
@@ -27,6 +27,7 @@ function openPlate(t: number) {
 }
 function chainIntro(t: number, g: number) {
   night(g, 0.3);
+  tag();
   eGlobe(640, 380, 330, { lon: lonFacing(200) + g * 0.02, a: 0.32, gain: 0.9 });
   lab('every clue is indirect', 640, 150, ease(t, 0.2, 1), 18, muted, 'center', 'caps');
   const spec: [string, string][] = [
@@ -58,6 +59,7 @@ function title(t: number) {
 // ── 02 ────────────────────────────────────────────────────────────────────
 function sizeCompare(t: number, g: number) {
   night(g, 0.35);
+  tag('schematic (to scale)');
   lab('So why expect water here?', 640, 140, ease(t, 0.2, 1.1), 34, ink, 'center', 'title');
   eGlobe(400, 380, 205, { lon: lonFacing(180) + g * 0.05 });
   globe('moon', 880, 380, 228, { lon: g * 0.03, light: [-0.75, 0.3, 0.6] });
@@ -125,7 +127,7 @@ function sunlight27(t: number, g: number) {
     c.restore();
   };
   const e = ease(t, 0.6, 1.6),
-    j = on(t, 'about 27 times', 1.2);
+    j = on(t, 'about twentyseven times', 1.2);
   if (e > 0) {
     c.globalAlpha = e;
     sq(400, 360, 92, 1, 0.95);
@@ -154,8 +156,8 @@ function coldSurface(t: number, g: number) {
     y0 = 150,
     y1 = 500,
     Y = (T: number) => mix(y0, y1, (20 - T) / 220);
-  const k = on(t, 'never gets warmer', 2),
-    T = mix(0, -160, k);
+  const k = on(t, 'the warmest ice', 2),
+    T = mix(0, -130, k);
   lensGlow(x, Y(T), 120, '#a99cf0', 0.35 * capA());
   c.save();
   c.globalAlpha = capA();
@@ -167,11 +169,11 @@ function coldSurface(t: number, g: number) {
   c.fillRect(x - 12, Y(T), 24, y1 - Y(T) + 30);
   sphere(x, y1 + 46, 40, ['#ffffff', '#c9c4ff', '#6d5fc4', '#2a2160']);
   c.restore();
-  for (const v of [0, -100, -160, -200]) {
+  for (const v of [0, -100, -130, -200]) {
     line([[x - 40, Y(v)], [x - 26, Y(v)]], '#fff4eac0', 2);
-    lab(v === 0 ? '0 °C' : '−' + -v + ' °C', x - 52, Y(v) + 7, ease(t, 0.3, 1) * (v === -160 ? Math.max(0.5, k) : 0.8), v === -160 ? 24 : 18, v === -160 ? ink : muted, 'right');
+    lab(v === 0 ? '0 °C' : '−' + -v + ' °C', x - 52, Y(v) + 7, ease(t, 0.3, 1) * (v === -130 ? Math.max(0.5, k) : 0.8), v === -130 ? 24 : 18, v === -130 ? ink : muted, 'right');
   }
-  caption(t, 'Never warmer than about −160 °C', 'chaos terrain · Galileo · NASA/JPL', 0.5);
+  caption(t, 'Even at noon: about −130 °C at the warmest', 'chaos terrain · Galileo · NASA/JPL', 0.5);
 }
 function solidIce(t: number, g: number) {
   night(g, 0.3, 120, 17);
@@ -195,9 +197,9 @@ function solidIce(t: number, g: number) {
     open,
   );
   const a = ease(t, 1.2, 2.2);
-  arrow(x + 330, y - 180, x + R * 0.72, y - R * 0.62, '#fff4eac0', 2.5);
-  lab('water layer', x + 300, y - 200, a, 22, ink);
-  lab('frozen all the way down?', x + 300, y - 172, a, 18, muted);
+  arrow(x + 322, y - 194, x + R * 0.72, y - R * 0.62, '#fff4eac0', 2.5);
+  lab('water layer', x + 330, y - 200, a, 22, ink);
+  lab('frozen solid?', x + 330, y - 172, a, 18, muted);
   lab('rock', x + R * 0.62, y - R * 0.18, a, 18, ink, 'center');
   lab('By every simple rule:', 104, 300, ease(t, 0.2, 1.2), 24, muted);
   lab('ice all the way', 104, 350, on(t, 'ice all the way', 1), 40, ink, 'left', 'title');
@@ -257,7 +259,7 @@ const egg = Array.from({ length: 16 }, (_, i) => {
 });
 function crackedEgg(t: number, g: number) {
   night(g, 0.4, 100, 19);
-  tag('illustration');
+  tag('schematic');
   const x = 640,
     y = 372,
     rx = 238,
@@ -291,6 +293,7 @@ function crackedEgg(t: number, g: number) {
 }
 function craterCompare(t: number, g: number) {
   night(g, 0.3, 110, 23);
+  tag();
   lab('What was missing?', 104, 130, ease(t, 0.2, 1), 30, ink, 'left', 'title');
   globe('moon', 340, 370, 220, { lon: 2.2 + g * 0.02, light: [-0.75, 0.3, 0.6] });
   const ex = 940,
@@ -449,16 +452,16 @@ function gentler(t: number, g: number) {
 }
 
 // ── 05 ────────────────────────────────────────────────────────────────────
-const galileoArrive = photo('deploy', 0.5, 0.5, '1995: Galileo arrives at Jupiter', 'Galileo leaving Space Shuttle Atlantis · 18 Oct 1989 · NASA', 1.5, 0.04);
+const galileoArrive = photo('galileoBay', 0.5, 0.42, '1995: Galileo arrives at Jupiter', 'Galileo in Atlantis’s payload bay before release · Oct 1989 · NASA', 1.03, 0.02);
 function ridgeWindow(fx: number, fy: number, zoom: number, head: string, credit: string, extra?: (t: number) => void) {
   return (t: number, g: number) => {
     night(g, 0.25, 60, 33);
-    framed(P.ridges, 640, 320, 1160, 520, zoom + 0.02 * t, fx, fy);
+    framed(P.ridges, 640, 320, 900, 392, zoom + 0.02 * t, fx, fy);
     extra?.(t);
     caption(t, head, credit);
   };
 }
-const ridgesPhoto = ridgeWindow(0.5, 0.5, 1.3, 'Ridges that run in pairs across the plains', 'double ridges · Galileo · NASA/JPL/DLR');
+const ridgesPhoto = photo('ridgesSru', 0.5, 0.5, 'Ridges that run in pairs across the plains', 'double ridges · Juno star-tracker camera, 2022 · NASA/JPL-Caltech/SwRI', 1.03, 0.02);
 const chaosPhoto = photo('chaos', 0.5, 0.42, 'Chaos terrain: the crust broken into blocks', 'Conamara region · Galileo · NASA/JPL', 1.12, 0.02);
 const raftsPhoto = photo('rafts', 0.45, 0.5, 'Conamara Chaos: slabs several km across', 'Galileo · NASA/JPL/University of Arizona', 1.15, 0.025, (t, g, pt) => {
   const k = on(t, 'have drifted and', 1.2);
@@ -482,52 +485,19 @@ const raftsPhoto = photo('rafts', 0.45, 0.5, 'Conamara Chaos: slabs several km a
   lab('drifted and rotated', 104, 150, k, 24, ink, 'left', 'title');
   void g;
 });
-const floes = Array.from({ length: 46 }, (_, i) => ({
-  x: (i % 9) * 150 + 40 + (hash(i) - 0.5) * 60,
-  y: Math.floor(i / 9) * 150 + 20 + (hash(i + 9) - 0.5) * 60,
-  r: 52 + 26 * hash(i + 3),
-  sides: 5 + Math.floor(hash(i + 4) * 3),
-  rot: hash(i + 5) * tau,
-  spin: (hash(i + 6) - 0.5) * 0.08,
-}));
-function seaIce(t: number, g: number) {
-  c.fillStyle = grad(0, 0, 0, H, ['#151340', '#0b0a22']);
-  c.fillRect(-40, -40, W + 80, H + 80);
-  tag();
-  for (const f of floes) {
-    const x = f.x + 10 * Math.sin(g * 0.2 + f.rot),
-      y = f.y + 7 * Math.cos(g * 0.17 + f.rot),
-      r0 = f.rot + f.spin * g;
-    c.beginPath();
-    for (let k = 0; k < f.sides; k++) {
-      const a = r0 + (k / f.sides) * tau,
-        rr = f.r * (0.8 + 0.3 * hash(f.rot * 10 + k));
-      k ? c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : c.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-    }
-    c.closePath();
-    c.fillStyle = grad(x - f.r, y - f.r, 2 * f.r, 2 * f.r, ['#fff8f0', '#d9cfee', '#8f7fc0']);
-    c.fill();
-    c.strokeStyle = '#2a2160';
-    c.lineWidth = 3;
-    c.stroke();
-  }
-  c.fillStyle = grad(0, H - 260, 0, 260, ['#0d0a1e00', '#0d0a1ee8']);
-  c.fillRect(-40, H - 260, W + 80, 300);
-  c.fillStyle = grad(0, 0, 0, 230, ['#0d0a1ee0', '#0d0a1e00']);
-  c.fillRect(-40, -40, W + 80, 270);
-  lab('On Earth, sea ice breaks up like this', 104, 590, ease(t, 0.2, 1.1), 26, ink);
-  lab('when it floats on water', 104, 636, ease(t, 0.8, 1.7), 22, muted);
+const seaIce = photo('seaIce', 0.5, 0.5, 'On Earth, sea ice breaks up like this when it floats on water', 'refrozen lead, Bellingshausen Sea, Antarctica · NASA/George Hale', 1.04, 0.02, (t) => {
   lab('suggestive — not proof', 640, 160, on(t, 'the pictures were', 1), 36, coral, 'center', 'title');
-}
+});
 
 // ── 06 ────────────────────────────────────────────────────────────────────
 function chainMag(t: number, g: number) {
   night(g, 0.3, 100, 37);
+  tag();
   eGlobe(640, 380, 300, { lon: lonFacing(230) + g * 0.02, a: 0.3, gain: 0.9 });
   chain(
     [
       { name: 'cracks & chaos', a: 1, dim: 1, note: 'suggestive' },
-      { name: 'magnetometer', a: ease(t, 0.5, 1.6), glow: ease(t, 1, 2.4) },
+      { name: 'magnetometer', a: ease(t, 0.5, 1.6), glow: ease(t, 1, 2.4), edge: false },
     ],
     640,
     350,
@@ -602,7 +572,7 @@ function tiltedField(t: number, g: number) {
   c.setLineDash([8, 8]);
   line([[0, -jr - 90], [0, jr + 90]], '#fff4ea90', 2);
   c.restore();
-  lab('magnetic axis tilted ≈ 10°', jx, jy - jr - 110, on(t, 'and it is tilted', 1), 18, ink, 'center');
+  lab('magnetic axis tilted ≈ 10°', jx, jy + jr + 130, on(t, 'and it is tilted', 1), 18, ink, 'center');
   const ex = 1000,
     ey = 370;
   eGlobe(ex, ey, 56, { lon: lonFacing(0) });
@@ -627,7 +597,7 @@ function disturbance(t: number, g: number) {
   craft('galileo', cx, cy, 0.45, 0.2);
   const blip = on(t, 'picked up a disturbance', 1.5);
   chartStrip(150, 340, 980, 220, (v) => 0.38 * Math.sin(v * tau * 1.4 + g * 0.6) + 0.85 * blip * Math.exp(-(((v - 0.6) / 0.05) ** 2)) * Math.sin((v - 0.6) * 40 + 1.2), g * 30);
-  lab('magnetometer reading', 150, 330, ease(t, 0.3, 1.1), 18, muted, 'left', 'caps');
+  lab('magnetometer reading · schematic, not data', 150, 330, ease(t, 0.3, 1.1), 18, muted, 'left', 'caps');
   lab('a disturbance', 150 + 980 * 0.6, 600, blip, 26, coral, 'center', 'title');
   lab('as if Europa had a field of its own', 104, 636, on(t, 'as if europa had', 1), 22, ink);
 }
@@ -851,9 +821,9 @@ function conductors(t: number, g: number) {
 function oceanShell(t: number, g: number) {
   night(g, 0.3, 110, 61);
   tag();
-  const x = 560,
-    y = 400,
-    R = 290;
+  const x = 500,
+    y = 390,
+    R = 250;
   eGlobe(x, y, R, { lon: lonFacing(140) + g * 0.025 });
   const open = ease(t, 0.1, 1.6);
   wedge(
@@ -872,23 +842,24 @@ function oceanShell(t: number, g: number) {
   );
   if (open > 0.5) lensGlow(x + R * 0.67, y - R * 0.67, 70, '#9fb4ff', 0.5 * open);
   const a = ease(t, 0.8, 1.8);
-  arrow(x + 400, y - 280, x + R * 0.72, y - R * 0.68, '#fff4eac0', 2.5);
-  lab('a global layer of salty water', x + 410, y - 286, a, 22, ink);
-  lab('within ≈ 200 km of the surface', x + 410, y - 258, a, 18, muted);
-  lab('thin ice shell on top', x + 410, y - 200, a, 18, muted);
+  arrow(x + 352, y - 206, x + R * 0.72, y - R * 0.68, '#fff4eac0', 2.5);
+  lab('a global layer of salty water', x + 360, y - 200, a, 22, ink);
+  lab('within ≈ 200 km of the surface', x + 360, y - 172, a, 18, muted);
+  lab('thin ice shell on top', x + 360, y - 132, a, 18, muted);
   lab('rock', x + R * 0.55, y - R * 0.2, a, 18, ink, 'center');
-  lab('metal core', x + R * 0.2, y - R * 0.12, a, 16, muted, 'center');
-  lab('The best explanation', 104, 150, ease(t, 0.2, 1), 22, muted, 'left', 'caps');
+  lab('metal core', x + R * 0.2, y - R * 0.04, a, 18, muted, 'center');
+  lab('The best explanation', 104, 112, ease(t, 0.2, 1), 22, muted, 'left', 'caps');
   lab('still indirect evidence', 104, 636, on(t, 'kivelson herself', 1), 26, coral, 'left', 'title');
 }
 
 // ── 28 ────────────────────────────────────────────────────────────────────
 function chainNow(t: number, g: number) {
   night(g, 0.3, 100, 67);
+  tag();
   chain(
     [
       { name: 'cracks & chaos', a: 1, dim: 1 },
-      { name: 'magnetometer', a: 1, glow: 0.7 + 0.3 * Math.sin(g * 2) },
+      { name: 'magnetometer', a: 1, glow: 0.7 + 0.3 * Math.sin(g * 2), edge: false },
     ],
     640,
     350,
@@ -897,7 +868,7 @@ function chainNow(t: number, g: number) {
   );
   lab('Ocean now — or long ago?', 640, 150, ease(t, 0.2, 1.1), 32, ink, 'center', 'title');
 }
-const fossilOcean = photo('thera', 0.62, 0.45, 'Formed over an ocean since frozen solid?', 'Thrace Macula and its plains · Galileo · NASA/JPL/University of Arizona', 1.6, 0.02, (t) => {
+const fossilOcean = photo('thera', 0.62, 0.45, 'Formed over an ocean since frozen solid?', 'Thrace Macula and its plains · Galileo · NASA/JPL/University of Arizona', 1.15, 0.02, (t) => {
   lab('millions of years ago?', 104, 150, on(t, 'millions of years', 1), 26, ink, 'left', 'title');
 });
 function realTime(t: number, g: number) {
@@ -927,6 +898,7 @@ function realTime(t: number, g: number) {
 }
 function chainStrong(t: number, g: number) {
   night(g, 0.3, 100, 73);
+  tag();
   eGlobe(640, 380, 300, { lon: lonFacing(260) + g * 0.02, a: 0.3, gain: 0.9 });
   chain(
     [
@@ -944,11 +916,20 @@ function chainStrong(t: number, g: number) {
 }
 
 // ── 09 ────────────────────────────────────────────────────────────────────
+/** Real Europa terrain behind a drawn overlay, dimmed so the overlay reads. */
+function terrain(key: string, t: number, fx: number, fy: number, zoom: number, dim: number, credit: string) {
+  dark();
+  framed(P[key], W / 2, H / 2, W + 80, H + 80, zoom + 0.012 * t, fx, fy);
+  c.fillStyle = `rgba(13,10,30,${dim})`;
+  c.fillRect(-40, -40, W + 80, H + 80);
+  lab(credit, W - 104, 684, ease(t, 0.3, 1.2), 17, muted, 'right');
+}
 function layersCut(t: number, g: number) {
-  night(g, 0.25, 70, 79);
+  terrain('rafts', t, 0.45, 0.5, 1.08, 0.5, 'backdrop: Conamara Chaos · Galileo · NASA/JPL/University of Arizona');
+  void g;
   tag('schematic · depths to scale');
   const x0 = 140,
-    x1 = 1000,
+    x1 = 930,
     top = 170,
     k = 2.3;
   const Y = (km: number) => top + km * k;
@@ -985,21 +966,21 @@ function layersCut(t: number, g: number) {
     a3 = on(t, 'earths oceans average', 1);
   lab('ice shell 15–25 km', x1 + 20, Y(14), a1, 20, ink);
   lab('ocean 60–150 km deep', x1 + 20, Y(70), a2, 20, ink);
-  lab('sea floor somewhere here', x1 + 20, Y(125), a2, 16, muted);
+  lab('sea floor somewhere here', x1 + 20, Y(125), a2, 18, muted);
   if (a3 > 0) {
     c.globalAlpha = a3;
     c.fillStyle = grad(0, top, 0, 9, ['#9fb4ff', '#4a5fc8']);
-    c.fillRect(1060, top - 60, 120, 3.7 * k);
+    c.fillRect(1056, 572, 120, 3.7 * k);
     c.fillStyle = '#7a4a4a';
-    c.fillRect(1060, top - 60 + 3.7 * k, 120, 40);
+    c.fillRect(1056, 572 + 3.7 * k, 120, 30);
     c.globalAlpha = 1;
-    lab('Earth’s ocean: ≈ 3.7 km', 1176, top - 76, a3, 18, ink, 'right');
+    lab('Earth’s ocean: ≈ 3.7 km', 1176, 636, a3, 18, ink, 'right');
   }
   lab('How much water would that be?', 104, 112 + 10, ease(t, 0.1, 1), 22, muted);
 }
 function waterBalls(t: number, g: number) {
-  night(g, 0.3, 120, 83);
-  tag('to scale');
+  terrain('junoClose', t, 0.5, 0.5, 1.05, 0.55, 'Europa: JunoCam · NASA/JPL-Caltech/SwRI/MSSS · P. Schenk, CC BY 3.0 · Earth globe: Solar System Scope textures, CC BY 4.0');
+  tag('schematic (to scale)');
   const z = on(t, 'do the same for', 1.6);
   // Phase A: worlds to scale with their water gathered into balls
   const R = 250,
@@ -1047,7 +1028,7 @@ function waterBalls(t: number, g: number) {
 }
 
 // ── 10 ────────────────────────────────────────────────────────────────────
-const galileoYears = photo('deploy', 0.48, 0.52, 'Almost eight years orbiting Jupiter', 'Galileo and its booster after deployment · 1989 · NASA', 1.75, -0.02);
+const galileoYears = photo('galileoBay', 0.45, 0.3, 'Almost eight years orbiting Jupiter', 'Galileo before release from Atlantis · 1989 · NASA', 1.2, -0.015);
 function contamination(t: number, g: number) {
   night(g, 0.3, 100, 89);
   tag();
@@ -1081,8 +1062,8 @@ function plunge(t: number, g: number) {
   night(g, 0.3, 100, 97);
   tag();
   jup(850, 430, 300, g);
-  eGlobe(190, 560, 42, { lon: lonFacing(0) });
-  lab('Europa', 190, 630, 1, 18, muted, 'center');
+  eGlobe(150, 330, 42, { lon: lonFacing(0) });
+  lab('Europa', 150, 400, 1 - on(t, 'a spacecraft was destroyed', 0.6), 18, muted, 'center');
   const pts = Array.from({ length: 81 }, (_, i) => {
     const u = i / 80;
     return [mix(150, 640, u), 120 + 250 * u * u] as [number, number];
@@ -1097,14 +1078,14 @@ function plunge(t: number, g: number) {
     lensGlow(640, 370, 220, '#ffe1cf', burn * f);
     lensGlow(640, 370, 90, '#ffffff', burn * f);
   }
-  lab('September 2003: steered into Jupiter', 104, 150, ease(t, 0.2, 1.1), 26, ink, 'left', 'title');
-  lab('destroyed on purpose — to protect an ocean no one had seen', 104, 636, on(t, 'a spacecraft was destroyed', 1), 22, ink);
+  lab('September 2003: steered into Jupiter', 104, 590, ease(t, 0.2, 1.1), 26, ink, 'left', 'title');
+  lab('destroyed on purpose, to protect the ocean', 104, 636, on(t, 'a spacecraft was destroyed', 1), 22, ink);
 }
 
 // ── 11 ────────────────────────────────────────────────────────────────────
-const theraPhoto = photo('thera', 0.4, 0.42, '2011: Thera Macula', 'Galileo · NASA/JPL/University of Arizona', 1.6, 0.02, (t, _g, pt) => {
+const theraPhoto = photo('thera', 0.4, 0.42, '2011: Thera Macula', 'Galileo · NASA/JPL/University of Arizona', 1.15, 0.02, (t, _g, pt) => {
   const [x, y] = pt(0.37, 0.36);
-  ringAt(x, y, 130, on(t, 'a jumble of', 1.2));
+  ringAt(x, y, 95, on(t, 'a jumble of', 1.2));
   lab('Britney Schmidt and colleagues', 104, 150, on(t, 'britney schmidt', 1), 22, ink);
   lab('broken ice, lower than the plains around it', 104, 186, on(t, 'sits lower than', 1), 18, muted);
 });
@@ -1146,13 +1127,13 @@ function lensSection(t: number, g: number) {
   c.fill();
   c.globalAlpha = 1;
   lab('a lens of liquid water, a few km down', 640, 180 - 30, lensA, 24, ink, 'center');
-  lab('about as much water as the Great Lakes', 640, 380, on(t, 'great lakes', 1), 22, ink, 'center');
+  iceLab('about as much water as the Great Lakes', 640, 380, on(t, 'great lakes', 1), 22);
   lab('ocean: much deeper', 640, 600, ease(t, 0.5, 1.5), 22, muted, 'center');
   const r = on(t, 'if they are right', 1);
   if (r > 0) {
     arrow(1060, surf(1060) + 6, 1060, 280, `rgba(255,244,234,${r})`, 3);
     arrow(1140, surf(1140) + 6, 1140, bot - 4, `rgba(255,244,234,${r})`, 3);
-    lab('lens', 1060, 305, r, 18, ink, 'center');
+    iceLab('lens', 1060, 305, r, 18);
     lab('ocean', 1140, bot + 34, r, 18, ink, 'center');
   }
 }
@@ -1161,13 +1142,13 @@ function lensSection(t: number, g: number) {
 const greenlandPhoto = photo('greenland', 0.5, 0.5, '2022: a double ridge in Greenland', 'Greenland ice sheet (not the studied ridge) · NASA Operation IceBridge', 1.06, 0.02, (t) => {
   lab('Riley Culberg’s team', 104, 150, on(t, 'riley culbergs team', 1), 24, ink, 'left', 'title');
 });
-const ridgesEcho = ridgeWindow(0.3, 0.45, 1.7, 'A small copy of Europa’s paired ridges', 'double ridges on Europa · Galileo · NASA/JPL/DLR');
+const ridgesEcho = ridgeWindow(0.3, 0.45, 1.25, 'A small copy of Europa’s paired ridges', 'double ridges on Europa · Galileo · NASA/JPL/DLR');
 function sillSection(t: number, g: number) {
   night(g, 0.25, 60, 103);
   tag();
   const top = 300,
     bot = 600;
-  const push = on(t, 'refreezing and pushing', 2.5);
+  const push = on(t, 'as the water refroze', 2.5);
   const surf = (x: number) => top + 4 * Math.sin(x * 0.02) - 46 * push * (Math.exp(-(((x - 560) / 46) ** 2)) + Math.exp(-(((x - 720) / 46) ** 2)));
   c.fillStyle = grad(0, top - 50, 0, bot - top, ['#ffffff', '#d9d4ff', '#7f76c0']);
   c.beginPath();
@@ -1178,7 +1159,7 @@ function sillSection(t: number, g: number) {
   c.fillStyle = grad(0, bot, 0, 120, ['#5a3a3a', '#2a1428']);
   c.fillRect(60, bot, W - 120, 120);
   const sill = on(t, 'a pocket of water', 1);
-  const fz = on(t, 'refreezing and', 3);
+  const fz = on(t, 'as the water refroze', 3);
   c.globalAlpha = sill;
   lensGlow(640, 420, 230, '#9fb4ff', 0.5 * (1 - 0.6 * fz));
   c.fillStyle = grad(0, 395, 0, 50, ['#c9d4ff', '#6d7fe0', '#3b4fb0']);
@@ -1187,7 +1168,7 @@ function sillSection(t: number, g: number) {
   c.fill();
   c.globalAlpha = 1;
   // radar plane and pulses
-  craft('voyager', 300 + 60 * t, 150, 0.5, 0);
+  craft('plane', 300 + 60 * t, 150, 0.6, 0);
   const ra = ease(t, 0, 0.8);
   for (let i = 0; i < 4; i++) {
     const u = (g * 0.6 + i / 4) % 1;
@@ -1198,8 +1179,8 @@ function sillSection(t: number, g: number) {
     c.stroke();
   }
   lab('radar from the air', 104, 112 + 30, ra, 20, muted);
-  lab('a pocket of water inside the ice', 640, 500, sill, 22, ink, 'center');
-  lab('refreezing → twin crests', 640, 230, push, 26, ink, 'center', 'title');
+  iceLab('a pocket of water inside the ice', 640, 500, sill, 22);
+  lab('refreezing → twin crests (inferred)', 640, 230, push, 26, ink, 'center', 'title');
 }
 const pockets = Array.from({ length: 34 }, (_, i) => [(hash(i + 300) - 0.5) * 140, hash(i + 400) * 360, hash(i + 500)] as [number, number, number]);
 function pocketsGlobe(t: number, g: number) {

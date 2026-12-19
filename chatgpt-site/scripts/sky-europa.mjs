@@ -3,42 +3,62 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
+import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|every piece of evidence=chainIntro|and what is on=launchFlash|this is mysteries=title',
-  2: 'sizeCompare|it circles jupiter=jupiterPhoto|where sunlight is=sunlight27|at its equator=coldSurface|by every simple rule=solidIce|the first clue=voyagerPath',
-  3: 'voyagerPhoto|a bright=linesTrace|as if a giant=crackedEgg|just as strange=craterCompare',
+  1: 'J@1.0|as in all=E@0.6|nobody has ever=K@15|no probe has=J2@4.4|every piece of evidence=K2@27|a magnetic field that=J3@6.6|cracks=K3@4|and jets of=J4@9.2|by the end=R@3|that chain of=L@2.15|which link broke=B@0.6|and what is on=FA@4|this is mysteries=title',
+  2: 'sizeCompare|it circles jupiter=jupiterPhoto|where sunlight is=sunlight27|even at noon=coldSurface|by every simple rule=solidIce|the first clue=voyagerPath',
+  3: 'voyagerPhoto|a bright=linesTrace|as if a giant=crackedEgg|just as strange=craterCompare|and on the scale=craterCompare~1.1:640:360',
   4: 'resonance|their regular tugs=tidalFlex|io closest to=ioPhoto|europa gets a gentler=gentler',
   5: 'galileoArrive|on europa=ridgesPhoto|chaos terrain=chaosPhoto|in conamara chaos=raftsPhoto|on earth=seaIce',
   6: 'chainMag|galileo carried a=galileoCraft|jupiters magnetic field is=tiltedField|as galileo passed=disturbance',
   7: 'twoWays|the two ideas make=flipPredict|margaret kivelsons team=galColorPhoto',
   8: 'flyby2000|jupiters field now pointed=compassFlip|ice does not conduct=conductors|the best explanation=oceanShell',
   28: 'chainNow|cracks and chaos could=fossilOcean|an induced field cannot=realTime|at the time=chainStrong',
-  9: 'layersCut|gather all of earths=waterBalls',
+  9: 'layersCut|earths oceans average=layersCut~1.08:640:360|gather all of=waterBalls|and the ball comes=waterBalls~1.08:640:360',
   10: 'galileoYears|that raised a strange=contamination|so in september 2003=plunge',
-  11: 'theraPhoto|they argued that=lensSection',
-  27: 'greenlandPhoto|a small copy=ridgesEcho|radar showed=sillSection|if europas double=pocketsGlobe',
+  11: 'theraPhoto|they argued that=lensSection|if they are right=lensSection~1.1:640:360',
+  27: 'greenlandPhoto|a small copy=ridgesEcho|radar found=sillSection|if europas double=pocketsGlobe',
   12: 'hubblePhoto|lorenz roth=plumeGfxPhoto|the kind of signal=splitWater|they estimated plumes=plumeHeight',
-  13: 'transit|in 10 passes=tenPasses|and one candidate=plumesPhoto|a reanalysis of=magBlip|and with the keck=nights17',
-  14: 'chainShake|when webb looked=webbPhoto|juno flew past=junoNightPhoto|then in may=detectorJitter|their own confidence=confidence',
-  15: 'brokenLink|plumes are under=enceladusPhoto|a team suggested=sublimation|either way=chainHolds',
+  13: 'transit|in ten passes=tenPasses|two years later=plumesPhoto|a reanalysis of=magBlip|and with the keck=nights17',
+  14: 'Y@3.0|when webb looked=webbPhoto|juno flew past=junoNightPhoto|then in may=detectorJitter|small errors in=detectorJitter~1.1:640:360|their own confidence=confidence',
+  15: 'brokenLink|either way=chainHolds',
   17: 'taraGlobe|in a laboratory=saltLabPhoto|in 2019=saltSpectrum|tara regio holds=saltCrystal',
-  18: 'webbSpacePhoto|it was not spread=webbCO2|the teams concluded=co2Rise|one patch of ice=clueStack',
-  19: 'threeNeeds|radiation at the surface=oxidants|in 2024=junoOxygen|salt may even=seafloor',
+  18: 'webbSpacePhoto|it was not spread=webbCO2|the teams concluded=co2Rise|later webb observations=co2Rise~1.1:640:360|one patch of ice=clueStack',
+  19: 'threeNeeds|tides supply heat=threeNeeds~1.1:640:360|radiation at the surface=oxidants|juno measured the=junoOxygen|salt may even=seafloor',
   20: 'junoStripPhoto|the closest anyone=junoGillPhoto|its camera filled=junoClosePhoto|and together they have=sruPhoto|on the scale of=junoCresPhoto',
-  21: 'mwr|the cold=shell29|if the deeper ice=convect|the ice is also=pores',
+  21: 'mwr|the cold=shell29|if the deeper ice=convect|even then=stillMore|the ice is also=pores|reaching down=pores~1.1:640:360',
   22: 'caseChain|somewhere beneath this=junoBjornPayoff',
   23: 'clipperRoomPhoto|europa clipper launched=launchHPhoto|with its solar arrays=clipperSpan|it swung past mars=cruise|taking our planets=earthViews',
   24: 'arrival|instead=petals|its radar will=radarCut|its magnetometer will=flipAgain|and if a plume=flyThrough',
   25: 'juicePhoto|it reaches jupiter=juiceTimeline|another moon that=ganymedeAurora|two spacecraft from=twoCraft',
-  26: 'chainFinal|clipper and juice will=junoCresFinal|as both spacecraft=bookend',
+  26: 'chainFinal|clipper and juice will=junoCresFinal|as both spacecraft=bookend|and next door=ganymedeBridge',
   16: 'credits',
 };
-const archives = {};
-const pads = { 9: 1.6, 20: 2.2, 22: 1.8 };
+// Cold open: real NASA footage, already moving at frame 0 (owner rule 2026-12-19).
+// Clips are cut to 720p/24 fps in the work folder; credits ride on PNG overlays.
+// r2: frame 0 is real JunoCam imagery of Europa (Eichstädt's reconstruction of the 2022 flyby); the
+// launch cuts come from NASA's 4K launch coverage, cropped clear of the broadcast graphics.
+const archives = {
+  J: 'fx-j30', J2: 'fx-j30', J3: 'fx-j30', J4: 'fx-j30',
+  K: 'fx-jrt', K2: 'fx-jrt', K3: 'fx-jrt',
+  E: 'fx-lc-earth', R: 'fx-lc-lift', L: 'fx-lift', B: 'fx-lc-boost', FA: 'fx-lc-fair', Y: 'fx-plume',
+};
+const footageGrade = 'eq=contrast=1.04:saturation=0.86:gamma=0.97,noise=alls=2:allf=t';
+// JunoCam footage gets the same grade as Thumbnail A (a 3D LUT fitted to mysteries-thumbnail.py's
+// palette grade on the thumbnail frame), so frame 0 and the thumbnail match.
+const junoGrade = 'lut3d=file=' + join(homedir(), '.cache/mots-tools/europa/junothumb.cube') + ',noise=alls=2:allf=t';
+const archiveFilters = Object.fromEntries(Object.keys(archives).map((k) => [k, /^[JK]/.test(k) ? junoGrade : footageGrade]));
+const overlay = (name) => join(work, 'ov-' + name + '.png');
+const archiveOverlays = {
+  J: overlay('j0'), E: overlay('earth'), K: overlay('k1'), J2: overlay('j2'), K2: overlay('k2'), J3: overlay('j3'), K3: overlay('k3'), J4: overlay('j4'),
+  R: overlay('lift'), L: overlay('tower'), B: overlay('boost'), FA: overlay('fair'), Y: overlay('plume'),
+};
+// Music-only holds after the big reveals.
+const pads = { 8: 1.8, 28: 2.0, 9: 2.2, 14: 2.0, 18: 1.8, 20: 2.2, 21: 1.8, 22: 2.0, 23: 1.8 };
 const clean = (s) =>
   s
     .toLowerCase()
@@ -60,6 +80,10 @@ for (const [key, spec] of Object.entries(plan)) {
     let last = -1;
     for (const cut of cuts) {
       const [phrase, scene] = cut.split('=');
+      if (phrase.startsWith('@')) {
+        times.push(phrase.slice(1) + ' ' + scene);
+        continue;
+      }
       const terms = clean(phrase).split(' ');
       const at = said.findIndex((_, i) => i > last && terms.every((w, j) => said[i + j] === w));
       if (at < 0) throw new Error('Chapter ' + tag + ' has no recorded cue for ' + phrase);
@@ -132,6 +156,8 @@ await renderSkyChapters({
   ids,
   edit: edits,
   archives,
+  archiveFilters,
+  archiveOverlays,
   entry: 'europa',
   frameMethod: 'europaFrame',
   offsets,

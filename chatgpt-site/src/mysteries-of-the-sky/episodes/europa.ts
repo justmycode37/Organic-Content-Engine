@@ -5,14 +5,18 @@
 // Lime marks one measured number while it is spoken: Juno's 29 km shell.
 import { setTimeline, episodeFrame, arriveByMosaic, lockCamera } from './aurora-core.ts';
 import words from './europa/words.json';
-import { ready } from './europa/kit.ts';
+import { ready, warmShadows } from './europa/kit.ts';
 import { scenesA } from './europa/scenes-a.ts';
 import { scenesB } from './europa/scenes-b.ts';
 
 setTimeline(words as [string, number][]);
 Object.assign(window, { motionAssetsReady: ready });
-const scenes = { ...scenesA, ...scenesB };
-lockCamera(['openPlate']);
+const all = { ...scenesA, ...scenesB };
+// Every drawn frame gets the episode's warmer shadows (footage cuts are graded separately).
+const scenes = Object.fromEntries(
+  Object.entries(all).map(([k, fn]) => [k, (t: number, g: number) => (fn(t, g), warmShadows())]),
+) as typeof all;
+lockCamera(['chainIntro', 'webbPhoto', 'title']);
 arriveByMosaic([
   'title',
   'jupiterPhoto',
@@ -30,7 +34,6 @@ arriveByMosaic([
   'plumesPhoto',
   'webbPhoto',
   'junoNightPhoto',
-  'enceladusPhoto',
   'saltLabPhoto',
   'webbSpacePhoto',
   'junoOxygen',
@@ -39,6 +42,8 @@ arriveByMosaic([
   'junoClosePhoto',
   'sruPhoto',
   'junoCresPhoto',
+  'chainHolds',
+  'ganymedeBridge',
   'junoBjornPayoff',
   'clipperRoomPhoto',
   'launchHPhoto',

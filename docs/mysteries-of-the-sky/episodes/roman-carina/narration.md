@@ -64,7 +64,7 @@ Now go all the way down. Level five: one single pixel of Roman's picture. At the
 
 ## 15 · What a zoom cannot tell you
 
-Here is the problem with close-ups. Webb's cliff is one short stretch of one wall. To ask whether the bubble triggers star formation, you need to know where the young stars are across the whole bubble, and beyond it, where the bubble has not yet reached. In twenty thirteen, a team combined the Spitzer, WISE and Herschel space telescopes to survey a patch around Gum thirty-one, about one degree across. They found around six hundred young stars, many of them lined up along the rim.
+Here is the problem with close-ups. Webb's cliff is one short stretch of one wall. To ask whether the bubble triggers star formation, you need to know where the young stars are across the whole bubble, and beyond it, where the bubble has not yet reached. In twenty thirteen, a team combined the Spitzer, WISE and Herschel space telescopes to survey a patch around Gum thirty-one, about one degree across. They found around six hundred likely young stars, many of them lined up along the rim.
 
 ## 17 · A jet in a braid of dust
 
@@ -80,7 +80,7 @@ So how do you turn millions of points of light into an answer? Each star's brigh
 
 ## 20 · The test, and its trap
 
-If the bubble really triggered star formation, the youngest stars should crowd into the shell and the clumps just beyond it, while stars nearer the central cluster should be older: a sequence of ages rippling outward. If the clumps formed on their own, there should be no such pattern. But remember the trap. The simulations showed that clues like these can mislead. That is why one bubble will never settle it. You need many bubbles, all measured the same way.
+If the bubble really triggered star formation, the youngest stars should crowd into the shell and the clumps just beyond it, while stars nearer the central cluster should be older: a sequence of ages rippling outward. If the clumps formed on their own, there should be no clear pattern. But remember the trap. The simulations showed that clues like these can mislead. That is why one bubble will never settle it. You need many bubbles, all measured the same way.
 
 ## 21 · Eta Carinae, just out of frame
 
@@ -88,7 +88,7 @@ And there is one more force at work here. Just beyond the edge of this frame lie
 
 ## 22 · The whole nebula, next
 
-Roman's look at Carina has barely begun. Its full science mission is due to start by the first of January, twenty twenty-seven. Then its Galactic Plane Survey will map six hundred and ninety-one square degrees of the Milky Way, an area as large as about three thousand five hundred full Moons, in just twenty-two and a half days of observing. That survey will take in the entire Carina Nebula, and a ten-thousand-light-year stretch of its spiral arm, with every bubble along the way.
+Roman's look at Carina has barely begun. Its full science mission is due to start by the first of January, twenty twenty-seven. Then its Galactic Plane Survey will map six hundred and ninety-one square degrees of the Milky Way, an area as large as about three thousand five hundred full Moons, in just twenty-two and a half days of observing. That survey will take in the entire Carina Nebula, and a ten-thousand-light-year stretch of its spiral arm, with many more bubbles along the way.
 
 ## 23 · What Roman cannot see
 
@@ -96,8 +96,8 @@ None of this makes Webb or Hubble obsolete. Roman's pictures are wide, but Webb'
 
 ## 24 · Back out to a billion
 
-So let's climb back up. From one pixel, wider than the orbits of all our planets. To the jets of newborn stars, punching through the dust. To the cliff that Webb made famous. To the bubble, blown open by a handful of massive stars. And finally, to the whole frame: more than a billion pixels, gathered in nine hours. Somewhere in here are thousands of stars still in the act of being born, and for the first time, every one of them is on the same record.
+So let's climb back up. From one pixel, wider than the orbits of all our planets. To the jets of newborn stars, punching through the dust. To the cliff that Webb made famous. To the bubble, blown open by a handful of massive stars. And finally, to the whole frame: more than a billion pixels, gathered in nine hours. Somewhere in here are thousands of stars still in the act of being born, and here, a great many of them sit on one single record.
 
 ## 25 · Making stars, or revealing them?
 
-So, is this cloud making new stars, or only revealing them? The honest answer is probably both. Some of the young stars on the rim were likely forming before the bubble arrived. Others may owe their existence to it. The real question is how much, and that is a question of counting, across whole bubbles and whole nebulae. For the first time, we have a telescope that can do that counting. The next mystery takes us to the other end of a star's life.
+So, is this cloud making new stars, or only revealing them? The honest answer is probably both. Some of the young stars on the rim were likely forming before the bubble arrived. Others may owe their existence to it. The real question is how much, and that is a question of counting, across whole bubbles and whole nebulae. And now we have a telescope built to do that counting, wide and sharp at once. The next mystery takes us to the other end of a star's life.

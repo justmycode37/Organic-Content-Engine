@@ -76,3 +76,12 @@ Facts were checked against primary sources (ESA, JAXA, NASA, JHUAPL, peer-review
 | simbio.jpg | Commons "BepiColombo SIMBIO-SYS full-disc image of Mercury" (683×384) | ESA & JAXA/BepiColombo/SIMBIO-SYS, processing E. Simioni & A. Tullo, CC BY-SA 3.0 IGO |
 
 No Ariane 5 launch photo is used; ESA's launch photos are under the ESA Standard Licence only.
+
+## Opening footage (0:00–0:10, moving real footage per the owner rule of 2026-12-19)
+| Clip | Source | Credit / licence | Use |
+|---|---|---|---|
+| op-colors | Commons "Colors of the Innermost Planet.webm" (NASA) | NASA/JHUAPL/Carnegie Institution of Washington, public domain | 0:00, sped up 1.67×; also the thumbnail frame |
+| op-fb4, op-fb6 | Commons "MTM's selfie footage of BepiColombo's eight-year journey ESA525588.webm" (flyby 4 around 2:42, flyby 6 around 3:04) | ESA/BepiColombo/MTM, processing Geraint Jones, CC BY-SA 3.0 IGO | cropped to remove the ESA logo and flyby captions, brightened |
+| op-m2 | Commons "Video - Mercury 2nd Fly-By - NASA's Messenger 2008 (52825727725).webm" | NASA/JHUAPL/CIW, animation from MESSENGER frames by Andrea Luck, CC BY 2.0 | sped up 3× |
+
+Each clip carries its credit on screen.

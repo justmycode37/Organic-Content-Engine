@@ -4,7 +4,7 @@ Long-form script, then and now, site by site. Titan narrates every chapter.
 
 ## 01 · One shadow is missing
 
-From lunar orbit, three Apollo flags can still be found by their shadows. The first flag ever planted on the Moon cannot. This is where it stood: the place where people first walked on another world, photographed from above, more than fifty years later. The lander is still there. So are the paths the astronauts walked. In this film, we visit all six landing sites, and put the crews' own photographs beside the views from orbit. We will see what half a century has changed, why no telescope on Earth can show you any of it, what happened to that first flag, and how long these traces can last. This is Mysteries of the Sky.
+From lunar orbit, three Apollo flags can still be found by their shadows. The first flag ever planted on the Moon cannot. This is where it stood: the place where people first walked on another world, photographed from above, decades later. The lander is still there. So are the paths the astronauts walked. In this film, we visit all six landing sites, and put the crews' own photographs beside the views from orbit. We will see what half a century has changed, why no telescope on Earth can show you any of it, what happened to that first flag, and how long these traces can last. This is Mysteries of the Sky.
 
 ## 02 · A camera that never stops
 
@@ -36,7 +36,7 @@ From orbit, both spacecraft fit in a single frame. The descent stage of Intrepid
 
 ## 09 · What thirty-one months did
 
-Surveyor's camera is the only piece of hardware ever brought back after years on the Moon, so it is our best evidence of what the Moon does to the things we leave there. Scientists who examined the parts found that the white paint had turned tan, darkened by sunlight and coated with fine dust. They looked hard for pits from micrometeorites, and could not confirm a single one. But on the side facing Apollo twelve, the surface had been sandblasted. When Intrepid landed, a hundred and fifty-five metres away, its rocket had sprayed dust across the crater. The worst damage came from the visitors themselves.
+Surveyor's camera, and the parts carried home with it, are the only hardware ever brought back after years on the Moon, so they are our best evidence of what the Moon does to the things we leave there. Scientists who examined the parts found that the white paint had turned tan, darkened by sunlight and coated with fine dust. They looked hard for pits from micrometeorites, and could not confirm a single one. But on the side facing Apollo twelve, the surface had been sandblasted. When Intrepid landed, a hundred and fifty-five metres away, its rocket had sprayed dust across the crater. The worst damage came from the visitors themselves.
 
 ## 10 · The cart and the crater
 
@@ -44,23 +44,23 @@ Apollo fourteen landed at Fra Mauro on the fifth of February, nineteen seventy-o
 
 ## 11 · The first car on the Moon
 
-Apollo fifteen landed on the thirtieth of July, nineteen seventy-one, between the Apennine mountains and a winding valley called Hadley Rille. Dave Scott and Jim Irwin brought the first lunar rover, and drove it for almost twenty-eight kilometres. In this photograph, Irwin salutes the flag, with the lander and the rover beside him and Mount Hadley behind. From orbit, the descent stage of the lander Falcon is easy to find. So is the rover, parked a short distance away, exactly where Scott left it, with its tracks running back to the lander.
+Apollo fifteen landed on the thirtieth of July, nineteen seventy-one, between the Apennine mountains and a winding valley called Hadley Rille. Dave Scott and Jim Irwin brought the first crewed lunar rover, and drove it for almost twenty-eight kilometres. In this photograph, Irwin salutes the flag, with the lander and the rover beside him and the mountain Hadley Delta behind. From orbit, the descent stage of the lander Falcon is easy to find. So is the rover, parked a short distance away, exactly where Scott left it, with its tracks running back to the lander.
 
 ## 12 · The highlands
 
-Apollo sixteen was the only mission to land in the bright highlands, near the crater Descartes, in April nineteen seventy-two. John Young and Charlie Duke drove more than twenty-six kilometres. In one famous frame, Young jumps beside the flag while saluting, and comes off the ground with a full backpack. Charlie Duke left a family photograph on the surface, sealed in plastic. From orbit, the lander Orion and its rover are there. The family picture is far too small to see, and whether its colours survived is anyone's guess.
+Apollo sixteen was the only mission to land in the central highlands, near the crater Descartes, in April nineteen seventy-two. John Young and Charlie Duke drove more than twenty-six kilometres. In one famous frame, Young jumps beside the flag while saluting, and comes off the ground with a full backpack. Charlie Duke left a family photograph on the surface, sealed in plastic. From orbit, the lander Orion and its rover are there. The family picture is far too small to see, and whether its colours survived is anyone's guess.
 
 ## 13 · The last footprints
 
-Apollo seventeen landed on the eleventh of December, nineteen seventy-two, in the valley of Taurus Littrow. Gene Cernan and Harrison Schmitt, a geologist, stayed three days and drove the rover almost thirty-six kilometres. Schmitt found soil that was orange, made of tiny beads of volcanic glass. On the fourteenth of December, Cernan climbed the ladder last. Before climbing in, he parked the rover about a hundred and sixty metres east of the lander, so its camera could film the liftoff. No one has walked on the Moon since. That was fifty-four years ago this week.
+Apollo seventeen landed on the eleventh of December, nineteen seventy-two, in the valley of Taurus Littrow. Gene Cernan and Harrison Schmitt, a geologist, stayed three days and drove the rover almost thirty-six kilometres. Schmitt found soil that was orange, made of tiny beads of volcanic glass. On the fourteenth of December, Cernan climbed the ladder last. Before climbing in, he parked the rover about a hundred and sixty metres east of the lander, so its camera could film the liftoff. No one has walked on the Moon since. That was fifty-four years ago.
 
 ## 14 · Taurus Littrow from twenty-one kilometres
 
-In August two thousand eleven, the orbiter dipped to about twenty-one kilometres above the surface, and took its sharpest views of the Apollo sites. This is Taurus Littrow from that pass. The descent stage of Challenger sits in the centre. Its shadow stretches across the soil. To the east, the rover sits where Cernan parked it. Rover tracks fan out in every direction, to the experiment station, to the craters they sampled. Dark specks mark the footpaths around the lander. Almost forty years after the last crew left, every trail is still legible.
+In August two thousand eleven, the orbiter dipped to about twenty-one kilometres above the surface, and took some of its sharpest views of the Apollo sites. This is Taurus Littrow from that pass. The descent stage of Challenger sits in the centre. Its shadow stretches across the soil. To the east, the rover sits where Cernan parked it. Rover tracks fan out in every direction, to the experiment station, to the craters they sampled. Dark specks mark the footpaths around the lander. Almost forty years after the last crew left, the trails are still there.
 
 ## 15 · How we know the flags stand
 
-Back to the opening claim. A flag is too thin to see from orbit. But the orbiter passes over each site many times, at different times of the lunar day. Line those images up in order, and a small dark line beside each lander swings around a fixed point, as the Sun moves across the sky. Something is standing there, upright, about the height of a flag. The team found these moving shadows at Apollo twelve, sixteen and seventeen. At fourteen and fifteen, the images are not clear enough to say. At Tranquility Base, there is no shadow to follow at all.
+Back to the opening claim. A flag is too thin to see from orbit. But the orbiter passes over each site many times, at different times of the lunar day. Line those images up in order, and a small dark line beside each lander swings around a fixed point, as the Sun moves across the sky. Something is standing there, upright, about the height of a flag. These moving shadows are clear at Apollo twelve, sixteen and seventeen. At fourteen and fifteen they are hard to make out, although the camera team concluded that those flags stand too, and the rover's camera saw Apollo fifteen's flag still standing after the crew had left. At Tranquility Base, there is no shadow to follow at all. A shadow shows that something is standing. It cannot tell us what is left of the cloth.
 
 ## 17 · Why not just use a telescope?
 
@@ -68,15 +68,15 @@ So if the hardware is still there, why can't a telescope on Earth show it? It is
 
 ## 18 · Circles on the Moon
 
-Draw that smallest detail as a circle, over a landing site. A good backyard telescope, looking through our turbulent air, blurs everything inside a circle about two kilometres across. The whole site is one smudge. The Hubble Space Telescope, above the air, with a mirror two point four metres wide, does much better: a circle about eighty metres wide. That still swallows the lander, the rover and the paths. To see the descent stage as even a single dot, you would need a mirror about forty-five metres across. Even the largest telescope now being built, at thirty-nine metres, would fall short.
+Draw that smallest detail as a circle, over a landing site. A good backyard telescope, looking through our turbulent air, blurs everything inside a circle about two kilometres across. The whole site is one smudge. The Hubble Space Telescope, above the air, with a mirror two point four metres wide, does much better: a circle about eighty metres wide. A lander is only about four metres across. Something that small can still be noticed if it is far brighter than its surroundings, like a star. A lander is not. Its light blends into the soil around it, and its tracks vanish completely. To see the descent stage as a dot of its own, you would need a mirror about forty-five metres across. Even the largest telescope now being built, at thirty-nine metres, would fall short.
 
 ## 19 · A light that comes back
 
-And yet, observatories on Earth touch the Apollo sites on many clear nights. Apollo eleven, fourteen and fifteen each left a panel of corner mirrors, retroreflectors that send light straight back to where it came from. Observatories in France, Italy and the United States fire laser pulses at them. By the time a pulse reaches the Moon, the beam is more than two kilometres wide, and almost all of the light misses. One pulse carries about three hundred million billion photons. On a good night, about one of them comes back. One is enough to time it.
+And yet, observatories on Earth touch the Apollo sites on many clear nights. Apollo eleven, fourteen and fifteen each left a panel of corner mirrors, retroreflectors that send light straight back to where it came from. Observatories in France, Italy, Germany and the United States fire laser pulses at them. By the time a pulse reaches the Moon, the beam is more than two kilometres wide, and almost all of the light misses. One pulse carries about three hundred million billion photons. On a good night, about one of them comes back. Each one that returns is timed.
 
 ## 20 · The mirrors are fading
 
-Those single photons measure the distance to the Moon to within a few millimetres. They show that the Moon is slowly moving away, about three point eight centimetres every year, as the tides transfer Earth's spin to its orbit. The mirrors are the last Apollo experiment still working. But they have changed. Today they return about ten times less light than they did in the nineteen seventies, and they perform worst at full Moon, when the Sun heats them. The most likely culprit is a thin film of dust.
+A single photon pins down the distance to within a few centimetres. Thousands of them, averaged together, measure it to within a few millimetres. They show that the Moon is slowly moving away, about three point eight centimetres every year, as the tides transfer Earth's spin to its orbit. The mirrors are the last Apollo experiment still working. But they have changed. A study in two thousand ten found that they return about ten times less light than they should, and less still at full Moon, when the Sun heats them. Its authors point to the most likely culprit: a thin film of dust.
 
 ## 21 · Sunlight without a sky
 
@@ -92,11 +92,11 @@ Look closely at the ground around each descent stage and there is something else
 
 ## 24 · The craters we made
 
-Not everything arrived gently. After sending each crew on its way, the Saturn rocket's third stage was steered into the Moon on purpose, so the seismometers left by earlier crews could listen to the ringing of the impact. The orbiter has found the craters of all five, irregular scars a few tens of metres across. Most of the ascent stages were crashed too, once their crews had transferred back. Five decades later, these are among the clearest signs of Apollo from orbit: wounds we made deliberately, to learn what lies beneath.
+Not everything arrived gently. From Apollo thirteen onward, after sending the crew on its way, the Saturn rocket's third stage was steered into the Moon on purpose, so the seismometers left by earlier crews could listen to the ringing of the impact. The orbiter has found the craters of all five, irregular scars a few tens of metres across. Most of the ascent stages were crashed too, once their crews had transferred back. Five decades later, these are among the clearest signs of Apollo from orbit: wounds we made deliberately, to learn what lies beneath.
 
 ## 25 · Seen by other eyes
 
-People sometimes ask whether the landings really happened. The evidence does not rest on one source. These orbital images are public, and anyone can inspect them. Japan's Kaguya orbiter found the Apollo fifteen blast halo independently. Observatories in France and Italy aim lasers at the mirrors and get light back from exactly where Apollo left them. And the three hundred and eighty-two kilograms of rock the crews brought home are still being studied in laboratories around the world. Every line of evidence points to the same six places.
+People sometimes ask whether the landings really happened. The evidence does not rest on one source. These orbital images are public, and anyone can inspect them. Japan's Kaguya orbiter found the Apollo fifteen blast halo independently. Observatories in France, Italy and Germany aim lasers at the mirrors and get light back from exactly where Apollo left them. And the three hundred and eighty-two kilograms of rock the crews brought home are still being studied in laboratories around the world. Each line of evidence was checked independently, and they all tell the same story.
 
 ## 26 · Human eyes again
 
@@ -104,4 +104,4 @@ In April twenty twenty-six, four astronauts on Artemis two flew around the Moon,
 
 ## 27 · How long will they last?
 
-So how long will the traces last? The footprints are a few centimetres deep. If the top two centimetres are churned in about eighty-one thousand years, the paths we saw from orbit should blur away within a few tens of thousands of years, not the millions often quoted. The descent stages, the rovers and the mirrors will last far longer. One question is still open: what the flags look like now, standing in full sunlight for more than half a century. The only way to know is for someone to go and look.
+So how long will the traces last? The footprints are a few centimetres deep. If the top two centimetres are churned in about eighty-one thousand years, the paths we saw from orbit should fade within something like a hundred thousand years, much sooner than the millions often quoted. The descent stages, the rovers and the mirrors will last far longer. One question is still open: what the flags look like now, standing in full sunlight for more than half a century. The only way to know is for someone to go and look.

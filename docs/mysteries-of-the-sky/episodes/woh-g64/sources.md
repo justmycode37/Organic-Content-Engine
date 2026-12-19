@@ -66,6 +66,15 @@ Checked 2026-12-19. Published versions win over preprints. Derived numbers are r
 | tarantula.jpg | weic2212a | NASA, ESA, CSA, STScI; CC BY 4.0 |
 | almaMC.jpg | ann13016a | ESO/C. Malin, CC BY 4.0 |
 
+## Video footage (cold open, 0:00–0:10)
+
+| Clip | Source | Credit / licence |
+|---|---|---|
+| Zoom from the Milky Way into the LMC and WOH G64 (sped up 3–5.5×; three cuts) | ESO video eso2417b, "Zooming into the star WOH G64" (https://www.eso.org/public/videos/eso2417b/) | ESO/Digitized Sky Survey 2/N. Risinger (skysurvey.org)/R. Gendler, ESO/M.-R. Cioni/VISTA Magellanic Cloud survey; acknowledgment Cambridge Astronomical Survey Unit; CC BY 4.0 |
+| GRAVITY image push-in; Paranal laser and sky footage (lower third cropped to remove the release captions) | ESO video eso2417a, "First zoomed-in picture of an extragalactic star" (https://www.eso.org/public/videos/eso2417a/) | ESO; footage ESO/L. Calçada, M. Kornmesser, C. Malin, B. Tafreshi (twanight.org), K. Ohnaka et al.; CC BY 4.0 |
+
+Thumbnail A/B are graded from eso2417b at 9.2 s (film time ≈ 1.9 s).
+
 ## Not verified / judgement calls
 
 - ESO's release says WOH G64 is "roughly 2000 times" the Sun; this exceeds the published radii (1,540–1,730 R☉), so the film does not use it.

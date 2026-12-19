@@ -8,37 +8,37 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openPlate|for decades it=ladderFlash|now two teams=verdicts|in this film=eggQuestion|this is mysteries=title',
+  1: 'cold@0|this is mysteries=title',
   2: 'eggToDot|on a dark night=paranalSky|our star sits=smashWhere|the light reaching=lightTrip|and through an ordinary=vistaDot',
   3: 'paranalUTs|the farther apart=baselines|together they act=virtualMirror|each pair measures=uvFill',
   4: 'eggData|that is smaller on=busMoon|yet at that distance=eggSolar|the picture was published=eggPress',
   5: 'eggTruth|onakas team suggested=twoShapers',
-  6: 'ladderOpen|the first rung=sunPhoto|you could line up=earthsRow|yet even the earths=rulerIntro',
+  6: 'ladderOpen|the first rung=sunPhoto|yet even the earths=rulerIntro',
   7: 'rdorPhoto|its diameter is=rungRdor|in 2023 the alma=almaSky|and watched bubbles=rdorBubbles|put r doradus=rungRdorEarth',
   8: 'betelAlma|in the mid1990s=betelHst|its radius is about=rungBetel|a beam of light=lightCross',
-  9: 'monsters|antares the heart=antaresPhoto|rw cephei in=rwCep|its radius is somewhere=rungRw',
-  10: 'rungWoh|and ended the title=paperQ|in our solar system=rungWohOrbits|light would need two=lightCross2|and several billion=sunsInside|it gives out about=lumLamp',
-  11: 'noEdge|rivals such as=vyPhoto|and the closeup shows=dustNotStar|what we can say=vistaRank|and one team now=rungTease',
-  12: 'massBirth|burn through the hydrogen=coreClock|when it runs out=swell|cool gas glows red=colourTemp',
+  9: 'monsters|rw cephei in=rwCep|its radius is somewhere=rungRw',
+  10: 'fieldWoh|in 2008=rungWoh|and ended the title=paperQ|in our solar system=rungWohOrbits|light would need two=lightCross2|and several billion=sunsInside|it gives out about=lumLamp',
+  11: 'noEdge|rivals such as=vyPhoto|and the closeup shows=dustNotStar|what we can say=fieldRank|and one team now=rungTease',
+  12: 'n11Birth|times the mass=massBirth|when the hydrogen=swell|cool gas glows red=colourTemp',
   13: 'oglePulse|with each beat=dustShells|then the heartbeat=ogleFalter',
-  14: 'paranalEggHook|but a survey telescope=ogleSurvey|between mid2013 and=colourJump|in a single year=colourSwatch',
-  15: 'prism|cool red supergiants=tioComb|spectra from 1986=specCards',
-  17: 'paperAthens|has transformed from=redToYellow|its infrared spectrum=thermo|they call it the=quoteAthens',
-  18: 'sameLight|their estimate of=rungShrink|they suggest two=twoCauses',
-  19: 'heliumLine|so wohg64 is=binaryUV|nobody has seen=hiddenCompanion|but here is the=eggArtCallback',
+  14: 'vistaHook|but a survey telescope=ogleTel|its records showed=ogleSurvey|between mid=colourJump|in a single year=colourSwatch',
+  15: 'prism|cool red supergiants=tioComb|spectra from 1986=specCards|but spectra taken=specLater',
+  17: 'paperAthens|had transformed from=redToYellow|its infrared spectrum=vltX|more than a thousand=thermo|they call it the=quoteAthens',
+  18: 'sameLight|from those spectra=rungShrink|about the size of=betelSame|they suggest two=twoCauses',
+  19: 'heliumLine|so woh g64=binaryUV|nobody has seen=hiddenCompanion|but here is the=lmcCallback',
   20: 'hrMap',
-  21: 'phoenixTitle|keiichi onaka the=eggPairOhnaka|they had observed=saltLog',
-  22: 'saltSpectra|their picture is=pairModel|and the systems total=lumSteady',
+  21: 'chronology|jacco van loon=phoenixTitle|they had observed=saltPhoto|between november=saltLog',
+  22: 'saltNight|their picture is=pairModel|and the systems total=lumSteady',
   23: 'longOrbit|that would fit the=shallowBands|it might even help=cocoonBinary|so for all their=agreement',
-  24: 'ogleFade|even the athens team=n11Photo|so was it a=eggFinal|either way one=tarantulaPhoto',
+  24: 'ogleFade|even the athens team=vltAthens|so was it a=lmcTurn|or was it red=saltVeil|either way one=lmcWatch',
   25: 'rvWiggle|second temperature=twoSpectra|and a second closeup=eggEpochs',
-  26: 'fateTree|astronomers already suspect=missingProgenitors',
+  26: 'fateTree',
   27: 'sn87Photo|its star had been=blueRed|woh g64 could=lmcTwoMarks',
-  28: 'eggArtEnd|whether that giant=verdicts2|the first closeup=paranalEggEnd|the next mystery=bridge',
+  28: 'eggArtEnd|did it really=verdicts2|the first closeup=paranalEggEnd|and next door=bridge',
   16: 'credits',
 };
-const archives = {};
-const pads = { 1: 0.6, 5: 1.8, 17: 1.8, 22: 1.6, 24: 2.2, 28: 1.2 };
+const archives = { cold: 'coldopen' };
+const pads = { 1: 0.6, 4: 1.6, 5: 1.8, 14: 2.0, 17: 1.8, 21: 1.4, 22: 1.6, 24: 2.4, 28: 1.2 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -75,35 +75,20 @@ for (const [key, spec] of Object.entries(plan)) {
 // being discussed), cut on word boundaries about every six seconds. The scene's
 // own clock keeps running across these cuts.
 const framings = {
-  verdicts: ['1.1:420:380', '1.1:860:380'],
   eggTruth: ['1.12:640:330', '1.1:600:420'],
-  twoShapers: ['1.12:420:380', '1.12:900:380'],
-  rulerIntro: ['1.1:500:380'],
-  rungWoh: ['1.1:520:380', '1.1:800:300'],
-  rungBetel: ['1.1:480:380'],
   noEdge: ['1.1:560:360', '1.12:720:300'],
   colourTemp: ['1.1:500:380', '1.1:820:420'],
   oglePulse: ['1.1:500:360', '1.1:860:360'],
   dustShells: ['1.1:420:380', '1.1:820:380'],
-  ogleFalter: ['1.1:800:360'],
   tioComb: ['1.12:500:360', '1.12:860:360'],
-  specCards: ['1.1:420:300', '1.1:820:480'],
   paperAthens: ['1.1:520:320', '1.1:700:400'],
-  rungShrink: ['1.1:480:400'],
-  twoCauses: ['1.12:420:380', '1.12:880:380'],
-  hrMap: ['1.12:820:380', '1.12:560:300', '1.12:420:420'],
-  eggPairOhnaka: ['1.1:520:360'],
+  hrMap: ['1.1:600:330', '1.08:700:420'],
   pairModel: ['1.1:460:380', '1.1:900:420'],
-  fateTree: ['1.1:420:380', '1.12:860:300', '1.12:860:520'],
   rvWiggle: ['1.1:640:260', '1.1:640:480'],
   sn87Photo: ['1.1:560:380'],
   paranalSky: ['1.08:800:300'],
-  paranalUTs: ['1.08:600:420'],
   eggData: ['1.1:640:420'],
-  rdorPhoto: ['1.1:440:360', '1.1:840:360'],
-  antaresPhoto: ['1.1:480:360'],
   rwCep: ['1.1:560:380'],
-  rungWohOrbits: [],
 };
 for (const [key, spec] of Object.entries(edits)) {
   const n = Number(key);
@@ -157,6 +142,14 @@ for (const n of order) {
   for (const w of raw) if (w.type === 'word') timeline.push([clean(w.text), +(offsets[n] + w.start).toFixed(3)]);
 }
 writeFileSync(fileURLToPath(new URL('../src/mysteries-of-the-sky/episodes/woh-g64/words.json', import.meta.url)), JSON.stringify(timeline));
+// Every shot's episode start, so the page can fade its text before a mosaic arrives.
+const shots = [];
+for (const n of order)
+  for (const cut of edits[n].split(',')) {
+    const [at, key] = cut.split(' ');
+    shots.push([+(offsets[n] + Number(at)).toFixed(3), key]);
+  }
+writeFileSync(fileURLToPath(new URL('../src/mysteries-of-the-sky/episodes/woh-g64/shots.json', import.meta.url)), JSON.stringify(shots));
 const ids = process.argv.length > 3 ? process.argv.slice(3).map(Number) : order;
 await renderSkyChapters({
   work,

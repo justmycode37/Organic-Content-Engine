@@ -4,7 +4,7 @@ Long-form script, about 2,450 words, about 12½ minutes. Titan narrates every ch
 
 ## 01 · A hundred and twenty-seven minutes
 
-On the first of March, nineteen eighty-two, a Soviet lander touched down on Venus and slowly began to cook. It was built to last thirty-two minutes. It kept talking for a hundred and twenty-seven. In that time, it sent home the first colour photographs ever taken on the surface of Venus. Four days later, its twin added a few more. And then, nothing. In more than forty years, no camera has seen the ground of Venus again. Its clock will run alongside this film, sped up, from touchdown to the last signal. Before it stops, you will see what those last photos show, why everything that lands there dies, and why the ground beneath them now looks restless. This is Mysteries of the Sky.
+On the first of March, nineteen eighty-two, a Soviet lander touched down on Venus and slowly began to cook. Four days later, its twin landed. Since then, no camera has looked at Venus from the ground. The first was built to last thirty-two minutes. It kept talking for a hundred and twenty-seven, and sent home the first colour photographs ever taken on the surface. Its clock runs alongside this film, from touchdown to the last signal. Before it stops: what the last photos show, why everything that lands there dies, and why the ground beneath them looks restless. This is Mysteries of the Sky.
 
 ## 02 · What is that lying in the dirt?
 
@@ -56,15 +56,15 @@ To survive even an hour, a lander was built like a thermos. Its heart was a seal
 
 ## 09 · Falling through the clouds
 
-Now its twin arrives. Venera fourteen fell through the same clouds on the fifth of March, nineteen eighty-two. The descent took about an hour. A parachute slowed it through the cloud deck, then let go at about forty-seven kilometres. From there it simply fell, braked only by a metal disc around its top. That should sound fatal. But near the ground the air is so thick that these landers touched down at about seven and a half metres per second, roughly the speed of a falling raindrop.
+Four days later, its twin followed it down. Venera fourteen fell through the same clouds on the fifth of March, nineteen eighty-two. The descent took about an hour. A parachute slowed it through the cloud deck, then let go at about forty-seven kilometres. From there it simply fell, braked only by a metal disc around its top. That should sound fatal. But near the ground the air is so thick that these landers touched down at about seven and a half metres per second, roughly the speed of a falling raindrop.
 
 ## 15 · The lens cap
 
-Venera fourteen landed about a thousand kilometres from its twin. It found no loose soil at all, only a flat expanse of layered rock. Its drill showed basalt much like the floor of Earth's oceans. And then came one of the unluckiest moments in planetary exploration. The lander carried a probe to test how hard the ground was. One of its own camera covers had fallen exactly where that probe came down. So the instrument measured the lens cap instead of Venus.
+Venera fourteen landed about a thousand kilometres from its twin. It found very little loose soil, mostly a flat expanse of layered rock. Its drill brought up basalt, the same kind of rock that lines the ocean floors on Earth. And then came one of the unluckiest moments in planetary exploration. The lander carried a probe to test how hard the ground was. One of its own camera covers had fallen exactly where that probe came down. So the instrument measured the lens cap instead of Venus.
 
 ## 17 · The last photos
 
-Venera fourteen worked for fifty-seven minutes. These panoramas are the last photographs ever taken on the surface of Venus. Look at the layered plates of stone stretching away to the horizon, the bright landing ring, the striped colour chart, and a lens cap lying on the rock. That was March, nineteen eighty-two. Since then, more than forty years have passed. Spacecraft have landed on the Moon, on Mars, on asteroids, and even on Saturn's moon Titan. But no camera has looked at the ground of Venus again.
+Venera fourteen worked for fifty-seven minutes. These panoramas are the last photographs ever taken on the surface of Venus. Look at the layered plates of stone stretching away to the horizon, the bright landing ring, the striped colour chart, and a lens cap lying on the rock. That was March, nineteen eighty-two. Since then, more than forty years have passed. Spacecraft have landed on the Moon, on Mars, on asteroids, and even on Saturn's moon Titan. But no camera has looked at Venus from the ground again.
 
 ## 18 · Seeing through the clouds
 
@@ -92,7 +92,7 @@ In September twenty twenty, a team using telescopes in Hawaii and Chile reported
 
 ## 24 · Life in the clouds?
 
-Why does anyone even ask? About fifty kilometres up, the temperature and pressure are close to those on Earth's surface. But those clouds are droplets of concentrated sulfuric acid, far drier than any place where life is known to survive. No one has found life there. In twenty twenty-six, headlines again suggested life on Venus. They came from a conference study modelling how microbes from Earth might reach the clouds inside meteorites. It is an idea worth testing. It is not a discovery.
+Why does anyone even ask? About fifty kilometres up, the air pressure is close to Earth's at sea level, and a little higher, around fifty-five kilometres, the temperature is a mild thirty degrees. But those clouds are droplets of concentrated sulfuric acid, far drier than any place where life is known to survive. No one has found life there. In twenty twenty-six, headlines again suggested life on Venus. They came from a conference study modelling how microbes from Earth might reach the clouds inside meteorites. It is an idea worth testing. It is not a discovery.
 
 ## 25 · Going back
 
@@ -100,8 +100,8 @@ To test it, we have to go back. NASA's DAVINCI probe is planned to launch around
 
 ## 26 · Minute one hundred and twenty-seven
 
-Back on the surface, our clock has reached a hundred and twenty-seven minutes. Venera thirteen's signal grows noisy, and then it is gone. But remember Venera nine. The lander did not fall silent because Venus killed it. The spacecraft relaying its signal had flown out of range. Down on the ground, it may still have been sweeping its cameras, sending stripes to no one, until the heat finally won. No one knows exactly when. And the open question is the one its photos cannot answer: is the ground of Venus still moving today?
+Back on the surface, our clock has reached a hundred and twenty-seven minutes. Venera thirteen's signal grows noisy, and then it stops. Its relay was a flyby spacecraft, racing away past Venus, and its window was closing, so controllers on Earth ended the session. Down on the ground, the lander may still have been sweeping its cameras, sending stripes to no one, until the heat finally won. No one knows exactly when. And the open question is the one its photos cannot answer: is the ground of Venus still moving today?
 
 ## 27 · The next mystery
 
-Those few panoramas from nineteen eighty-two remain our only look at the surface of Venus. Until another probe falls through the clouds, they are all we have. But far beyond the asteroid belt, there is one more world where a single probe fell through thick orange haze, landed, and took pictures before falling silent. The next mystery: the only photos ever taken on the surface of Titan.
+Those few panoramas from nineteen eighty-two remain our only look at Venus from the ground. Until another probe falls through the clouds, they are all we have. But far beyond the asteroid belt, there is one more world where a single probe fell through thick orange haze, landed, and took pictures before falling silent. The next mystery: the only photos ever taken on the surface of Titan.

@@ -1,14 +1,14 @@
 # The Only Photos Ever Taken on Titan's Surface
 
-Long-form script, about 2,350 words, about 13 minutes. Titan narrates every chapter. Shape: the Huygens descent in real time, then what came after.
+Long-form script, about 2,350 words, about 13 minutes. Titan narrates every chapter. Shape: the Huygens descent, then what came after.
 
 ## 01 · Stones on another world
 
-These stones are lying on the surface of Titan, Saturn's largest moon, more than a billion kilometres from the Sun. They are in the only photographs ever taken from the ground of a world in the outer solar system. A probe called Huygens fell for two and a half hours through an orange sky to take them. Half of the pictures it took never reached Earth. By the end of this film, you'll know what it landed on, what was lost, and what Titan has been hiding ever since. This is Mysteries of the Sky.
+These stones lie on the surface of Titan, Saturn's largest moon. They are in the only photographs ever taken on the ground of a world in the outer solar system. A probe called Huygens fell for two and a half hours through an orange sky to take them. Half of the pictures it took never reached Earth. By the end of this film, you'll know what it landed on, what was lost, and what Titan has been hiding ever since. This is Mysteries of the Sky.
 
-## 02 · A face no one could see
+## 02 · One command, never sent
 
-Why did it take a parachute to see them? When Voyager One flew past Titan in November nineteen eighty, it saw only a featureless orange ball. Titan is bigger than the planet Mercury, and it is the only moon with a thick atmosphere. Its air is mostly nitrogen, and at the ground it presses down about one and a half times harder than the air on Earth. High above, sunlight breaks methane apart, and the pieces join into an orange haze of organic smog. From space, the surface was a blank. To see it, something had to fall through.
+Those lost pictures were not destroyed. They were never heard. Huygens sent them on a radio channel that its relay, the Cassini spacecraft, was not listening to, because one command had never been sent. No one would find out until the probe was already falling. But why send a probe to fall at all? When Voyager One flew past in November nineteen eighty, Titan was a featureless orange ball, bigger than the planet Mercury and wrapped in thick, smoggy air. From space, the surface was a blank. To see it, something had to fall through.
 
 ## 03 · A probe built to fall once
 
@@ -28,7 +28,7 @@ On the fourteenth of January, two thousand five, at five past nine in the mornin
 
 ## 07 · The clock starts
 
-At about ten past nine, around a hundred and sixty kilometres up, a small pilot parachute pulled off the back cover, and the main parachute opened, eight point three metres wide. The heat shield dropped away. From here, the fall would take two hours, twenty-seven minutes and fifty seconds. But fifteen minutes in, the big parachute was cut loose, and a smaller one, three metres across, took over. A slower fall would have outlasted the batteries, and Cassini, flying past overhead, listening. So Huygens dropped faster, and saved its time for the ground.
+At about ten past nine, around a hundred and sixty kilometres up, a small pilot parachute pulled off the back cover, and the main parachute opened, eight point three metres wide. The heat shield dropped away. From the first parachute, the fall would take two hours, twenty-seven minutes and fifty seconds. But fifteen minutes in, the big parachute was cut loose, and a smaller one, three metres across, took over. A slower fall would have outlasted the batteries, and Cassini, flying past overhead, listening. So Huygens dropped faster, and saved its time for the ground.
 
 ## 08 · Inside the orange
 
@@ -36,7 +36,7 @@ About a minute and a half after the parachute opened, the cameras started. There
 
 ## 09 · The command no one sent
 
-And there was a problem no one could see yet. Huygens talked to Cassini on two radio channels, A and B. Most of its measurements went out on both, as a backup. But to send home twice as many pictures, the camera split its images between the two. Cassini's receiver for channel A needed a precise clock to lock onto the signal, and the command to switch that clock on had been left out of Cassini's instructions. Channel A was talking to a receiver that wasn't listening. About three hundred and fifty pictures came home: half of what the camera took. The other half are gone.
+And there was a problem no one could see yet. Huygens talked to Cassini on two radio channels, A and B. Most of its measurements went out on both, as a backup. But to send home twice as many pictures, the camera split its images between the two. Cassini's receiver for channel A needed a precise clock to lock onto the signal, and the command to switch that clock on had been left out of Cassini's instructions. Channel A was talking to a receiver that wasn't listening. About three hundred and fifty pictures from the descent came home, roughly half of what the camera took. The rest are gone.
 
 ## 10 · Rescued from Earth
 
@@ -96,11 +96,11 @@ And beneath all of it, Titan may hide water. In twenty twelve, Cassini's team fo
 
 ## 25 · A signal no one can name
 
-Titan's chemistry keeps surprising us too. In twenty twenty-five, chemists at Chalmers University and NASA showed in the lab that frozen hydrogen cyanide can take methane and ethane into its crystals, a mix the old rule, like dissolves like, says should not happen. In twenty twenty-six, the James Webb Space Telescope found a dip in the infrared light from Titan's surface, at five point one one microns, that matches no known molecule, and the same dip on Pluto. And in December twenty twenty-six, astronomers using ALMA reported the first clear detection of methanimine in Titan's air, a possible step toward some of life's building blocks.
+Titan's chemistry keeps surprising us too. In twenty twenty-five, chemists at Chalmers University and NASA showed in the lab that frozen hydrogen cyanide can take methane and ethane into its crystals, a mix the old rule, like dissolves like, says should not happen. In twenty twenty-six, the James Webb Space Telescope found a dip in the infrared light from Titan, probably from its surface, at five point one one microns, that matches no known molecule, and the same dip on Pluto. And in December twenty twenty-six, astronomers using ALMA reported the first clear detection of methanimine in Titan's air, a possible step toward some of life's building blocks.
 
 ## 26 · Clouds over the lakes
 
-Webb has also watched Titan's weather, in a season Cassini never saw. In July twenty twenty-three, Webb and the Keck Observatory caught clouds over the northern lakes, and saw them rise higher within a few days, a strong sign of convection, the kind of rising air that builds storms on Earth. Webb also made the first definite detection of the methyl radical, the first fragment made when sunlight breaks methane apart: step one of the chemistry that builds the haze and the dunes.
+Webb has also watched Titan's weather later in northern summer, after Cassini's mission had ended. In July twenty twenty-three, Webb and the Keck Observatory caught clouds over the northern lakes, and saw them rise higher within a few days, a strong sign of convection, the kind of rising air that builds storms on Earth. Webb also made the first definite detection of the methyl radical, the first fragment made when sunlight breaks methane apart: step one of the chemistry that builds the haze and the dunes.
 
 ## 27 · A drone for Titan
 
@@ -108,4 +108,4 @@ To answer these questions, we have to go back. NASA's Dragonfly is a rotorcraft 
 
 ## 28 · The second set of photographs
 
-When Dragonfly opens its cameras, it will take only the second set of pictures ever made on Titan's ground, in the same sand sea that begins beside Huygens. Huygens landed on a damp floodplain of ice pebbles, soaked in methane. It lost half its pictures to a command no one sent. What Titan is hiding, an ocean or slush, and chemistry no one can name yet, is still open. For now, these stones are the only ones we have ever seen there. The next mystery is waiting even farther out.
+When Dragonfly opens its cameras, it will take only the second set of pictures ever made on Titan's ground, in the same sand sea that begins beside Huygens. Huygens landed on a damp floodplain of ice pebbles, soaked in methane. It lost half its pictures to a command no one sent. What Titan is hiding, an ocean or slush, and chemistry no one can name yet, is still open. For now, these stones are the only ones we have ever seen there. And that unnamed dip in Titan's light turns up again on Pluto, more than four times farther from the Sun. That is where the next mystery is waiting.

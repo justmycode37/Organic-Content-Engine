@@ -5,7 +5,7 @@
 // (2022), ESO and Hubble Eta Carinae images are real, palette-graded. Diagrams are labelled
 // schematic.
 import { c, W, H } from './stage.ts';
-import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, load, setTimeline, episodeFrame, arriveByMosaic, cutTo, lockCamera, cue as shotCue } from './aurora-core.ts';
+import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, load, setTimeline, episodeFrame, arriveByMosaic, cutTo, lockCamera, hud, cue as shotCue } from './aurora-core.ts';
 import { dot } from './aurora-scenes.ts';
 import { lime, hash, on, cue, dusk, sphere, framed, framedPoint, label as skyLabel, stars, scrim, grad, line, lensGlow, arrow } from './sky-kit.ts';
 import words from './roman-carina/words.json';
@@ -14,6 +14,7 @@ import bubbleUrl from './roman-carina/bubble.jpg';
 import zoneUrl from './roman-carina/cliffzone.jpg';
 import rcliffsUrl from './roman-carina/rcliffs.jpg';
 import rmidUrl from './roman-carina/rmid.jpg';
+import rrimUrl from './roman-carina/rrim.jpg';
 import rstarUrl from './roman-carina/rstar.jpg';
 import rpixelsUrl from './roman-carina/rpixels.png';
 import eastUrl from './roman-carina/east.jpg';
@@ -29,8 +30,10 @@ import hubbleUrl from './roman-carina/hubble.jpg';
 import hubbleridgeUrl from './roman-carina/hubbleridge.jpg';
 import hcarinaUrl from './roman-carina/hcarina.jpg';
 import esocarinaUrl from './roman-carina/esocarina.jpg';
+import esomainUrl from './roman-carina/esomain.jpg';
 import etacarUrl from './roman-carina/etacar.jpg';
 import etauvUrl from './roman-carina/etauv.jpg';
+import fullmaskUrl from './roman-carina/fullmask.png';
 
 setTimeline(words as [string, number][]);
 const raw = {
@@ -39,6 +42,7 @@ const raw = {
   zone: load(zoneUrl),
   rcliffs: load(rcliffsUrl),
   rmid: load(rmidUrl),
+  rrim: load(rrimUrl),
   rstar: load(rstarUrl),
   rpixels: load(rpixelsUrl),
   east: load(eastUrl),
@@ -54,8 +58,10 @@ const raw = {
   hubbleridge: load(hubbleridgeUrl),
   hcarina: load(hcarinaUrl),
   esocarina: load(esocarinaUrl),
+  esomain: load(esomainUrl),
   etacar: load(etacarUrl),
   etauv: load(etauvUrl),
+  fullmask: load(fullmaskUrl),
 };
 const P: Record<string, HTMLCanvasElement> = {};
 
@@ -117,6 +123,22 @@ function duskGrade(img: Img, { own = 0.42, gamma = 0.85, sat = 1.3, hiCut = 0.00
   return g;
 }
 /** A copy whose edges fade to transparent, so a finer layer melts into the coarser one. */
+function masked(src: HTMLCanvasElement, mask: Img) {
+  const g = document.createElement('canvas');
+  g.width = src.width;
+  g.height = src.height;
+  const x = g.getContext('2d')!;
+  x.drawImage(mask, 0, 0, g.width, g.height);
+  // Mask luminance → alpha.
+  const d = x.getImageData(0, 0, g.width, g.height);
+  for (let i = 0; i < d.data.length; i += 4) {
+    d.data[i + 3] = d.data[i];
+  }
+  x.putImageData(d, 0, 0);
+  x.globalCompositeOperation = 'source-in';
+  x.drawImage(src, 0, 0);
+  return g;
+}
 function feather(src: HTMLCanvasElement, f = 0.08) {
   const g = document.createElement('canvas');
   g.width = src.width;
@@ -246,9 +268,10 @@ function matched(img: Img, gain: ReturnType<typeof gainField>, lx0: number, ly0:
   x.putImageData(d, 0, 0);
   return g;
 }
-const roman = ['full', 'bubble', 'zone', 'rcliffs', 'rmid', 'rstar', 'rpixels'];
+const roman = ['full', 'bubble', 'zone', 'rcliffs', 'rmid', 'rrim', 'rstar', 'rpixels'];
 const gradeOpts: Record<string, GradeOpts> = {
   esocarina: { own: 0.5 },
+  esomain: { own: 0.5 },
   hcarina: { own: 0.5 },
   webb: { own: 0.5 },
   webbdeep: { own: 0.5 },
@@ -264,13 +287,16 @@ Object.assign(window, {
     const gain = gainField(raw.zone, raw.rcliffs);
     const src: Record<string, Img> = { ...raw };
     src.rcliffs = matched(raw.rcliffs, gain, 0, 0, 1, 1);
-    src.rmid = matched(raw.rmid, gain, 670 / 3834, 916 / 2157, 1630 / 3834, 1456 / 2157);
-    src.rstar = matched(raw.rstar, gain, 1291 / 3834, 625 / 2157, 2251 / 3834, 1165 / 2157);
+    src.rmid = matched(raw.rmid, gain, 190 / 3834, 646 / 2157, 2110 / 3834, 1726 / 2157);
+    src.rrim = matched(raw.rrim, gain, 1914 / 3834, 150 / 2157, 3834 / 3834, 1230 / 2157);
+    src.rstar = matched(raw.rstar, gain, 571 / 3834, 220 / 2157, 2971 / 3834, 1570 / 2157);
     src.rpixels = matched(raw.rpixels, gain, 1070 / 3834, 1141 / 2157, 1230 / 3834, 1231 / 2157);
     for (const [k, img] of Object.entries(src)) P[k] = duskGrade(img, roman.includes(k) ? { levels, gamma: 1.55, crush: 0.08, own: 0.5 } : gradeOpts[k]);
     // NASA's own colours, for "the colours are a translation".
     P.fullTrue = duskGrade(raw.full, { levels, own: 1, sat: 1, gamma: 1.55, crush: 0.08 });
-    for (const k of ['bubble', 'zone', 'rcliffs', 'rmid', 'rpixels']) P[k + 'F'] = feather(P[k], k === 'rpixels' ? 0.05 : 0.08);
+    // The mosaic's unexposed black border becomes transparent, so wide shots sit on dusk.
+    for (const k of ['full', 'fullTrue']) P[k] = masked(P[k], raw.fullmask);
+    for (const k of ['bubble', 'zone', 'rcliffs', 'rmid', 'rrim', 'rpixels']) P[k + 'F'] = feather(P[k], k === 'rpixels' ? 0.05 : 0.08);
     P.rcliffsSoft = soften(P.rcliffs, 20);
   }),
 });
@@ -287,18 +313,34 @@ function frameZoom() {
   return Math.min(1.15, Number(f.split(':')[0])) * (1 + 0.006 * Math.min(shotCue.t, 12));
 }
 /** Labels stay where they were on screen when a framing pushes in, so none leave the safe area. */
-const label: typeof skyLabel = (s, x, y, a, size = 22, ...rest) => {
+/** Shots that arrive through a tile transition: their labels wait until the tiles have landed. */
+const ARRIVE = new Set(['title', 'jewelPhoto', 'eastPhoto', 'esoWide', 'hcarinaPhoto', 'webbPhoto', 'reiterJets', 'jetPhoto', 'embeddedPhoto', 'galaxyPhoto', 'pnPhoto', 'etaContext', 'etacarPhoto', 'etauvPhoto', 'wholeNebula', 'bridge']);
+function arrivalHold() {
+  const k = shotCue.key.split('~')[0];
+  return shotCue.prev && ARRIVE.has(k) ? ease(shotCue.t, 1.0, 1.5) : 1;
+}
+const label: typeof skyLabel = (s, x, y, a0, size = 22, ...rest) => {
+  const a = a0 * arrivalHold();
+  const align = rest[1] ?? 'left';
+  // Layout labels on the margins (titles, captions, footers) are drawn after the camera push,
+  // so the push and drift can never carry them past the 104 px margin.
+  if ((align === 'left' && x <= 112) || (align === 'right' && x >= 1168) || y >= 586) {
+    const k = a * tail();
+    if (k > 0.01) hud(() => skyLabel(s, x, y, k, size, ...rest));
+    return;
+  }
   const z = frameZoom();
   skyLabel(s, 640 + (x - 640) / z, 360 + (y - 360) / z, a * tail(), size / z, ...rest);
 };
 /** A number that is lime only while it is being spoken, ink before and after. */
 function num(s: string, x: number, y: number, t: number, phrase: string, size = 30, align: CanvasTextAlign = 'left', style: 'sans' | 'title' | 'italic' | 'caps' = 'title', a?: number) {
   const alpha = a ?? on(t, phrase, 0.6);
-  const hot = on(t, phrase, 0.3) * (1 - ease(t, cue(phrase) + 2.6, cue(phrase) + 3.4));
+  // Lime only while the number is being said, so two values are never lit at once.
+  const hot = on(t, phrase, 0.3) * (1 - ease(t, cue(phrase) + 1.1, cue(phrase) + 1.7));
   label(s, x, y, alpha * (1 - hot), size, ink, align, style);
   label(s, x, y, alpha * hot, size, lime, align, style);
 }
-const schematic = (t: number, s = 'schematic') => label(s, 1176, 636, ease(t, 0.4, 1.2), 18, muted, 'right', 'italic');
+const schematic = (t: number, s = 'schematic', top = false) => label(s, 1176, top ? 96 : 636, ease(t, 0.4, 1.2), 18, muted, 'right', 'italic');
 const caption = (t: number, s: string) => label(s, 104, 636, ease(t, 0.5, 1.5), 18, muted);
 function night(g: number, n = 120, seed = 3) {
   c.fillStyle = grad(0, 0, W * 0.4, H, ['#07061a', '#0d0a1e', '#160f28']);
@@ -313,6 +355,11 @@ function leftShade(a = 0.75, w = 0.6) {
   c.fillStyle = grad(0, 0, W * w, 0, [`rgba(4,4,17,${a})`, 'rgba(4,4,17,0)']);
   c.fillRect(-40, -40, W * w + 40, H + 80);
 }
+/** Fade in on a spoken phrase; only when the phrase is absent from this shot, on a fixed
+ * clock instead. (`on() || ease()` would run early, then snap back when the phrase came.) */
+function when(t: number, phrase: string, d: number, a: number, b: number) {
+  return cue(phrase) < 1e3 ? on(t, phrase, d) : ease(t, a, b);
+}
 /** 'phrase' ramps on the spoken phrase, '@s' at s seconds, 'phrase|@s' falls back to s. */
 function noteAlpha(t: number, ph: string) {
   const [phrase, at] = ph.startsWith('@') ? ['', ph] : ph.split('|');
@@ -321,11 +368,33 @@ function noteAlpha(t: number, ph: string) {
 }
 /** A photo with a caption and stacked notes; a note whose third entry is a phrase is a
  * spoken number (lime while it is said). */
-function photo(key: string, fx: number, fy: number, cap: string, zoom = 1.05, rate = 0.03, notes: [string, string, string?][] = []) {
+type Ring = { x: number; y: number; r: number; ph: string; at: number };
+/** A ring (and short pointer) on a subject of a framed photo, in the photo's own fractions. */
+function photoRing(key: string, zoom: number, fx: number, fy: number, t: number, ring: Ring) {
+  const [x, y] = framedPoint(P[key], W / 2, H / 2, W + 80, H + 80, zoom, fx, fy, ring.x, ring.y);
+  const a = when(t, ring.ph, 0.8, ring.at, ring.at + 0.8) * tail();
+  if (a <= 0.01) return;
+  c.save();
+  c.globalAlpha = a;
+  c.strokeStyle = '#04040f88';
+  c.lineWidth = 6;
+  c.beginPath();
+  c.arc(x, y, ring.r, 0, tau);
+  c.stroke();
+  c.strokeStyle = ink;
+  c.lineWidth = 2.5;
+  c.setLineDash([10, 7]);
+  c.beginPath();
+  c.arc(x, y, ring.r, 0, tau);
+  c.stroke();
+  c.restore();
+}
+function photo(key: string, fx: number, fy: number, cap: string, zoom = 1.05, rate = 0.03, notes: [string, string, string?][] = [], ring?: Ring) {
   return (t: number) => {
     c.fillStyle = '#0d0a1e';
     c.fillRect(-40, -40, W + 80, H + 80);
     framed(P[key], W / 2, H / 2, W + 80, H + 80, zoom + rate * t, fx, fy);
+    if (ring) photoRing(key, zoom + rate * t, fx, fy, t, ring);
     if (notes.length) leftShade(0.72, 0.62);
     scrim();
     notes.forEach(([s, ph, spoken], i) => {
@@ -364,7 +433,8 @@ const layers: Layer[] = [
   { key: 'bubbleF', x: 0.445, y: 0.6085 * A, w: 0.512, h: 0.463 * A, rot: 0, d: 4688, fade: [0.5, 1], f: 0.08 },
   { key: 'zoneF', x: 0.487, y: 0.705 * A, w: 0.2666, h: 0.2412 * A, rot: 0, d: 6000, fade: [0.55, 1.05], f: 0.08 },
   cliffLayer('rcliffsF', 0.5, 0.5, 1, 1, 28100, [0.6, 1.2], 0.08),
-  cliffLayer('rmidF', 1150 / 3834, 1186 / 2157, 960 / 3834, 540 / 2157, 44900, [0.8, 1.4], 0.08),
+  cliffLayer('rmidF', 1150 / 3834, 1186 / 2157, 1920 / 3834, 1080 / 2157, 44900, [0.8, 1.4], 0.08),
+  cliffLayer('rrimF', 2874 / 3834, 690 / 2157, 1920 / 3834, 1080 / 2157, 44900, [0.8, 1.4], 0.08),
   cliffLayer('rpixelsF', 1150 / 3834, 1186 / 2157, 160 / 3834, 90 / 2157, 44900, [4, 7], 0.05, true),
 ];
 // Levels 4 and 5 sit on the cliff's glowing edge, at native pixel (1150, 1186) of the close-up.
@@ -379,9 +449,12 @@ const WHOLE: Cam = { u: 0.5, v: 0.5, w: 1.2 },
   BUBBLE: Cam = { u: 0.445, v: 0.6085, w: 0.512 },
   ZONE: Cam = { u: 0.487, v: 0.705, w: 0.2666 },
   CLIFF: Cam = { u: CL.u, v: CL.v, w: CL.w * 0.94, r: TH },
-  MID: Cam = { u: JU, v: JV, w: ((CL.w * 960) / 3834) * 0.94, r: TH },
+  MID: Cam = { u: JU, v: JV, w: ((CL.w * 1920) / 3834) * 0.98, r: TH },
   PIX: Cam = { u: MU, v: MV, w: ((CL.w * 160) / 3834) * 1.0, r: TH },
   ONEPIX: Cam = { u: P1[0], v: P1[1], w: (CL.w * 14) / 3834, r: TH };
+// The cliff's glowing rim, upper right of Roman's close-up, at native resolution.
+const RIMC = cliffUV(2874 / 3834, 690 / 2157);
+const RIM: Cam = { u: RIMC[0], v: RIMC[1], w: ((CL.w * 1920) / 3834) * 0.96, r: TH };
 /** Zoom from a to b as if diving at a fixed point: log-even in scale. */
 function glide(a: Cam, b: Cam, f: number): Cam {
   const w = Math.exp(mix(Math.log(a.w), Math.log(b.w), f));
@@ -425,8 +498,11 @@ function covers(L: Layer, cam: Cam) {
 }
 /** Paint the mosaic through the camera, finer layers fading in as they are needed. */
 function deep(cam: Cam, trueMix = 0) {
-  c.fillStyle = '#04040f';
+  // Dusk space behind the mosaic (seen around the whole frame), not black bars.
+  c.fillStyle = grad(0, 0, W * 0.4, H, ['#09071c', '#0f0b22', '#1a1029']);
   c.fillRect(-40, -40, W + 80, H + 80);
+  c.fillStyle = grad(0, H * 0.55, 0, H * 0.45, ['rgba(99,55,74,0)', 'rgba(135,63,64,0.16)']);
+  c.fillRect(-40, H * 0.55, W + 80, H * 0.45 + 40);
   const s = W / cam.w;
   const alpha = layers.map((L, i) => (i === 0 ? 1 : ease(s / layers[i - 1].d, L.fade[0], L.fade[1])));
   let start = 0;
@@ -465,6 +541,27 @@ const cliffBox: Box = { x: CL.u, y: CL.v * A, w: CL.w, h: CL.h, rot: TH };
 const midBox: Box = { ...layers[4], rot: TH };
 function boxFromUV(u0: number, v0: number, u1: number, v1: number): Box {
   return { x: (u0 + u1) / 2, y: ((v0 + v1) / 2) * A, w: u1 - u0, h: (v1 - v0) * A, rot: 0 };
+}
+// Webb's Cosmic Cliffs picture (weic2205a) registered on the mosaic by matching stars (SIFT +
+// RANSAC similarity fit, three independent fits agree): centre (0.4918, 0.7110), 8.65% of the
+// mosaic's width, rolled −22.9°. It is not the same footprint as Roman's own close-up.
+const webbBox: Box = { x: 0.4918, y: 0.711 * A, w: 0.0865, h: 0.0805 * A, rot: (-22.9 * Math.PI) / 180 };
+const WEBBCAM: Cam = { u: 0.4918, v: 0.711, w: 0.0865 * 0.97, r: webbBox.rot };
+/** The whole mosaic in frame, with a little dusk around it. */
+const ALL: Cam = { u: 0.5, v: 0.5, w: 1.13 };
+/** Webb's picture drawn in its registered place, through the camera. */
+function webbOnMosaic(cam: Cam, a: number) {
+  if (a <= 0.005) return;
+  const p = corners(cam, webbBox);
+  c.save();
+  c.globalAlpha *= a;
+  const ang = Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]),
+    bw = Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]),
+    bh = Math.hypot(p[3][0] - p[0][0], p[3][1] - p[0][1]);
+  c.translate(p[0][0], p[0][1]);
+  c.rotate(ang);
+  c.drawImage(P.webb, 0, 0, bw, bh);
+  c.restore();
 }
 const bubbleBox = boxFromUV(0.189, 0.377, 0.701, 0.84);
 function corners(cam: Cam, b: Box) {
@@ -507,11 +604,11 @@ function ringUV(cam: Cam, u: number, v: number, ru: number, rv: number, color: s
 // Positions in the mosaic (fractions of width/height), from template matching Roman's
 // close-ups against the full image. Gum 31's cavity and NGC 3324 are by eye.
 const CAVITY = { u: 0.456, v: 0.583, ru: 0.11, rv: 0.2 };
+const CAVITYCAM: Cam = { u: 0.456, v: 0.6, w: 0.34 };
 const NGC3324 = { u: 0.425, v: 0.6 };
 const PN = boxFromUV(0.1913, 0.6892, 0.2467, 0.7395);
 const JET = boxFromUV(0.5927, 0.5327, 0.6253, 0.5627);
 const JEWEL = boxFromUV(0.7207, 0.731, 0.85, 0.8478);
-const GALAXY = boxFromUV(0.727, 0.5, 0.754, 0.52);
 
 // The depth gauge: five rungs, the current one lit, a live "pixels across" readout.
 const levelNames = ['the whole frame', 'the bubble', 'one cliff', 'jets of newborn stars', 'one pixel'];
@@ -520,15 +617,15 @@ function levelOf(cam: Cam) {
 }
 function gauge(cam: Cam, a: number, lit = levelOf(cam)) {
   if (a <= 0.01) return;
+  const k = a * tail();
+  if (k > 0.01) hud(() => gaugeHud(cam, k, lit));
+}
+function gaugeHud(cam: Cam, a: number, lit: number) {
   const x = 1150,
     y0 = 200,
     gap = 62;
   c.save();
-  const z = frameZoom();
-  c.translate(W / 2, H / 2);
-  c.scale(1 / z, 1 / z);
-  c.translate(-W / 2, -H / 2);
-  c.globalAlpha *= a * tail();
+  c.globalAlpha *= a;
   c.fillStyle = grad(W - 420, 0, 420, 0, ['rgba(4,4,17,0)', 'rgba(4,4,17,0.7)']);
   c.fillRect(W - 420, -40, 460, H + 80);
   line([[x, y0], [x, y0 + gap * 4]], '#c9b9dd66', 2);
@@ -539,7 +636,8 @@ function gauge(cam: Cam, a: number, lit = levelOf(cam)) {
     text(String(i + 1), x + 24, y + 7, 20, on1 ? ink : muted, 'left', 'title');
     if (on1) text(levelNames[i], x - 22, y + 7, 22, ink, 'right', 'sans');
   }
-  const px = cam.w * 45680;
+  // Clamped to the mosaic's width: wider views include dusk around it.
+  const px = Math.min(cam.w, 1) * 45680;
   const read = px > 1000 ? Math.round(px / 10) * 10 : Math.round(px);
   text('≈ ' + read.toLocaleString('en-US') + ' pixels across', 1176, y0 + gap * 4 + 64, 18, muted, 'right', 'italic');
   c.restore();
@@ -569,19 +667,29 @@ function inset(b: Box, a: number, x = 1176 - 300, y = 104) {
 
 // ── 01 Opening ────────────────────────────────────────────────────────────
 function openPlate(t: number) {
+  // Kept for the thumbnail grade: the bubble at the start of the cold open.
   const cam = glide(BUBBLE, ZONE, 0.22 * ease(t, 0, 7.5));
   deep(cam);
-  leftShade(0.55 * ease(t, 0.2, 1.2), 0.5);
-  num('1.3 billion pixels', 104, 196, t, '13 billion', 48, 'left', 'title', ease(t, 0.3, 1.1));
-  label('one picture', 106, 240, ease(t, 0.5, 1.3), 24, blush);
-  const o = on(t, 'cosmic cliffs', 0.8);
-  outline(cam, cliffBox, ink, o, 3);
-  const p = corners(cam, cliffBox);
-  label("Webb's Cosmic Cliffs", p[1][0] + 18, p[1][1] - 16, o, 26, ink, 'left', 'title');
-  label('a tiny sliver', p[1][0] + 18, p[1][1] + 18, on(t, 'tiny sliver', 0.8), 22, blush, 'left', 'italic');
+}
+/** Cold open: Webb's famous picture, full screen, shrinks into its sliver of Roman's mosaic. */
+function webbShrink(t: number) {
+  const cam = path(t, [
+    [0, WEBBCAM],
+    [1.6, BUBBLE],
+    [6, glide(BUBBLE, ZONE, 0.15)],
+  ]);
+  deep(cam);
+  webbOnMosaic(cam, 1 - 0.75 * ease(t, 1.4, 2.6));
+  leftShade(0.5 * ease(t, 1, 2), 0.45);
+  // This shot lasts about two seconds: only the outline, no labels that would be cut mid-fade.
+  outline(cam, webbBox, ink, ease(t, 0.9, 1.5), 3);
 }
 function nineHours(t: number) {
-  deep(glide(WHOLE, FULL, ease(t, 0, 10)));
+  deep(path(t, [
+    [0, WHOLE],
+    [5, FULL],
+    [14, glide(FULL, BUBBLE, 0.35)],
+  ]));
   shade(0.3);
   label("NASA's Roman Space Telescope", 104, 170, ease(t, 0.3, 1.1), 36, ink, 'left', 'title');
   label('first light, Carina, December 2026', 106, 214, ease(t, 0.6, 1.4), 22, blush);
@@ -593,8 +701,8 @@ function nineHours(t: number) {
     k = full / 760;
   c.fillStyle = `rgba(4,4,17,${0.62 * ease(t, 0.3, 1.2)})`;
   c.fillRect(-40, y1 - 70, W + 80, 260);
-  const a1 = on(t, 'nine', 0.6) || ease(t, 2.5, 3.2),
-    a2 = on(t, 'more than a', 0.6) || ease(t, 6.5, 7.2);
+  const a1 = when(t, 'nine', 0.6, 2.5, 3.2),
+    a2 = when(t, 'more than a', 0.6, 6.5, 7.2);
   c.save();
   c.globalAlpha = 1;
   if (a1 > 0) {
@@ -636,9 +744,9 @@ function title(t: number) {
   framed(P.rcliffs, 860, 360, 900, 820, 1.08 + 0.02 * t, 0.45, 0.5);
   c.fillStyle = grad(0, 0, W * 0.7, 0, ['#0d0a1ef0', '#0d0a1e88', '#0d0a1e00']);
   c.fillRect(-40, -40, W * 0.8, H + 80);
-  label('Mysteries of the Sky', 80, 270, ease(t, 0.05, 0.5), 22, muted, 'left', 'caps');
-  label('The Carina Nebula', 76, 360, ease(t, 0.15, 0.7), 64, ink, 'left', 'title');
-  label('in a Billion Pixels', 76, 440, ease(t, 0.3, 0.9), 64, ink, 'left', 'title');
+  label('Mysteries of the Sky', 104, 270, ease(t, 0.05, 0.5), 22, muted, 'left', 'caps');
+  label('The Carina Nebula', 104, 360, ease(t, 0.15, 0.7), 64, ink, 'left', 'title');
+  label('in a Billion Pixels', 104, 440, ease(t, 0.3, 0.9), 64, ink, 'left', 'title');
 }
 
 // ── 02 A Hubble-sized mirror ──────────────────────────────────────────────
@@ -659,7 +767,7 @@ function mirror(x: number, y: number, r: number, struts: number, a: number) {
   c.arc(x, y, r * 0.3, 0, tau);
   c.fill();
   // Roman's six struts come in three pairs (not evenly spaced), which is why it shows 12 spikes.
-  const angles = struts === 6 ? [0, 1, 2].flatMap((k) => [0.3 + (k * tau) / 3 - 0.22, 0.3 + (k * tau) / 3 + 0.22]) : Array.from({ length: struts }, (_, i) => (i / struts) * tau + 0.3);
+  const angles = struts === 6 ? [0, 1, 2].flatMap((k) => [0.3 + (k * tau) / 3 - 0.13, 0.3 + (k * tau) / 3 + 0.13]) : Array.from({ length: struts }, (_, i) => (i / struts) * tau + 0.3);
   for (const q of angles) {
     line([[x + Math.cos(q) * r * 0.3, y + Math.sin(q) * r * 0.3], [x + Math.cos(q) * r, y + Math.sin(q) * r]], '#1a1430', 5);
   }
@@ -667,24 +775,25 @@ function mirror(x: number, y: number, r: number, struts: number, a: number) {
 }
 function mirrorCompare(t: number, g: number) {
   dusk(g, 0.4);
-  const a1 = ease(t, 0.3, 1.3),
-    a2 = on(t, 'romans main', 1) || ease(t, 3, 4);
-  const r = 190;
-  mirror(360, 395, r * (0.6 + 0.4 * a1), 0, a1);
-  mirror(920, 395, r * (0.6 + 0.4 * a2), 0, a2);
+  // Both mirrors are on screen from the first frame; Roman's brightens when it is named.
+  const a1 = mix(0.75, 1, ease(t, 0, 0.8)),
+    a2 = mix(0.45, 1, when(t, 'romans main', 1, 3, 4));
+  const r = 170;
+  mirror(360, 365, r * (0.6 + 0.4 * a1), 0, a1);
+  mirror(920, 365, r * (0.6 + 0.4 * a2), 0, a2);
   label('Hubble', 360, 130, a1, 34, ink, 'center', 'title');
-  label('Roman', 920, 130, a2, 34, ink, 'center', 'title');
+  label('Roman', 920, 130, when(t, 'romans main', 1, 3, 4), 34, ink, 'center', 'title');
   const d = on(t, '24 meters', 1);
-  for (const [x, aa] of [[360, on(t, 'size of hubbles', 1) || d], [920, d]] as [number, number][]) {
+  for (const [x, aa] of [[360, Math.max(on(t, 'size of hubbles', 1), d)], [920, d]] as [number, number][]) {
     if (aa <= 0) continue;
     c.save();
     c.globalAlpha = aa;
-    arrow(x, 620, x - r, 620, ink, 2);
-    arrow(x, 620, x + r, 620, ink, 2);
+    arrow(x, 566, x - r, 566, ink, 2);
+    arrow(x, 566, x + r, 566, ink, 2);
     c.restore();
   }
-  num('2.4 m', 920, 660, t, '24 meters', 30, 'center', 'title', d);
-  label('2.4 m', 360, 660, on(t, 'size of hubbles', 1) || d, 30, ink, 'center', 'title');
+  num('2.4 m', 920, 612, t, '24 meters', 30, 'center', 'title', d);
+  label('2.4 m', 360, 612, Math.max(on(t, 'size of hubbles', 1), d), 30, ink, 'center', 'title');
   label('main mirror, same size', 640, 190, on(t, 'exactly the size', 1), 22, blush, 'center', 'italic');
   schematic(t);
 }
@@ -692,34 +801,52 @@ function detectorXY(i: number) {
   const col = i % 6,
     row = Math.floor(i / 6);
   const k = col - 2.5;
-  return [640 + k * 138, 236 + row * 122 + 0.9 * k * k * 6] as [number, number];
+  return [640 + k * 138, 214 + row * 122 + 0.9 * k * k * 6] as [number, number];
 }
 function focalPlane(t: number, g: number) {
   dusk(g, 0.3);
-  const t18 = cue('18 detectors') < 1e3 ? cue('18 detectors') : 4;
+  // The detectors fly in as soon as the camera is named, one by one.
   for (let i = 0; i < 18; i++) {
     const [x, y] = detectorXY(i);
-    const a = ease(t, t18 - 2.4 + i * 0.12, t18 - 2 + i * 0.12);
+    const a = ease(t, 0.25 + i * 0.14, 0.75 + i * 0.14);
     if (a <= 0) continue;
+    const yy = y + (1 - a) * 40;
     c.save();
     c.globalAlpha = a;
-    c.fillStyle = grad(x - 56, y - 56, 112, 112, ['#3b3c9a', '#1e1f55']);
-    c.fillRect(x - 56, y - 56, 112, 112);
+    lensGlow(x, yy, 70, '#6d7cf0', 0.12);
+    c.fillStyle = grad(x - 56, yy - 56, 112, 112, ['#4b4cb0', '#24256a', '#1a1b4c']);
+    c.fillRect(x - 56, yy - 56, 112, 112);
     c.strokeStyle = '#a99cf0';
     c.lineWidth = 1.5;
-    c.strokeRect(x - 56, y - 56, 112, 112);
+    c.strokeRect(x - 56, yy - 56, 112, 112);
     for (let k = 1; k < 8; k++) {
-      line([[x - 56 + k * 14, y - 56], [x - 56 + k * 14, y + 56]], '#a99cf022', 1);
-      line([[x - 56, y - 56 + k * 14], [x + 56, y - 56 + k * 14]], '#a99cf022', 1);
+      line([[x - 56 + k * 14, yy - 56], [x - 56 + k * 14, yy + 56]], '#a99cf022', 1);
+      line([[x - 56, yy - 56 + k * 14], [x + 56, yy - 56 + k * 14]], '#a99cf022', 1);
     }
     c.restore();
   }
-  label('Wide Field Instrument', 640, 128, ease(t, 0.2, 1), 34, ink, 'center', 'title');
-  num('300 megapixels', 104, 640, t, '300megapixel', 30, 'left', 'title', on(t, '300megapixel', 0.8) || ease(t, 3, 3.8));
-  num('18 detectors', 1176, 640, t, '18 detectors', 30, 'right', 'title');
-  label('each 4,096 × 4,096 pixels', 1176, 596, on(t, '18 detectors', 1.4), 20, muted, 'right', 'italic');
-  label('infrared camera', 640, 172, on(t, 'infrared camera', 1) || ease(t, 2.6, 3.4), 22, blush, 'center', 'italic');
-  schematic(t, 'schematic · detector layout');
+  // A highlight sweeps the array when the count is spoken.
+  const t18 = cue('18 detectors');
+  if (t18 < 1e3) {
+    const sw = ease(t, t18 - 0.1, t18 + 1.2);
+    if (sw > 0) for (let i = 0; i < 18; i++) {
+      const [x, y] = detectorXY(i);
+      const h = clamp(1 - Math.abs(sw * 20 - i - 1) / 2.5);
+      if (h > 0) {
+        c.save();
+        c.globalAlpha = h * 0.5;
+        c.fillStyle = '#ffd9c9';
+        c.fillRect(x - 56, y - 56, 112, 112);
+        c.restore();
+      }
+    }
+  }
+  label('Wide Field Instrument', 640, 108, ease(t, 0.2, 1), 34, ink, 'center', 'title');
+  label('infrared camera', 640, 140, when(t, 'infrared camera', 1, 2.6, 3.4), 22, blush, 'center', 'italic');
+  num('300 megapixels', 104, 616, t, '300megapixel', 30, 'left', 'title', when(t, '300megapixel', 0.8, 3, 3.8));
+  num('18 detectors', 1176, 598, t, '18 detectors', 30, 'right', 'title');
+  label('each 4,096 × 4,096 pixels', 1176, 636, on(t, '18 detectors', 1.4), 20, muted, 'right', 'italic');
+  schematic(t, 'schematic · detector layout', true);
 }
 function wfiFootprint(cx: number, cy: number, side: number, a: number, color = ink, fill = 'rgba(169,156,240,0.18)') {
   for (let i = 0; i < 18; i++) {
@@ -747,7 +874,7 @@ function fovCompare(t: number) {
   const pxPerDeg = W / (1.2 * 1.396);
   const side = 0.125 * pxPerDeg;
   wfiFootprint(560, 370, side, ease(t, 0.3, 2.2));
-  const h = on(t, 'more sky', 0.8) || on(t, '200 times', 0.8) || ease(t, 3.5, 4.3);
+  const h = when(t, cue('more sky') < cue('200 times') ? 'more sky' : '200 times', 0.8, 3.5, 4.3);
   c.save();
   c.globalAlpha = h;
   c.fillStyle = '#ffd9c955';
@@ -764,41 +891,27 @@ function fovCompare(t: number) {
 }
 function l2Diagram(t: number, g: number) {
   night(g, 90, 7);
-  lensGlow(-120, 380, 360, '#ffd9c9', 0.55);
-  label('Sun', 104, 300, ease(t, 0.5, 1.2), 20, muted);
-  sphere(380, 400, 64, ['#e8f0ff', '#7da0e0', '#2c4a9a', '#0d1a40']);
-  label('Earth', 380, 510, ease(t, 0.4, 1.2), 22, ink, 'center');
-  const d = on(t, 'one and a', 1.2) || ease(t, 5, 6);
-  const x1 = mix(460, 1000, d);
+  // The Sun off the left edge, Earth, and Roman at L2 beyond it, on the Sun–Earth line.
+  lensGlow(-160, 400, 520, '#ffd9c9', 0.7);
+  lensGlow(-60, 400, 160, '#fff4ea', 0.6);
+  label('Sun', 104, 300, ease(t, 0.5, 1.2), 24, ink, 'left', 'title');
+  line([[0, 400], [W, 400]], '#c9b9dd33', 1);
+  sphere(420, 400, 92, ['#e8f0ff', '#7da0e0', '#2c4a9a', '#0d1a40']);
+  label('Earth', 420, 530, ease(t, 0.4, 1.2), 24, ink, 'center', 'title');
+  const d = when(t, 'one and a', 1.2, 5, 6);
+  const x1 = mix(530, 900, d);
   if (d > 0) {
     c.save();
-    c.globalAlpha = 1;
-    c.setLineDash([8, 8]);
-    line([[460, 400], [x1, 400]], '#c9b9dd', 2);
+    c.setLineDash([10, 8]);
+    line([[530, 400], [x1, 400]], '#ffd9c9', 2.5);
     c.restore();
+    arrow(x1 - 14, 400, x1 + 2, 400, '#ffd9c9', 2.5);
   }
-  // Roman: a tube with a sunshade, schematic.
-  const ra = ease(t, 0.3, 1.2);
-  if (ra > 0) {
-    c.save();
-    c.globalAlpha = ra;
-    c.translate(1020, 400);
-    c.fillStyle = '#e9e2d6';
-    c.fillRect(-14, -34, 28, 54);
-    c.fillStyle = '#c9b9dd';
-    c.beginPath();
-    c.moveTo(-40, 24);
-    c.lineTo(40, 24);
-    c.lineTo(30, 40);
-    c.lineTo(-30, 40);
-    c.closePath();
-    c.fill();
-    c.restore();
-  }
-  label('Roman, near L2', 1020, 480, ra, 22, ink, 'center');
-  num('≈ 1.5 million km', 730, 370, t, 'one and a', 30, 'center', 'title', d);
+  telescopeIcon(1010, 410, 150, ease(t, 0.3, 1.2));
+  label('Roman, near L2', 1010, 530, ease(t, 0.3, 1.2), 24, ink, 'center', 'title');
+  num('≈ 1.5 million km', 715, 368, t, 'one and a', 32, 'center', 'title', d);
   label('launched 30 August 2026', 104, 170, ease(t, 0.3, 1.1), 34, ink, 'left', 'title');
-  label('Falcon Heavy, Kennedy Space Center', 106, 214, on(t, 'falcon heavy', 1) || ease(t, 2, 3), 22, blush);
+  label('Falcon Heavy, Kennedy Space Center', 106, 214, when(t, 'falcon heavy', 1, 2, 3), 22, blush);
   schematic(t, 'schematic · not to scale');
 }
 
@@ -822,7 +935,7 @@ function threeFields(t: number) {
   ].forEach(([x, y], i) => wfiFootprint(x, y, side, ease(t, 0.3 + i * 0.9, 1.1 + i * 0.9), ink, 'rgba(255,217,201,0.10)'));
   label('three fields of view', 104, 150, ease(t, 0.2, 1), 34, ink, 'left', 'title');
   // A clock face filling to nine hours.
-  const k = on(t, 'nine', 1.4) || ease(t, 3, 4.2);
+  const k = when(t, 'nine', 1.4, 3, 4.2);
   const cx = 1110,
     cy = 500,
     r = 56;
@@ -852,9 +965,8 @@ function filters(t: number, g: number) {
   arrow(x1 - 20, y, x1 + 10, y, '#c9b9dd', 2);
   label('infrared wavelength →', x1, y + 44, ease(t, 0.3, 1), 20, muted, 'right', 'italic');
   const cols = ['#6d7cf0', '#7d74e0', '#9a6fcf', '#b46fbd', '#d175a6', '#ea8094', '#f6a08a'];
-  const t7 = cue('seven of') < 1e3 ? cue('seven of') : 1;
   for (let i = 0; i < 7; i++) {
-    const a = ease(t, t7 + i * 0.25, t7 + 0.4 + i * 0.25);
+    const a = ease(t, 0.3 + i * 0.22, 0.8 + i * 0.22);
     if (a <= 0) continue;
     const x = mix(x0 + 40, x1 - 120, i / 6),
       w = 70 + i * 8,
@@ -866,7 +978,7 @@ function filters(t: number, g: number) {
     c.restore();
     label(String(i + 1), x + w / 2, y - h - 14, a, 20, ink, 'center', 'title');
   }
-  num('7 filters', 104, 170, t, 'seven of', 40, 'left', 'title', on(t, 'seven of', 0.8) || ease(t, 0.5, 1.3));
+  num('7 filters', 104, 170, t, 'seven of', 40, 'left', 'title', when(t, 'seven of', 0.8, 0.5, 1.3));
   label('each lets through a different band', 106, 214, on(t, 'each letting', 1), 22, blush);
   // One terabyte of raw data: a block of small cells filling.
   const tb = on(t, 'one terabyte', 1.4);
@@ -875,22 +987,23 @@ function filters(t: number, g: number) {
     c.globalAlpha = 1;
     for (let i = 0; i < 160; i++) {
       if (hash(i * 3.1) > tb) continue;
-      const cx = 820 + (i % 20) * 16,
-        cy = 560 + Math.floor(i / 20) * 10;
+      const cx = 104 + (i % 20) * 16,
+        cy = 574 + Math.floor(i / 20) * 8;
       c.fillStyle = i % 7 ? '#a99cf088' : '#ffd9c9aa';
-      c.fillRect(cx, cy, 13, 7);
+      c.fillRect(cx, cy, 13, 6);
     }
     c.restore();
   }
-  num('≈ 1 terabyte of raw data', 1176, 548, t, 'one terabyte', 28, 'right', 'title', tb);
+  num('≈ 1 terabyte of raw data', 104, 556, t, 'one terabyte', 28, 'left', 'title', tb);
   schematic(t);
 }
 function pixelCount(t: number) {
-  deep(WHOLE);
+  // A slow push the whole time; the measuring lines ride on the mosaic.
+  const cam = glide(ALL, FULL, 0.3 * ease(t, 0, 14));
+  deep(cam);
   shade(0.3);
-  const s = W / 1.2,
-    left = 640 - s / 2,
-    top = 360 - (s * A) / 2;
+  const s = W / cam.w,
+    [left, top] = toScreen(cam, 0, 0);
   const tx = cue('45680') < 1e3 ? cue('45680') : 4,
     ty = cue('28406') < 1e3 ? cue('28406') : 8;
   const fx = ease(t, 0.3, tx + 0.6),
@@ -958,7 +1071,7 @@ function levelMap(t: number) {
   deep(cam);
   shade(0.25);
   const steps = ['the whole frame', 'the bubble at', 'a single cliff', 'the jets', 'one single pixel'];
-  const a = steps.map((s, i) => on(t, s, 0.8) || (i === 0 ? ease(t, 6, 7) : 0));
+  const a = steps.map((s, i) => Math.max(on(t, s, 0.8), i === 0 ? ease(t, 6, 7) : 0));
   let lit = 0;
   a.forEach((v, i) => v > 0.5 && (lit = i + 1));
   gauge(cam, ease(t, 0.3, 1), lit || 1);
@@ -981,11 +1094,16 @@ function levelMap(t: number) {
 
 // ── 05 Level one ──────────────────────────────────────────────────────────
 function level1(t: number) {
-  const cam = glide(WHOLE, { u: 0.47, v: 0.6, w: 0.7 }, ease(t, 0.2, 10));
+  const cam = glide(ALL, { u: 0.52, v: 0.62, w: 0.8 }, ease(t, 0.2, 12));
   deep(cam);
   leftShade(0.5, 0.45);
   badge(t, 1, 'the whole frame');
-  gauge(cam, ease(t, 0.6, 1.4), 1);
+  const lr = on(t, 'lower right', 0.6);
+  gauge(cam, ease(t, 0.6, 1.4) * (1 - lr), 1);
+  // The Little Jewel Box, ringed where it sits before we cut to it.
+  ringUV(cam, 0.7854, 0.7894, 0.075, 0.08, ink, lr, 2.5, true);
+  const [jx, jy] = toScreen(cam, 0.7854 - 0.075, 0.7894);
+  label('Little Jewel Box', jx - 16, jy + 8, lr, 26, ink, 'right', 'title');
   const g31 = on(t, 'gum 31', 1);
   ringUV(cam, CAVITY.u, CAVITY.v, CAVITY.ru, CAVITY.rv, ink, g31, 2.5, true);
   const [x, y] = toScreen(cam, CAVITY.u - CAVITY.ru, CAVITY.v);
@@ -1002,7 +1120,7 @@ function trueColor(t: number) {
   deep(FULL, k);
   leftShade(0.6, 0.5);
   label('the colours are a translation', 104, 170, ease(t, 0.2, 1), 34, ink, 'left', 'title');
-  label('Roman sees infrared, our eyes cannot', 106, 214, on(t, 'roman sees', 1) || ease(t, 1.5, 2.3), 22, blush);
+  label('Roman sees infrared, our eyes cannot', 106, 214, when(t, 'roman sees', 1, 1.5, 2.3), 22, blush);
   // 7 infrared bands → visible hues.
   const cols = ['#5b74f0', '#6f6fe0', '#9a6fcf', '#c06fb0', '#e07a98', '#f29a7d', '#f8c070'];
   cols.forEach((col, i) => {
@@ -1015,6 +1133,45 @@ function trueColor(t: number) {
   });
   label('7 infrared filters, shown as visible colours', 104, 600, ease(t, 1.5, 2.3), 20, muted, 'left', 'italic');
   caption(t, 'NASA’s colour version');
+}
+/** A space telescope in side view (tube, open aperture facing left, sunshade, solar array). */
+function telescopeIcon(x: number, y: number, s: number, a: number) {
+  if (a <= 0.01) return;
+  c.save();
+  c.globalAlpha *= a;
+  c.translate(x, y);
+  c.scale(s / 100, s / 100);
+  // Solar array behind the tube.
+  c.fillStyle = grad(-10, -90, 0, 40, ['#3b3c9a', '#24256a']);
+  c.fillRect(-10, -96, 70, 40);
+  c.strokeStyle = '#a99cf0';
+  c.lineWidth = 1.5;
+  c.strokeRect(-10, -96, 70, 40);
+  for (let k = 1; k < 5; k++) line([[-10 + k * 14, -96], [-10 + k * 14, -56]], '#a99cf055', 1);
+  // The array is held on a short strut, not floating.
+  c.fillStyle = '#8d7fae';
+  c.fillRect(20, -56, 8, 18);
+  // Tube.
+  c.fillStyle = grad(0, -40, 0, 80, ['#f4ecf6', '#c9b9dd', '#6d5f8a']);
+  c.fillRect(-60, -40, 120, 80);
+  // Sunshade lip over the aperture.
+  c.beginPath();
+  c.moveTo(-60, -40);
+  c.lineTo(-92, -58);
+  c.lineTo(-92, -40);
+  c.lineTo(-60, -28);
+  c.closePath();
+  c.fillStyle = '#e2c6c0';
+  c.fill();
+  // Open aperture.
+  c.fillStyle = '#0d0a1e';
+  c.beginPath();
+  c.ellipse(-60, 0, 10, 38, 0, 0, tau);
+  c.fill();
+  // Instrument bus.
+  c.fillStyle = grad(60, -30, 40, 0, ['#c9b9dd', '#8d7fae']);
+  c.fillRect(60, -30, 36, 60);
+  c.restore();
 }
 function dustSlip(t: number, g: number) {
   dusk(g, 0.2);
@@ -1043,17 +1200,14 @@ function dustSlip(t: number, g: number) {
     }
     c.restore();
   };
-  wave(300, 7, 10, mix(180, 640, vis), '#9fb4ff', 600);
-  wave(430, 24, 16, mix(180, 1080, ir), coral, 2000);
-  // Telescope on the right.
-  c.save();
-  c.globalAlpha = ease(t, 0.3, 1);
-  c.fillStyle = '#e9e2d6';
-  c.fillRect(1090, 400, 60, 60);
-  c.restore();
+  wave(300, 7, 12, mix(180, 640, vis), '#9fb4ff', 600);
+  wave(430, 24, 18, mix(180, 1000, ir), coral, 2000);
+  // Roman on the right, catching the infrared.
+  telescopeIcon(1090, 440, 150, ease(t, 0.3, 1));
+  label('Roman', 1090, 530, ease(t, 0.5, 1.2), 22, ink, 'center', 'title');
   label('visible light: stopped by dust', 104, 170, ease(t, 0.6, 1.4), 28, '#c8d2ff', 'left', 'title');
   label('dust cloud', 640, 640, ease(t, 0.3, 1), 20, muted, 'center', 'italic');
-  label('infrared: slips through', 1176, 560, on(t, 'slips through', 1) || ease(t, 1.6, 2.4), 28, blush, 'right', 'title');
+  label('infrared: slips through', 1176, 560, when(t, 'slips through', 1, 1.6, 2.4), 28, blush, 'right', 'title');
   schematic(t);
 }
 const eastPhoto = photo('east', 0.5, 0.5, 'Roman mosaic, detail · NASA, STScI, Caltech/IPAC', 1.05, 0.03, [['stars shine straight through', '@0.4']]);
@@ -1061,7 +1215,7 @@ const SPIKE: [number, number] = [0.417, 0.626];
 function spikeStar(t: number) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
-  const z = 1.9 + 0.12 * t;
+  const z = 1.55 + 0.02 * t;
   framed(P.rjewel, W / 2, H / 2, W + 80, H + 80, z, SPIKE[0], SPIKE[1]);
   const [x, y] = framedPoint(P.rjewel, W / 2, H / 2, W + 80, H + 80, z, SPIKE[0], SPIKE[1], SPIKE[0], SPIKE[1]);
   const k = on(t, '12 sharp', 1);
@@ -1070,7 +1224,7 @@ function spikeStar(t: number) {
   c.strokeStyle = ink;
   c.lineWidth = 2;
   c.beginPath();
-  c.arc(x, y, 150, 0, tau);
+  c.arc(x, y, 130, 0, tau);
   c.stroke();
   c.restore();
   leftShade(0.5, 0.4);
@@ -1104,7 +1258,31 @@ function skyContext(t: number, g: number) {
   const etaX = cx - 300 + 20,
     etaY = cy + 315 + 18;
   const neb = ease(t, 0.3, 1.5);
-  for (let i = 0; i < 18; i++) lensGlow(etaX + (hash(i) - 0.5) * 260, etaY + (hash(i + 5) - 0.5) * 200, 80 + 60 * hash(i + 2), i % 2 ? '#c0607a' : '#7d6fd0', 0.18 * neb);
+  // The main nebula as a real photograph (ESO's Danish 1.5 m mosaic), Eta Carinae on its mark,
+  // feathered into the star field. It drifts slowly so the map is never a still plate.
+  {
+    const iw = 760,
+      ih = (iw * 1161) / 1920,
+      dx = 6 * Math.sin(g * 0.2),
+      ox = etaX - 0.289 * iw + dx,
+      oy = etaY - 0.452 * ih;
+    const m = document.createElement('canvas');
+    m.width = iw;
+    m.height = Math.round(ih);
+    const mc = m.getContext('2d')!;
+    mc.drawImage(P.esomain, 0, 0, iw, ih);
+    mc.globalCompositeOperation = 'destination-in';
+    const fg = mc.createRadialGradient(0.289 * iw, 0.452 * ih, 60, 0.4 * iw, 0.5 * ih, iw * 0.55);
+    fg.addColorStop(0, 'rgba(0,0,0,1)');
+    fg.addColorStop(0.7, 'rgba(0,0,0,0.85)');
+    fg.addColorStop(1, 'rgba(0,0,0,0)');
+    mc.fillStyle = fg;
+    mc.fillRect(0, 0, iw, ih);
+    c.save();
+    c.globalAlpha = neb * 0.75;
+    c.drawImage(m, ox, oy);
+    c.restore();
+  }
   const fa = ease(t, 0.2, 1);
   c.save();
   c.globalAlpha = fa;
@@ -1125,7 +1303,7 @@ function skyContext(t: number, g: number) {
   dot(etaX, etaY, 7, '#fff4ea');
   c.restore();
   label('Eta Carinae', etaX + 26, etaY + 8, e, 30, ink, 'left', 'title');
-  label('main Carina Nebula', etaX - 40, etaY - 70, on(t, 'main nebula', 1) || neb, 22, blush, 'left', 'italic');
+  label('main Carina Nebula', etaX - 40, etaY - 70, Math.max(on(t, 'main nebula', 1), neb), 22, blush, 'left', 'italic');
   label('just beyond the frame', 104, 170, on(t, 'just beyond', 1), 30, ink, 'left', 'title');
   // A 1° scale bar.
   c.save();
@@ -1133,7 +1311,7 @@ function skyContext(t: number, g: number) {
   line([[1176 - pxDeg / 3, 600], [1176, 600]], muted, 2);
   c.restore();
   label('⅓°', 1176, 590, ease(t, 1, 2), 18, muted, 'right');
-  label('schematic · north up, positions approximate', 104, 636, ease(t, 0.4, 1.2), 18, muted, 'left', 'italic');
+  label('schematic · positions approximate · nebula: ESO/IDA/R. Gendler et al., CC BY 4.0', 104, 636, ease(t, 0.4, 1.2), 18, muted, 'left', 'italic');
 }
 function northEdge(t: number) {
   const cam = glide(FULL, BUBBLE, ease(t, 0, 8) * 0.5);
@@ -1167,7 +1345,7 @@ function clusterRing(t: number) {
   shade(0.2);
   const [x, y] = toScreen(cam, NGC3324.u, NGC3324.v);
   ringUV(cam, NGC3324.u, NGC3324.v, 0.035, 0.06, ink, 1, 2.5);
-  const uv = on(t, 'ultraviolet', 1.2) || ease(t, 2.5, 3.6);
+  const uv = when(t, 'ultraviolet', 1.2, 2.5, 3.6);
   for (let i = 0; i < 9; i++) {
     const q = (i / 9) * tau + 0.2,
       r0 = 70,
@@ -1177,7 +1355,7 @@ function clusterRing(t: number) {
     arrow(x + Math.cos(q) * r0, y + Math.sin(q) * r0, x + Math.cos(q) * r1, y + Math.sin(q) * r1, coral, 3);
     c.restore();
   }
-  label('many times the Sun’s mass', 104, 170, on(t, 'more massive', 1) || ease(t, 1, 2), 30, ink, 'left', 'title');
+  label('many times the Sun’s mass', 104, 170, when(t, 'more massive', 1, 1, 2), 30, ink, 'left', 'title');
   label('ultraviolet light and fast winds', 106, 214, uv, 24, blush);
   caption(t, 'Roman mosaic · arrows schematic');
 }
@@ -1206,7 +1384,7 @@ function bubbleSection(t: number, g: number) {
     lensGlow(cx + dx, cy + dy, 26, '#fff4ea', 0.6);
     dot(cx + dx, cy + dy, 5, '#fff4ea');
   }
-  const push = on(t, 'pushed', 1) || ease(t, 0.3, 1.3);
+  const push = when(t, 'pushed', 1, 0.3, 1.3);
   for (let i = 0; i < 8; i++) {
     const q = (i / 8) * tau;
     c.save();
@@ -1214,7 +1392,7 @@ function bubbleSection(t: number, g: number) {
     arrow(cx + Math.cos(q) * 60, cy + Math.sin(q) * 60, cx + Math.cos(q) * (R - 20), cy + Math.sin(q) * (R - 20), '#ffd9c9', 2);
     c.restore();
   }
-  label('hollow, glowing cavity', 104, 170, on(t, 'hollow', 1) || ease(t, 1.5, 2.3), 28, ink, 'left', 'title');
+  label('hollow, glowing cavity', 104, 170, when(t, 'hollow', 1, 1.5, 2.3), 28, ink, 'left', 'title');
   label('walls of dense gas and dust', 1176, 600, on(t, 'walls', 1), 26, blush, 'right', 'title');
   schematic(t, 'schematic · cross-section');
 }
@@ -1255,10 +1433,10 @@ function collect(t: number, g: number) {
   dusk(g, 0.15);
   const cx = 640,
     cy = 380;
-  const p1 = on(t, 'sweeps up', 3) || ease(t, 2, 5),
+  const p1 = when(t, 'sweeps up', 3, 2, 5),
     p2 = on(t, 'break into', 1.5),
     p3 = on(t, 'collapse into', 1.5);
-  const R = mix(40, 250, p1);
+  const R = mix(40, 250, p1) + 5 * Math.sin(g * 0.9);
   c.save();
   c.globalAlpha = 0.8;
   const cav = c.createRadialGradient(cx, cy, 0, cx, cy, R);
@@ -1270,9 +1448,10 @@ function collect(t: number, g: number) {
   c.fill();
   c.restore();
   for (const p of gas) {
-    let r = p.r,
-      q = p.q;
-    if (p.r < R) r = R + 6 * hash(p.q * 9);
+    // Every grain drifts and the cloud breathes, so the frame is never still.
+    let r = p.r + 5 * Math.sin(g * 0.7 + p.q * 5),
+      q = p.q + 0.012 * g + 0.02 * Math.sin(g * 0.4 + p.r * 0.05);
+    if (p.r < R) r = R + 6 * hash(p.q * 9) + 3 * Math.sin(g * 1.1 + p.q * 7);
     if (p.r < 255) {
       const k = nearestClump(q);
       const d = ((q - k + Math.PI * 3) % tau) - Math.PI;
@@ -1294,7 +1473,7 @@ function collect(t: number, g: number) {
   label('gas swept up like a snowplow', 106, 194, p1, 22, blush);
   label('a dense shell breaks into clumps', 1176, 590, p2, 22, ink, 'right');
   label('clumps collapse into stars', 1176, 630, p3, 22, blush, 'right');
-  schematic(t, '');
+  schematic(t, 'schematic', true);
 }
 function chainReaction(t: number, g: number) {
   dusk(g, 0.15);
@@ -1334,33 +1513,39 @@ function chainReaction(t: number, g: number) {
   label('if that is right…', 104, 150, ease(t, 0.3, 1.1), 34, ink, 'left', 'title');
   label('massive stars trigger the next generation', 106, 194, on(t, 'they trigger', 1), 24, blush);
   label('a chain reaction', 1176, 620, on(t, 'chain reaction', 1), 30, ink, 'right', 'title');
-  schematic(t, '');
+  schematic(t, 'schematic', true);
 }
 function reveal(t: number, g: number) {
   dusk(g, 0.15);
   const cx = 640,
     cy = 380;
-  const p1 = on(t, 'simply blew', 3) || ease(t, 3, 6);
+  const p1 = when(t, 'simply blew', 3, 3, 6);
   const R = mix(40, 250, p1);
   // Pre-existing dense clumps, already forming stars.
   for (const k of clumpQ) {
     const x = cx + Math.cos(k) * 255,
       y = cy + Math.sin(k) * 255 * 0.92;
     for (let i = 0; i < 26; i++) dot(x + (hash(i + k * 10) - 0.5) * 36, y + (hash(i + k * 13) - 0.5) * 36, 1.6, '#ffd9c9');
-    lensGlow(x, y, 22, '#fff4ea', 0.5);
+    // Stars already lit inside each clump: a slow, out-of-step glow.
+    const pulse = 0.5 + 0.25 * Math.sin(g * 1.3 + k * 3.1);
+    lensGlow(x, y, 22 + 8 * pulse, '#fff4ea', 0.35 + 0.4 * pulse);
     dot(x, y, 4, '#fff4ea');
   }
   for (const p of gas) {
-    if (p.r < R) continue;
-    c.globalAlpha = 0.55 * (1 - p1 * 0.5);
-    dot(cx + Math.cos(p.q) * p.r, cy + Math.sin(p.q) * p.r * 0.92, p.s * 0.8, '#a99cf0');
+    // Thin gas inside the growing cavity is pushed outward and thins away.
+    const out = p.r < R ? clamp((R - p.r) / 120) : 0;
+    const r = p.r + out * 160 + 4 * Math.sin(g * 0.7 + p.q * 5);
+    const a = 0.55 * (1 - p1 * 0.5) * (1 - out);
+    if (a <= 0.01) continue;
+    c.globalAlpha = a;
+    dot(cx + Math.cos(p.q + 0.01 * g) * r, cy + Math.sin(p.q + 0.01 * g) * r * 0.92, p.s * 0.8, '#a99cf0');
   }
   c.globalAlpha = 1;
   cluster(cx, cy);
   label('another possibility', 104, 150, ease(t, 0.3, 1.1), 34, ink, 'left', 'title');
-  label('the clumps were there all along', 106, 194, on(t, 'clumps may', 1) || ease(t, 1.5, 2.5), 22, blush);
+  label('the clumps were there all along', 106, 194, when(t, 'clumps may', 1, 1.5, 2.5), 22, blush);
   label('thin gas blown away: uncovered, not created', 1176, 630, on(t, 'uncovering', 1), 22, ink, 'right');
-  schematic(t, '');
+  schematic(t, 'schematic', true);
 }
 function miniStory(cx: number, cy: number, scale: number, triggered: boolean) {
   c.save();
@@ -1381,8 +1566,9 @@ function miniStory(cx: number, cy: number, scale: number, triggered: boolean) {
 }
 function twoStories(t: number, g: number) {
   dusk(g, 0.15);
-  const a1 = ease(t, 0.2, 0.9),
-    a2 = ease(t, 0.6, 1.3);
+  // Both outcomes are already on screen at the cut; no empty beat.
+  const a1 = mix(0.75, 1, ease(t, 0, 0.6)),
+    a2 = mix(0.5, 1, ease(t, 0.1, 0.8));
   c.save();
   c.globalAlpha = a1;
   miniStory(330, 300, 0.62, true);
@@ -1391,31 +1577,46 @@ function twoStories(t: number, g: number) {
   c.restore();
   label('triggered', 330, 520, a1, 30, ink, 'center', 'title');
   label('revealed', 950, 520, a2, 30, ink, 'center', 'title');
-  label('=', 640, 320, ease(t, 1.2, 1.8), 64, blush, 'center', 'title');
-  label('the same picture at the end', 640, 600, ease(t, 1.4, 2.2), 26, blush, 'center', 'italic');
+  label('=', 640, 320, ease(t, 0.4, 1), 64, blush, 'center', 'title');
+  label('the same picture at the end', 640, 600, ease(t, 0.6, 1.4), 26, blush, 'center', 'italic');
   schematic(t);
 }
 function daleCard(t: number, g: number) {
   dusk(g, 0.2);
   label('Dale, Haworth & Bressert, 2015', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
-  label('the usual clues, tested on simulated bubbles', 106, 194, on(t, 'tested the', 1) || ease(t, 0.8, 1.6), 22, blush);
-  // Two bars: picking a triggered star by chance vs with the clues (at most twice as good).
-  const base = 260,
-    y1 = 360,
-    y2 = 470;
-  const b1 = on(t, 'at best', 1) || ease(t, 4, 5),
-    b2 = on(t, 'doubled', 1.2);
+  label('the usual clues, tested on simulated bubbles', 106, 194, when(t, 'tested the', 1, 0.8, 1.6), 22, blush);
+  // Chance of picking out a triggered star: guessing vs. with the clues (at most twice as good).
+  const base = 420,
+    y1 = 300,
+    y2 = 450,
+    bh = 72;
+  const b1 = ease(t, 0.4, 1.4),
+    b2 = on(t, 'doubled', 1.4);
+  const bar = (y: number, w: number, cols: string[], a: number) => {
+    c.save();
+    c.globalAlpha = a;
+    c.shadowColor = cols[0];
+    c.shadowBlur = 24;
+    c.fillStyle = grad(104, 0, w, 0, cols);
+    c.fillRect(104, y, w, bh);
+    c.restore();
+  };
+  // Ghost of the best case, so the second bar has somewhere to grow.
   c.save();
-  c.globalAlpha = 1;
-  c.fillStyle = '#a99cf0';
-  c.fillRect(104, y1, base * b1, 40);
-  c.fillStyle = '#ffd9c9';
-  c.fillRect(104, y2, base * 2 * b2, 40);
+  c.globalAlpha = 0.6 * b1;
+  c.setLineDash([8, 6]);
+  c.strokeStyle = '#ffd9c9';
+  c.lineWidth = 2;
+  c.strokeRect(104, y2, base * 2, bh);
   c.restore();
-  label('chance of picking out a triggered star, guessing', 104, y1 - 14, b1, 20, muted);
-  label('using the clues', 104, y2 - 14, b2, 20, muted);
-  num('× 2 at most', 104 + base * 2 + 30, y2 + 32, t, 'doubled', 36, 'left', 'title', b2);
-  schematic(t, 'schematic · after Dale et al. 2015');
+  bar(y1, base * b1, ['#6d7cf0', '#a99cf0'], 1);
+  bar(y2, base * (b1 + b2), ['#d175a6', '#ffd9c9'], b1);
+  label('guessing', 104, y1 - 16, b1, 22, ink, 'left', 'title');
+  label('using the clues', 104, y2 - 16, b1, 22, ink, 'left', 'title');
+  label('1×', 104 + base * b1 + 24, y1 + 48, b1, 32, ink, 'left', 'title');
+  num('× 2 at most', 104 + base * 2 - 10, y2 + bh + 44, t, 'doubled', 34, 'right', 'title', b2);
+  label('chance of picking out a star the bubble triggered', 104, 616, ease(t, 0.8, 1.6), 22, muted);
+  schematic(t, 'schematic · after Dale et al. 2015', true);
 }
 
 // ── 10 Level three ────────────────────────────────────────────────────────
@@ -1438,47 +1639,27 @@ function webbPhoto(t: number) {
   leftShade(0.6, 0.5);
   scrim();
   label('July 2022 · James Webb Space Telescope', 104, 170, ease(t, 0.3, 1.1), 30, ink, 'left', 'title');
-  label('the Cosmic Cliffs', 106, 216, on(t, 'the cosmic cliffs', 1) || ease(t, 5, 6), 30, blush, 'left', 'title');
-  const k = on(t, 'its tallest', 1);
-  if (k > 0) {
-    c.save();
-    c.globalAlpha = k;
-    line([[1130, 250], [1130, 560]], ink, 2);
-    line([[1115, 250], [1145, 250]], ink, 2);
-    line([[1115, 560], [1145, 560]], ink, 2);
-    c.restore();
-  }
-  num('tallest peaks ≈ 7 light-years', 1100, 410, t, 'about seven', 26, 'right', 'title', k);
-  caption(t, 'Cosmic Cliffs, NGC 3324 · NASA, ESA, CSA, STScI · bar indicative');
+  label('the Cosmic Cliffs', 106, 216, when(t, 'the cosmic cliffs', 1, 5, 6), 30, blush, 'left', 'title');
+  // No height bar: the figure is stated in the shaded margin rather than drawn uncalibrated.
+  num('tallest peaks ≈ 7 light-years', 104, 272, t, 'about seven', 26, 'left', 'title', on(t, 'its tallest', 1));
+  caption(t, 'Cosmic Cliffs, NGC 3324 · NASA, ESA, CSA, STScI · CC BY 4.0');
 }
 function webbInRoman(t: number) {
+  // From Webb's own frame, out to the whole mosaic before the share is named.
+  const lt = cue('less than') < 1e3 ? cue('less than') : 6;
   const cam = path(t, [
-    [0.4, CLIFF],
-    [5.2, FULL],
-    [11, glide(FULL, WHOLE, 0.5)],
+    [0.3, WEBBCAM],
+    [Math.max(3, lt - 0.6), ALL],
   ]);
   deep(cam);
-  // Webb's picture, laid on its place in the mosaic (approximate), fading to an outline.
-  const wa = 1 - ease(t, 1.6, 3.6);
-  if (wa > 0) {
-    const p = corners(cam, cliffBox);
-    c.save();
-    c.globalAlpha = wa;
-    const ang = Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]),
-      bw = Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]),
-      bh = Math.hypot(p[3][0] - p[0][0], p[3][1] - p[0][1]);
-    c.translate(p[0][0], p[0][1]);
-    c.rotate(ang);
-    c.drawImage(P.webb, 0, 0, bw, bh);
-    c.restore();
-  }
-  outline(cam, cliffBox, ink, ease(t, 1.2, 2.2), 3);
-  const p = corners(cam, cliffBox);
-  label('Webb’s whole picture', p[1][0] + 16, p[1][1] - 10, ease(t, 4, 5), 24, ink, 'left', 'title');
-  label('position approximate', p[1][0] + 16, p[1][1] + 22, ease(t, 4.4, 5.4), 18, muted, 'left', 'italic');
+  webbOnMosaic(cam, 1 - ease(t, 1.8, 3.6));
+  outline(cam, webbBox, ink, ease(t, 1.2, 2.2), 3);
+  const p = corners(cam, webbBox);
+  label('Webb’s whole picture', p[1][0] + 16, p[1][1] - 10, ease(t, 2.6, 3.4), 24, ink, 'left', 'title');
+  label('placed by matching stars', p[1][0] + 16, p[1][1] + 22, ease(t, 3, 3.8), 18, muted, 'left', 'italic');
   c.fillStyle = `rgba(4,4,17,${0.55 * on(t, 'less than', 1)})`;
-  c.fillRect(-40, -40, W + 80, 230);
-  num('less than 1% of the frame', 640, 150, t, 'less than', 40, 'center', 'title');
+  c.fillRect(-40, -40, W + 80, 200);
+  num('less than 1% of the frame', 640, 140, t, 'less than', 40, 'center', 'title');
   caption(t, 'Webb: NASA, ESA, CSA, STScI · Roman: NASA, STScI, Caltech/IPAC');
 }
 
@@ -1486,12 +1667,12 @@ function webbInRoman(t: number) {
 function triptych(t: number, g: number) {
   night(g, 60, 5);
   const panels: [string, string, string, number][] = [
-    ['hubbleridge', 'Hubble · 2008', 'visible light', 0.2],
-    ['webbdeep', 'Webb · 2022', 'infrared', 1.0],
-    ['rcliffs', 'Roman · 2026', 'infrared, wide', 1.8],
+    ['hubbleridge', 'Hubble · 2008', 'visible light', 0],
+    ['webbdeep', 'Webb · 2022', 'infrared', 0.35],
+    ['rcliffs', 'Roman · 2026', 'infrared, wide', 0.7],
   ];
   panels.forEach(([key, name, sub, t0], i) => {
-    const a = ease(t, t0, t0 + 0.7);
+    const a = i === 0 ? 1 : ease(t, t0, t0 + 0.7);
     if (a <= 0) return;
     const x = 104 + i * 362 + 177;
     c.save();
@@ -1507,7 +1688,7 @@ const hubblePhoto = photo('hubble', 0.5, 0.5, 'NGC 3324 · NASA, ESA, Hubble Her
   ['hydrogen, sulfur and oxygen', 'hydrogen|@2'],
   ['for the Hubble Heritage 10th anniversary', '10th anniversary|@5'],
 ]);
-const webbDeep = photo('webbdeep', 0.5, 0.5, 'Cosmic Cliffs, detail · NASA, ESA, CSA, STScI', 1.05, 0.03, [
+const webbDeep = photo('webbdeep', 0.5, 0.5, 'Cosmic Cliffs, detail · NASA, ESA, CSA, STScI · CC BY 4.0', 1.05, 0.03, [
   ['2022 · Webb, infrared', '@0.3'],
   ['young stars buried in the ridge', 'young stars|@3'],
 ]);
@@ -1523,27 +1704,47 @@ function romanCliffs(t: number) {
   label('2026 · Roman', 104, 170, ease(t, 0.2, 1), 34, ink, 'left', 'title');
   label('Webb: sharper', 104, 230, on(t, 'sharper', 1), 26, ink);
   label('Roman: context', 104, 274, on(t, 'context', 1), 26, blush, 'left', 'title');
-  outline(cam, cliffBox, ink, on(t, 'context', 1) * 0.8, 2);
+  outline(cam, webbBox, ink, on(t, 'context', 1) * 0.8, 2);
   caption(t, 'Roman mosaic · NASA, STScI, Caltech/IPAC');
 }
 
 // ── 26 Why the edge glows ─────────────────────────────────────────────────
-const ridgeGlow = photo('hubbleridge', 0.5, 0.85, 'NGC 3324 ridge · NASA, ESA, Hubble Heritage Team (STScI/AURA)', 1.06, 0.04, [['watch the bubble at work', '@0.4']]);
+// Picks up exactly where romanCliffs ends (ZONE) and dives into the cliff's rim in Roman's
+// own close-up, so the cut is a continuous push rather than a tile transition.
+function ridgeGlow(t: number) {
+  deep(path(t, [
+    [0, ZONE],
+    [2.6, RIM],
+    [12, { ...RIM, w: RIM.w * 0.9 }],
+  ]));
+  leftShade(0.55 * (1 - ease(t, 0, 1.5)) + 0.35, 0.45);
+  label('watch the bubble at work', 104, 170, ease(t, 0.4, 1.2), 34, ink, 'left', 'title');
+  caption(t, 'Cosmic Cliffs rim · Roman close-up · NASA, STScI, Caltech/IPAC');
+}
 /** The ionisation front: UV from the left, a cold wall on the right. */
 function front(t: number, g: number, squeeze = 0) {
   dusk(g, 0.1);
   const fx = 700 - 30 * ease(t, 0, 20);
+  // The wall's face is never still: a slow ripple runs along it as gas boils away.
+  const edge = (y: number) => fx + 14 * Math.sin(y * 0.018 + g * 0.6) + 8 * Math.sin(y * 0.043 - g * 0.9);
+  const pts: number[][] = [];
+  for (let y = -40; y <= H + 40; y += 12) pts.push([edge(y), y]);
   c.fillStyle = grad(fx - 40, 0, W - fx + 80, 0, ['#5a3240', '#3a2030', '#2a1824']);
-  c.fillRect(fx, -40, W - fx + 80, H + 80);
-  lensGlow(fx, 360, 260, '#f0878f', 0.35);
-  line([[fx, 0], [fx, H]], '#ffd9c9aa', 3);
+  c.beginPath();
+  pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.lineTo(W + 40, H + 40);
+  c.lineTo(W + 40, -40);
+  c.closePath();
+  c.fill();
+  lensGlow(fx, 360, 260 + 20 * Math.sin(g * 0.7), '#f0878f', 0.35);
+  line(pts, '#ffd9c9aa', 3);
   return fx;
 }
 function ionFront(t: number, g: number) {
   const fx = front(t, g);
   const uv = ease(t, 0.2, 1.2);
   for (let i = 0; i < 6; i++) {
-    const y = 150 + i * 85,
+    const y = 215 + i * 74,
       ph = (g * 0.8 + i * 0.37) % 1;
     c.save();
     c.globalAlpha = uv;
@@ -1551,7 +1752,7 @@ function ionFront(t: number, g: number) {
     c.restore();
   }
   // Hydrogen atoms at the surface lose their electrons.
-  const strip = on(t, 'stripping', 1.5) || ease(t, 3, 4.5);
+  const strip = when(t, 'stripping', 1.5, 3, 4.5);
   for (let i = 0; i < 9; i++) {
     const x = fx + 30 + hash(i) * 120,
       y = 130 + i * 55;
@@ -1562,7 +1763,8 @@ function ionFront(t: number, g: number) {
     dot(ex, ey, 3, '#c8e0ff');
   }
   // Heated gas boils off and streams back into the cavity.
-  const boil = on(t, 'the heated', 2) || on(t, 'boils', 2);
+  // A thin evaporating flow from the start; it thickens when the narration describes it.
+  const boil = Math.max(0.45 * ease(t, 0.3, 1.5), on(t, 'the heated', 2), on(t, 'boils', 2));
   for (let i = 0; i < 60; i++) {
     const ph = (g * 0.25 + hash(i)) % 1;
     c.globalAlpha = boil * (1 - ph) * 0.7;
@@ -1573,7 +1775,7 @@ function ionFront(t: number, g: number) {
   label('cold, dense wall', 1176, 150, ease(t, 0.8, 1.6), 28, ink, 'right', 'title');
   label('electrons stripped from hydrogen', 1176, 600, strip, 22, blush, 'right');
   label('heated gas boils off into the cavity', 104, 600, boil, 22, blush);
-  schematic(t, '');
+  schematic(t, 'schematic', true);
 }
 function ridgeSteam(t: number) {
   const [u, v] = cliffUV(0.42, 0.4);
@@ -1609,10 +1811,10 @@ function squeeze(t: number, g: number) {
     dot(fx + 55, 360, 6 * col, '#fff4ea');
   }
   label('the same pressure…', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
-  label('erodes the cliff', 106, 194, on(t, 'erodes', 1) || ease(t, 0.8, 1.6), 22, blush);
+  label('erodes the cliff', 106, 194, when(t, 'erodes', 1, 0.8, 1.6), 22, blush);
   label('and squeezes the gas behind it', 1176, 590, on(t, 'squeezes', 1), 24, ink, 'right', 'title');
   label('squeezing is what a cloud needs to collapse', 1176, 630, col, 20, blush, 'right');
-  schematic(t, '');
+  schematic(t, 'schematic', true);
 }
 
 // ── 12 Every telescope signs its stars ────────────────────────────────────
@@ -1640,7 +1842,7 @@ function diffraction(t: number, g: number) {
     c.restore();
   }
   // The result on the detector: a star with a spike across the strut.
-  const s = on(t, 'into spikes', 1) || ease(t, 4, 5);
+  const s = when(t, 'into spikes', 1, 4, 5);
   c.save();
   c.globalAlpha = s;
   lensGlow(1020, 360, 60, '#fff4ea', 0.8);
@@ -1658,7 +1860,7 @@ function aperture(cx: number, cy: number, r: number, kind: 'hubble' | 'webb' | '
   c.globalAlpha *= a;
   if (kind === 'webb') {
     // 18 hexagons in two rings round an empty centre.
-    const hx = r / 2.6;
+    const hx = r / 3.7;
     const cells: [number, number][] = [];
     for (let q = -2; q <= 2; q++)
       for (let s = -2; s <= 2; s++) {
@@ -1673,20 +1875,20 @@ function aperture(cx: number, cy: number, r: number, kind: 'hubble' | 'webb' | '
       c.closePath();
       c.fill();
     }
-    for (const q of [-Math.PI / 2, Math.PI / 6 + 0.35, (5 * Math.PI) / 6 - 0.35]) line([[cx, cy], [cx + Math.cos(q) * r * 1.05, cy + Math.sin(q) * r * 1.05]], '#1a1430', 4);
+    for (const q of [-Math.PI / 2, Math.PI / 3, (2 * Math.PI) / 3]) line([[cx, cy], [cx + Math.cos(q) * r * 1.05, cy + Math.sin(q) * r * 1.05]], '#1a1430', 4);
   } else {
     mirror(cx, cy, r, kind === 'hubble' ? 4 : 6, 1);
   }
   c.restore();
 }
-function spikes(cx: number, cy: number, n: number, len: number, a: number, rot = 0, list?: number[]) {
+function spikes(cx: number, cy: number, n: number, len: number, a: number, rot = 0, list?: number[], lens?: number[]) {
   if (a <= 0) return;
   c.save();
   c.globalAlpha *= a;
   lensGlow(cx, cy, 40, '#fff4ea', 0.8);
   for (let i = 0; i < n; i++) {
     const q = list ? list[i] : rot + (i / n) * tau,
-      l = len * (n === 8 && i % 4 === 0 ? 0.6 : 1);
+      l = len * (lens ? lens[i] : 1) * (1 + 0.05 * Math.sin(shotCue.g * 2.3 + i * 1.7));
     line([[cx, cy], [cx + Math.cos(q) * l, cy + Math.sin(q) * l]], '#fff4ea', 2);
   }
   dot(cx, cy, 6, '#fff4ea');
@@ -1696,33 +1898,34 @@ function spikeDiagram(t: number, g: number) {
   dusk(g, 0.15);
   const a1 = ease(t, 0.2, 1),
     a2 = on(t, 'webbs 18', 1),
-    a3 = on(t, 'and the struts that', 1) || on(t, 'romans secondary', 1);
+    a3 = Math.max(on(t, 'and the struts that', 1), on(t, 'romans secondary', 1));
   const xs = [250, 640, 1030];
-  aperture(xs[0], 230, 115, 'hubble', a1);
-  aperture(xs[1], 230, 115, 'webb', a2);
-  aperture(xs[2], 230, 115, 'roman', a3);
-  spikes(xs[0], 460, 4, 85, a1, 0.3);
-  spikes(xs[1], 460, 8, 85, a2, Math.PI / 2);
-  spikes(xs[2], 460, 12, 85, a3, 0, [0, 1, 2].flatMap((k) => [-0.22, 0.22].flatMap((d) => [0.3 + d + (k * tau) / 3 + Math.PI / 2, 0.3 + d + (k * tau) / 3 - Math.PI / 2])));
-  label('Hubble · 4 struts → 4 points', xs[0], 596, a1, 22, ink, 'center', 'title');
-  label('Webb · 18 hexagons + 3 struts → 8', xs[1], 596, a2, 22, ink, 'center', 'title');
-  label('Roman → 12', xs[2], 596, a3, 22, ink, 'center', 'title');
-  label('schematic · mirrors seen from the front', 640, 636, ease(t, 0.4, 1.2), 18, muted, 'center', 'italic');
+  // Layout keeps every spike clear of the mirrors above and the captions below.
+  aperture(xs[0], 230, 95, 'hubble', a1);
+  aperture(xs[1], 230, 95, 'webb', a2);
+  aperture(xs[2], 230, 95, 'roman', a3);
+  spikes(xs[0], 445, 4, 66, a1, 0.3);
+  // Webb: six long spikes 60° apart from the hexagonal segment edges (the two lower struts'
+  // spikes fall on these), and two short horizontal ones from the vertical strut, after
+  // NASA's diffraction-spike stencil.
+  const webbAngles = [0, 1, 2, 3, 4, 5].map((k) => Math.PI / 2 + (k * Math.PI) / 3).concat([0, Math.PI]);
+  spikes(xs[1], 445, 8, 66, a2, 0, webbAngles, [1, 1, 1, 1, 1, 1, 0.45, 0.45]);
+  spikes(xs[2], 445, 12, 66, a3, 0, [0, 1, 2].flatMap((k) => [-0.13, 0.13].flatMap((d) => [0.3 + d + (k * tau) / 3 + Math.PI / 2, 0.3 + d + (k * tau) / 3 - Math.PI / 2])));
+  label('Hubble', xs[0], 590, a1, 26, ink, 'center', 'title');
+  label('4 struts → 4 spikes', xs[0], 624, a1, 20, muted, 'center', 'italic');
+  label('Webb', xs[1], 590, a2, 26, ink, 'center', 'title');
+  label('18 hexagons + 3 struts → 6 + 2', xs[1], 624, a2, 20, muted, 'center', 'italic');
+  label('Roman', xs[2], 590, a3, 26, ink, 'center', 'title');
+  label('6 struts → 12 spikes', xs[2], 624, a3, 20, muted, 'center', 'italic');
+  schematic(t, 'schematic · spikes simplified', true);
 }
 function spikeReal(t: number) {
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
-  framed(P.rstar, W / 2, H / 2, W + 80, H + 80, 1.15 + 0.05 * t, 0.5, 0.5);
-  leftShade(0.7, 0.5);
-  const e = ease(t, 0, 0.8);
-  const g = c.createLinearGradient(0, 0, 640, 0);
-  g.addColorStop(0, `rgba(4,4,17,${0.72 * e})`);
-  g.addColorStop(0.75, `rgba(4,4,17,${0.5 * e})`);
-  g.addColorStop(1, 'rgba(4,4,17,0)');
-  c.fillStyle = g;
-  c.fillRect(0, 120, 640, 132);
+  framed(P.rstar, W / 2, H / 2, W + 80, H + 80, 1.05 + 0.025 * t, 0.5, 0.5);
+  leftShade(0.78, 0.55);
   label('a 12-pointed star in the cliff', 104, 170, ease(t, 0.2, 1), 32, ink, 'left', 'title');
-  label('a signature written by the telescope', 106, 214, on(t, 'signature', 1) || ease(t, 1.5, 2.3), 24, blush);
+  label('a signature written by the telescope', 106, 214, when(t, 'signature', 1, 1.5, 2.3), 24, blush);
   caption(t, 'Roman close-up · NASA, STScI, Caltech/IPAC');
 }
 
@@ -1755,9 +1958,9 @@ function reiterJets(t: number) {
   leftShade(0.72, 0.6);
   scrim();
   label('Reiter et al., 2022', 104, 170, ease(t, 0.3, 1.1), 30, ink, 'left', 'title');
-  num('24 previously unknown outflows', 104, 224, t, '24 previously', 32, 'left', 'title', on(t, '24 previously', 0.8) || ease(t, 2, 3));
+  num('24 previously unknown outflows', 104, 224, t, '24 previously', 32, 'left', 'title', when(t, '24 previously', 0.8, 2, 3));
   // A newborn star firing a jet, as a drawn inset.
-  const j = on(t, 'jets of gas', 1) || ease(t, 5, 6);
+  const j = when(t, 'jets of gas', 1, 5, 6);
   if (j > 0) {
     c.save();
     c.globalAlpha = j;
@@ -1779,7 +1982,7 @@ function reiterJets(t: number) {
   }
   label('jets fired by newborn stars', 314, 506, j, 20, ink, 'center');
   label('schematic', 514, 324, j, 18, muted, 'right', 'italic');
-  caption(t, 'Cosmic Cliffs, detail · NASA, ESA, CSA, STScI');
+  caption(t, 'Cosmic Cliffs, detail · NASA, ESA, CSA, STScI · CC BY 4.0');
 }
 function jetCount(t: number, g: number) {
   dusk(g, 0.2);
@@ -1795,7 +1998,7 @@ function jetCount(t: number, g: number) {
 }
 function properMotion(t: number, g: number) {
   dusk(g, 0.15);
-  const k = on(t, '16 years', 1.6) || ease(t, 2, 4);
+  const k = when(t, '16 years', 1.6, 2, 4);
   // One jet seen twice: the knot has moved along the jet.
   const panel = (x: number, name: string, shift: number, a: number) => {
     if (a <= 0) return;
@@ -1814,46 +2017,53 @@ function properMotion(t: number, g: number) {
   panel(900, 'Webb', 160 * k, ease(t, 0.8, 1.6));
   label('Hubble · 2006', 380, 540, ease(t, 0.3, 1), 24, ink, 'center', 'title');
   label('Webb · 2022', 900, 540, ease(t, 0.9, 1.6), 24, ink, 'center', 'title');
-  num('16 years apart', 640, 150, t, '16 years', 34, 'center', 'title', on(t, '16 years', 0.8) || ease(t, 2, 3));
-  label('the knot has moved: the jet is measurably moving', 640, 610, on(t, 'measure jets', 1) || ease(t, 4.5, 5.5), 22, blush, 'center');
+  num('16 years apart', 640, 150, t, '16 years', 34, 'center', 'title', when(t, '16 years', 0.8, 2, 3));
+  label('the knot has moved: the jet is measurably moving', 640, 610, when(t, 'measure jets', 1, 4.5, 5.5), 22, blush, 'center');
   schematic(t);
 }
 
 // ── 14 Level five: one pixel ──────────────────────────────────────────────
 function pixelGrid(cam: Cam, a: number) {
-  // Grid lines along the native pixels of the rpixels crop, once pixels are large.
+  // Grid lines along the native pixels of the rpixels crop, once pixels are large, drawn
+  // around wherever the camera is (it ends off the crop's centre, on the chosen pixel).
   const pxW = CL.w / 3834;
   const s = W / cam.w;
   const size = pxW * s;
   const ga = a * ease(size, 18, 40);
   if (ga <= 0.01) return;
+  const L = layers[5];
+  // Camera centre in the crop's own frame, in native pixels from its centre.
+  const dx = cam.u - L.x,
+    dy = cam.v * A - L.y;
+  const lx = (dx * Math.cos(-L.rot) - dy * Math.sin(-L.rot)) / pxW,
+    ly = (dx * Math.sin(-L.rot) + dy * Math.cos(-L.rot)) / pxW;
+  const n = Math.ceil((cam.w * 1.3) / pxW / 2) + 2;
   c.save();
   c.globalAlpha *= ga * 0.7;
   c.translate(W / 2, H / 2);
   c.rotate(-(cam.r ?? 0));
   c.scale(s, s);
   c.translate(-cam.u, -cam.v * A);
-  const L = layers[5];
   c.translate(L.x, L.y);
   c.rotate(L.rot);
   c.lineWidth = 1.6 / s;
   c.strokeStyle = '#04040f';
-  const [cx0, cy0] = [-L.w / 2, -L.h / 2];
-  const n = Math.ceil(cam.w / pxW) + 4;
-  // Only the lines near the screen centre (camera sits at the crop's centre).
-  for (let i = -n; i <= n; i++) {
-    const x = i * pxW;
+  const i0 = Math.round(lx) - n,
+    i1 = Math.round(lx) + n,
+    j0 = Math.round(ly) - n,
+    j1 = Math.round(ly) + n;
+  for (let i = i0; i <= i1; i++) {
     c.beginPath();
-    c.moveTo(x, -n * pxW);
-    c.lineTo(x, n * pxW);
-    c.stroke();
-    c.beginPath();
-    c.moveTo(-n * pxW, x);
-    c.lineTo(n * pxW, x);
+    c.moveTo(i * pxW, j0 * pxW);
+    c.lineTo(i * pxW, j1 * pxW);
     c.stroke();
   }
-  void cx0;
-  void cy0;
+  for (let j = j0; j <= j1; j++) {
+    c.beginPath();
+    c.moveTo(i0 * pxW, j * pxW);
+    c.lineTo(i1 * pxW, j * pxW);
+    c.stroke();
+  }
   c.restore();
 }
 function level5(t: number) {
@@ -1867,59 +2077,105 @@ function level5(t: number) {
   leftShade(0.5, 0.45);
   badge(t, 5, 'one pixel');
   gauge(cam, ease(t, 0.6, 1.4), 5);
-  const pw = (CL.w * W) / 3834 / cam.w;
+  // The chosen pixel's own outline, on its real position (never straddling neighbours).
   const k = ease(t, 5.4, 6.4);
   if (k > 0) {
+    const p = corners(cam, pixelBox);
     c.save();
     c.globalAlpha = k;
+    c.beginPath();
+    p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+    c.closePath();
     c.strokeStyle = '#04040f';
     c.lineWidth = 7;
-    c.strokeRect(W / 2 - pw / 2, H / 2 - pw / 2, pw, pw);
+    c.stroke();
     c.strokeStyle = coral;
     c.lineWidth = 3;
-    c.strokeRect(W / 2 - pw / 2, H / 2 - pw / 2, pw, pw);
+    c.stroke();
     c.restore();
   }
 }
+/** The chosen native pixel, enlarged until it is a 430 px square on screen. */
+const PXW = CL.w / 3834;
+const SOLARCAM: Cam = { u: P1[0], v: P1[1], w: (PXW * W) / 430, r: TH };
+const pixelBox: Box = { x: P1[0], y: P1[1] * A, w: PXW, h: PXW, rot: TH };
 function pixelSolar(t: number, g: number) {
-  dusk(g, 0.1);
-  // One pixel ≈ 0.11″ at 7,500 ly ≈ 253 AU across; planetary orbits to the same scale.
-  const side = 470,
-    cx = 640,
-    cy = 350;
-  const a = ease(t, 0.2, 1);
+  // Roman's real pixel stays on screen; its neighbours dim so the scale reads; the planets'
+  // orbits are drawn inside it to scale and keep turning.
+  const cam = path(t, [
+    [0, ONEPIX],
+    [1.4, SOLARCAM],
+    [12, { ...SOLARCAM, w: SOLARCAM.w * 0.94 }],
+  ]);
+  deep(cam);
+  pixelGrid(cam, 1);
+  const side = (PXW * W) / cam.w;
+  const cx = W / 2,
+    cy = H / 2;
+  const p = corners(cam, pixelBox);
+  // Dim every other pixel (the selected one stays untouched).
   c.save();
-  c.globalAlpha = a;
-  c.fillStyle = '#4a3a6a';
-  c.fillRect(cx - side / 2, cy - side / 2, side, side);
-  c.strokeStyle = ink;
-  c.lineWidth = 2;
-  c.strokeRect(cx - side / 2, cy - side / 2, side, side);
+  c.beginPath();
+  c.rect(-40, -40, W + 80, H + 80);
+  p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.closePath();
+  c.fillStyle = `rgba(6,5,18,${0.7 * ease(t, 0.3, 1.3)})`;
+  c.fill('evenodd');
+  c.beginPath();
+  p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.closePath();
+  c.strokeStyle = '#04040f';
+  c.lineWidth = 7;
+  c.stroke();
+  c.strokeStyle = coral;
+  c.lineWidth = 3;
+  c.stroke();
   c.restore();
-  const k = on(t, 'our entire', 1.5) || ease(t, 3, 4.5);
+  // Orbits, Mercury to Neptune, at 1 pixel ≈ 253 AU: Neptune's first, right away.
+  const k = ease(t, 0.8, 1.8);
+  const inner = when(t, 'our entire', 1.8, 3, 4.8);
   const au = side / 253;
-  for (const [r, name] of [[0.39, ''], [0.72, ''], [1, ''], [1.52, ''], [5.2, ''], [9.5, ''], [19.2, ''], [30.1, 'Neptune']] as [number, string][]) {
-    c.save();
-    c.globalAlpha = k;
-    c.strokeStyle = '#ffd9c9aa';
-    c.lineWidth = 1.2;
+  const orbits: [number, number][] = [[0.39, 0.24], [0.72, 0.62], [1, 1], [1.52, 1.88], [5.2, 11.9], [9.5, 29.4], [19.2, 84], [30.1, 165]];
+  c.save();
+  lensGlow(cx, cy, 22, '#fff4ea', 0.9 * k);
+  orbits.forEach(([r, yr], i) => {
+    const a = i === 7 ? k : inner * ease(inner, (7 - i) * 0.08, 0.4 + (7 - i) * 0.08);
+    if (a <= 0) return;
+    const rr = Math.max(1.4, r * au);
+    c.globalAlpha = a;
+    c.strokeStyle = i === 7 ? '#ffd9c9' : '#ffd9c9bb';
+    c.lineWidth = i === 7 ? 2.6 : 1.4;
+    c.shadowColor = '#ffd9c9';
+    c.shadowBlur = 8;
     c.beginPath();
-    c.arc(cx, cy, Math.max(0.8, r * au * k), 0, tau);
+    c.arc(cx, cy, rr, 0, tau);
     c.stroke();
-    c.restore();
-    if (name) label('Neptune’s orbit', cx + r * au + 10, cy - r * au + 10, k, 18, muted, 'left', 'italic');
-  }
-  dot(cx, cy, 2.5, '#fff4ea');
-  label('one pixel', cx, cy - side / 2 - 18, a, 26, ink, 'center', 'title');
-  num('≈ 250 × Earth–Sun distance', 104, 640, t, '250 times', 26, 'left', 'title', on(t, '250 times', 0.8) || ease(t, 1.5, 2.3));
-  label('every planet fits, with room to spare', 1176, 640, k, 22, blush, 'right', 'italic');
-  schematic(t, '');
+    c.shadowBlur = 0;
+    // A planet on each ring, turning (speeds compressed, order kept).
+    const ang = g * (0.9 / Math.sqrt(yr)) + i * 1.7;
+    if (rr > 4) dot(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, i === 7 ? 3.2 : 2.2, '#fff4ea');
+  });
+  c.restore();
+  // Neptune's leader runs out of the pixel to a label on the dark margin.
+  const rN = 30.1 * au;
+  const lx = cx + side / 2 + 36,
+    ly = cy - side * 0.3;
+  c.save();
+  c.globalAlpha = k;
+  line([[cx + rN * 0.72, cy - rN * 0.72], [lx - 6, ly + 6]], '#ffd9c9', 1.5);
+  c.restore();
+  label('Neptune’s orbit', lx, ly, k, 22, ink, 'left', 'italic');
+  label('60 AU across', lx, ly + 30, k, 20, muted, 'left', 'italic');
+  label('one pixel of Roman’s picture', 104, 112, ease(t, 0.6, 1.4), 26, ink, 'left', 'title');
+  num('≈ 250 × Earth–Sun distance', 104, 600, t, '250 times', 26, 'left', 'title', when(t, '250 times', 0.8, 1.5, 2.3));
+  label('every planet fits, with room to spare', 104, 636, on(t, 'room to', 0.8), 22, blush, 'left', 'italic');
+  schematic(t, 'schematic · real pixel, orbits drawn to scale', true);
 }
 function pullOut(t: number) {
   const cam = path(t, [
     [0, PIX],
     [4.5, FULL],
-    [9, WHOLE],
+    [8.5, ALL],
   ]);
   deep(cam);
   gauge(cam, ease(t, 0.3, 1) * (1 - ease(t, 5, 6)));
@@ -1929,22 +2185,31 @@ function pullOut(t: number) {
   num('≈ 1.3 billion of them', 640, 560, t, '13 billion', 44, 'center', 'title', Math.max(b, ease(t, 4, 5)));
   label('stars counted by the million', 640, 610, on(t, 'count stars', 1), 24, blush, 'center', 'italic');
 }
+/** The mid-point re-hook: a fresh, full-bleed Roman close-up and the stake callback. */
+function rehook(t: number) {
+  framed(P.rjet, W / 2, H / 2, W + 80, H + 80, 1.02 + 0.018 * t, 0.45, 0.55);
+  c.fillStyle = grad(0, H * 0.55, 0, H * 0.45, ['rgba(4,4,17,0)', 'rgba(4,4,17,0.72)']);
+  c.fillRect(-40, H * 0.55, W + 80, H * 0.45 + 40);
+  label('so is this cloud making new stars,', 640, 560, ease(t, 0.3, 0.9), 32, ink, 'center', 'title');
+  label('or only revealing them?', 640, 602, ease(t, 0.6, 1.2), 32, ink, 'center', 'title');
+  caption(t, 'Star with Active Jet · Roman close-up · NASA, STScI, Caltech/IPAC');
+}
 
 // ── 15 What a close-up cannot tell you ────────────────────────────────────
 function closeupProblem(t: number) {
   const cam = glide(ZONE, BUBBLE, ease(t, 0, 4.5) * 0.6);
   deep(cam);
-  outline(cam, cliffBox, ink, ease(t, 0.3, 1), 3);
+  outline(cam, webbBox, ink, ease(t, 0.3, 1), 3);
   leftShade(0.55, 0.45);
   label('the problem with close-ups', 104, 170, ease(t, 0.2, 1), 34, ink, 'left', 'title');
-  label('one short stretch of one wall', 106, 214, on(t, 'one short', 1) || ease(t, 1.2, 2), 24, blush);
+  label('one short stretch of one wall', 106, 214, when(t, 'one short', 1, 1.2, 2), 24, blush);
 }
 function needMap(t: number) {
   const cam = glide(BUBBLE, FULL, ease(t, 0, 6));
   deep(cam);
   shade(0.25);
   ringUV(cam, CAVITY.u, CAVITY.v, CAVITY.ru, CAVITY.rv, ink, ease(t, 0.3, 1.2), 2.5, true);
-  const q = on(t, 'across the whole', 1.5) || ease(t, 2.5, 4);
+  const q = when(t, 'across the whole', 1.5, 2.5, 4);
   for (let i = 0; i < 26; i++) {
     const ang = (i / 26) * tau,
       rr = 1 + 0.25 * hash(i);
@@ -1964,11 +2229,12 @@ function census(t: number) {
   deep(cam);
   shade(0.35);
   // Survey patch about 1° across, centred on Gum 31 (1° ≈ 0.716 of the frame's width).
-  const pa = on(t, 'to survey', 1) || ease(t, 2.5, 3.5);
+  const pa = when(t, 'to survey', 1, 2.5, 3.5);
   const b = { x: CAVITY.u, y: CAVITY.v * A, w: 0.716, h: 0.788, rot: 0 };
   outline(cam, b, '#c9b9dd', pa, 2);
   label('≈ 1° across', toScreen(cam, CAVITY.u + 0.358, 0)[0] - 10, 140, pa, 18, muted, 'right', 'italic');
-  const n = on(t, '600', 2) || ease(t, 5, 7);
+  // A first sprinkle of stars appears straight away; the full census fills in on the number.
+  const n = Math.max(0.3 * ease(t, 0.2, 1.8), when(t, 'six hundred likely', 2, 5, 7));
   c.save();
   c.globalAlpha = 1;
   for (let i = 0; i < 600; i++) {
@@ -1981,7 +2247,7 @@ function census(t: number) {
   }
   c.restore();
   label('Spitzer + WISE + Herschel, 2013', 104, 150, ease(t, 0.3, 1.1), 28, ink, 'left', 'title');
-  num('≈ 600 young stars', 104, 196, t, '600', 30, 'left', 'title', n);
+  num('≈ 600 likely young stars, estimated', 104, 196, t, 'six hundred likely', 30, 'left', 'title', n);
   label('many lined up along the rim', 106, 236, on(t, 'lined up', 1), 22, blush);
   schematic(t, 'schematic · after Ohlendorf et al. 2013, not actual positions');
 }
@@ -2020,10 +2286,11 @@ function jetPhoto(t: number) {
   framed(P.rjet, W / 2, H / 2, W + 80, H + 80, 1.04 + 0.025 * t, 0.5, 0.5);
   leftShade(0.65, 0.5);
   scrim();
+  photoRing('rjet', 1.04 + 0.025 * t, 0.5, 0.5, t, { x: 0.53, y: 0.51, r: 80, ph: 'blasting', at: 3 });
   label('a braid of dust', 104, 170, ease(t, 0.3, 1.1), 34, ink, 'left', 'title');
   label('young stars embedded inside', 106, 216, on(t, 'young stars', 1), 24, blush);
   label('blasting out jets', 106, 260, on(t, 'blasting', 1), 24, blush);
-  inset(JET, on(t, 'and roman can', 1) || ease(t, 7, 8));
+  inset(JET, when(t, 'and roman can', 1, 7, 8));
   label('anywhere in its frame', 106, 330, on(t, 'anywhere', 1), 26, ink, 'left', 'title');
   caption(t, 'Star with Active Jet · Roman close-up · NASA, STScI, Caltech/IPAC');
 }
@@ -2031,37 +2298,50 @@ const embeddedPhoto = photo('rembedded', 0.5, 0.5, 'Embedded Stars · Roman clos
   ['a cavity of their own', '@0.4'],
   ['a miniature bubble', 'miniature|@3'],
   ['one more entry in the census', 'one more entry|@6'],
-]);
+], { x: 0.42, y: 0.55, r: 150, ph: 'a group of', at: 0.8 });
 
 // ── 18 Strangers in the picture ───────────────────────────────────────────
 const galaxyPhoto = photo('rgalaxy', 0.5, 0.5, 'Background Galaxy · Roman close-up · NASA, STScI, Caltech/IPAC', 1.04, 0.03, [
   ['a galaxy far beyond our own', '@0.4'],
   ['shining through the nebula', 'shining through|@3'],
-]);
+], { x: 0.49, y: 0.52, r: 70, ph: 'a galaxy far', at: 0.8 });
 function pnPhoto(t: number) {
   photo('rpn', 0.5, 0.5, 'Planetary Nebula · Roman close-up · NASA, STScI, Caltech/IPAC', 1.04, 0.03, [
     ['a planetary nebula', '@0.3'],
     ['shell thrown off by a dying star', 'the shell|@2'],
     ['in detail for the first time (NASA)', 'first time|@5'],
-  ])(t);
+  ], { x: 0.497, y: 0.5, r: 70, ph: 'planetary nebula', at: 0.8 })(t);
   inset(PN, ease(t, 1.5, 2.5));
 }
 function threeMarkers(t: number) {
   const cam: Cam = { u: 0.47, v: 0.62, w: 0.92 };
   deep(cam);
   shade(0.3);
-  const a1 = on(t, 'being born', 1) || ease(t, 0.8, 1.6),
-    a2 = on(t, 'a star dying', 1) || ease(t, 2, 3),
-    a3 = on(t, 'another galaxy', 1) || ease(t, 3, 4);
+  const a1 = when(t, 'being born', 1, 0.8, 1.6),
+    a2 = when(t, 'a star dying', 1, 2, 3),
+    a3 = when(t, 'another galaxy', 1, 3, 4);
   outline(cam, cliffBox, ink, a1, 2.5);
   outline(cam, PN, ink, a2, 2.5);
-  outline(cam, GALAXY, ink, a3, 2.5);
   const [x1, y1] = toScreen(cam, cliffBox.x, cliffBox.y / A + 0.06);
   const [x2, y2] = toScreen(cam, PN.x, PN.y / A + 0.06);
-  const [x3, y3] = toScreen(cam, GALAXY.x, GALAXY.y / A - 0.04);
   label('stars being born', x1, y1 + 20, a1, 22, ink, 'center', 'title');
   label('a star dying', x2, y2 + 20, a2, 22, ink, 'center', 'title');
-  label('another galaxy (approx.)', x3, y3, a3, 22, ink, 'center', 'title');
+  // The galaxy's place in the mosaic is not pinned down, so it is shown as Roman's own
+  // close-up in a panel rather than as a box on the map.
+  if (a3 > 0.01) {
+    const k = a3 * tail();
+    c.save();
+    c.globalAlpha = k;
+    c.fillStyle = '#04040fdd';
+    c.fillRect(934, 104, 248, 172);
+    framed(P.rgalaxy, 1058, 190, 236, 160, 1.6 + 0.02 * t, 0.49, 0.52);
+    c.strokeStyle = ink;
+    c.lineWidth = 2;
+    c.strokeRect(940, 110, 236, 160);
+    c.restore();
+  }
+  label('another galaxy', 1176, 306, a3, 22, ink, 'right', 'title');
+  label('Roman close-up, same image', 1176, 334, a3, 18, muted, 'right', 'italic');
   label('a survey doesn’t choose what it sees', 104, 150, on(t, 'does not choose', 1), 28, blush, 'left', 'title');
 }
 
@@ -2077,7 +2357,7 @@ function pointsToAnswer(t: number, g: number) {
   }
   c.globalAlpha = 1;
   // Two stars measured in seven filters: little bar charts.
-  const m = on(t, 'measured', 1) || ease(t, 3, 4);
+  const m = when(t, 'measured', 1, 3, 4);
   const chart = (x: number, y: number, red: boolean) => {
     c.save();
     c.globalAlpha = m;
@@ -2105,28 +2385,32 @@ function cocoon(t: number, g: number) {
   ];
   const t2 = cue('as stars grow') < 1e3 ? cue('as stars grow') : 5;
   stages.forEach(([x, name, dust, note], i) => {
-    const a = i === 0 ? ease(t, 0.2, 1) : ease(t, t2 + (i - 1) * 1.2, t2 + 0.8 + (i - 1) * 1.2);
+    // The first cocoon is on screen from the cut; the diagram fills most of the frame.
+    const a = i === 0 ? mix(0.7, 1, ease(t, 0, 0.6)) : ease(t, t2 + (i - 1) * 1.2, t2 + 0.8 + (i - 1) * 1.2);
     if (a <= 0) return;
+    const breathe = 1 + 0.04 * Math.sin(g * 0.8 + i * 2);
     c.save();
     c.globalAlpha = a;
     if (dust > 0) {
-      lensGlow(x, 360, 150 * dust + 30, '#c0607a', 0.6 * dust + 0.1);
+      lensGlow(x, 370, (230 * dust + 50) * breathe, '#c0607a', 0.6 * dust + 0.1);
       c.fillStyle = `rgba(90,50,64,${0.7 * dust})`;
       c.beginPath();
-      c.ellipse(x, 360, 120 * dust + 20, 40 * dust + 8, 0.1, 0, tau);
+      c.ellipse(x, 370, (170 * dust + 30) * breathe, (110 * dust + 16) * breathe, 0.1, 0, tau);
       c.fill();
     }
-    lensGlow(x, 360, 34, dust > 0.6 ? '#f6a08a' : '#c8d2ff', 0.9);
-    dot(x, 360, 8, '#fff4ea');
+    lensGlow(x, 370, 56, dust > 0.6 ? '#f6a08a' : '#c8d2ff', 0.9);
+    dot(x, 370, 12, '#fff4ea');
     c.restore();
-    label(name, x, 560, a, 22, ink, 'center', 'title');
-    if (note) label(note, x, 600, a, 20, dust > 0 ? coral : '#c8d2ff', 'center', 'italic');
+    label(name, x, 548, a, 24, ink, 'center', 'title');
+    if (note) label(note, x, 584, a, 20, dust > 0 ? coral : '#c8d2ff', 'center', 'italic');
   });
-  label('dust glows in infrared', 104, 150, on(t, 'which glow', 1) || ease(t, 2, 3), 26, blush, 'left', 'title');
-  schematic(t, '');
+  label('dust glows in infrared', 104, 150, when(t, 'which glow', 1, 2, 3), 26, blush, 'left', 'title');
+  label('extra infrared: a clue to a star’s stage, not a clock', 104, 186, when(t, 'which glow', 1, 2, 3), 20, ink);
+  label('dust in the way and the viewing angle can blur it', 104, 214, when(t, 'which glow', 1, 2, 3), 18, muted, 'left', 'italic');
+  schematic(t);
 }
 function ageMap(t: number) {
-  const cam = BUBBLE;
+  const cam = glide(BUBBLE, CAVITYCAM, 0.35 * ease(t, 0, 9));
   deep(cam);
   shade(0.4);
   const k = ease(t, 0.3, 4);
@@ -2140,15 +2424,16 @@ function ageMap(t: number) {
     dot(x, y, 3.2, hash(i + 3) < 0.5 ? coral : '#c8d2ff');
   }
   c.restore();
-  label('sort by age, then map', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
-  label('younger', 120, 560, ease(t, 1, 2), 20, coral);
-  label('older', 120, 596, ease(t, 1, 2), 20, '#c8d2ff');
+  label('sort roughly by age, then map', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
+  label('● younger', 104, 590, ease(t, 1, 2), 22, coral, 'left', 'title');
+  label('● older', 104, 630, ease(t, 1, 2), 22, '#c8d2ff', 'left', 'title');
   label('that map is the test', 1176, 580, on(t, 'that map', 1), 28, ink, 'right', 'title');
   schematic(t, 'schematic dots over the Roman mosaic');
 }
 
 // ── 20 The test, and its trap ─────────────────────────────────────────────
-function ageSection(t: number, g: number, ordered: boolean) {
+/** Stars round a bubble and their ages against distance; `order` 0 = scattered, 1 = a clean gradient. */
+function ageSection(t: number, g: number, order: number) {
   dusk(g, 0.15);
   const cx = 430,
     cy = 380,
@@ -2167,7 +2452,7 @@ function ageSection(t: number, g: number, ordered: boolean) {
     if (hash(i * 1.7) > k) continue;
     const r = 30 + 260 * hash(i + 2),
       q = hash(i + 3) * tau;
-    const age = ordered ? clamp(1 - r / 290 + (hash(i + 5) - 0.5) * 0.25) : hash(i + 5);
+    const age = mix(hash(i + 5), clamp(1 - r / 290 + (hash(i + 5) - 0.5) * 0.25), order);
     pts.push([r, age]);
     dot(cx + Math.cos(q) * r, cy + Math.sin(q) * r * 0.92, 3.4, age > 0.5 ? '#c8d2ff' : coral);
   }
@@ -2185,17 +2470,22 @@ function ageSection(t: number, g: number, ordered: boolean) {
   label('age ↑', px - 10, py - ph - 10, ease(t, 1, 2), 18, muted, 'left', 'italic');
 }
 function predictions(t: number, g: number) {
-  ageSection(t, g, true);
+  ageSection(t, g, 1);
   label('if the bubble triggered them', 104, 140, ease(t, 0.2, 1), 28, ink, 'left', 'title');
-  label('youngest in the shell, older near the centre', 104, 640, on(t, 'should crowd', 1) || ease(t, 2, 3), 22, blush);
+  label('youngest in the shell, older near the centre', 104, 640, when(t, 'should crowd', 1, 2, 3), 22, blush);
   label('ages ripple outward', 1176, 140, on(t, 'rippling', 1), 24, ink, 'right', 'title');
-  schematic(t, '');
+  schematic(t, 'schematic · simulated, possible age patterns');
 }
+// The naive expectation first; then, at "the trap", a gradient emerges here too, because stars
+// that were forming anyway can still line up in age. A pattern alone cannot prove the cause.
 function noPattern(t: number, g: number) {
-  ageSection(t, g, false);
+  const trap = when(t, 'remember the trap', 1.6, 5, 6.6);
+  ageSection(t, g, trap);
   label('if the clumps formed on their own', 104, 140, ease(t, 0.2, 1), 28, ink, 'left', 'title');
-  label('no such pattern', 1176, 140, on(t, 'no such', 1), 28, blush, 'right', 'title');
-  schematic(t, '');
+  label('the simple expectation: no clear pattern', 1176, 140, when(t, 'no clear', 1, 4, 5) * (1 - trap), 24, blush, 'right', 'title');
+  label('but stars forming anyway can line up in age too', 1176, 140, trap, 24, blush, 'right', 'title');
+  label('a pattern alone can’t prove the bubble caused it', 104, 640, trap, 22, ink);
+  schematic(t, 'schematic · simulated, possible age patterns', true);
 }
 function manyBubbles(t: number, g: number) {
   dusk(g, 0.15);
@@ -2227,7 +2517,7 @@ function manyBubbles(t: number, g: number) {
   const bad = on(t, 'mislead', 1);
   label('?', mix(640, 210, f), mix(390, 266, f), bad, mix(90, 40, f), coral, 'center', 'title');
   label('clues can mislead', 640, 600, bad * (1 - f), 24, blush, 'center', 'italic');
-  label('one bubble can mislead', 104, 140, on(t, 'mislead', 1) || ease(t, 0.5, 1.3), 28, ink, 'left', 'title');
+  label('one bubble can mislead', 104, 140, when(t, 'mislead', 1, 0.5, 1.3), 28, ink, 'left', 'title');
   label('many bubbles, all measured the same way', 1176, 640, on(t, 'many bubbles', 1), 26, blush, 'right', 'title');
   schematic(t);
 }
@@ -2240,7 +2530,7 @@ function etaContext(t: number) {
   const z = 1.3 + 0.03 * t;
   framed(P.esocarina, W / 2, H / 2, W + 80, H + 80, z, 0.4, 0.66);
   const [x, y] = framedPoint(P.esocarina, W / 2, H / 2, W + 80, H + 80, z, 0.4, 0.66, ETA[0], ETA[1]);
-  const e = on(t, 'eta carinae', 1) || ease(t, 2.5, 3.5);
+  const e = when(t, 'eta carinae', 1, 2.5, 3.5);
   c.save();
   c.globalAlpha = e;
   c.strokeStyle = ink;
@@ -2252,32 +2542,107 @@ function etaContext(t: number) {
   leftShade(0.6, 0.45);
   scrim();
   label('one more force', 104, 170, ease(t, 0.2, 1), 34, ink, 'left', 'title');
-  c.fillStyle = `rgba(4,4,17,${0.6 * e})`;
-  c.fillRect(x + 52, y - 26, 420, 84);
+  // A soft dark glow behind the label, not a box.
+  const sg = c.createRadialGradient(x + 220, y + 22, 10, x + 220, y + 22, 260);
+  sg.addColorStop(0, `rgba(4,4,17,${0.72 * e})`);
+  sg.addColorStop(1, 'rgba(4,4,17,0)');
+  c.fillStyle = sg;
+  c.fillRect(x - 60, y - 240, 560, 520);
   label('Eta Carinae', x + 64, y + 10, e, 30, ink, 'left', 'title');
   label('the most extreme star system here', x + 64, y + 44, on(t, 'most extreme', 1), 20, blush, 'left', 'italic');
   caption(t, 'The Carina Nebula · ESO, CC BY 4.0');
 }
 function brightRank(t: number, g: number) {
   night(g, 120, 17);
-  label('the 1840s: the Great Eruption', 104, 160, ease(t, 0.2, 1), 34, ink, 'left', 'title');
-  const a1 = ease(t, 1, 1.8),
-    a2 = on(t, 'second brightest', 1) || ease(t, 4, 5);
-  lensGlow(380, 400, 110 * a1, '#e8f0ff', 0.8 * a1);
-  dot(380, 400, 10 * a1, '#fff4ea');
-  lensGlow(860, 400, 90 * a2, '#ffd9c9', 0.8 * a2);
-  dot(860, 400, 9 * a2, '#fff4ea');
-  label('1 · Sirius', 380, 560, a1, 28, ink, 'center', 'title');
-  label('2 · Eta Carinae, briefly', 860, 560, a2, 28, ink, 'center', 'title');
-  label('the night sky’s brightest stars, then', 640, 620, a2, 20, muted, 'center', 'italic');
-  schematic(t);
+  label('the 1840s: the Great Eruption', 104, 150, ease(t, 0.2, 1), 34, ink, 'left', 'title');
+  label('the brightest stars in the night sky', 106, 194, ease(t, 0.5, 1.3), 22, blush);
+  // A ranking ladder: Eta Carinae climbs from invisible to second place, past Canopus.
+  const up = when(t, 'second brightest', 1.6, 4, 5.6);
+  const rows: [string, number, string][] = [
+    ['Sirius', 1, '#e8f0ff'],
+    ['Canopus', 2 + up, '#fff4ea'],
+    ['Alpha Centauri', 3 + up, '#ffe9c9'],
+    ['Arcturus', 4 + up, '#ffd2a8'],
+  ];
+  const y = (r: number) => 250 + (r - 1) * 92;
+  rows.forEach(([name, r, col], i) => {
+    // The ladder is already standing at the cut; the lower rungs follow quickly.
+    const a = (i === 0 ? mix(0.7, 1, ease(t, 0, 0.5)) : ease(t, i * 0.25, 0.5 + i * 0.25)) * (r > 4.6 ? 1 - ease(r, 4.6, 5) : 1);
+    if (a <= 0.01) return;
+    c.save();
+    c.globalAlpha = a;
+    lensGlow(470, y(r), 70 - i * 10, col, 0.75);
+    dot(470, y(r), 9 - i, '#fff4ea');
+    c.restore();
+    label(String(Math.round(r)), 400, y(r) + 10, a, 30, muted, 'right', 'title');
+    label(name, 540, y(r) + 10, a, 30, ink, 'left', 'title');
+  });
+  // Eta Carinae climbs in its own lane on the right, so it never crosses another star's name.
+  const ea = Math.max(ease(t, 0.4, 1.2) * 0.35, up);
+  if (ea > 0.01) {
+    const yy = mix(y(5.4), y(2), up);
+    c.save();
+    c.globalAlpha = ea;
+    lensGlow(860, yy, 70, '#ffd9c9', 0.95);
+    dot(860, yy, 10, '#fff4ea');
+    c.restore();
+    label('Eta Carinae, 1843', 900, yy + 10, ea, 30, '#ffd9c9', 'left', 'title');
+    // Once it arrives, a dashed rung joins it to place 2.
+    const k = ease(up, 0.85, 1);
+    if (k > 0.01) {
+      c.save();
+      c.globalAlpha = k;
+      c.strokeStyle = '#ffd9c9';
+      c.lineWidth = 2;
+      c.setLineDash([8, 8]);
+      line([[430, y(2)], [mix(430, 836, k), y(2)]], '#ffd9c9', 2);
+      c.restore();
+      label('2', 400, y(2) + 10, k, 30, ink, 'right', 'title');
+    }
+  }
+  schematic(t, 'schematic · ranking by apparent brightness, 1843', true);
 }
-const etacarPhoto = photo('etacar', 0.5, 0.5, 'Eta Carinae · Hubble, 1996 · J. Morse (U. Colorado), K. Davidson (U. Minnesota), NASA', 1.02, 0.03, [
-  ['the Homunculus', '@0.3'],
-  ['at least 10 times the Sun’s mass', 'at least|@1.5', 'at least'],
-  ['two billowing lobes', 'two billowing|@3'],
-]);
-const etauvPhoto = photo('etauv', 0.5, 0.5, 'Eta Carinae in ultraviolet · NASA, ESA, N. Smith (U. Arizona), J. Morse (BoldlyGo Institute)', 1.04, 0.03, [
+// Eta Carinae: the Homunculus, with a drawn beat for "at least ten times the Sun's mass":
+// ten small suns appear in a row, then a leader carries them into the star between the lobes.
+function etacarPhoto(t: number) {
+  const z = 1.02 + 0.03 * t;
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  framed(P.etacar, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+  leftShade(0.72, 0.62);
+  scrim();
+  label('the Homunculus', 104, 180, noteAlpha(t, '@0.3'), 34, ink, 'left', 'title');
+  num('at least 10 × the Sun’s mass', 104, 236, t, 'at least', 26, 'left', 'sans', noteAlpha(t, 'at least|@1.5'));
+  const s0 = cue('at least') < 1e3 ? cue('at least') : 1.5;
+  const hold = arrivalHold();
+  for (let i = 0; i < 10; i++) {
+    const a = ease(t, s0 + 0.3 + i * 0.09, s0 + 0.5 + i * 0.09) * tail() * hold;
+    if (a <= 0.01) continue;
+    c.save();
+    c.globalAlpha = a;
+    lensGlow(113 + i * 26, 276, 16, '#ffd9a8', 0.5);
+    dot(113 + i * 26, 276, 8, '#ffe9c9');
+    c.restore();
+  }
+  const [sx, sy] = framedPoint(P.etacar, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5, 0.515, 0.53);
+  const k = ease(t, s0 + 1.4, s0 + 2.2) * tail() * hold;
+  if (k > 0.01) {
+    c.save();
+    c.globalAlpha = k;
+    c.setLineDash([8, 7]);
+    line([[372, 276], [mix(372, sx - 22, k), mix(276, sy, k)]], '#ffe9c9', 2);
+    c.setLineDash([]);
+    c.strokeStyle = '#ffe9c9';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.arc(sx, sy, 22, 0, tau);
+    c.stroke();
+    c.restore();
+  }
+  label('two billowing lobes', 104, 336, noteAlpha(t, 'two billowing|@3'), 26, blush, 'left');
+  caption(t, 'Eta Carinae · Hubble, 1996 · Jon Morse (U. Colorado) and NASA');
+}
+const etauvPhoto = photo('etauv', 0.5, 0.5, 'Eta Carinae in ultraviolet · NASA, ESA, N. Smith (U. Arizona), J. Morse (BoldlyGo Institute) · CC BY 4.0', 1.04, 0.03, [
   ['expected to end as a supernova', 'supernova|@1.5'],
 ]);
 
@@ -2299,7 +2664,7 @@ function missionStart(t: number) {
   line([[x0 + 70, y], [mix(x0 + 70, x1 - 70, ease(t, 0.2, 2)), y]], '#c9b9dd', 2);
   c.restore();
   events.forEach(([d, name, date], i) => {
-    const a = i < 2 ? ease(t, 0.6 + i * 0.6, 1.2 + i * 0.6) : on(t, 'full science', 1) || ease(t, 2.5, 3.5);
+    const a = i < 2 ? ease(t, 0.6 + i * 0.6, 1.2 + i * 0.6) : when(t, 'full science', 1, 2.5, 3.5);
     c.save();
     c.globalAlpha = a;
     dot(X(d), y, i === 2 ? 10 : 7, i === 2 ? ink : '#c9b9dd');
@@ -2308,6 +2673,7 @@ function missionStart(t: number) {
     label(name, X(d), y + 40, a, 20, blush, 'center');
   });
   label('barely begun', 104, 170, ease(t, 0.2, 1), 36, ink, 'left', 'title');
+  schematic(t, 'schematic · timeline not to scale');
 }
 function surveyStrip(t: number, g: number) {
   night(g, 160, 23);
@@ -2326,62 +2692,94 @@ function surveyStrip(t: number, g: number) {
   c.strokeRect(104, y - 50, (W - 208) * f, 100);
   c.restore();
   label('Galactic Plane Survey', 104, 150, ease(t, 0.2, 1), 34, ink, 'left', 'title');
-  num('691 square degrees', 104, 210, t, '691', 30, 'left', 'title');
-  num('≈ 3,500 full Moons', 104, 560, t, '3500', 30, 'left', 'title');
-  num('in 22.5 days of observing', 1176, 560, t, '22 and a', 30, 'right', 'title');
-  // A few full Moons to scale with the strip (0.5° each), a hint of the count.
-  const mo = on(t, '3500', 1);
-  for (let i = 0; i < 40; i++) {
-    c.save();
-    c.globalAlpha = mo * 0.8;
-    c.strokeStyle = '#e9e2d6';
-    c.lineWidth = 1;
-    c.beginPath();
-    c.arc(110 + i * 10, 612, 4.5, 0, tau);
-    c.stroke();
-    c.restore();
-  }
+  num('691 square degrees', 104, 210, t, 'ninetyone square', 30, 'left', 'title');
+  num('≈ 3,500 full Moons', 104, 560, t, 'three thousand five', 30, 'left', 'title');
+  num('in 22.5 days of observing', 1176, 560, t, 'twentytwo and a', 30, 'right', 'title');
   schematic(t, 'schematic');
 }
-const wholeNebula = photo('hcarina', 0.5, 0.5, 'Carina Nebula · NASA, ESA, N. Smith (UC Berkeley), Hubble Heritage Team (STScI/AURA)', 1.1, 0.03, [
-  ['next: the entire Carina Nebula', '@0.3'],
-  ['and a 10,000 light-year stretch of its spiral arm', '10000|@3', '10000'],
-  ['every bubble along the way', 'every bubble|@6'],
-]);
+// Only the number itself turns lime while spoken; the rest of the line stays ink.
+function wholeNebula(t: number) {
+  const z = 1.1 + 0.012 * t;
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  framed(P.hcarina, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+  leftShade(0.72, 0.62);
+  scrim();
+  label('next: the entire Carina Nebula', 104, 180, noteAlpha(t, '@0.3'), 34, ink, 'left', 'title');
+  const a2 = noteAlpha(t, 'ten thousand|@3');
+  label('and a', 104, 236, a2, 26, blush, 'left');
+  num('10,000 light-year', 176, 236, t, 'ten thousand', 26, 'left', 'sans', a2);
+  label('stretch of the spiral arm', 104, 272, a2, 26, blush, 'left');
+  label('and many more bubbles along the way', 104, 328, noteAlpha(t, 'many more|@6'), 26, blush, 'left');
+  caption(t, 'Carina Nebula · NASA, ESA, N. Smith (UC Berkeley), Hubble Heritage Team (STScI/AURA)');
+}
 
 // ── 23 What Roman cannot see ──────────────────────────────────────────────
+/** A spectrum strip: a rainbow of infrared with dark absorption lines (schematic). */
+function spectrum(x: number, y: number, w: number, h: number) {
+  c.save();
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(x, y, w, h);
+  c.fillStyle = grad(x + 14, 0, w - 28, 0, ['#6d7cf0', '#a99cf0', '#d175a6', '#f0878f', '#f8c070']);
+  c.fillRect(x + 14, y + h * 0.3, w - 28, h * 0.4);
+  for (const f of [0.12, 0.19, 0.37, 0.41, 0.58, 0.74, 0.86]) {
+    c.fillStyle = '#0d0a1ecc';
+    c.fillRect(x + 14 + f * (w - 28), y + h * 0.3, 3, h * 0.4);
+  }
+  c.restore();
+}
 function notObsolete(t: number, g: number) {
   dusk(g, 0.15);
-  const cols: [number, string, string, string][] = [
-    [290, 'Roman', 'wide', 'romans pictures'],
-    [640, 'Webb', 'sharper, and spectra', 'webbs are sharper'],
-    [990, 'Hubble', 'ultraviolet', 'hubble sees'],
+  // Three real pictures, each showing what that telescope adds. All inside the margins;
+  // the panel being talked about grows a little and the others dim.
+  const pw = 320,
+    ph = 300,
+    gap = 28,
+    py = 190;
+  const cols: [string, string, string][] = [
+    ['Roman', 'wide: whole regions', 'romans pictures'],
+    ['Webb', 'sharper, with spectra', 'webbs are sharper'],
+    ['Hubble', 'ultraviolet', 'hubble sees'],
   ];
-  cols.forEach(([x, name, what, ph], i) => {
-    const a = on(t, ph, 1) || ease(t, 0.5 + i * 2, 1.3 + i * 2);
-    if (a <= 0) return;
+  const hots = cols.map(([, , phr]) => on(t, phr, 0.8));
+  const lit = hots.reduce((m, h, i) => (h > 0.01 && cue(cols[i][2]) <= t + 0.2 ? i : m), -1);
+  cols.forEach(([name, what], i) => {
+    const x = 104 + gap + pw / 2 + i * (pw + gap) - 2;
+    const a = ease(t, -0.4 + i * 0.25, 0.3 + i * 0.25);
+    const focus = lit === i ? hots[i] : 0;
+    const dim = lit >= 0 && lit !== i ? 0.45 : 0;
+    const z = 1 + 0.07 * focus;
+    const cy = py + ph / 2;
     c.save();
-    c.globalAlpha = a;
-    c.fillStyle = '#04040fcc';
-    c.fillRect(x - 150, 190, 300, 300);
-    c.strokeStyle = '#c9b9dd55';
-    c.strokeRect(x - 150, 190, 300, 300);
-    if (i === 0) wfiFootprint(x, 340, 40, 1, ink, 'rgba(169,156,240,0.25)');
+    c.globalAlpha = a * (1 - dim);
+    c.translate(x, cy);
+    c.scale(z, z);
+    c.translate(-x, -cy);
+    if (i === 0) {
+      c.fillStyle = '#04040f';
+      c.fillRect(x - pw / 2, py, pw, ph);
+      const mw = pw - 16;
+      c.drawImage(P.full, x - mw / 2, cy - (mw * A) / 2, mw, mw * A);
+      wfiFootprint(x, cy, 24, ease(t, 0.6, 2), ink, 'rgba(255,217,201,0.12)');
+    }
     if (i === 1) {
-      c.drawImage(P.webbdeep, x - 80, 260, 160, 90);
-      c.fillStyle = grad(x - 120, 0, 240, 0, ['#6d7cf0', '#a99cf0', '#f0878f', '#f8c070']);
-      c.fillRect(x - 120, 380, 240, 24);
+      framed(P.webbknob, x, py + ph * 0.36, pw, ph * 0.72, 1.06 + 0.012 * t, 0.4, 0.6);
+      spectrum(x - pw / 2, py + ph * 0.72, pw, ph * 0.28);
     }
-    if (i === 2) {
-      const pts: [number, number][] = [];
-      for (let k = 0; k < 120; k++) pts.push([x - 118 + k * 2, 340 + Math.sin(k * 0.55 + shotCue.g * 3) * 24]);
-      line(pts, '#c8b8ff', 3);
-    }
+    if (i === 2) framed(P.etauv, x, cy, pw, ph, 1.12 + 0.012 * t, 0.5, 0.5);
+    c.strokeStyle = focus > 0 ? `rgba(255,217,201,${0.45 + 0.55 * focus})` : '#c9b9dd66';
+    c.lineWidth = 2 + 2 * focus;
+    c.strokeRect(x - pw / 2, py, pw, ph);
     c.restore();
-    label(name, x, 160, a, 30, ink, 'center', 'title');
-    label(what, x, 540, a, 22, blush, 'center');
+    label(name, x, py - 22, a, 30, ink, 'center', 'title');
+    label(what, x, py + ph + 40, a * (0.6 + 0.4 * Math.max(focus, ease(t, 7, 8))), 24, blush, 'center', 'title');
   });
-  label('none of this makes Webb or Hubble obsolete', 640, 620, ease(t, 0.2, 1), 22, muted, 'center', 'italic');
+  const ux = 104 + gap + pw / 2 + 2 * (pw + gap) - 2,
+    ua = ease(t, 0.8, 1.6) * (1 - (lit >= 0 && lit !== 2 ? 0.45 : 0));
+  label('Eta Carinae · blue: magnesium in ultraviolet', ux, py + ph + 70, ua, 18, muted, 'center', 'italic');
+  label('red: nitrogen, visible light', ux, py + ph + 94, ua, 18, muted, 'center', 'italic');
+  label('none of this makes Webb or Hubble obsolete', 640, 636, ease(t, 0.2, 1), 22, muted, 'center', 'italic');
+  schematic(t, 'schematic · Roman: NASA, STScI, Caltech/IPAC · Webb: NASA, ESA, CSA, STScI · Hubble: NASA, ESA', true);
 }
 function relay(t: number, g: number) {
   dusk(g, 0.15);
@@ -2389,12 +2787,14 @@ function relay(t: number, g: number) {
   const mx = 104,
     my = 190,
     mw = 560,
-    mh = mw * A;
-  c.drawImage(P.full, mx, my, mw, mh);
+    mh = (mw * P.bubble.height) / P.bubble.width;
+  c.drawImage(P.bubble, mx, my, mw, mh);
   const sweep = ease(t, 0.3, 3);
   c.fillStyle = 'rgba(4,4,17,0.55)';
   c.fillRect(mx + mw * sweep, my, mw * (1 - sweep), mh);
-  const finds: [number, number][] = [[0.49, 0.71], [0.61, 0.55], [0.22, 0.71], [0.79, 0.79]];
+  // Real targets, in fractions of the bubble crop (u 0.189–0.701, v 0.377–0.840 of the mosaic):
+  // the cliff close-up, the jet star, the planetary nebula and NGC 3324.
+  const finds: [number, number][] = [[0.588, 0.719], [0.82, 0.369], [0.059, 0.728], [0.461, 0.482]];
   finds.forEach(([u, v], i) => {
     const a = ease(t, 1 + i * 0.6, 1.5 + i * 0.6) * (u < sweep ? 1 : 0);
     c.save();
@@ -2406,12 +2806,21 @@ function relay(t: number, g: number) {
     c.stroke();
     c.restore();
   });
-  const h = on(t, 'and then webb', 1) || ease(t, 4.5, 5.5);
+  const h = when(t, 'and then webb', 1, 4.5, 5.5);
+  // The two follow-up panels wait, dim, from the start.
+  c.save();
+  c.globalAlpha = 0.35 * ease(t, 0.2, 0.9) * (1 - h);
+  c.strokeStyle = '#c9b9dd';
+  c.lineWidth = 2;
+  c.strokeRect(870, 201, 280, 158);
+  c.strokeRect(870, 430, 280, 158);
+  c.restore();
+  label('then: a closer look', 1010, 400, ease(t, 0.6, 1.3) * (1 - h), 20, muted, 'center', 'italic');
   c.save();
   c.globalAlpha = h;
-  arrow(mx + 0.49 * mw + 16, my + 0.71 * mh, 860, 280, '#c9b9dd', 2);
-  arrow(mx + 0.61 * mw + 16, my + 0.55 * mh, 860, 500, '#c9b9dd', 2);
-  framed(P.webbdeep, 1010, 280, 280, 158, 1.1, 0.5, 0.5);
+  arrow(mx + finds[1][0] * mw + 16, my + finds[1][1] * mh, 860, 280, '#c9b9dd', 2);
+  arrow(mx + finds[0][0] * mw + 16, my + finds[0][1] * mh, 860, 500, '#c9b9dd', 2);
+  spectrum(870, 201, 280, 158);
   c.fillStyle = '#1a1640';
   c.fillRect(870, 430, 280, 158);
   const pts: [number, number][] = [];
@@ -2419,15 +2828,15 @@ function relay(t: number, g: number) {
   line(pts, '#c8b8ff', 3);
   c.restore();
   label('Roman scans whole regions', mx, my - 24, ease(t, 0.2, 1), 26, ink, 'left', 'title');
-  label('finds the rare and the strange', mx, my + mh + 34, on(t, 'the rare', 1) || ease(t, 2, 3), 22, blush);
-  label('Webb zooms in', 1010, 190, h, 22, ink, 'center', 'title');
+  label('finds the rare and the strange', mx, my + mh + 34, when(t, 'the rare', 1, 2, 3), 22, blush);
+  label('Webb zooms in: spectra', 1010, 190, h, 22, ink, 'center', 'title');
   label('Hubble: ultraviolet', 1010, 620, h, 22, ink, 'center', 'title');
-  label('schematic · a relay', 104, 636, ease(t, 0.4, 1.2), 18, muted, 'left', 'italic');
+  schematic(t, 'schematic · a relay', true);
 }
 function relayEnd(t: number) {
   const cam = glide(FULL, ZONE, ease(t, 0, 6) * 0.5);
   deep(cam);
-  outline(cam, cliffBox, ink, ease(t, 0.5, 1.3), 2.5);
+  outline(cam, webbBox, ink, ease(t, 0.5, 1.3), 2.5);
   leftShade(0.55, 0.45);
   label('the survey tells you where to look', 104, 170, ease(t, 0.2, 1), 30, ink, 'left', 'title');
   label('the close-up tells you what you are seeing', 106, 214, on(t, 'the closeup', 1), 24, blush);
@@ -2442,15 +2851,15 @@ function climb(t: number) {
     [at('to the cliff', 9) + 0.6, CLIFF],
     [at('to the bubble', 11.5) + 0.8, BUBBLE],
     [at('the whole frame', 15.5) + 1, FULL],
-    [at('more than a billion', 17) + 2.5, WHOLE],
-    [30, glide(WHOLE, FULL, 0.25)],
+    [at('more than a billion', 17) + 2.5, ALL],
+    [30, glide(ALL, FULL, 0.25)],
   ]);
   deep(cam);
   pixelGrid(cam, 1 - ease(t, 0.5, 2));
   gauge(cam, ease(t, 0.3, 1) * (1 - ease(t, 16, 17.5)));
   num('more than a billion pixels', 640, 600, t, 'more than a billion', 36, 'center', 'title', on(t, 'more than a billion', 1) * (1 - ease(t, at('somewhere in', 20) + 1.5, at('somewhere in', 20) + 2.5)));
   label('gathered in nine hours', 640, 640, on(t, 'gathered in', 1) * (1 - ease(t, at('somewhere in', 20) + 1.5, at('somewhere in', 20) + 2.5)), 22, blush, 'center', 'italic');
-  label('every one of them on the same record', 640, 620, on(t, 'every one', 1), 26, ink, 'center', 'title');
+  label('a great many of them, on one record', 640, 620, on(t, 'a great many', 1), 26, ink, 'center', 'title');
 }
 
 // ── 25 Making stars, or revealing them? ───────────────────────────────────
@@ -2458,7 +2867,7 @@ function finalQuestion(t: number) {
   deep(glide(BUBBLE, ZONE, 0.2 * ease(t, 0, 5)));
   shade(0.35);
   label('making new stars?', 640, 330, ease(t, 0.1, 0.8), 56, ink, 'center', 'title');
-  label('or only revealing them?', 640, 410, on(t, 'or only', 0.7) || ease(t, 1.5, 2.2), 42, blush, 'center', 'italic');
+  label('or only revealing them?', 640, 410, when(t, 'or only', 0.7, 1.5, 2.2), 42, blush, 'center', 'italic');
 }
 function both(t: number, g: number) {
   dusk(g, 0.15);
@@ -2473,8 +2882,8 @@ function both(t: number, g: number) {
   c.arc(cx, cy, R, 0, tau);
   c.fill();
   cluster(cx, cy);
-  const a1 = on(t, 'were likely', 1) || ease(t, 2.5, 3.5),
-    a2 = on(t, 'owe their', 1) || ease(t, 5, 6);
+  const a1 = when(t, 'were likely', 1, 2.5, 3.5),
+    a2 = when(t, 'owe their', 1, 5, 6);
   for (let i = 0; i < 26; i++) {
     const q = (i / 26) * tau + 0.1 * hash(i),
       first = hash(i + 4) < 0.5;
@@ -2485,10 +2894,10 @@ function both(t: number, g: number) {
     dot(cx + Math.cos(q) * R, cy + Math.sin(q) * R, 4, '#fff4ea');
   }
   c.globalAlpha = 1;
-  label('probably both', 104, 150, on(t, 'probably both', 1) || ease(t, 1, 2), 40, ink, 'left', 'title');
+  label('probably both', 104, 150, when(t, 'probably both', 1, 1, 2), 40, ink, 'left', 'title');
   label('forming before the bubble arrived', 104, 620, a1, 22, '#c8d2ff');
   label('owe their existence to it', 1176, 620, a2, 22, coral, 'right');
-  schematic(t, '');
+  schematic(t, 'schematic', true);
 }
 function counting(t: number) {
   const cam = glide(FULL, WHOLE, ease(t, 0, 9));
@@ -2504,9 +2913,10 @@ function counting(t: number) {
   }
   c.restore();
   label('how much?', 104, 160, ease(t, 0.2, 1), 40, ink, 'left', 'title');
-  label('a question of counting', 106, 210, on(t, 'counting', 1) || ease(t, 2, 3), 26, blush);
+  label('a question of counting', 106, 210, when(t, 'counting', 1, 2, 3), 26, blush);
   label('across whole bubbles and whole nebulae', 106, 254, on(t, 'whole bubbles', 1), 22, muted);
-  label('now a telescope can do that counting', 640, 620, on(t, 'for the first', 1), 26, ink, 'center', 'title');
+  label('counting alone can’t prove the cause: it is weighed against simulations', 106, 286, on(t, 'whole bubbles', 1), 18, muted, 'left', 'italic');
+  label('now a telescope built to do that counting', 640, 620, on(t, 'built to do', 1), 26, ink, 'center', 'title');
   schematic(t, 'schematic dots');
 }
 function bridge(t: number) {
@@ -2526,17 +2936,20 @@ function credits(t: number) {
     'Roman images · NASA, STScI, Caltech/IPAC · processing J. DePasquale, A. Pagan, R. Hurt, D. Fadda, M. Rizzo',
     'Webb · NASA, ESA, CSA, STScI · Hubble NGC 3324 · NASA, ESA, Hubble Heritage Team (STScI/AURA)',
     'Carina Nebula · NASA, ESA, N. Smith, Hubble Heritage Team · ESO (CC BY 4.0)',
-    'Eta Carinae · J. Morse, K. Davidson, NASA (1996) · NASA, ESA, N. Smith, J. Morse (2019)',
+    'Eta Carinae · J. Morse and NASA (1996) · NASA, ESA, N. Smith, J. Morse (2019, CC BY 4.0)',
+    'Footage · Roman tour: NASA, STScI, Caltech/IPAC, S. Wiessinger (NASA Goddard) · launch: NASA/Cory S. Huston',
+    'Footage · Webb pan (weic2205b): NASA, ESA, CSA, STScI (CC BY 4.0)',
     'Research · Reiter et al. 2022 · Ohlendorf et al. 2013 · Dale, Haworth & Bressert 2015',
     'Diagrams are schematic · all images palette-graded',
   ];
-  text('The Carina Nebula in a Billion Pixels', 80, 190, 42, ink, 'left', 'title');
-  rows.forEach((r, i) => label(r, 82, 260 + i * 44, ease(t, 0.5 + i * 0.35, 1.2 + i * 0.35), 18));
-  text('Mysteries of the Sky', 82, 560, 20, lilac, 'left', 'caps');
+  label('The Carina Nebula in a Billion Pixels', 104, 190, 1, 42, ink, 'left', 'title');
+  rows.forEach((r, i) => label(r, 104, 250 + i * 42, ease(t, 0.5 + i * 0.35, 1.2 + i * 0.35), 18));
+  label('Mysteries of the Sky', 104, 610, 1, 20, lilac, 'left', 'caps');
 }
 
 const scenes: Record<string, (t: number, g: number) => void> = {
   openPlate: (t) => openPlate(t),
+  webbShrink: (t) => webbShrink(t),
   nineHours: (t) => nineHours(t),
   levelsDive: (t) => levelsDive(t),
   questionRim: (t) => questionRim(t),
@@ -2592,6 +3005,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   level5: (t) => level5(t),
   pixelSolar,
   pullOut: (t) => pullOut(t),
+  rehook: (t) => rehook(t),
   closeupProblem: (t) => closeupProblem(t),
   needMap: (t) => needMap(t),
   census: (t) => census(t),
@@ -2626,7 +3040,13 @@ const scenes: Record<string, (t: number, g: number) => void> = {
 };
 void JEWEL;
 void midBox;
-arriveByMosaic(['title', 'jewelPhoto', 'eastPhoto', 'esoWide', 'hcarinaPhoto', 'webbPhoto', 'hubblePhoto', 'webbDeep', 'ridgeGlow', 'reiterJets', 'jetPhoto', 'embeddedPhoto', 'galaxyPhoto', 'pnPhoto', 'etaContext', 'etacarPhoto', 'etauvPhoto', 'wholeNebula', 'bridge']);
+arriveByMosaic([...ARRIVE]);
 cutTo(['questionRim', 'pullOut']);
-lockCamera(['openPlate']);
-Object.assign(window, { romanCarinaFrame: episodeFrame(scenes) });
+lockCamera(['openPlate', 'notObsolete']);
+// A shot that follows a real-footage cut has no canvas 'prev'; mark it so it cuts in
+// at full strength instead of fading up from night.
+const frame = episodeFrame(scenes);
+Object.assign(window, {
+  romanCarinaFrame: (k: string, t: number, cur?: Parameters<typeof frame>[2]) =>
+    frame(k, t, cur && !cur.prev && cur.g > 0.5 ? { ...cur, prev: 'footage~cut' } : cur),
+});

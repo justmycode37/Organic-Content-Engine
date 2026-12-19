@@ -8,11 +8,12 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'openFlag|this is where it stood=a11Open|in this film=sixSites|we will see what=promise|this is mysteries=title',
+  // Cold open on moving NASA film (owner rule 2026-12-19): TV flag planting, orbit, descent, then the dated LROC frame by ~7 s.
+  1: 'flagtv@0|can still be found=orbit16@0|the first flag ever=desc16@0|this is where it stood=a11Open|in this film=sixSites|we will see what=thenNow|this is mysteries=title',
   2: 'footprintQ|in june 2009=lroLaunch|each one is a single=lineSensor|as the spacecraft=scan|from about 50=pixelGrid',
   3: 'sunLow|when the sun sits low=shadowTrig|objects too small=shadowFind',
   4: 'eagleLeg|neil armstrong and buzz=evaClock|in that time=easepPhoto|aldrin standing=flagBoot|almost every picture=visor',
-  5: 'a11Today|the descent stage of eagle=a11Map',
+  5: 'walktv@0|fits inside=a11Today|the descent stage of eagle=a11Map',
   6: 'a11Gone|at three of the later=threeFlags|buzz aldrin gave=flagWindow|it had been planted=blast|so the first flag=flagDown',
   7: 'a12Wide|surveyor 3 a robotic=surveyorCrater|on the 19th of november=landingGap|on their second moonwalk=surveyorBean|their photograph shows=bothCraft',
   8: 'a12Orbit|the darker trails=soilFlip|a visit that lasted=a12Trails',
@@ -20,24 +21,26 @@ const plan = {
   10: 'a14Lm|alan shepard=coneRoute|the slope was steep=coneFlank|they turned back=coneBoulder|from orbit their trail=coneOrbit',
   11: 'hadley|dave scott and jim=roverOdo|in this photograph=irwin|from orbit the descent=a15Orbit',
   12: 'a16Wide|john young and charlie=a16Odo|in one famous frame=youngJump|charlie duke left=familyPhoto|from orbit the lander=a16Orbit',
-  13: 'a17FlagPhoto|gene cernan and harrison=cernanRover|schmitt found soil=orangeSoil|on the 14th of december=schmittFlag|before climbing in=liftoffTv|no one has walked=since72',
-  14: 'lowPass|this is tauruslittrow=a17Orbit|almost 40 years=a17Wider',
-  15: 'rehook|line those images up=flipbook|the team found these=scoreboard',
+  13: 'a17FlagPhoto|gene cernan and harrison=cernanRover|schmitt found soil=orangeSoil|on the fourteenth of december=schmittFlag|before climbing in=liftoffTv|so its camera=lift17@0|that was fiftyfour=since72',
+  14: 'lowPass|this is taurus littrow=a17Orbit|almost forty years=a17Wider',
+  15: 'rehook|line those images up=flipbook|these moving shadows=scoreboard|at tranquility base=flip11',
   17: 'earthMoon|it is not a question=magnify|light passing through=aperture|the rule is simple=formula',
-  18: 'circles2km|the hubble space=circlesHubble|to see the descent=circles45|even the largest=mirrorBars',
-  19: 'laserIntro|apollo 11 14 and 15=lrrrPhoto|retroreflectors that send=cornerCube|observatories in france=laserFan|one pulse carries=photons',
-  20: 'ranging|they show that the moon=recession|the mirrors are the last=easepMirror|today they return=fading|the most likely culprit=dustFilm',
+  18: 'circles2km|the hubble space=circlesHubble|something that small=detect|to see the descent=circles45|even the largest=mirrorBars',
+  19: 'easep16@0|apollo eleven fourteen and fifteen=lrrrPhoto|retroreflectors that send=cornerCube|observatories in france=laserPhoto|by the time a=laserFan|one pulse carries=photons',
+  20: 'ranging|they show that the moon=recession|the mirrors are the last=easepMirror|a study in two thousand ten=fading|the most likely culprit=dustFilm',
   21: 'flagsQ|on the moon there is no air=uvSky|and the ground swings=thermo|many people expect=fadeGuess',
   22: 'grains|by comparing images=blink|their estimate=garden|that is roughly 100=faster',
   23: 'haloPhoto|as each lander came=plume|the disturbed ground=haloMap|a japanese orbiter=kaguya',
   24: 'sivbArc|the orbiter has found=sivb4|irregular scars=sivb17Win|most of the ascent=ascent|five decades later=sivb15Win',
-  25: 'askCalm|these orbital images=publicImg|japans kaguya orbiter=kaguyaAgain|observatories in france and italy=easepAgain|and the 382=rocks|every line of evidence=sixPoints',
+  25: 'askCalm|these orbital images=publicImg|japans kaguya orbiter=kaguyaAgain|observatories in france italy and germany=easepAgain|and the three hundred and eighty-two=rocks|each line of evidence=sixPoints',
   26: 'artemisCrew|the first people to see=earthsetA|at their closest=closest|but they photographed=farSide|including the great rings=orientale|and watched a crescent=earthsetB|for a few hours=artemisEnd',
-  27: 'footprintEnd|if the top two=blurAway|the descent stages=hardware|one question is still open=lastFlag',
+  27: 'footprintEnd|if the top two=blurAway|the descent stages=hardware|one question is still open=flagend@0|the only way=a11End',
   16: 'credits',
 };
-const archives = {};
-const pads = { 5: 2.0, 14: 2.6, 15: 2.0, 18: 1.6, 22: 1.0, 27: 3.2 };
+// Footage clips cut by ~/.cache/mots-tools/apollo-sites/footage-prep.py into the work folder.
+const archives = { flag16: 'ft-flag16', orbit16: 'ft-orbit16', flagtv: 'ft-flagtv', desc16: 'ft-desc16', walktv: 'ft-walktv', easep16: 'ft-easep16', lift17: 'ft-lift17', flagend: 'ft-flagend' };
+const archiveOverlays = Object.fromEntries(Object.entries(archives).map(([id, f]) => [id, join(work, f + '.png')]));
+const pads = { 5: 2.0, 8: 1.8, 10: 1.8, 14: 2.6, 15: 2.0, 18: 1.6, 22: 1.0, 26: 1.8, 27: 3.2 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -73,41 +76,9 @@ for (const [key, spec] of Object.entries(plan)) {
 // Long diagram beats are broken into alternate framings (push-ins on the part
 // being discussed), cut on word boundaries about every six seconds. The scene's
 // own clock keeps running across these cuts.
-const framings = {
-  shadowTrig: ['1.1:420:440', '1.12:820:470'],
-  evaClock: ['1.08:820:370'],
-  a11Map: ['1.06:700:380'],
-  scan: ['1.08:640:300'],
-  flagWindow: ['1.1:560:300'],
-  a12Orbit: ['1.06:640:380'],
-  sandblast: ['1.1:600:360'],
-  laserFan: ['1.08:900:380'],
-  photons: ['1.1:640:340'],
-  formula: ['1.06:640:330'],
-  circles2km: ['1.08:640:360'],
-  a17Orbit: ['1.06:640:360'],
-  flipbook: ['1.08:430:330'],
-  scoreboard: ['1.06:640:360'],
-  coneOrbit: ['1.06:600:380'],
-  a15Orbit: ['1.06:700:380'],
-  a16Orbit: ['1.06:640:380'],
-  blink: ['1.08:640:340'],
-  garden: ['1.08:640:380'],
-  kaguya: ['1.06:640:300'],
-  haloMap: ['1.08:640:380'],
-  sixSites: ['1.06:640:360'],
-  promise: ['1.05:640:340'],
-  uvSky: ['1.06:640:360'],
-  thermo: ['1.08:640:360'],
-  fadeGuess: ['1.06:640:400'],
-  sivbArc: ['1.08:640:400'],
-  surveyorBean: ['1.08:560:380'],
-  irwin: ['1.06:640:360'],
-  liftoffTv: ['1.06:640:360'],
-  lastFlag: ['1.08:560:300'],
-  blurAway: ['1.06:640:400'],
-  sixPoints: ['1.08:640:380'],
-};
+// Alternate framings were dropped: with the camera drift they cropped the
+// 104 px caption margin. Each scene carries its own cue-timed changes instead.
+const framings = {};
 for (const [key, spec] of Object.entries(edits)) {
   const n = Number(key);
   if (n === 16) continue;
@@ -166,6 +137,7 @@ await renderSkyChapters({
   ids,
   edit: edits,
   archives,
+  archiveOverlays,
   entry: 'apollo-sites',
   frameMethod: 'apolloSitesFrame',
   offsets,

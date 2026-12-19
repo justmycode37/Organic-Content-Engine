@@ -1,10 +1,10 @@
 # The First Close-Up of a Star in Another Galaxy Is Changing
 
-Long-form script, about 2,400 words, about 12½ minutes. Titan narrates every chapter. Shape: a scale ladder, then the dispute.
+Long-form script (r2), about 2,250 words, about 12½ minutes. Titan narrates every chapter. Shape: a scale ladder, then the dispute.
 
 ## 01 · The egg in another galaxy
 
-This is the first close-up picture ever taken of a star in another galaxy, and that star seems to be changing before our eyes. It is called W O H G sixty-four. For decades, it was counted among the largest stars known. Now two teams of astronomers have studied the same star and reached opposite verdicts. One says this red supergiant has turned yellow, a change almost never caught in the act. The other says it is still red, for now. In this film, we'll weigh the evidence on both sides, and hold one question until the end. What is really hiding inside the egg? This is Mysteries of the Sky.
+This is the first close-up ever taken of a star in another galaxy, and that star seems to be changing before our eyes. W O H G sixty-four was counted among the largest stars known. Then one team announced that this red supergiant had turned yellow, a change almost never caught in the act. But the astronomer who took this picture says it is still red. Did it really change, or did dust and a hidden companion fool us? And what is hiding inside the egg? This is Mysteries of the Sky.
 
 ## 02 · One dot among billions
 
@@ -24,7 +24,7 @@ But look closely, because this picture is not what it seems. The bright blob is 
 
 ## 06 · The first rung
 
-To see why this star was famous long before the picture, let's climb a ladder of giants. The first rung is our Sun, about one point four million kilometres across. You could line up a hundred and nine Earths across its face. Yet even the Earth's orbit is about two hundred and fifteen times the Sun's radius. On this ladder, we will measure every star in Suns, and use the orbits of the planets as our rulers.
+To see why this star was famous long before the picture, let's climb a ladder of giants. The first rung is our Sun, about one point four million kilometres across. Yet even the Earth's orbit is about two hundred and fifteen times the Sun's radius. On this ladder, we will measure every star in Suns, and use the orbits of the planets as our rulers.
 
 ## 07 · A star we watched boil
 
@@ -36,7 +36,7 @@ The third rung is Betelgeuse, about five hundred and fifty light-years away in O
 
 ## 09 · A range this wide
 
-Higher up are the true monsters, and here the numbers start to wobble. Antares, the heart of Scorpius, is about seven hundred times wider than the Sun. In twenty seventeen, the same European interferometer mapped the gas moving across its surface. RW Cephei, in our own galaxy, was imaged by the CHARA array in California during a deep dimming, and its disk showed one side strangely dark. Its radius is somewhere between nine hundred and one thousand seven hundred and sixty Suns. Notice how wide that range is.
+Higher up, the numbers start to wobble. RW Cephei, in our own galaxy, was imaged by the CHARA array in California during a deep dimming, and its disk showed one side strangely dark. Its radius is somewhere between nine hundred and one thousand seven hundred and sixty Suns. Notice how wide that range is.
 
 ## 10 · The top rung
 
@@ -48,7 +48,7 @@ So is it the biggest star we have ever photographed? Honestly, no one can say th
 
 ## 12 · How a star gets this big
 
-How does a star swell like this? W O H G sixty-four was born with roughly twenty-five to twenty-eight times the mass of the Sun. Stars that heavy burn through the hydrogen in their cores in less than ten million years. When it runs out, the core contracts and heats up, while the outer layers balloon outwards and cool. Cool gas glows red. At about three thousand four hundred kelvin, its surface was only about three fifths as hot as the Sun's. That is a red supergiant, a massive star nearing the end of its life.
+How does a star swell like this? W O H G sixty-four was born with roughly twenty-five times the mass of the Sun. When the hydrogen in its core runs out, the core contracts and heats up, while the outer layers balloon outwards and cool. Cool gas glows red. At about three thousand four hundred kelvin, its surface was only about three fifths as hot as the Sun's. That is a red supergiant, a massive star nearing the end of its life.
 
 ## 13 · The slow heartbeat
 
@@ -56,7 +56,7 @@ For decades, W O H G sixty-four behaved like a classic red supergiant. It pulsat
 
 ## 14 · The year it changed colour
 
-Go back to the egg. When Ohnaka's team analysed this picture, they found that the star's infrared spectrum had changed dramatically sometime after two thousand nine. But a survey telescope in Chile had been watching all along. The Optical Gravitational Lensing Experiment had measured the star's brightness for years. Its records showed that between mid twenty thirteen and mid twenty fourteen, the star brightened by about two magnitudes in visible light, roughly six times, while its near-infrared light hardly changed. In a single year, it had turned much bluer.
+Here is where the story turns. When Ohnaka's team analysed their close-up, they found that the star's infrared spectrum had changed dramatically sometime after two thousand nine. But a survey telescope in Chile had been watching all along. The Optical Gravitational Lensing Experiment had measured the star's brightness for years. Its records showed that between mid twenty thirteen and mid twenty fourteen, the star brightened by about two magnitudes in visible light, roughly six times, while its near-infrared light hardly changed. In a single year, it had turned much bluer.
 
 ## 15 · The missing teeth
 
@@ -64,23 +64,23 @@ Colour is only a hint. The real fingerprint of a star is its spectrum. Cool red 
 
 ## 17 · The yellow verdict
 
-A team led by Gonzalo Muñoz-Sánchez, at the National Observatory of Athens, put all of this together. Their paper, published in Nature Astronomy in February twenty twenty-six, makes a bold claim. W O H G sixty-four, they argue, has transformed from a red supergiant into a yellow hypergiant. Its infrared spectrum now resembles a star of about four thousand eight hundred kelvin, more than a thousand degrees hotter than before. They call it the most extreme change ever seen in the spectrum of a red supergiant.
+A team led by Gonzalo Muñoz-Sánchez, at the National Observatory of Athens, put all of this together. Their paper, first posted in November twenty twenty-four, and published in Nature Astronomy in February twenty twenty-six, makes a bold claim. W O H G sixty-four, they argue, had transformed from a red supergiant into a yellow hypergiant. Its infrared spectrum from twenty sixteen resembles a star of about four thousand eight hundred kelvin, more than a thousand degrees hotter than before. They call it the most extreme change ever seen in the spectrum of a red supergiant.
 
 ## 18 · The shrinking rung
 
-If they are right, our ladder has to be redrawn. A hotter star that gives out the same amount of light must be smaller. Their estimate of its radius today is about eight hundred Suns, roughly half the old value. That would drop W O H G sixty-four from the top rung to about the size of Betelgeuse. They suggest two possible causes. Perhaps a companion star, sharing the giant's outer envelope, threw part of it off. Or perhaps the giant is settling down after an enormous eruption that lasted more than thirty years.
+If they are right, our ladder has to be redrawn. A hotter star that gives out the same amount of light must be smaller. From those spectra, they estimate a radius of about eight hundred Suns, roughly half the old value. That would drop W O H G sixty-four from the top rung to about the size of Betelgeuse. They suggest two possible causes. Perhaps a companion star, sharing the giant's outer envelope, threw part of it off. Or perhaps the giant is settling down after an enormous eruption that lasted more than thirty years.
 
 ## 19 · A light that should not be there
 
-They also found a trace of that companion. Some of the bright lines come from helium, and lighting up helium takes more ultraviolet light than a yellow star can give. So W O H G sixty-four is probably a binary: a giant with a much hotter partner, a rare and massive symbiotic system. Nobody has seen the companion directly. It may be too faint, hidden in dust, or eclipsed. But here is the second idea from the egg again. Something unseen, close beside the star.
+They also found a trace of that companion. Some of the bright lines come from helium, and lighting up helium takes more ultraviolet light than a yellow star can give. So W O H G sixty-four is probably a binary: a giant with a much hotter partner, a rare and massive symbiotic system. Nobody has seen the companion directly. But here is the second idea from the egg again. Something unseen, close beside the star.
 
 ## 20 · The edge of the yellow void
 
-Why would a yellow star be such a big deal? Between the red supergiants and the hot blue stars lies a zone that astronomers call the yellow void. Massive stars that wander into it become unstable, and shed enormous amounts of mass. Only a handful of yellow hypergiants are known in our galaxy, such as Rho Cassiopeiae and IRC plus ten four twenty, whose spectrum shifted from type F to type A over about twenty years. Catching a red supergiant at the very start of that journey would be extraordinary.
+Why would a yellow star be such a big deal? Between the red supergiants and the hot blue stars lies a zone that astronomers call the yellow void. Massive stars that wander into it become unstable, and shed enormous amounts of mass. Only a handful of yellow hypergiants are known in our galaxy. Catching a red supergiant at the very start of that journey would be extraordinary.
 
 ## 21 · The phoenix
 
-Then, in January twenty twenty-six, came a reply. Jacco van Loon, of Keele University in England, published a paper with Keiichi Ohnaka, the astronomer who made the close-up. Its title reads like a verdict. A phoenix rises from the ashes: W O H G sixty-four is still a red supergiant, for now. They had observed the star again and again with the Southern African Large Telescope, between November twenty twenty-four and December twenty twenty-five.
+Then, in January twenty twenty-six, a month before that paper appeared in print, came a reply. Jacco van Loon, of Keele University in England, published a paper with Keiichi Ohnaka, the astronomer who made the close-up. Its title reads like a verdict. A phoenix rises from the ashes: W O H G sixty-four is still a red supergiant, for now. They had observed the star again and again with the Southern African Large Telescope, between November twenty twenty-four and December twenty twenty-five.
 
 ## 22 · The teeth come back
 
@@ -88,7 +88,7 @@ In every one of those spectra, the titanium oxide bands were there. The star, th
 
 ## 23 · A partner on a long orbit
 
-In their view, the companion follows a long, slow orbit that takes more than a century. As it came closer, it stretched and stirred the giant's enormous atmosphere. That would fit the shallow, blurred bands they see, a sign of an unusually extended atmosphere. It might even help explain the egg. So, for all their disagreement, both teams now point to the same thing. W O H G sixty-four is not alone, and something dramatic is unfolding around it.
+In their view, the companion follows a long, slow orbit that takes more than a century. As it came closer, it stretched and stirred the giant's enormous atmosphere. That would fit the shallow bands they see, a sign of an unusually extended atmosphere. It might even help explain the egg. So, for all their disagreement, both teams now point to the same thing. W O H G sixty-four is not alone, and something dramatic is unfolding around it.
 
 ## 24 · Still changing
 
@@ -96,16 +96,16 @@ And the star has not stopped changing. During twenty twenty-five, it faded by tw
 
 ## 25 · What would settle it
 
-What would settle the dispute? First, the orbit. Tracking how the star's spectral lines shift back and forth over the years, in both visible and infrared light, could reveal the companion's pull, and how long it takes to go around. Second, temperature. Infrared spectra that see through the dust can tell a star of four thousand eight hundred kelvin from one of three thousand four hundred. And a second close-up with GRAVITY could show whether the egg itself has changed shape since twenty twenty.
+What would settle the dispute? First, the orbit. Tracking how the star's spectral lines shift back and forth over the years could reveal the companion's pull, and how long it takes to go around. Second, temperature. Infrared spectra that see through the dust can tell a star of four thousand eight hundred kelvin from one of three thousand four hundred. And a second close-up with GRAVITY could show whether the egg itself has changed shape since twenty twenty.
 
 ## 26 · How it ends
 
-How will it end? Both teams agree that this is a massive star in the late stages of its life. It might explode as a supernova, and the kind of explosion depends on how much of its hydrogen envelope it keeps. Van Loon and Ohnaka suggest it may be on its way to a hydrogen-poor supernova. The Athens team adds other possibilities. The core might collapse straight into a black hole, with little or no explosion, or the giant might merge with its companion. Astronomers already suspect that some of the heaviest red supergiants vanish this way, because they so rarely find them in pictures taken before supernovae.
+How will it end? Both teams agree that this is a massive star in the late stages of its life. Van Loon and Ohnaka suggest it may be on its way to a hydrogen-poor supernova. The Athens team adds other possibilities. The core might collapse straight into a black hole, with little or no explosion, or the giant might merge with its companion.
 
 ## 27 · A supernova next door
 
-If it does explode, there is a precedent in the same galaxy. In February nineteen eighty-seven, a star in the Large Magellanic Cloud blew up, bright enough to be seen with the naked eye from the southern hemisphere. Supernova nineteen eighty-seven A is still being studied by Hubble and Webb today. Its star had been a blue supergiant, not a red one, and that surprised almost everyone. W O H G sixty-four could be the next big explosion in that galaxy. No one can predict when.
+If it does explode, there is a precedent in the same galaxy. In February nineteen eighty-seven, a star in the Large Magellanic Cloud blew up, bright enough to be seen with the naked eye from the southern hemisphere. Its star had been a blue supergiant, not a red one, and that surprised almost everyone. W O H G sixty-four could be the next big explosion in that galaxy. No one can predict when.
 
 ## 28 · Inside the egg
 
-So, what is hiding inside the egg? A dying giant, one of the largest stars known, most likely with a hot companion close beside it. Whether that giant is red or yellow right now depends on which spectra you trust, and on whether you are seeing the star itself or only its veil. The first close-up of a star in another galaxy turned out to be a snapshot of a star in the middle of a transformation. The next time we look, it may have changed again. The next mystery is waiting in the sky.
+So, what is hiding inside the egg? A dying giant, one of the largest stars known, most likely with a hot companion close beside it. Did it really turn yellow for a few years, or did dust and a companion's glare fool us? The first close-up of a star in another galaxy caught a star in the middle of something dramatic, and we still cannot say exactly what. The next time we look, it may have changed again. And next door, in nineteen eighty-seven, a blue supergiant exploded when almost everyone expected a red one. Why it did is a mystery of its own.

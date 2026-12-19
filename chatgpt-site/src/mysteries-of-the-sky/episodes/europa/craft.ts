@@ -33,8 +33,8 @@ function dish(x: number, y: number, r: number) {
   c.fill();
   c.restore();
 }
-/** kind: galileo | clipper | juice | voyager. s = scale (1 ≈ 120 px across). */
-export function craft(kind: 'galileo' | 'clipper' | 'juice' | 'voyager', x: number, y: number, s = 1, rot = 0, a = 1, boom = 1) {
+/** kind: galileo | clipper | juice | juno | plane | voyager. s = scale (1 ≈ 120 px across). */
+export function craft(kind: 'galileo' | 'clipper' | 'juice' | 'juno' | 'plane' | 'voyager', x: number, y: number, s = 1, rot = 0, a = 1, boom = 1) {
   if (a <= 0.01) return;
   c.save();
   c.globalAlpha *= a;
@@ -55,6 +55,50 @@ export function craft(kind: 'galileo' | 'clipper' | 'juice' | 'voyager', x: numb
     panel(-12, 30, 24, 80);
     body(-20, -20, 40, 40);
     dish(0, -24, 20);
+  } else if (kind === 'juno') {
+    // three long solar wings around a hexagonal body, dish on top
+    for (const a of [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3]) {
+      c.save();
+      c.rotate(a - Math.PI / 2);
+      c.scale(1, 0.55);
+      panel(24, -13, 150, 26);
+      c.restore();
+    }
+    c.beginPath();
+    for (let k = 0; k < 6; k++) c.lineTo(28 * Math.cos((k * tau) / 6), 18 * Math.sin((k * tau) / 6));
+    c.closePath();
+    c.fillStyle = grad(-28, -18, 56, 36, ['#fff4ea', '#c9b6ff', '#6d5fc4']);
+    c.fill();
+    dish(0, -10, 24);
+  } else if (kind === 'plane') {
+    // a survey aircraft seen from the side
+    c.fillStyle = grad(-90, -14, 180, 28, ['#fff4ea', '#d9cfee', '#8f86c0']);
+    c.beginPath();
+    c.moveTo(-96, -4);
+    c.quadraticCurveTo(-96, -16, -70, -16);
+    c.lineTo(70, -14);
+    c.quadraticCurveTo(100, -10, 104, 2);
+    c.quadraticCurveTo(100, 12, 70, 12);
+    c.lineTo(-70, 12);
+    c.quadraticCurveTo(-96, 12, -96, -4);
+    c.fill();
+    c.beginPath();
+    c.moveTo(-70, -14);
+    c.lineTo(-96, -52);
+    c.lineTo(-80, -52);
+    c.lineTo(-44, -14);
+    c.fill();
+    c.fillStyle = '#6d5fc4';
+    c.beginPath();
+    c.moveTo(-10, 2);
+    c.lineTo(40, 2);
+    c.lineTo(10, 26);
+    c.lineTo(-24, 26);
+    c.fill();
+    for (let k = 0; k < 8; k++) {
+      c.fillStyle = '#2a2160';
+      c.fillRect(-50 + k * 14, -8, 7, 6);
+    }
   } else if (kind === 'galileo') {
     dish(0, -42, 46);
     body(-16, -40, 32, 54);
