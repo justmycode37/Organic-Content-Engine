@@ -1,3 +1,9 @@
+## Read first: YouTube Long-Form Blueprint
+
+Before doing anything else in this project, read `YOUTUBE-LONGFORM-BLUEPRINT.md` at
+the repository root in full. It is the rulebook for every YouTube video (Shorts and
+long-form) on Frontier Feed, Silicon Footnote and Mysteries of the Sky. Where an
+older document disagrees, the blueprint's dated owner decisions win.
 
 ## User model preference
 
