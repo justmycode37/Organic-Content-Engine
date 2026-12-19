@@ -97,6 +97,8 @@ Voiced chapters total **≥ 600 s; aim for 690–800 s** (about 2,200–2,500 wo
 
 ## 5. Voice: ElevenLabs MCP until 2026-12-31 (50 % off)
 
+**Update 2026-12-19:** delegated builder sessions cannot load the MCP tools. A builder finalises `narration.md`, runs `python3 scripts/mysteries-mcp-voice.py list <slug>`, and reports `VOICE-NEEDED`. The parent then voices the episode from its own session: a sub-agent reads `work/mcp-requests.json`, runs the MCP steps below, and saves each take with `mysteries-mcp-voice.py save <slug> <tag> <url>`. The builder then continues from step 6 (alignment). The steps below are kept for any session that does have the tools.
+
 Use the claude.ai ElevenLabs MCP connector (`mcp__claude_ai_Elevenlabs_MCP__*`, or the plugin variant). Load the tools with ToolSearch.
 
 1. `creative_create_flow` (name `MotS <slug>`), once per episode.
