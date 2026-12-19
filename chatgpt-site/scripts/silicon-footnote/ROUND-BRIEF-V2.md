@@ -85,17 +85,21 @@ If they are not available, finish stages 1–3 anyway and say so prominently in 
   - **Ending:** the protagonist's fate, a callback to the opening motif, and the present-day consequence. Then **stop**: no recap, and nothing more than ~60 s after the climax.
 - Legal: attribute every allegation ("prosecutors say", "according to…"). Unconvicted people are "accused". Be careful with deaths.
 
-## Stage 3: independent script review (Opus, high)
+## Stage 3: independent script review (three reviewers, in parallel)
 
-Start **one** reviewer with the `delegate_task` tool:
-- `target: {providerInstanceId:"claudeAgent", model:"claude-opus-5-5", options:{effort:"high"}}`
-- Its task is `script-review-brief.md` with your round filled in.
-- Give it the brief and the file paths only. Don't give it your own opinions, so the review stays independent.
+Owner rule (19 Dec 2026): review everything with **Neon (high), Astra (low) and Opus (high)**.
+
+Start all three in one go with the `delegate_task` tool. Give each the same task: `script-review-brief.md` with your round filled in, and the file paths only. Don't give any of them your own opinions or another reviewer's findings, so the reviews stay independent. The targets are:
+- **Neon:** `target: {providerInstanceId:"antigravity", model:"gemini-4-neon", options:{thought_level:"high"}}`
+- **Astra:** `target: {providerInstanceId:"codex", model:"gpt-6.3-astra", options:{reasoningEffort:"low"}}`
+- **Opus:** `target: {providerInstanceId:"claudeAgent", model:"claude-opus-5-5", options:{effort:"high"}}`
+
+If a provider is unavailable or out of quota, note that and continue with the others. Don't substitute another model.
 
 Then:
-- Wait for its result. Follow the tool's `next` instruction, and don't poll.
-- Fix every BLOCKING item, and take the improvements that make the film better.
-- Save the review as `work/rNN/review-script.md`.
+- Wait for the results. Follow each tool's `next` instruction, and don't poll.
+- Fix every BLOCKING item that holds up, and take the improvements that make the film better.
+- Save all three reviews in `work/rNN/review-script.md`.
 - After this point, don't edit the narrative casually. Re-voicing costs money.
 
 ## Stage 4: voice (ElevenLabs MCP, Titan)
@@ -147,11 +151,11 @@ Save the files:
 - `rNN/thumbnail-subject.jpg` (the main one) and `rNN/thumbnail-evidence.jpg` (an alternate).
 - The specs go in `work/rNN/thumbs/`.
 
-## Stage 7: independent film review (Opus, high)
+## Stage 7: independent film review (Neon high, Astra low, Opus high, in parallel)
 
 1. Build the film-time word file: `uv run --with pywhispercpp --with numpy python ~/.cache/sf-tools/words-film.py NN`, run from `<WT>`. It writes `~/.cache/sf-tools/work/shorts/words/rNN.txt`.
-2. Start one reviewer with `delegate_task`, using the same target as stage 3. Its task is `film-review-brief.md` with NN filled in. Also ask it to judge the **first 60 seconds and the thumbnail and title against LANDSCAPE.md rules 1–9**.
-3. Fix every blocking and should-fix item, re-render, re-QC, and frame-check the fixes. Save the report under `work/rNN/review-opus/`.
+2. Start the same three reviewers as stage 3, with the same targets, independently and in parallel. Each one's task is `film-review-brief.md` with NN filled in, plus: "Also judge the first 60 seconds and the thumbnail (`rNN/thumbnail-subject.jpg`) and the title against `~/.cache/sf-tools/work/research2/LANDSCAPE.md` rules 1–9. Write your report to `~/.cache/sf-tools/work/rNN/review-<your model>/REPORT.md`."
+3. Fix every blocking and should-fix item that holds up, re-render, re-QC, and frame-check the fixes. The Shorts in stage 8 also count as reviewed work: have the same three reviewers check the three Shorts (frames, captions, hook, title, facts) before you finish.
 
 ## Stage 8: Shorts (LANDSCAPE §7)
 
