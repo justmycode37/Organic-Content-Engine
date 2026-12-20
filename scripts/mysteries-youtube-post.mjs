@@ -3,6 +3,7 @@
 //   POSTIZ_API_KEY=... [POST_AT=<ISO time>] node scripts/mysteries-youtube-post.mjs <short.json> <short.mp4>
 // A .json first argument (written by scripts/mysteries-shorts.py) supplies the Short's title and description.
 // POST_AT schedules the post instead of publishing now (e.g. after YouTube's daily upload limit).
+// YT_DESC_FILE uses that text file as the description verbatim (e.g. the episode's youtube.md description).
 // YT_TITLE overrides the episode title (the narration's first heading) for YouTube packaging.
 // The description is built from the episode's narration (opening) and source ledger.
 // A receipt is written next to the video; an existing receipt prevents a second post.
@@ -50,7 +51,9 @@ const hook = firstChapter.split(/(?<=[.?!])\s+/).slice(0, 3).join(' ');
 const links = [];
 for (const [, label, url] of sources.matchAll(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g))
   if (!links.some((l) => l.url === url)) links.push({ label: label.replace(/\s+/g, ' ').trim(), url });
-const description = short ? short.description : [
+const descFile = process.env.YT_DESC_FILE?.trim();
+const description = short ? short.description : descFile ? (await readFile(descFile, 'utf8')).trim()
+  .replace(/>\s?(?=[\d~≈])/g, 'over ').replace(/<\s?(?=[\d~≈])/g, 'under ').replace(/->/g, '→').replace(/[<>]/g, '').slice(0, 4900) : [
   hook,
   '',
   /Ellery/.test(narration)

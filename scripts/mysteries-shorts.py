@@ -111,6 +111,43 @@ SHORTS = [
      ["The warning sign", "The star wakes up"]),
     ("tcrb-twilight", "t-crb", "When T CrB finally erupts, here is where to look",
      ["Low in the twilight", "What you will see"]),
+    # Slate 3 (2026-12-20)
+    ("mercury-no-brakes", "mercury", "It reached Mercury without a braking burn",
+     ["Caught, gently", "The burn that stopped early"]),
+    ("mercury-pluto", "mercury", "Mercury is harder to reach than Pluto",
+     ["Closest, and hardest", "Falling is the easy part"]),
+    ("woh-closeup", "woh-g64", "The first close-up of a star in another galaxy",
+     ["The egg in another galaxy", "One dot among billions"]),
+    ("apollo-first-flag", "apollo-sites", "The first flag on the Moon fell over. Here's why",
+     ["Tranquility Base, today", "The flag that fell"]),
+    ("apollo-mirrors", "apollo-sites", "Apollo left mirrors on the Moon. We still hit them",
+     ["A light that comes back", "The mirrors are fading"]),
+    ("titan-landing", "titan", "2 h 27 min of falling. Then it hit the ground",
+     ["The last kilometre", "Like damp sand"]),
+    ("titan-only-photos", "titan", "Titan's ground: photographed only once",
+     ["Stones on another world", "One command, never sent"]),
+    ("venus-last-camera", "venus", "The last camera on Venus. Then nothing for 44 years",
+     ["A hundred and twenty-seven minutes", "What is that lying in the dirt?"]),
+    ("venus-hotter", "venus", "Twice as far from the Sun as Mercury, and hotter",
+     ["Hotter than Mercury", "A thermos falling into a furnace"]),
+    ("sun-south-pole-mess", "sun-poles", "The Sun's south pole is a magnetic mess",
+     ["A pole in pieces", "Caught in the act"]),
+    ("sun-venus-ladder", "sun-poles", "Venus is the ladder to the Sun's poles",
+     ["Built to face the Sun", "A planet for a ladder"]),
+    ("europa-plumes", "europa", "Europa's famous water plumes may not exist",
+     ["The link that broke", "What one broken link means"]),
+    # europa-more-water and dart-went-back were dropped after review: their ch01 openings end on
+    # "this film" promises and cliffhangers that a Short never pays off.
+    ("carina-cliff-sliver", "roman-carina", "Webb's famous cliffs fill under 1% of this frame",
+     ["Level three: the famous sliver", "Three telescopes, one cliff"]),
+    ("carina-billion-pixels", "roman-carina", "1.3 billion pixels, in nine hours of observing",
+     ["Webb's famous cliff is a sliver", "A Hubble-sized mirror, a wider eye"]),
+    ("dart-last-seconds", "dimorphos", "DART's last 11 seconds before it hit an asteroid",
+     ["The last eleven seconds", "What the witness saw"]),
+    ("uranus-strangest-day", "uranus", "Voyager 2 met Uranus on a 1-in-25 day",
+     ["One visit, one strange day", "The squeeze"]),
+    ("uranus-rings-moons", "uranus", "Webb found Kuiper-belt ice around Uranus",
+     ["Webb's Uranus", "What the rings are made of"]),
 ]
 
 
@@ -128,6 +165,10 @@ def episode_info(slug):
     title = narration.splitlines()[0].removeprefix("# ").strip()
     order = [int(n) for n in re.findall(r"^## (\d+) · ", narration, re.M)]
     video = READY / title / f"{title}.mp4"
+    if not video.exists():  # folder names can't hold ":" - match "A: B" to folder "A, B"
+        key = title.replace(":", ",").casefold()
+        folder = next(d for d in READY.iterdir() if d.name.casefold() == key)
+        video = folder / f"{folder.name}.mp4"
     chapters = json.loads(run("ffprobe", "-v", "error", "-show_chapters", "-of", "json", str(video), capture=True))["chapters"]
     receipt = video.with_suffix(".youtube.json")
     posted = json.loads(receipt.read_text()) if receipt.exists() else {}
@@ -173,8 +214,11 @@ def frame_overlay(hook, episode_title):
     for line in lines:
         d.text((W / 2, y), " ".join(w["text"] for w in line), font=big, fill=CREAM + (255,), anchor="mm")
         y += 82
-    foot = font("Georgia Italic.ttf", 34)
-    d.text((W / 2, 1600), f"Full episode: {episode_title}", font=foot, fill=CREAM + (175,), anchor="mm")
+    # Just under the picture: clear of the captions, YouTube's bottom overlay and the right-edge buttons.
+    label, size = f"Full episode: {episode_title}", 32
+    while size > 22 and d.textlength(label, font=font("Georgia Italic.ttf", size)) > 860:
+        size -= 1
+    d.text((W / 2, 1282), label, font=font("Georgia Italic.ttf", size), fill=CREAM + (175,), anchor="mm")
     shadow = img.filter(ImageFilter.GaussianBlur(6))
     base = Image.new("RGBA", (W, H), (8, 6, 16, 0))
     base.putalpha(Image.eval(shadow.getchannel("A"), lambda a: int(a * 0.7)))
@@ -222,7 +266,7 @@ def build(short):
         i, c = by_name[name]
         start, end = float(c["start_time"]), float(c["end_time"])
         words = words_for(slug, order[i])
-        welcome = next((j for j, w in enumerate(words) if w["text"].lower().startswith("welcome")
+        welcome = next((j for j, w in enumerate(words) if w["text"].lower().startswith(("welcome", "this"))
                         and j + 2 < len(words) and words[j + 2]["text"].lower().startswith("mysteries")), None)
         if welcome is not None:
             words = words[:welcome]
