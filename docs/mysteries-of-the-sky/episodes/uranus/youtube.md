@@ -25,32 +25,33 @@ what Webb has found since: small moons whose ices resemble water-rich Kuiper bel
 29th moon and a cooling upper atmosphere.
 
 0:00 One visit, one strange day
-0:36 A planet that rolls
-1:06 Forty-two years of night
-1:39 What knocked it over?
-2:07 Colder than it should be
-2:38 A planet with a cold heart
-3:09 The only visitor
-3:39 A blank blue-green face
-4:06 Rings found by a blinking star
-4:34 Rings as dark as charcoal
-5:02 A moon put back together
-5:35 A magnetic field in the wrong place
-6:03 A tail twisted like a corkscrew
-6:27 Radiation with nothing to feed it
-6:59 The day it arrived
-7:23 The squeeze
-7:54 Four days in a hundred
-8:25 Moons that may be alive
-8:48 Other numbers, revised
-9:21 A planet out of season
-9:49 Webb's Uranus
-10:21 What the rings are made of
+0:30 A planet that rolls
+1:00 Forty-two years of night
+1:30 What knocked it over?
+1:59 Colder than it should be
+2:30 A planet with a cold heart
+3:01 The only visitor
+3:30 A blank blue-green face
+3:57 Rings found by a blinking star
+4:25 Rings as dark as charcoal
+4:53 A moon put back together
+5:26 A magnetic field in the wrong place
+5:54 A tail twisted like a corkscrew
+6:18 Radiation with nothing to feed it
+6:50 The day it arrived
+7:14 The squeeze
+7:46 Four days in a hundred
+8:17 Moons that may be alive
+8:42 Other numbers, revised
+9:18 A planet out of season
+9:46 Webb's Uranus
+10:18 What the rings are made of
 10:53 The shattered visitor
 11:23 Moon number twenty-nine
 11:57 The air above the clouds
-12:22 Why go back
-12:55 One strange day
+12:24 Why go back
+12:57 One strange day
+13:29 Credits
 
 Key sources:
 - Jasinski et al., "The anomalous state of Uranus's magnetosphere during the Voyager 2 flyby", Nature Astronomy 9, 66 (2024), doi.org/10.1038/s41550-024-02389-3
