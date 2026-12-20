@@ -92,8 +92,8 @@ function windGauge(t: number, g: number) {
   const four = ease(t, cue('for two days') + 1.4, cue('for two days') + 2.2);
   arrow(X(22) + 20, Y(0.005) - 18, X(24) - 22, Y(0.018) + 10, '#fff4e8', 2.5);
   label('almost {4×} in two days', X(22) - 30, Y(0.0125), four, 24, t < cue('for two days') + 5 ? lime : ink, 'right');
-  const tw = on(t, 'about 20', 0.6);
-  label('about {20×} the pressure a week before', 1176, 112, tw, 30, t < cue('about 20') + 2.6 ? lime : ink, 'right', 'title');
+  const tw = on(t, 'about twenty', 0.6);
+  label('about {20×} the pressure a week before', 1176, 112, tw, 30, t < cue('about twenty') + 2.6 ? lime : ink, 'right', 'title');
   ringAt(X(13), yb - 8, 26, tw, '#fff4e8', 2);
   label('data: Jasinski et al. 2024, Nature Astronomy · Voyager 2 plasma instrument', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
@@ -103,7 +103,7 @@ function squeeze(t: number, g: number) {
   const px = 960,
     py = 330,
     ru = 15;
-  const k = ease(t, cue('instead it met') - 0.2, cue('at about 17') + 0.6);
+  const k = ease(t, cue('instead it met') - 0.2, cue('at about seventeen') + 0.6);
   const R = mix(28, 17, k) * ru;
   wind(g, 0, px - R + 10, 90, 590, 1.2 + 1.2 * k, 0.9);
   fillPath(bubblePath(px, py, R, 460, 0.62), grad(px - R, 0, 2 * R, 0, ['#6d5fc466', '#3b3c9a33', '#1e1f5500']), '#a99cf0', 3);
@@ -121,7 +121,7 @@ function squeeze(t: number, g: number) {
   }
   label('distance from Uranus, in Uranus radii', px - 30 * ru, 578, 1, 18, muted);
   label('a week earlier (estimate): 28', px - 28 * ru, 160, on(t, 'a week earlier', 1), 22, ink, 'center');
-  label('flyby day: {17}', px - 17 * ru, 214, on(t, 'at about 17', 0.6), 30, t < cue('at about 17') + 2.4 ? lime : ink, 'center', 'title');
+  label('flyby day: {17}', px - 17 * ru, 214, on(t, 'at about seventeen', 0.6), 30, t < cue('at about seventeen') + 2.4 ? lime : ink, 'center', 'title');
   label('squashed', 1176, 120, on(t, 'squashed', 1), 26, coral, 'right');
   tag('schematic · to scale');
 }
@@ -149,7 +149,7 @@ function volumeLoss(t: number, g: number) {
   c.fill();
   uranus(cx, 350, 22, { tilt: TILT, spin: g });
   label('the dayside bubble', 700, 260, ease(t, 0.2, 1), 24, muted);
-  label('lost roughly four fifths', 700, 330, on(t, 'roughly fourfifths', 1), 36, ink, 'left', 'title');
+  label('lost roughly four fifths', 700, 330, on(t, 'roughly four fifths', 1), 36, ink, 'left', 'title');
   label('of its volume', 700, 372, on(t, 'of its volume', 1), 24, ink);
   label('(an estimate, for a simple dome shape)', 700, 410, on(t, 'of its volume', 1), 20, muted, 'left', 'italic');
   tag('schematic');
@@ -164,7 +164,7 @@ function calendar100(t: number, g: number) {
   const cx = 330,
     cy = 340,
     R = 160,
-    k = ease(t, cue('about 4') - 0.6, cue('about 4') + 0.4);
+    k = ease(t, cue('about four') - 0.6, cue('about four') + 0.4);
   c.lineWidth = 42;
   c.strokeStyle = '#1e1f55';
   c.beginPath();
@@ -174,10 +174,10 @@ function calendar100(t: number, g: number) {
   c.beginPath();
   c.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + tau * 0.04 * k);
   c.stroke();
-  label('{4%}', cx, cy + 22, k, 64, t < cue('about 4') + 2.6 ? lime : ink, 'center', 'title');
+  label('{4%}', cx, cy + 22, k, 64, t < cue('about four') + 2.6 ? lime : ink, 'center', 'title');
   label('squeezed this hard', 640, 150, on(t, 'squeezed this hard', 1), 34, ink, 'left', 'title');
-  label('only about 4% of the time', 640, 198, on(t, 'about 4', 0.6), 26, ink);
-  label('model estimate from decades of solar-wind conditions', 640, 236, on(t, 'about 4', 0.6), 20, muted, 'left', 'italic');
+  label('only about 4% of the time', 640, 198, on(t, 'about four', 0.6), 26, ink);
+  label('model estimate from decades of solar-wind conditions', 640, 236, on(t, 'about four', 0.6), 20, muted, 'left', 'italic');
   label('Hubble, Oct 2022 · ESA/Hubble, NASA, L. Lamy, L. Sromovsky · CC BY 4.0', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function plasmaOut(t: number, g: number) {
@@ -388,7 +388,7 @@ function webbRings(t: number) {
   const z = 1.22 - 0.012 * t;
   skyImage('webb2023', 640, 360, 800, z, 0.5, 0.5);
   label('Webb · infrared', 104, 150, ease(t, 0.4, 1.2), 26, ink);
-  label('11 of 13 rings', 1176, 150, on(t, 'showed 11', 0.8), 32, ink, 'right', 'title');
+  label('11 of 13 rings', 1176, 150, on(t, 'showed eleven', 0.8), 32, ink, 'right', 'title');
   const [cx, cy] = framedPoint(P.webb2023, 640, 360, 800, 800, z, 0.5, 0.5, 0.57, 0.45);
   ringAt(cx, cy, 95, on(t, 'bright cap', 1), '#fff4e8', 3);
   label('polar cap', cx + 110, cy - 90, on(t, 'bright cap', 1), 22, ink);
@@ -398,7 +398,7 @@ function webbRings(t: number) {
   label('Webb NIRCam, 6 Feb 2023 · NASA, ESA, CSA, STScI, J. DePasquale', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function webbWide(t: number) {
-  const out = ease(t, cue('14 of its moons') - 0.4, cue('14 of its moons') + 2.4),
+  const out = ease(t, cue('fourteen of its moons') - 0.4, cue('fourteen of its moons') + 2.4),
     z = mix(3.1, 1.0, out) * (1 + 0.008 * t);
   photo('webbwide', z, 0.502, 0.504);
   const inner = 1 - out;
@@ -418,10 +418,10 @@ function webbWide(t: number) {
   });
   OUTER.forEach(([x, y], i) => {
     const [mx, my] = wwPt(z, x, y);
-    ringAt(mx, my, 26, ease(t, cue('14 of its moons') + 1.6 + i * 0.12, cue('14 of its moons') + 2.2 + i * 0.12), '#fff4e8', 2);
+    ringAt(mx, my, 26, ease(t, cue('fourteen of its moons') + 1.6 + i * 0.12, cue('fourteen of its moons') + 2.2 + i * 0.12), '#fff4e8', 2);
   });
   label('later that year: a second look, in four colours', 104, 120, ease(t, 0.3, 1.1), 24, ink);
-  label('{14} of its moons in one frame', 1176, 590, on(t, '14 of its moons', 1), 30, t < cue('14 of its moons') + 2.6 ? lime : ink, 'right', 'title');
+  label('{14} of its moons in one frame', 1176, 590, on(t, 'fourteen of its moons', 1), 30, t < cue('fourteen of its moons') + 2.6 ? lime : ink, 'right', 'title');
   label('photographed in minutes', 1176, 540, on(t, 'photographed', 1), 24, ink, 'right', 'italic');
   label('Webb NIRCam, Sept 2023 · NASA, ESA, CSA, STScI · CC BY 4.0 · moon names: ESA caption', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
@@ -722,7 +722,7 @@ function newMoonPhoto(t: number) {
   ringAt(mx, my, 22, k, '#f0878f', 3);
   label('S/2025 U1', mx + 34, my - 26, k, 24, coral);
   label('a new moon', 1176, 150, ease(t, 0.3, 1.1), 34, ink, 'right', 'title');
-  label('about {10 km} across', 1176, 196, on(t, 'about 10 kilometers', 1), 24, t < cue('about 10 kilometers') + 2.6 ? lime : ink, 'right');
+  label('about {10 km} across', 1176, 196, on(t, 'about ten kilometres', 1), 24, t < cue('about ten kilometres') + 2.6 ? lime : ink, 'right');
   label('Webb NIRCam, 2 Feb 2025 · NASA, ESA, CSA, STScI, M. El Moutamid (SwRI), M. Hedman (U. Idaho)', 104, 612, ease(t, 0.5, 1.5), 16, muted);
   label('J. DePasquale (STScI), N. Bartmann (ESA/Webb) · CC BY 4.0 · labels removed', 104, 638, ease(t, 0.5, 1.5), 16, muted);
 }
@@ -747,7 +747,7 @@ function moonOrbits(t: number, g: number) {
   });
   c.fillStyle = grad(0, 520, 0, 200, ['#0d0a1e00', '#0d0a1ee0']);
   c.fillRect(-40, 520, W + 80, 240);
-  label('about {56,000 km} from the centre', 640, 590, on(t, '56000 kilometers', 0.6), 32, t < cue('56000 kilometers') + 2.6 ? lime : ink, 'center', 'title');
+  label('about {56,000 km} from the centre', 640, 590, on(t, 'fiftysix thousand kilometres', 0.6), 32, t < cue('fiftysix thousand kilometres') + 2.6 ? lime : ink, 'center', 'title');
   label('between the orbits of Ophelia and Bianca', 640, 636, on(t, 'between the orbits', 1), 22, ink, 'center');
   tag('schematic · orbits to scale');
 }
@@ -785,7 +785,7 @@ function tooFaint(t: number, g: number) {
 function count29(t: number, g: number) {
   night(g, 0.3, 359);
   uranus(560, 340, 110, { tilt: TILT, rings: 0.8, open: 0.25, spin: g * 0.4 });
-  const land = cue('29th') + 0.15,
+  const land = cue('twentyninth') + 0.15,
     n = Math.round(29 * ease(t, Math.min(0.1, land - 1.6), land));
   for (let i = 0; i < 29; i++) {
     const a = (i / 29) * tau - Math.PI / 2,

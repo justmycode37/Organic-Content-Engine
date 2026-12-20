@@ -10,7 +10,7 @@ const work = resolve(process.argv[2]);
 const plan = {
   1: 'hmi@16|a soviet lander=topo1@7|four days later=v14First|no camera has=wispr@0|and sent home=panoColor|why everything that lands=flashCook|and why the ground=flashGround|this is mysteries=venusTitle',
   2: 'lookHere|and the horizon=scanGeom',
-  10: 'coverPop|then two cameras=scanBuild|one camera first=programs|every picture=scanBuild',
+  10: 'coverPop|then two cameras=scanBuild|one camera first=programs|every picture=scanBuild9',
   11: 'colorTrue|that is mostly the light=skyFilter|that is why the lander=chartCrop|even so the true=balance',
   12: 'drill|explosive charges opened=samplePath|and xrays=oxideBars',
   13: 'micTrace|up at the cloud tops=superRotation|pictures taken about=dustRing',
@@ -40,7 +40,7 @@ const plan = {
 // burned-in dates/timestamps fall outside the frame; credit lines are overlaid on each cut.
 // 0:00 is the HMI transit clip (Thumbnail A's source), sped up 2x with a drifting crop so it is
 // already moving at frame 0. WISPR uses only its first 1.4 s (before the night-side limb drifts out of the
-// crop), played forward then back at 2.9x with frame blending to fill the 8 s line, cropped clear of the burned-in timestamp.
+// crop), slowed 5.8x forward only with motion interpolation to fill the 8 s line, cropped clear of the burned-in timestamp.
 const archives = { aia: 'arc-aia171', hmi: 'arc-hmi', wispr: 'arc-wispr', topo1: 'arc-topo', topo9: 'arc-topo' };
 const zoomCrop = (x, y) => `crop=iw*0.8:ih*0.8:iw*${x}:ih*${y},scale=1280:720`;
 // r3: the AIA 171 Å (yellow-green) and the SVS 3728 false-colour height globe are regraded into the
@@ -52,7 +52,7 @@ const credit = (k) => `movie='${join(work, 'credit-' + k + '.png')}'`;
 const archiveFilters = {
   aia: zoomCrop(0.2, 0) + ",crop=iw*0.9:ih*0.9:x='iw*0.08-t*14':y='ih*0.02+t*4',scale=1280:720," + warm(1.05),
   hmi: "setpts=PTS/2,fps=24,crop=iw*0.72:ih*0.72:x='iw*0.2-t*26':y='t*6',scale=1280:720",
-  wispr: `trim=0:1.4,setpts=PTS-STARTPTS,split[pf][pr];[pr]reverse[prv];[pf][prv]concat=n=2:v=1:a=0,setpts=2.9*PTS,framerate=fps=24,tpad=stop_mode=clone:stop_duration=2,crop=iw*0.5:ih*0.5:0:ih*0.25,scale=1280:720[w0];${credit('wispr')}[wc];[w0][wc]overlay`,
+  wispr: `trim=0:1.4,setpts=PTS-STARTPTS,crop=iw*0.5:ih*0.5:0:ih*0.25,setpts=5.8*PTS,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,tpad=stop_mode=clone:stop_duration=2,scale=1280:720[w0];${credit('wispr')}[wc];[w0][wc]overlay`,
   topo1: zoomCrop(0.1, 0.1) + ',' + warm(1.15),
   topo9: zoomCrop(0.1, 0.1) + ',' + warm(1.25),
 };

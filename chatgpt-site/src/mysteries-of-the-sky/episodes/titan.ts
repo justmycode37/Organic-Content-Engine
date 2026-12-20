@@ -4,7 +4,7 @@
 // Kennedy and Dragonfly photos: NASA), graded; the two Dragonfly renders are labelled
 // "artist's impression" on screen. Probes, beams, gauges, ladders and cross-sections are schematic.
 import { c, W, H, faces } from './stage.ts';
-import { preparePlanets } from '../index.ts';
+import { preparePlanets, drawPlanet } from '../index.ts';
 import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text as coreText, grade, load, cover, setTimeline, episodeFrame, arriveByMosaic, cutTo, lockCamera, continuous, cue as shotCue, type Cue } from './aurora-core.ts';
 import { path, dot } from './aurora-scenes.ts';
 import { lime, hash, on, cue, dusk, globe, sphere, framed, stars, scrim, grad, line, lensGlow, arrow } from './sky-kit.ts';
@@ -154,7 +154,7 @@ const warm: Record<string, [number, number]> = {
   merc: [1.05, 0.4],
   mercHi: [1.05, 0.4],
   movie: [1.05, 0.5],
-  voyager: [0.86, 0],
+  voyager: [0.95, 0.6],
   // Cleanroom and observatory photos: warm ramp with plum shadows, not the violet dusk ramp.
   ksc925: [1.05, 0.45],
   ksc652: [1.05, 0.45],
@@ -164,7 +164,7 @@ const warm: Record<string, [number, number]> = {
   dfCam: [1.05, 0.45],
   gbt: [1.05, 0.5],
   parkes: [1.05, 0.5],
-  ligeia: [1.08, 0.5],
+  ligeia: [1.4, 0.45],
   hazeLimb: [1.15, 0.35],
   titanDione: [1.05, 0.4],
   alt01: [1.05, 0.45],
@@ -632,13 +632,17 @@ const hazeFall = photo('hazeFall', () => P.alt01, 0.5, 0.55, 'Huygens’ view hi
 /** 0:12–0:16: how long the fall took, counted up while the probe drops. */
 function fallClock(t: number, g: number) {
   hazeSky(g, 0.15);
-  const u = ease(t, 0.05, 2.2),
+  const said = cue('two and a half'),
+    land = said < 1e4 ? Math.max(0.7, said - 0.05) : 2.2,
+    u = ease(t, 0.05, land),
     mins = Math.round(150 * u);
   dashed([[1010, 70], [1010, 650]], '#ffd9c944', 2, 1);
   probe(1010 + 8 * Math.sin(t * 1.3), mix(150, 600, u), 30, { chute: 1, canopy: 2.4, spin: g * 2, tilt: 0.06 * Math.sin(t * 1.4) });
   label('time falling', 104, 250, 1, 22, muted, 'left', 'caps');
   const s = `${Math.floor(mins / 60)} h ${String(mins % 60).padStart(2, '0')} min`;
-  num(s, 104, 400, t, 'two and a half', 110, 'left', 1, 'title', s);
+  // Intermediate readings stay ink; only the spoken endpoint takes the accent.
+  if (u >= 1) num(s, 104, 400, t, 'two and a half', 110, 'left', 1, 'title', s);
+  else label(s, 104, 400, 1, 110, ink, 'left', 'title');
   label('under parachutes, through an orange sky', 104, 470, ease(t, 0.4, 1.2), 28, blush);
   schematic(1);
 }
@@ -654,6 +658,25 @@ const halfLost = photo('halfLost', () => P.mosaic2, 0.5, 0.48, 'Huygens descent 
     c.fillRect((i % n) * s + 1, Math.floor(i / n) * s - 20, s - 2, s - 2);
   }
   label('half the pictures never reached Earth', 104, 150, on(t, 'never reached', 1), 30, ink, 'left', 'title');
+});
+const gapsDrop = photo('gapsDrop', () => P.alt08, 0.5, 0.5, 'Huygens descent view, reconstructed colour · ESA/NASA/JPL/Univ. Arizona · lost tiles: illustrative', 1.1, 0.03, (t) => {
+  const heard = cue('never heard'),
+    t0 = (heard < 1e4 ? heard : 2.6) - 0.25,
+    n = 16,
+    s = W / n;
+  for (let i = 0; i < n * 9; i++) {
+    if (hash(i * 7 + 3) > 0.5) continue;
+    // Each lost tile drops out at its own moment, over about two seconds.
+    const f = clamp((t - t0 - 2.0 * hash(i * 11 + 5)) / 0.3);
+    if (f <= 0) continue;
+    const x = (i % n) * s,
+      y = Math.floor(i / n) * s,
+      k = 1 - 0.15 * (1 - f);
+    c.fillStyle = `rgba(13,10,30,${0.94 * f})`;
+    c.fillRect(x + s / 2 - (k * s) / 2 + 1, y + s / 2 - (k * s) / 2 + 1, k * s - 2, k * s - 2);
+  }
+  topScrim(240);
+  label('half the pictures: never heard', 104, 150, on(t, 'never heard', 1), 30, ink, 'left', 'title');
 });
 const promise = photo('promise', () => P.merc, 0.5, 0.38, 'Titan from about 10 km up, reconstructed colour · ESA/NASA/JPL/Univ. Arizona', 1.12, 0.02, (t) => {
   chip('What did it land on?', 120, 190, on(t, 'what it landed', 0.7), 30);
@@ -675,18 +698,27 @@ function title(t: number) {
 
 // ── 02 A face no one could see ────────────────────────────────────────────
 function voyagerBall(t: number, g: number) {
-  dusk(g, 0.3);
+  c.fillStyle = night;
+  c.fillRect(-40, -40, W + 80, H + 80);
   stars(g, 160, 8, 2);
-  const R0 = 250 * (1 + 0.012 * t),
+  // The disc alone, cut out with a soft limb: no box around it, a steady push.
+  const R0 = 280 * (1 + 0.03 * t),
     D = R0 / 0.312,
-    cx = 560,
-    cy = 360;
-  lensGlow(cx, cy, R0 * 1.7, '#e8a274', 0.25);
+    cx = 500,
+    cy = 340;
+  lensGlow(cx, cy, R0 * 1.7, '#e8a274', 0.32);
   c.save();
-  c.globalCompositeOperation = 'screen';
+  c.beginPath();
+  c.arc(cx, cy, R0 * 1.03, 0, tau);
+  c.clip();
   c.drawImage(P.voyager, cx - D / 2, cy - D / 2, D, D);
+  const rg = c.createRadialGradient(cx, cy, R0 * 0.97, cx, cy, R0 * 1.03);
+  rg.addColorStop(0, '#0d0a1e00');
+  rg.addColorStop(1, '#0d0a1e');
+  c.fillStyle = rg;
+  c.fillRect(cx - R0 * 1.1, cy - R0 * 1.1, R0 * 2.2, R0 * 2.2);
   c.restore();
-  label('Voyager 1 · November 1980', 104, 150, ease(t, 0.3, 1.3), 28, ink, 'left', 'title');
+  label('Voyager 1 · November 1980', 1176, 230, ease(t, 0.3, 1.3), 26, ink, 'right', 'title');
   label('a featureless orange ball', 1176, 330, on(t, 'a featureless', 1), 30, blush, 'right', 'title');
   label('no surface, no features', 1176, 376, on(t, 'a featureless', 1.4), 22, muted, 'right');
   caption('voyagerBall', t, 'Titan from Voyager 1, 12 million km away, 4 November 1980 · NASA/JPL');
@@ -774,8 +806,9 @@ const blankDisc = photo('blankDisc', () => P.titanDione, 0.5, 0.45, 'Titan, Dion
 
 // ── 03 A probe built to fall once ─────────────────────────────────────────
 const kscLift = photo('kscLift', () => P.ksc925, 0.5, 0.74, 'Huygens being assembled, Kennedy Space Center, June 1997 · NASA', 1.04, 0.015, (t) => {
+  topScrim(280);
   label('Huygens · European Space Agency', 104, 150, on(t, 'european space', 1), 28, ink, 'left', 'title');
-  label('named for Christiaan Huygens, who found Titan in 1655', 104, 194, on(t, '1655', 0.6), 22, ink);
+  label('named for Christiaan Huygens, who discovered Titan', 104, 194, on(t, 'named after', 0.6), 22, ink);
 });
 function probeCutaway(t: number, g: number) {
   dusk(g, 0.6);
@@ -806,6 +839,7 @@ const kscInterior = photo('kscInterior', () => P.ksc652, 0.5, 0.45, 'Huygens’ 
   num('batteries: ≈ 2.5 hours', 104, 560, t, 'two and a half', 30, 'left');
 });
 const mounted = photo('mounted', () => P.ksc1098, 0.5, 0.42, 'Huygens installed on Cassini, Kennedy Space Center, July 1997 · NASA', 1.05, 0.015, (t, g, z) => {
+  topScrim(260);
   const [x, y] = coverPt(P.ksc1098, z, 0.5, 0.42, 0.47, 0.45);
   ringAt(x, y, 150, on(t, 'bolted to', 1));
   label('Huygens', x, y - 175, on(t, 'bolted to', 1), 24, ink, 'center', 'title');
@@ -1105,16 +1139,16 @@ function chuteSequence(t: number, g: number) {
   const pilot = on(t, 'pilot parachute', 1),
     main = on(t, 'main parachute', 1.6),
     drop = clamp((t - cue('the heat shield')) / 3);
-  const x = 600 + 10 * Math.sin(t * 0.7),
-    y = 480;
+  const x = 640 + 10 * Math.sin(t * 0.7),
+    y = 500;
   // Pilot chute (small), then the main canopy.
-  if (pilot > 0 && main < 1) probe(x, y, 48, { chute: pilot * (1 - main), canopy: 1.2 });
-  probe(x, y, 48, { chute: main, canopy: 3.0, shield: drop > 0 ? 0 : 1, spin: g });
+  if (pilot > 0 && main < 1) probe(x, y, 84, { chute: pilot * (1 - main), canopy: 1.2 });
+  probe(x, y, 84, { chute: main, canopy: 3.0, shield: drop > 0 ? 0 : 1, spin: g });
   if (drop > 0 && drop < 1) {
     c.save();
     c.globalAlpha *= 1 - drop;
     c.translate(0, 260 * drop * drop);
-    probe(x, y + 6, 48, { shield: 1 });
+    probe(x, y + 10, 84, { shield: 1 });
     c.restore();
   }
   label('pilot parachute pulls off the back cover', 104, 150, pilot * (1 - main), 24, ink);
@@ -1146,15 +1180,15 @@ function chuteSwap(t: number, g: number) {
   const cut = clamp((t - cue('cut loose')) / 3),
     small = on(t, 'a smaller', 1.2);
   const x = 560,
-    y = 470;
+    y = 500;
   if (cut < 1) {
     c.save();
     c.globalAlpha *= 1 - cut;
     c.translate(-80 * cut, -220 * cut);
-    probe(x, y, 46, { chute: 1, canopy: 3.0 });
+    probe(x, y, 72, { chute: 1, canopy: 3.0 });
     c.restore();
   }
-  probe(x, y + 20 * cut, 46, { chute: small, canopy: 1.3, spin: g });
+  probe(x, y + 20 * cut, 72, { chute: small, canopy: 1.3, spin: g });
   num('15 minutes in', 104, 150, t, 'fifteen minutes', 30, 'left');
   label('big parachute cut loose', 104, 196, on(t, 'cut loose', 1), 24, ink);
   num('small parachute: 3 m', 104, 242, t, 'three metres', 28, 'left', 1, 'sans');
@@ -1284,8 +1318,8 @@ function lightLevel(t: number, g: number) {
 // ── 09 The command no one sent ────────────────────────────────────────────
 const HX = 260,
   HY = 560,
-  CX = 1010,
-  CY = 170;
+  CX = 950,
+  CY = 225;
 function beams(t: number, g: number, aA: number, deafA: number, pics: number) {
   const lanes: [number, string, string][] = [
     [-36, '#f0878f', 'A'],
@@ -1300,7 +1334,7 @@ function beams(t: number, g: number, aA: number, deafA: number, pics: number) {
     c.globalAlpha *= 0.9;
     line([[x0, y0], [x1, y1]], col + '66', 14);
     c.restore();
-    label('channel ' + n, (x0 + x1) / 2 + (li ? 40 : -40), (y0 + y1) / 2 + (li ? 50 : -30), aA, 22, col, li ? 'left' : 'right', 'title');
+    label('channel ' + n, mix(x0, x1, 0.3) + (li ? 40 : -40), mix(y0, y1, 0.3) + (li ? 50 : -30), aA, 22, col, li ? 'left' : 'right', 'title');
     for (let i = 0; i < 7; i++) {
       const p = (t * 0.22 + i / 7 + li * 0.07) % 1;
       const x = mix(x0, x1, p),
@@ -1429,42 +1463,55 @@ const parkesShot = photo('parkesShot', () => P.parkes, 0.5, 0.45, 'Parkes radio 
 
 // ── 11 Winds above, calm below ────────────────────────────────────────────
 function windLadder(t: number, g: number) {
-  backdrop(P.alt01, 0.55, 0.5, 0.5, 1.1 + 0.01 * t);
+  backdrop(P.alt01, 0.32, 0.5, 0.5, 1.1 + 0.012 * t);
+  topScrim(200);
   // Altitude axis, linear 0–150 km.
-  const Y = (km: number) => 596 - (km / 150) * 480;
-  line([[200, Y(0)], [200, Y(150)]], '#ffd9c988', 3);
+  const Y = (km: number) => 590 - (km / 150) * 470,
+    AX = 230;
+  line([[AX, Y(0)], [AX, Y(150)]], '#ffd9c9aa', 3);
   for (const k of [0, 50, 100, 150]) {
-    line([[190, Y(k)], [210, Y(k)]], '#ffd9c9', 2);
-    label(k + ' km', 180, Y(k) + 7, 1, 19, muted, 'right');
+    line([[AX - 10, Y(k)], [AX + 10, Y(k)]], '#ffd9c9', 2);
+    label(k + ' km', AX - 22, Y(k) + 7, 1, 19, ink, 'right');
   }
-  // Wind arrows: length ∝ speed (eastward positive), from the Doppler wind profile.
-  const bands: [number, number, string, number][] = [
-    [120, 1, 'about 120 km', 0],
-    [80, 0.03, '60–100 km', 1],
-    [7, -0.05, 'near 7 km', 2],
-    [1.5, 0.01, 'last few km', 3],
+  // Wind: a band of streamlines per height, length ∝ speed (eastward positive),
+  // after the Doppler wind profile.
+  const bands: [number, number, number][] = [
+    [120, 1, 0],
+    [80, 0.03, 1],
+    [7, -0.05, 2],
+    [1.5, 0.01, 3],
   ];
   const phr = ['120 kilometres', 'almost vanished', 'it reversed', 'barely a'];
-  bands.forEach(([km, v, n, i]) => {
+  bands.forEach(([km, v, i]) => {
     const a = on(t, phr[i], 1),
-      len = Math.max(30, Math.abs(v) * 720),
-      y = Y(km) - (i === 3 ? 8 : 0),
-      dir = Math.sign(v) || 1;
-    const flow = (t * 0.6 + i * 0.3) % 1;
-    c.save();
-    c.globalAlpha *= a;
-    const x0 = dir > 0 ? 260 : 260 + len,
-      x1 = dir > 0 ? 260 + len : 260;
-    arrow(x0, y, x1, y, i === 2 ? coral : i === 0 ? '#fff4ea' : blush, i === 0 ? 7 : 4);
-    lensGlow(mix(x0, x1, flow), y, 30, '#ffd9c9', 0.5);
-    c.restore();
+      len = Math.max(36, Math.abs(v) * 760),
+      dir = Math.sign(v) || 1,
+      col = i === 2 ? coral : i === 0 ? '#fff4ea' : blush;
+    const rows = i === 0 ? [-26, 0, 26] : i === 3 ? [-6] : [-12, 12];
+    rows.forEach((dy, r) => {
+      const y = Y(km) + dy,
+        l = len * (r === 1 || rows.length < 3 ? 1 : 0.82),
+        x0 = dir > 0 ? AX + 40 : AX + 40 + l,
+        x1 = dir > 0 ? AX + 40 + l : AX + 40;
+      c.save();
+      c.globalAlpha *= a * (r === 1 || rows.length < 3 ? 1 : 0.6);
+      arrow(x0, y, x1, y, col, i === 0 && r === 1 ? 7 : 4);
+      const flow = (t * 0.6 + i * 0.3 + r * 0.37) % 1;
+      lensGlow(mix(x0, x1, flow), y, 34, '#ffd9c9', 0.55);
+      c.restore();
+    });
   });
-  label('eastward, the way Titan turns', 1176, 150, on(t, 'the same way', 1), 22, blush, 'right');
-  num('≈ 430 km/h', 260 + 720 + 20, Y(120) + 10, t, '430 kilometres', 30, 'left');
-  label('almost none', 300, Y(80) + 8, on(t, 'almost vanished', 1), 22, ink);
-  label('reverses', 260 + 60, Y(7) - 18, on(t, 'it reversed', 1), 20, coral);
-  num('≈ 1 m/s', 320, Y(1.5) + 40, t, '1 metre', 24, 'left', 1, 'title', '≈ 1 m/s');
-  label('schematic, after the Doppler wind profile (Bird et al., Nature 2005) · behind: Huygens view in the haze', 1176, 660, 1, 16, muted, 'right');
+  // Huygens sinks through the profile and is pushed east, then barely at all.
+  const u = ease(t, 0.3, 19.5),
+    km = mix(150, 1.5, u),
+    drift = 640 * (1 - Math.pow(1 - u, 2.4));
+  probe(AX + 120 + drift, Y(km) - 40, 26, { chute: 1, canopy: 1.3, spin: g });
+  label('eastward, the way Titan turns', 1176, 130, on(t, 'the same way', 1), 22, blush, 'right');
+  num('≈ 430 km/h', AX + 40 + 760 + 20, Y(120) + 10, t, '430 kilometres', 30, 'left');
+  label('almost none', AX + 100, Y(80) + 8, on(t, 'almost vanished', 1), 22, ink);
+  label('reverses', AX + 120, Y(7) + 8, on(t, 'it reversed', 1), 22, coral);
+  num('≈ 1 m/s', AX + 100, Y(1.5) + 2, t, '1 metre', 24, 'left', 1, 'title', '≈ 1 m/s');
+  caption('windLadder', t, 'Schematic, after the Doppler wind profile (Bird et al., Nature 2005) · behind: Huygens view in the haze, ESA/NASA/JPL/Univ. Arizona');
 }
 function driftTrack(t: number, g: number) {
   // Seen from above: the drift east over the whole fall, over a real Huygens view of the ground.
@@ -1563,13 +1610,24 @@ function shoreLabels(t: number) {
   label('dark, flat plain', fx, Math.min(fy, 560), on(t, 'flat plain', 1), 26, ink, 'left', 'title');
 }
 function floatProbe(t: number, g: number) {
-  hazeSky(g, 0.5);
-  c.fillStyle = grad(0, 430, 0, 330, ['#3b3c9a', '#1e1f55']);
-  c.fillRect(-40, 430, W + 80, 360);
-  for (let i = 0; i < 6; i++) line(path((u) => [u * W, 450 + i * 40 + 4 * Math.sin(u * 20 + g * 2 + i)], 60), '#a99cf044', 2);
-  probe(640, 430 + 5 * Math.sin(g * 1.6), 60, { tilt: 0.05 * Math.sin(g) });
+  backdrop(P.radarLakes, 0.38, 0.5, 0.5, 1.15 + 0.015 * t);
+  const y0 = 470;
+  c.fillStyle = grad(0, y0, 0, H - y0 + 40, ['#3b3c9a55', '#1e1f55bb']);
+  c.fillRect(-40, y0, W + 80, H - y0 + 40);
+  line([[-40, y0], [W + 40, y0]], '#c9b9dd66', 2);
+  // Rings spreading out from the floating probe.
+  for (let i = 0; i < 4; i++) {
+    const p = (g * 0.35 + i / 4) % 1;
+    c.strokeStyle = `rgba(201,185,221,${0.55 * (1 - p)})`;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.ellipse(640, y0 + 6, 90 + 420 * p, 14 + 60 * p, 0, 0, tau);
+    c.stroke();
+  }
+  probe(640, y0 - 6 + 5 * Math.sin(g * 1.6), 84, { tilt: 0.05 * Math.sin(g) });
+  topScrim(240);
   label('built to float, in case it came down in a lake', 640, 170, ease(t, 0.3, 1.3), 28, ink, 'center', 'title');
-  schematic(1);
+  caption('floatProbe', t, 'Behind: Titan’s northern lakes in Cassini radar · NASA/JPL-Caltech/ASI · probe and liquid: schematic');
 }
 const dryPlain = photo('dryPlain', () => P.mercHi, 0.5, 0.6, 'Highlands, channels and the dark plain, reconstructed colour · ESA/NASA/JPL/Univ. Arizona', 1.1, 0.02, (t) => {
   label('but the plain was not a sea', 104, 150, ease(t, 0.3, 1.3), 30, ink, 'left', 'title');
@@ -1597,13 +1655,12 @@ function touchdown(t: number, g: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   c.save();
   c.filter = 'blur(6px) brightness(0.45)';
-  cover(P.alt19, 1.2, 0.5, 0.8);
+  cover(P.alt17, 1.2 + 0.03 * t, 0.5, 0.8);
   c.restore();
   c.filter = 'none';
-  label('time under parachutes', 640, 230, 1, 22, muted, 'center', 'caps');
-  num('2 h 27 min 50 s', 640, 340, t, 'two hours', 80, 'center', 1, 'title', '2 h 27 min 50 s');
-  label('touchdown · 11:38 UTC', 640, 420, on(t, 'touched', 1), 30, ink, 'center', 'title');
-  label('first signal from the surface: on Earth more than an hour later', 640, 600, on(t, 'its first signal', 1), 22, blush, 'center');
+  label('time under parachutes', 640, 250, 1, 22, muted, 'center', 'caps');
+  num('2 h 27 min 50 s', 640, 360, t, 'two hours', 80, 'center', 1, 'title', '2 h 27 min 50 s');
+  label('touchdown · 11:38 UTC', 640, 440, ease(t, 0.3, 1.1), 30, ink, 'center', 'title');
 }
 
 // ── 15 Like damp sand ─────────────────────────────────────────────────────
@@ -1613,7 +1670,7 @@ function ground(y = 470) {
   for (let i = 0; i < 90; i++) dot(hash(i) * W, y + 8 + hash(i + 5) * (H - y), 1.5 + 2.5 * hash(i + 9), '#ffd9c922');
 }
 function impact(t: number, g: number) {
-  hazeSky(g, 0.45);
+  backdrop(P.alt19, 0.45, 0.5, 0.35, 1.12 + 0.01 * t);
   ground(500);
   const u = (t % 3) / 3;
   const py = mix(240, 470, ease(u, 0, 0.5));
@@ -1624,7 +1681,7 @@ function impact(t: number, g: number) {
   label('1 m', 850, 440, 1, 20, muted, 'right');
   label('≈ 4.5 m/s at landing', 104, 150, ease(t, 0.2, 0.8), 32, ink, 'left', 'title');
   label('like a ball dropped from a metre up', 1176, 300, on(t, 'speed of a ball', 1), 22, blush, 'right');
-  schematic(1);
+  schematic(1, 'schematic · behind: Huygens’ lowest descent view');
 }
 function penetrometer(t: number, g: number) {
   dusk(g, 0.5);
@@ -1682,33 +1739,115 @@ function dampSand(t: number, g: number) {
 }
 
 // ── 17 Stones of ice (the payoff) ─────────────────────────────────────────
-function stonesView(t: number, key: string, fy: number, z: number, cap = true, img = P.surface) {
+type StoneCam = [number, number, number];
+const camMix = (a: StoneCam, b: StoneCam, u: number): StoneCam => [mix(a[0], b[0], u), mix(a[1], b[1], u), a[2] * Math.pow(b[2] / a[2], u)];
+// [centre x, centre y as fractions of the picture, screen px per picture px]
+const CAM_FULL: StoneCam = [0.5, 0.5, 720 / 1839],
+  CAM_WIDE: StoneCam = [0.5, 0.4, 0.66],
+  CAM_STONE: StoneCam = [0.417, 0.609, 1.42],
+  CAM_PULL: StoneCam = [0.44, 0.6, 1.16];
+// The pale stone on the left (15 cm, 85 cm from the probe), traced on the picture.
+const PALE_STONE: [number, number][] = [
+  [90, 215], [110, 175], [170, 152], [260, 148], [350, 152], [415, 180], [435, 225], [405, 262], [330, 290], [230, 302], [150, 290], [100, 262],
+].map(([x, y]) => [x / 903, (y + 919.5) / 1839]);
+function stoneBack(img: HTMLCanvasElement, v: number) {
   c.fillStyle = night;
   c.fillRect(-40, -40, W + 80, H + 80);
-  cover(img, z, 0.5, fy);
-  scrim(200);
-  if (cap) caption(key, t, img === P.surface ? 'Titan’s surface, Huygens, 14 January 2005 · ESA/NASA/JPL/University of Arizona' : 'The same view without the added colour · ESA/NASA/JPL/University of Arizona');
+  // Graded extension: the same picture, blurred and darkened, fills the sides.
+  c.save();
+  c.filter = 'blur(28px) brightness(0.42)';
+  cover(img, 1.25, 0.5, v);
+  c.restore();
+  c.filter = 'none';
 }
-// The stones fill the frame from the first frame. The shot opens in the music-only
-// hold at the end of chapter 15 (no caption, no words there) and runs on into 17.
-const STONE_FY = 0.7;
+function stonePhoto(img: HTMLCanvasElement, cam: StoneCam, a = 1) {
+  const [u, v, s] = cam,
+    w = img.width * s,
+    h = img.height * s,
+    x = 640 - u * w,
+    y = 360 - v * h;
+  c.save();
+  c.globalAlpha *= a;
+  c.drawImage(img, x, y, w, h);
+  for (const [x0, dir] of [[x, 1], [x + w, -1]] as const) {
+    if (x0 < -60 || x0 > W + 60) continue;
+    const e = c.createLinearGradient(x0, 0, x0 + dir * 56, 0);
+    e.addColorStop(0, '#0d0a1ee8');
+    e.addColorStop(1, '#0d0a1e00');
+    c.fillStyle = e;
+    c.fillRect(Math.min(x0, x0 + dir * 56), -40, 56, H + 80);
+  }
+  c.restore();
+  return (fu: number, fv: number) => [x + fu * w, y + fv * h] as [number, number];
+}
+/** Draws the traced outline of the pale stone, a fraction k of the way round. */
+function traceStone(pt: (u: number, v: number) => [number, number], k: number, a: number, col = ink) {
+  if (k <= 0 || a <= 0) return;
+  const pts = PALE_STONE.map(([u, v]) => pt(u, v)),
+    n = pts.length,
+    m = Math.min(1, k) * n;
+  c.save();
+  c.globalAlpha *= a;
+  c.strokeStyle = col;
+  c.lineWidth = 3.5;
+  c.lineJoin = c.lineCap = 'round';
+  c.shadowColor = '#0d0a1e';
+  c.shadowBlur = 8;
+  c.beginPath();
+  c.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i <= Math.ceil(m); i++) {
+    const p0 = pts[i - 1],
+      p1 = pts[i % n],
+      f = Math.min(1, m - i + 1);
+    c.lineTo(mix(p0[0], p1[0], f), mix(p0[1], p1[1], f));
+  }
+  c.stroke();
+  c.restore();
+}
+const SURFACE_CAP = 'Titan’s surface, Huygens, 14 January 2005 · ESA/NASA/JPL/University of Arizona';
+// Opens in the music-only hold at the end of chapter 15 (no caption, no words there) on the
+// whole frame, as at the start; in 17 it holds two clear seconds, then eases to the horizon.
 function stonesReturn(t: number) {
-  const here = cue('then it looked') < 1e4;
-  stonesView(t, 'stonesReturn', STONE_FY, 1.02 + 0.004 * t, here);
-  label('the view from the start', 104, 150, on(t, 'the view you', 1) * (1 - ease(t, 7, 8)), 28, ink, 'left', 'title');
+  const here = cue('then it looked') < 1e4,
+    hold = here ? 2.4 : 99,
+    cam = camMix(CAM_FULL, CAM_WIDE, ease(t, hold, hold + 4.5));
+  stoneBack(P.surface, cam[1]);
+  const pt = stonePhoto(P.surface, cam);
+  scrim(200);
+  topScrim(230);
+  if (here) caption('stonesReturn', t, SURFACE_CAP);
+  label('the view from the start', 104, 150, on(t, 'the view you', 1), 28, ink, 'left', 'title');
+  // The flat horizon, marked where it is said.
+  const hz = on(t, 'flat horizon', 1);
+  if (hz > 0) {
+    const [hx0, hy] = pt(0.02, 0.135),
+      [hx1] = pt(0.98, 0.135);
+    dashed([[hx0, hy], [mix(hx0, hx1, hz), hy]], '#fff4eacc', 2, 1);
+    label('a flat horizon', hx1 + 24, hy + 8, hz, 22, ink, 'left');
+  }
 }
 function bigStone(t: number) {
-  const z = 1.08 + 0.012 * t;
-  stonesView(t, 'bigStone', STONE_FY, z);
-  // The stone just below the middle of the frame, left of centre.
-  const [x, y] = coverPt(P.surface, z, 0.5, STONE_FY, 0.3, 0.645);
-  ringAt(x, y, 120, on(t, 'the largest one', 1));
-  num('≈ 15 cm across', x + 150, y - 40, t, '15 centimetres', 32, 'left');
-  num('≈ 85 cm from the probe', x + 150, y + 4, t, '85 centimetres', 24, 'left', 1, 'sans');
+  const cam = camMix(CAM_WIDE, CAM_STONE, ease(t, 0, 3.2));
+  stoneBack(P.surface, cam[1]);
+  const pt = stonePhoto(P.surface, cam);
+  scrim(200);
+  caption('bigStone', t, SURFACE_CAP);
+  const said = Math.max(on(t, 'the pale stone', 1.6), on(t, 'pale stone', 1.6), ease(t, 1.0, 2.6));
+  traceStone(pt, said, 1);
+  const [x, y] = pt(0.5, 0.6);
+  num('≈ 15 cm across', Math.max(x, 760), y - 40, t, '15 centimetres', 32, 'left');
+  num('≈ 85 cm from the probe', Math.max(x, 760), y + 4, t, '85 centimetres', 24, 'left', 1, 'sans');
 }
+// The same camera, the colour taken out: the stone stays exactly where it was.
 function iceStones(t: number) {
-  stonesView(t, 'iceStones', 0.68, 1.04 + 0.01 * t, true, P.stonesGrey);
+  const cam = camMix(CAM_STONE, CAM_PULL, ease(t, 2.5, 12));
+  stoneBack(P.stonesGrey, cam[1]);
+  stonePhoto(P.stonesGrey, cam);
+  const pt = stonePhoto(P.surface, cam, 1 - ease(t, 0, 1.0));
+  traceStone(pt, 1, 1 - ease(t, 1.2, 2.6));
+  scrim(200);
   topScrim(260);
+  caption('iceStones', t, 'The same view without the added colour · ESA/NASA/JPL/University of Arizona');
   label('probably water ice, hard as rock at −180 °C', 104, 150, on(t, 'water ice', 1), 28, ink, 'left', 'title');
   label('rounded, like river pebbles', 104, 194, on(t, 'rounded the way', 1), 24, blush);
   label('worn smooth by tumbling in a flowing liquid', 104, 232, on(t, 'tumbling', 1), 22, ink);
@@ -1793,8 +1932,8 @@ function cassiniListens(t: number, g: number) {
   probe(640, 528, 14, {});
   const u = ease(t, 0, 8.5),
     ang = mix(-0.9, 0.95, u);
-  const cx = 640 + 1500 * Math.sin(ang),
-    cy = 1620 - 1500 * Math.cos(ang);
+  const cx = 640 + 1330 * Math.sin(ang),
+    cy = 1620 - 1330 * Math.cos(ang);
   const up = cy < 520;
   if (up) dashed([[640, 520], [cx, cy]], '#ffd9c999', 2, 1);
   cassini(cx, cy, 22, ang);
@@ -1847,7 +1986,9 @@ const mercView = photo('mercView', () => P.merc, 0.5, 0.45, 'Titan from about 10
 const mercGaps = photo('mercGaps', () => P.mosaic1, 0.47, 0.5, 'Huygens descent mosaic: black = no picture · ESA/NASA/JPL/Univ. Arizona', 1.6, 0.02, (t, g, z) => {
   const [x, y] = coverPt(P.mosaic1, z, 0.47, 0.5, 0.44, 0.46);
   ringAt(x, y, 170, ease(t, 0.4, 1.4), coral);
-  label('gaps: pictures that went to the silent channel', 104, 150, ease(t, 0.3, 1.3), 26, ink, 'left', 'title');
+  topScrim(240);
+  label('half the pictures were lost', 104, 150, ease(t, 0.3, 1.3), 28, ink, 'left', 'title');
+  label('black: no picture here (illustrative of what was lost)', 104, 192, ease(t, 0.8, 1.8), 22, blush);
 });
 const bigQuestion = photo('bigQuestion', () => P.mercHi, 0.45, 0.55, 'Channels in Titan’s highlands, reconstructed colour · ESA/NASA/JPL/Univ. Arizona', 1.2, 0.03, (t) => {
   label('carved by liquid that falls from the sky', 104, 150, on(t, 'carved by', 1), 26, ink, 'left', 'title');
@@ -1887,14 +2028,45 @@ const tropicsDry = photo('tropicsDry', () => P.globes, 0.5, 0.5, 'Titan in infra
   label('rain there is rare', 104, 194, on(t, 'rain there', 1), 24, blush);
 });
 // The strip is wide: pan across its panels instead of pushing.
+// PIA12818 panels in the strip (fractions of its width): before, after, and two later dates.
+const DELUGE: [number, number][] = [
+  [0, 0.2473],
+  [0.2543, 0.5011],
+  [0.508, 0.755],
+  [0.7617, 1],
+];
+function delugePanel(k: number, z: number) {
+  const img = P.deluge,
+    [u0, u1] = DELUGE[k],
+    sw = (u1 - u0) * img.width,
+    sh = img.height,
+    sc = Math.max((W + 80) / sw, (H + 80) / sh) * z,
+    w = sw * sc,
+    h = sh * sc;
+  c.drawImage(img, u0 * img.width, 0, sw, sh, 640 - w / 2, 360 - h / 2, w, h);
+}
 const delugePan = (t: number, g: number) => {
   c.fillStyle = night;
   c.fillRect(-40, -40, W + 80, H + 80);
-  const fx = mix(0.15, 0.85, ease(t, 0, 10.5));
-  windowed(P.deluge, 640, 360, W + 80, 440, 1.7, fx, 0.5);
-  scrim();
+  const z = 1.04 + 0.012 * t,
+    wipe = on(t, 'turned dark', 1.4);
+  delugePanel(0, z);
+  if (wipe > 0) {
+    const xw = -40 + (W + 80) * wipe;
+    c.save();
+    c.beginPath();
+    c.rect(-40, -40, xw + 40, H + 80);
+    c.clip();
+    delugePanel(1, z);
+    c.restore();
+    if (wipe < 1) line([[xw, -40], [xw, H + 40]], '#fff4eacc', 3);
+  }
+  scrim(300);
+  topScrim(240);
   caption('delugeShot', t, 'Titan’s equator before and after a storm, 2010 · Cassini, NASA/JPL/SSI');
   label('late September 2010: a huge storm cloud', 104, 140, ease(t, 0.3, 1.3), 26, ink, 'left', 'title');
+  label('before', 1176, 140, ease(t, 0.3, 1.3) * (1 - wipe), 24, muted, 'right', 'title');
+  label('after', 1176, 140, wipe, 24, blush, 'right', 'title');
   num('> 500,000 km² of ground turned dark', 104, 548, t, 'half a million', 28, 'left', 1, 'sans', '> 500,000 km²');
   label('as if wet', 104, 590, on(t, 'as if wet', 1), 24, blush);
 };
@@ -1947,9 +2119,9 @@ function ligeiaEcho(t: number, g: number) {
     down = p < 0.5,
     q = down ? p * 2 : (p - 0.5) * 2,
     y = down ? mix(180, bed, q) : mix(bed, 180, q);
-  lensGlow(RX, y, 40, down ? '#ffd9c9' : '#c6f56a', 0.8);
+  lensGlow(RX, y, 40, down ? '#ffd9c9' : '#a99cf0', 0.8);
   dashed([[RX, 180], [RX, bed]], '#ffd9c955', 2, 1);
-  lensGlow(RX, bed, 60, '#c6f56a', 0.5 * on(t, 'reached the seabed', 1));
+  lensGlow(RX, bed, 60, '#a99cf0', 0.5 * on(t, 'reached the seabed', 1));
   arrow(RX + 60, top + 6, RX + 60, bed - 6, '#fff4ea', 2);
   arrow(RX + 60, bed - 6, RX + 60, top + 6, '#fff4ea', 2);
   label('≈ 160 m', RX + 80, (top + bed) / 2 + 8, 1, 30, ink, 'left', 'title');
@@ -1979,27 +2151,39 @@ const duneRadar = photo('duneRadar', () => P.dunes, 0.5, 0.5, 'Dunes of the Shan
   label('dark streaks, hundreds of kilometres long', 104, 150, on(t, 'dark streaks', 1), 26, ink, 'left', 'title');
 });
 function duneProfile(t: number, g: number) {
-  hazeSky(g, 0.4);
-  const base = 560,
-    u = ease(t, 0.2, 2);
-  c.fillStyle = grad(0, 300, 0, 300, ['#c46d65', '#63374a', '#2e1d2d']);
+  backdrop(P.dunes, 0.42, 0.5, 0.5, 1.3 + 0.012 * t);
+  const base = 600,
+    u = ease(t, 0.2, 2),
+    crest = (x: number) => base - 230 * u * Math.max(0, Math.sin((x / W) * Math.PI * 2.5)) ** 1.6;
+  c.fillStyle = grad(0, 330, 0, 300, ['#c46d65ee', '#63374aee', '#2e1d2df4']);
   c.beginPath();
   c.moveTo(-40, base);
-  for (let x = -40; x <= W + 40; x += 8) c.lineTo(x, base - 230 * u * Math.max(0, Math.sin((x / W) * Math.PI * 2.5)) ** 1.6);
+  for (let x = -40; x <= W + 40; x += 8) c.lineTo(x, crest(x));
   c.lineTo(W + 40, H + 40);
   c.lineTo(-40, H + 40);
   c.fill();
+  // Grains blown off each crest, downwind.
+  for (let i = 0; i < 90; i++) {
+    const k = i % 3,
+      cx = ((k * 2 + 0.5) / 5) * W,
+      p = (t * 0.35 + hash(i * 9)) % 1,
+      x = cx + 260 * p,
+      y = crest(cx) + 30 * p * p - 14 * hash(i) + 8;
+    dot(x, y, 2 + 1.5 * hash(i + 2), `rgba(232,162,116,${0.8 * u * (1 - p)})`);
+  }
   arrow(300, base, 300, base - 222 * u, '#fff4ea', 2);
   arrow(300, base - 222 * u, 300, base, '#fff4ea', 2);
   num('≈ 100 m high', 320, base - 120, t, '100 metres', 30, 'left');
-  label('dunes covering more than a tenth of Titan', 1176, 150, on(t, 'covering more', 1), 24, ink, 'right');
+  topScrim(220);
+  label('dunes covering more than a tenth of Titan', 104, 150, on(t, 'covering more', 1), 26, ink, 'left', 'title');
+  label('behind: the same dunes in Cassini radar', 104, 190, ease(t, 0.5, 1.5), 20, muted);
   schematic(1, 'profile · schematic');
 }
 function organicSand(t: number, g: number) {
-  hazeSky(g, 0.2);
+  backdrop(P.movie, 0.45, 0.5, 0.3, 1.1 + 0.012 * t);
   ground(540);
   // Haze grains drift down and pile into ridges.
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 160; i++) {
     const p = (t * 0.12 + hash(i)) % 1,
       x = hash(i * 3) * W + 60 * Math.sin(p * 5 + i),
       y = 80 + 450 * p;
@@ -2015,7 +2199,7 @@ function organicSand(t: number, g: number) {
   label('not rock: organic grains', 104, 150, on(t, 'not made of', 1), 30, ink, 'left', 'title');
   label('made from the same molecules as the haze above', 104, 194, on(t, 'the same molecules', 1), 22, blush);
   label('blown into ridges by the wind', 104, 236, on(t, 'blown into', 1), 22, ink);
-  schematic(1);
+  schematic(1, 'grains: schematic · behind: Huygens view through the haze');
 }
 // Titan map: x = 0.5 is 180° W, west longitude increases to the left.
 const mapPt = (z: number, fx: number, fy: number, lonW: number, lat: number) => coverPt(P.map, z, fx, fy, 0.5 - (lonW - 180) / 360, 0.5 - lat / 180);
@@ -2030,6 +2214,7 @@ const shangriMap = photo('shangriMap', () => P.map, 0.47, 0.55, 'Titan’s surfa
 
 // ── 24 An ocean, or slush? ────────────────────────────────────────────────
 const tidalFlex = photo('tidalFlex', () => P.titanDione, 0.5, 0.5, 'Titan, Dione and Saturn’s rings · Cassini, 2011 · NASA/JPL-Caltech/SSI', 1.12, 0.02, (t) => {
+  topScrim(260);
   label('2012: Titan flexes as it orbits Saturn', 104, 150, on(t, 'in 2012', 1), 26, ink, 'left', 'title');
   label('more than a solid moon should', 104, 194, on(t, 'more than a', 1), 22, blush);
 });
@@ -2076,28 +2261,59 @@ function oceanModel(t: number, g: number) {
   schematic(1, 'cross-section · schematic');
 }
 function petricca(t: number, g: number) {
-  dusk(g, 0.5);
+  c.fillStyle = night;
+  c.fillRect(-40, -40, W + 80, H + 80);
   stars(g, 120, 15, 1);
-  label('December 2025', 640, 220, ease(t, 0.2, 1.2), 44, ink, 'center', 'title');
-  label('a new analysis of the same Cassini tracking data', 640, 290, ease(t, 0.6, 1.6), 24, blush, 'center');
-  label('Flavio Petricca, NASA Jet Propulsion Laboratory · Nature', 640, 340, on(t, 'flavio', 1), 22, muted, 'center');
-  // Ten flybys feeding a timing measurement.
+  // Titan itself (Cassini VIMS), with the ten flybys whose tracking was re-analysed.
+  const R0 = 190 * (1 + 0.01 * t),
+    D = R0 * 2.04;
+  lensGlow(820, 420, R0 * 1.5, '#6d5fc4', 0.3);
+  c.drawImage(P.vims, 820 - D / 2, 420 - D / 2, D, D);
+  dashed(path((u) => [820 + 400 * Math.cos(u * tau), 420 + 120 * Math.sin(u * tau)], 90), '#ddd2ff55', 2, 1);
   for (let i = 0; i < 10; i++) {
     const a = ease(t, 1 + i * 0.25, 1.6 + i * 0.25),
-      x = 190 + i * 100;
+      th = Math.PI * (1 - i / 9),
+      x = 820 + 400 * Math.cos(th),
+      y = 420 + 120 * Math.sin(th);
     c.save();
     c.globalAlpha *= a;
-    titanDisc(x, 470, 36);
+    lensGlow(x, y, 26, '#ffd9c9', 0.6);
+    dot(x, y, 6, '#fff4ea');
     c.restore();
-    label('flyby ' + (i + 1), x, 536, a, 18, muted, 'center');
+    if (i === 0 || i === 9) label('flyby ' + (i + 1), x, y + 36, a, 18, muted, 'center');
   }
-  label('measured the timing', 640, 620, on(t, 'measured the timing', 1), 30, ink, 'center', 'title');
-  schematic(1, 'flybys: schematic');
+  label('December 2025', 104, 160, ease(t, 0.2, 1.2), 44, ink, 'left', 'title');
+  label('a new analysis of the same Cassini tracking data', 104, 210, ease(t, 0.6, 1.6), 24, blush);
+  label('Flavio Petricca, NASA Jet Propulsion Laboratory · Nature', 104, 250, on(t, 'flavio', 1), 22, muted);
+  label('measured the timing', 104, 330, on(t, 'measured the timing', 1), 30, ink, 'left', 'title');
+  caption('petricca', t, 'Titan in infrared · Cassini VIMS, NASA/JPL-Caltech/Univ. Arizona/Univ. Idaho · flybys: schematic');
+}
+const sgc = document.createElement('canvas'),
+  sgx = sgc.getContext('2d', { willReadFrequently: true })!;
+const duskRamp = ['#0d0a1e', '#1e1f55', '#3b3c9a', '#6d5fc4', '#b073c4', '#f0878f', '#ffe1cf'].map(hex);
+function saturnRinged(x: number, y: number, r: number, lat = 0.14) {
+  const w = Math.ceil(5 * r),
+    h = Math.ceil(2.4 * r);
+  sgc.width = w;
+  sgc.height = h;
+  drawPlanet(sgx, { body: 'saturn', center: [w / 2, h / 2], radius: r, latitude: lat, light: [-0.75, 0.3, 0.6], ambient: 0.03 });
+  const d = sgx.getImageData(0, 0, w, h),
+    p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (!p[i + 3]) continue;
+    const f = clamp((((0.3 * p[i] + 0.55 * p[i + 1] + 0.15 * p[i + 2]) / 255) ** 0.8) * 1.15) * 6,
+      k = Math.min(5, Math.floor(f)),
+      u = f - k;
+    for (let j = 0; j < 3; j++) p[i + j] = duskRamp[k][j] + (duskRamp[k + 1][j] - duskRamp[k][j]) * u;
+  }
+  sgx.putImageData(d, 0, 0);
+  lensGlow(x, y, r * 1.5, '#6d5fc4', 0.28);
+  c.drawImage(sgc, x - w / 2, y - h / 2);
 }
 function bulgeLag(t: number, g: number) {
   dusk(g, 0.5);
   stars(g, 100, 16, 1);
-  globe('saturn', 300, 380, 105, { lat: 0.05 });
+  saturnRinged(300, 380, 100, 0.14);
   const lag = 0.32 * on(t, 'lags about', 2);
   const tx = 820,
     ty = 380;
@@ -2107,8 +2323,8 @@ function bulgeLag(t: number, g: number) {
   c.scale(1.18, 0.9);
   titanDisc(0, 0, 170);
   c.restore();
-  dashed([[440, 380], [1160, 380]], '#ddd2ff99', 2, 1);
-  label('toward Saturn', 460, 360, 1, 19, lilac);
+  dashed([[560, 380], [1160, 380]], '#ddd2ff99', 2, 1);
+  label('toward Saturn', 580, 360, 1, 19, lilac);
   const a = on(t, 'lags about', 1);
   dashed([[tx - Math.cos(lag) * 330, ty - Math.sin(lag) * 330], [tx + Math.cos(lag) * 330, ty + Math.sin(lag) * 330]], '#f0878f', 3, a);
   num('bulge lags ≈ 15 hours behind', 1176, 196, t, '15 hours', 28, 'right');
@@ -2138,8 +2354,8 @@ function hcnCrystal(t: number, g: number) {
   // A lattice of hydrogen cyanide; methane and ethane slip into it.
   const take = on(t, 'can take methane', 3);
   c.save();
-  c.translate(640, 395);
-  c.scale(1.3, 1.3);
+  c.translate(640, 352);
+  c.scale(1.18, 1.18);
   c.translate(-640, -395);
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 4; j++) {
@@ -2165,38 +2381,54 @@ function hcnCrystal(t: number, g: number) {
 }
 function webbDip(t: number, g: number) {
   dusk(g, 0.4);
-  // Published Webb spectra (Bézard, Lellouch et al. 2026, A&A 711, A294), recoloured for a dark frame.
-  const pl = on(t, 'the same dip', 1.2),
-    tw = 540 - 60 * pl,
-    th = (tw * P.bezardTitan.height) / P.bezardTitan.width,
-    tx = mix(640, 420, pl),
-    ty = 350;
-  framed(P.bezardTitan, tx, ty, tw, th, 1, 0.5, 0.5);
-  // The dip at 5.11 µm on both Titan curves (axis 4.87–5.2 µm).
-  const fx = 0.131 + ((5.113 - 4.87) / 0.33) * 0.865;
-  const dx = tx - tw / 2 + fx * tw;
-  const d = on(t, 'five point one one', 1);
-  ringAt(dx, ty - th / 2 + 0.5 * th, 70 * (tw / 700), d, coral);
-  num('5.11 µm: matches no known molecule', tx, ty + th / 2 + 36, t, 'five point one one', 22, 'center', 1, 'sans', '5.11 µm');
+  // Published Webb spectra (Bézard, Lellouch et al. 2026, A&A 711, A294), cropped to a
+  // common 4.95–5.20 µm range, recoloured for a dark frame, with one guide at 5.11 µm.
+  const L0 = 4.95,
+    L1 = 5.2,
+    X0 = 190,
+    X1 = 1090,
+    lx = (l: number) => mix(X0, X1, (l - L0) / (L1 - L0));
+  const pl = on(t, 'the same dip', 1.2);
+  const tTop = 172,
+    tBot = mix(540, 380, pl),
+    pTop = 396,
+    pBot = 560;
+  // Source plot boxes in the figures' own pixels: x(λ) and the y extent of the axes.
+  const panel = (img: HTMLCanvasElement, x: (l: number) => number, y0: number, y1: number, top: number, bot: number, legend: [number, number, number, number]) => {
+    const sx = x(L0),
+      sw = x(L1) - sx;
+    c.drawImage(img, sx, y0, sw, y1 - y0, X0, top, X1 - X0, bot - top);
+    const [a, b, cc, d] = legend,
+      mx = (v: number) => X0 + ((v - sx) / sw) * (X1 - X0),
+      my = (v: number) => top + ((v - y0) / (y1 - y0)) * (bot - top);
+    c.fillStyle = '#0d0a1e';
+    c.fillRect(mx(a), my(b), mx(cc) - mx(a), my(d) - my(b));
+    c.strokeStyle = '#ffd9c955';
+    c.lineWidth = 2;
+    c.strokeRect(X0, top, X1 - X0, bot - top);
+  };
+  panel(P.bezardTitan, (l) => 259 + (l - 4.9) * 3100, 12, 738, tTop, tBot, [860, 18, 1190, 122]);
+  label('Titan · Webb NIRSpec and MIRI', X0 + 14, tTop + 26, 1, 18, muted);
   if (pl > 0.01) {
-    const pw = 460,
-      ph = (pw * P.bezardPluto.height) / P.bezardPluto.width,
-      px = mix(1420, 930, pl),
-      py = ty;
     c.save();
     c.globalAlpha *= pl;
-    framed(P.bezardPluto, px, py, pw, ph, 1, 0.5, 0.5);
-    c.strokeStyle = '#ffd9c966';
-    c.lineWidth = 2;
-    c.strokeRect(px - pw / 2, py - ph / 2, pw, ph);
+    panel(P.bezardPluto, (l) => 161 + (l - 4.95) * 2515, 10, 718, pTop, pBot, [860, 18, 1160, 100]);
     c.restore();
-    // Pluto axis 4.95–5.35 µm.
-    const pfx = 0.131 + ((5.113 - 4.95) / 0.4) * 0.848;
-    ringAt(px - pw / 2 + pfx * pw, py - ph / 2 + 0.42 * ph, 60 * (pw / 520), pl, coral);
-    label('the same dip on Pluto · Webb MIRI', px, ty + th / 2 + 36, pl, 22, blush, 'center', 'title');
+    label('Pluto · Webb MIRI', X0 + 14, pTop + 26, pl, 18, blush);
   }
-  label('2026 · James Webb Space Telescope · Titan', 104, 110, ease(t, 0.3, 1.3), 24, ink);
-  caption('webbDip', t, 'Spectra: Bézard, Lellouch et al. 2026, A&A 711, A294 · CC BY 4.0, recoloured');
+  // One wavelength axis under both.
+  const axisY = (pl > 0.01 ? pBot : tBot) + 4;
+  for (let l = 4.95; l <= 5.2001; l += 0.05) {
+    line([[lx(l), axisY], [lx(l), axisY + 8]], '#ffd9c9', 2);
+    label(l.toFixed(2), lx(l), axisY + 30, 1, 18, Math.abs(l - 5.1) < 0.001 ? ink : muted, 'center');
+  }
+  // The guide at 5.113 µm through both spectra.
+  const d = on(t, 'five point one one', 1),
+    gx = lx(5.113);
+  dashed([[gx, tTop], [gx, mix(tTop, (pl > 0.01 ? pBot : tBot), d)]], '#f0878f', 3, 1);
+  label('2026 · James Webb Space Telescope · Titan', 104, 104, ease(t, 0.3, 1.3), 24, ink);
+  num('a dip at 5.11 µm: its cause remains unidentified', 104, 140, t, 'five point one one', 22, 'left', 1, 'sans', '5.11 µm');
+  caption('webbDip', t, 'Spectra: Bézard, Lellouch et al. 2026, A&A 711, A294 · CC BY 4.0, cropped and recoloured');
 }
 function almaDetect(t: number, g: number) {
   dusk(g, 0.5);
@@ -2214,12 +2446,12 @@ function almaDetect(t: number, g: number) {
 
 // ── 26 Clouds over the lakes ──────────────────────────────────────────────
 function webbKeckShot(t: number, g: number) {
-  windowed(P.webbKeck, 640, 360, 1040, 520, 1.0 + 0.015 * t, 0.5, 0.5);
-  label('July 2023 · Webb, then Keck 3 days later', 104, 120, ease(t, 0.3, 1.3), 24, ink);
-  label('Webb · 11 July', 640 - 260, 600, ease(t, 0.6, 1.6), 22, ink, 'center', 'title');
-  label('Keck · 14 July', 640 + 260, 600, ease(t, 0.8, 1.8), 22, ink, 'center', 'title');
-  label('arrows: clouds over the northern lakes, rising higher', 104, 156, on(t, 'rise higher', 1), 20, blush);
-  caption('webbKeckShot', t, 'Titan’s clouds, Webb and Keck · NASA, ESA, CSA, STScI, W. M. Keck Observatory, CC BY 4.0');
+  windowed(P.webbKeck, 640, 396, 1000, 440, 1.0 + 0.015 * t, 0.5, 0.5);
+  label('July 2023 · Webb, then Keck 3 days later', 104, 104, ease(t, 0.3, 1.3), 24, ink);
+  label('arrows: clouds over the northern lakes, rising higher', 104, 140, on(t, 'rise higher', 1), 20, blush);
+  label('Webb · 11 July', 640 - 250, 596, ease(t, 0.6, 1.6), 22, ink, 'center', 'title');
+  label('Keck · 14 July', 640 + 250, 596, ease(t, 0.8, 1.8), 22, ink, 'center', 'title');
+  caption('webbKeckShot', t, 'Titan’s clouds, Webb and Keck · NASA, ESA, CSA, STScI, W. M. Keck Observatory, CC BY 4.0, cropped');
 }
 function convection(t: number, g: number) {
   hazeSky(g, 0.3);
@@ -2324,7 +2556,7 @@ const dfOverviewShot = photo('dfOverviewShot', () => P.dfOverview, 0.5, 0.5, 'Dr
 const recap = photo('recap', () => P.landing, 0.62, 0.6, 'Huygens landing site (red dot) · ESA/NASA/JPL/Univ. Arizona', 1.3, 0.03, (t, g, z) => {
   const [x, y] = coverPt(P.landing, z, 0.62, 0.6, 0.69, 0.64);
   ringAt(x, y, 54, ease(t, 0.4, 1.4));
-  label('a damp floodplain of ice pebbles', 104, 150, ease(t, 0.3, 1.3), 28, ink, 'left', 'title');
+  label('what looks like a damp floodplain of ice pebbles', 104, 150, ease(t, 0.3, 1.3), 28, ink, 'left', 'title');
   label('half its pictures lost to a command no one sent', 104, 194, on(t, 'lost half', 1), 22, blush);
 });
 const openQ = photo('openQ', () => P.globes, 0.5, 0.5, 'Titan in infrared · Cassini VIMS, NASA/JPL-Caltech/Univ. Arizona/Univ. Idaho', 1.1, 0.02, (t) => {
@@ -2332,15 +2564,30 @@ const openQ = photo('openQ', () => P.globes, 0.5, 0.5, 'Titan in infrared · Cas
   chip('chemistry no one can name', 120, 280, on(t, 'chemistry no', 0.6), 30, blush);
   label('still open', 104, 600, on(t, 'still open', 1), 34, ink, 'left', 'title');
 });
+// The bookend: the raw (uncoloured) surface frame, whole, so the coloured one is used only twice.
 function stonesEnd(t: number) {
-  stonesView(t, 'stonesEnd', mix(0.62, 0.45, ease(t, 0, 7)), 1.1 - 0.012 * t);
+  const img = P.surfaceRaw,
+    s = (720 / img.height) * mix(1.0, 1.18, ease(t, 0, 9)),
+    w = img.width * s,
+    h = img.height * s;
+  c.fillStyle = night;
+  c.fillRect(-40, -40, W + 80, H + 80);
+  c.save();
+  c.filter = 'blur(28px) brightness(0.42)';
+  cover(img, 1.25, 0.5, 0.5);
+  c.restore();
+  c.filter = 'none';
+  framed(img, 640, 360 + (h - 720) * 0.2, w, h, 1, 0.5, 0.5);
+  scrim(200);
+  topScrim(260);
+  caption('stonesEnd', t, 'Titan’s surface as recorded, without added colour · ESA/NASA/JPL/University of Arizona');
   label('the only stones we have ever seen there', 104, 150, on(t, 'the only ones', 1), 30, ink, 'left', 'title');
 }
 const plutoBridge = photo('plutoBridge', () => P.pluto, 0.3, 0.5, 'Pluto · New Horizons, July 2015 · NASA/JHUAPL/SwRI', 1.2, 0.012, (t) => {
   label('the same unnamed dip,', 104, 150, ease(t, 0.3, 1.3), 30, ink, 'left', 'title');
   label('at 5.11 µm', 104, 190, ease(t, 0.3, 1.3), 30, ink, 'left', 'title');
-  label('Pluto: more than 4 ×', 104, 244, on(t, 'more than four', 1), 24, blush);
-  label('farther from the Sun', 104, 276, on(t, 'more than four', 1), 24, blush);
+  label('Pluto: over 4 × as far', 104, 244, on(t, 'over four times', 1), 24, blush);
+  label('from the Sun, on average', 104, 276, on(t, 'over four times', 1), 24, blush);
   label('next: Pluto', 104, 560, on(t, 'the next mystery', 1), 44, ink, 'left', 'title');
   // Fade to night for the end.
   c.fillStyle = `rgba(13,10,30,${1 - clamp((shotLeft - 0.2) / 1.6)})`;
@@ -2353,19 +2600,24 @@ function credits(t: number) {
   cover(P.alt13, 1.15 + 0.01 * t, 0.5, 0.5);
   c.fillStyle = grad(0, 0, W * 0.85, 0, ['#0d0a1ef4', '#0d0a1ec0', '#0d0a1e50']);
   c.fillRect(-40, -40, W + 80, H + 80);
+  // Credits for about ten seconds, then a clean background for the end screen.
+  const out = 1 - ease(t, 10, 10.8);
   const rows = [
     'Huygens DISR images and reconstructions · ESA/NASA/JPL/University of Arizona',
-    'Descent and approach reconstructions from Huygens DISR images · Erich Karkoschka · ESA/NASA/JPL/Univ. of Arizona',
+    'Descent and surface reconstructions from DISR images · Erich Karkoschka, Univ. of Arizona',
     'Launch footage · NASA TV, 15 October 1997 · Radar lakes flyover · NASA/JPL-Caltech/ASI/USGS',
-    'Cassini images, radar and infrared · NASA/JPL-Caltech/SSI/ASI/Cornell/Univ. of Arizona/Univ. of Idaho',
-    'Webb and Keck · NASA, ESA, CSA, STScI, W. M. Keck Observatory, CC BY 4.0 · Spectra · Bézard et al. 2026, CC BY 4.0',
-    'Green Bank Telescope · NRAO/AUI/NSF, CC BY 4.0 · Parkes · CSIRO/David McClenaghan, CC BY 3.0',
-    'Voyager 1, Kennedy Space Center photos · NASA · Pluto · NASA/JHUAPL/SwRI · Dragonfly · NASA/Johns Hopkins APL',
+    'Cassini images, radar and infrared · NASA/JPL-Caltech/SSI/ASI/Cornell',
+    'Cassini VIMS · NASA/JPL-Caltech/Univ. of Arizona/Univ. of Idaho',
+    'Webb and Keck · NASA, ESA, CSA, STScI, W. M. Keck Observatory, CC BY 4.0',
+    'Spectra · Bézard, Lellouch et al. 2026, A&A 711, A294, CC BY 4.0, cropped and recoloured',
+    'Green Bank · NRAO/AUI/NSF, CC BY 4.0 · Parkes · CSIRO/David McClenaghan, CC BY 3.0',
+    'Voyager 1 and Kennedy Space Center photos · NASA · Pluto · NASA/JHUAPL/SwRI',
+    'Dragonfly · NASA/Johns Hopkins APL · camera installation · NASA/Johns Hopkins APL/Ed Whitman',
     'Probes, beams, gauges, ladders, molecules and cross-sections are schematic',
   ];
-  text('The Only Photos Ever Taken on Titan’s Surface', 104, 200, 40, ink, 'left', 'title');
-  rows.forEach((r, i) => label(r, 106, 256 + i * 34, ease(t, 0.5 + i * 0.3, 1.2 + i * 0.3), 18, muted, 'left', 'sans', 14));
-  text('Mysteries of the Sky', 106, 560, 20, lilac, 'left', 'caps');
+  label('The Only Photos Ever Taken on Titan’s Surface', 104, 186, out, 38, ink, 'left', 'title');
+  rows.forEach((r, i) => label(r, 104, 236 + i * 31, ease(t, 0.5 + i * 0.2, 1.2 + i * 0.2) * out, 18, muted, 'left', 'sans', 18));
+  label('Mysteries of the Sky', 104, 610, out, 20, lilac, 'left', 'caps');
 }
 
 const scenes: Record<string, (t: number, g: number) => void> = {
@@ -2375,6 +2627,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   fallClock,
   halfLost,
   promise,
+  gapsDrop,
   title: (t) => title(t),
   voyagerBall,
   sizeCompare,
@@ -2497,7 +2750,6 @@ const mosaicList = [
   'emerge',
   'shoreShot',
   'lampOn',
-  'stonesReturn',
   'riverbed',
   'floodplain',
   'mercView',
@@ -2509,12 +2761,11 @@ const mosaicList = [
   'webbKeckShot',
   'dfArt',
   'dfOverviewShot',
-  'stonesEnd',
 ];
 mosaicList.forEach((k) => mosaicKeys.add(k));
 arriveByMosaic(mosaicList);
 continuous(['shoreShot', 'shoreLabels']);
-continuous(['stonesReturn', 'bigStone']);
+continuous(['stonesReturn', 'bigStone', 'iceStones']);
 cutTo(['touchdown', 'descentClock']);
 lockCamera(['stonesOpen']);
 const frame = episodeFrame(scenes);

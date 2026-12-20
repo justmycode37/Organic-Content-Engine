@@ -25,6 +25,8 @@ import seaIceUrl from './seaIce.jpg';
 import galileoBayUrl from './galileoBay.jpg';
 import ridgesSruUrl from './ridgesSru.jpg';
 import sruUrl from './sru.jpg';
+import agenorUrl from './agenor.jpg';
+import taraGalUrl from './taraGal.jpg';
 import saltLabUrl from './saltLab.jpg';
 import webbEuropaUrl from './webbEuropa.jpg';
 import clipperRoomUrl from './clipperRoom.jpg';
@@ -76,6 +78,8 @@ const raw = {
   geysers: load(geysersUrl),
   hubble: load(hubbleUrl),
   webbSpace: load(webbSpaceUrl),
+  agenor: load(agenorUrl),
+  taraGal: load(taraGalUrl),
 };
 export const P: Record<string, HTMLCanvasElement> = {};
 const mapImg = load(mapUrl);
@@ -91,6 +95,8 @@ export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), 
   for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.05);
   // The irradiated salt must read yellow: keep most of the lab photo's own colour.
   P.saltLab = blendOver(P.saltLab, raw.saltLab, 0.75);
+  // Tara Regio's yellowish tint is the point of that shot: keep Galileo's own colour.
+  P.taraGal = blendOver(P.taraGal, raw.taraGal, 0.85);
   P.map = grade(mapImg, false, 1.15);
   const m = document.createElement('canvas');
   m.width = mapW = mapImg.width;
@@ -130,12 +136,16 @@ export function warmShadows() {
 
 // ── Labels that leave before the cut ──────────────────────────────────────
 /** 0 on the outgoing side of a transition, and fading over a shot's last half second. */
+/** Keys that arrive by mosaic (registered by europa.ts alongside arriveByMosaic). */
+export const mosaicKeys = new Set<string>();
 export function capA() {
   const q = shotCue as typeof shotCue & { duration?: number; local?: number };
   if (q.prev && q.prev === q.key) return 0;
   // In a push-in sub-shot ("key~zoom") q.t is the chained scene clock; the fade needs the sub-shot's own time.
   const lt = q.local ?? q.t;
-  return q.duration ? 1 - ease(lt, q.duration - 0.55, q.duration - 0.15) : 1;
+  // A shot that arrives by mosaic shows its text only once the last tiles are down.
+  const gate = q.prev && mosaicKeys.has(q.key) ? ease(lt, 1.15, 1.6) : 1;
+  return gate * (q.duration ? 1 - ease(lt, q.duration - 0.55, q.duration - 0.15) : 1);
 }
 /** Draw a label in screen space: the anchor follows the camera and any push-in,
  * but the text keeps its size (capped at 1.08×) and stays inside fixed screen
@@ -174,7 +184,7 @@ export function iceLab(s: string, x: number, y: number, a: number, size = 22, al
 /** Headline at ~590 and credit at ~636, bottom left. */
 export function caption(t: number, head: string, credit = '', d = 0.4) {
   if (head) lab(head, 104, credit ? 590 : 636, ease(t, d, d + 0.9), 26, ink);
-  if (credit) lab(credit, 104, 636, ease(t, d + 0.4, d + 1.3), 17, muted);
+  if (credit) lab(credit, 104, 636, ease(t, d + 0.4, d + 1.3), 18, muted);
 }
 /** Small corner tag for non-photos. */
 export function tag(s = 'schematic', a = 1) {
@@ -360,7 +370,7 @@ export function chain(links: Link[], cx: number, cy: number, span: number, g: nu
     c.restore();
     const ly = labelY || cy + ry + 58;
     lab(l.name, x, ly + (edge ? 34 : 0), l.a * (1 - 0.45 * dim), 21, crack > 0.2 ? coral : dim ? muted : ink, 'center');
-    if (l.note) lab(l.note, x, ly + (edge ? 34 : 0) + 30, l.a, 17, muted, 'center');
+    if (l.note) lab(l.note, x, ly + (edge ? 34 : 0) + 30, l.a, 18, muted, 'center');
   });
   return xs;
 }

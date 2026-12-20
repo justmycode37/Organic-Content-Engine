@@ -5,7 +5,7 @@
 // Lime marks one measured number while it is spoken: Juno's 29 km shell.
 import { setTimeline, episodeFrame, arriveByMosaic, lockCamera, type Cue } from './aurora-core.ts';
 import words from './europa/words.json';
-import { ready, warmShadows } from './europa/kit.ts';
+import { ready, warmShadows, mosaicKeys } from './europa/kit.ts';
 import { scenesA } from './europa/scenes-a.ts';
 import { scenesB } from './europa/scenes-b.ts';
 
@@ -17,7 +17,7 @@ const scenes = Object.fromEntries(
   Object.entries(all).map(([k, fn]) => [k, (t: number, g: number) => (fn(t, g), warmShadows())]),
 ) as typeof all;
 lockCamera(['chainIntro', 'webbPhoto', 'title']);
-arriveByMosaic([
+const mosaicIn = [
   'title',
   'jupiterPhoto',
   'voyagerPhoto',
@@ -51,7 +51,9 @@ arriveByMosaic([
   'ganymedeAurora',
   'junoCresFinal',
   'bookend',
-]);
+];
+arriveByMosaic(mosaicIn);
+mosaicIn.forEach((k) => mosaicKeys.add(k));
 const frame = episodeFrame(scenes);
 // Keep the shot-local time beside the chained scene clock (see capA in kit.ts).
 Object.assign(window, { europaFrame: (k: string, t: number, cur?: Cue) => frame(k, t, cur && { ...cur, local: cur.t } as Cue) });

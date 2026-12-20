@@ -22,29 +22,29 @@ Orbiter's Venus flybys up to the first pictures of both poles, which showed a so
 field had just flipped and was still in pieces.
 
 0:00 The view nobody had
-0:33 A star seen from one side
-1:01 The price of a new angle
-1:31 A climber without eyes
-2:01 What Ulysses felt
-2:29 Three passes in the dark
-3:00 Why the poles keep the score
-3:28 The conveyor belt
-3:59 North becomes south
-4:26 A star at full strength
-5:00 Closer, but still flat
-5:31 The edge of the field
-5:59 Built to face the Sun
-6:28 A planet for a ladder
-6:55 Sharp, but still from the side
-7:23 Seventeen degrees
-7:53 The first look
-8:29 A pole in pieces
-9:02 Caught in the act
-9:29 Not yet from above
-9:59 Christmas Eve at Venus
-10:27 The seed of the next cycle
-10:55 What we still don't know
-11:26 The other side of the Sun
+0:38 A star seen from one side
+1:05 The price of a new angle
+1:35 A climber without eyes
+2:05 What Ulysses felt
+2:34 Three passes in the dark
+3:05 Why the poles keep the score
+3:34 The conveyor belt
+4:04 North becomes south
+4:32 A star at full strength
+5:12 Closer, but still flat
+5:44 The edge of the field
+6:12 Built to face the Sun
+6:41 A planet for a ladder
+7:08 Sharp, but still from the side
+7:36 Seventeen degrees
+8:06 The first look
+8:41 A pole in pieces
+9:14 Caught in the act
+9:40 Not yet from above
+10:11 Christmas Eve at Venus
+10:38 The seed of the next cycle
+11:06 What we still don't know
+11:37 The other side of the Sun
 
 Key sources:
 - ESA, "Solar Orbiter gets world-first views of the Sun's poles" (11 June 2025), and MPS, "First images of the Sun's south pole"
@@ -58,20 +58,20 @@ Narrated with a synthetic voice; imagery from ESA, NASA and the Solar Orbiter, S
 
 ## Shorts candidates
 
-Timestamps match the chapter marks in the master file.
+Timestamps match the chapter marks in the master file. Both Shorts open on real moving footage
+at frame 0 (owner rule, 2026-12-19).
 
-1. **"The first photo of the Sun's south pole showed something nobody expected"**, 8:29–9:29
-   (ch 19 and 20, about 60 s).
-   - Ch 19 shows the PHI magnetogram: both polarities side by side, the "currently a mess"
-     quote, and a pole caught mid-reversal.
+1. **"The first magnetic map of the Sun's south pole is a mess"**, 8:41–9:40 (ch 19 and 20,
+   about 59 s).
+   - Opens on ESA's moving PHI magnetic maps, pole to pole, then the south-pole magnetogram:
+     both polarities side by side and ESA's "currently a mess" quote. Overall the pole had
+     already switched sign; up close, old and new patches still jostle.
    - Ch 20 follows with both poles already reversed and the polar network drifting poleward at
      10–20 m/s.
    - Hook: "This is the first magnetic map of the Sun's south pole, and it's a mess."
-2. **"A spacecraft flew over the Sun's poles with no camera"**, 1:31–2:29 (ch 4 and 5, about
-   58 s).
-   - Ulysses leaves Discovery, is flung out of the plane by Jupiter and passes over both poles,
-     yet carries no camera.
-   - What it felt instead: 750 km/s wind from the poles against 350 km/s at the equator.
-   - Hook: "The first spacecraft to fly over the Sun's poles couldn't take a single picture."
-   - Alternative: 5:00–5:59, Parker's closest pass and WISPR inside the corona (ch 11 and 12,
-     about 60 s).
+2. **"This spacecraft had to borrow a planet to see the Sun's poles"**, 6:12–7:08 (ch 13 and
+   14, about 56 s).
+   - Opens on NASA's footage of the Atlas V night launch of Solar Orbiter (10 Feb 2020), then the
+     heat shield, the 42-million-km perihelion and the doors in the shield.
+   - Ch 14: each Venus flyby tilts the orbit a little higher, from ≈ 7.7° upward.
+   - Hook: "Getting close to the Sun was the easy part. Getting above it took a planet."

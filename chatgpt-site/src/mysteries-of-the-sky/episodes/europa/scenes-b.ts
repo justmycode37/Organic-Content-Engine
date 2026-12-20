@@ -3,7 +3,7 @@
 import { c, W, H } from '../stage.ts';
 import { tau, ease, mix, clamp, ink, muted, coral, text } from '../aurora-core.ts';
 import { dot } from '../aurora-scenes.ts';
-import { lime, on, cue, framed, globe, sphere, chartStrip, arrow, hash } from '../sky-kit.ts';
+import { lime, on, cue, framed, globe, sphere, chartStrip, arrow, hash, scrim } from '../sky-kit.ts';
 import { P, lab, caption, tag, night, eGlobe, ePoint, lonFacing, chain, photo, ringAt, capA, iceLab, limb, grad, line, lensGlow, type Link } from './kit.ts';
 import { craft } from './craft.ts';
 import { compass, jup, water, dark } from './scenes-a.ts';
@@ -34,7 +34,8 @@ const hubblePhoto = photo('hubble', 0.5, 0.5, 'Then came a bigger claim', 'Hubbl
 });
 function plumeGfxPhoto(t: number, g: number) {
   night(g, 0.25, 60, 111);
-  framed(P.plumeGfx, 900, 320, 520, 520, 1.03 + 0.01 * t, 0.5, 0.5);
+  tag('composite · Hubble pixels on a Galileo globe');
+  framed(P.plumeGfx, 860, 340, 600, 600, 1.04 + 0.01 * t, 0.5, 0.52);
   lab('Lorenz Roth and team', 104, 230, ease(t, 0.2, 1), 26, ink, 'left', 'title');
   lab('a faint glow of hydrogen', 104, 290, on(t, 'hydrogen and oxygen', 1), 22, ink);
   lab('and oxygen above the', 104, 322, on(t, 'hydrogen and oxygen', 1), 22, ink);
@@ -190,7 +191,7 @@ function plumesPhoto(t: number, g: number) {
 }
 function magBlip(t: number, g: number) {
   night(g, 0.3, 80, 127);
-  tag();
+  tag('schematic: field direction, not data');
   const ex = 270,
     ey = 330;
   eGlobe(ex, ey, 150, { lon: lonFacing(180) + g * 0.02, tilt: -0.5 });
@@ -201,9 +202,28 @@ function magBlip(t: number, g: number) {
   c.setLineDash([]);
   craft('galileo', mix(60, 500, u), mix(560, 420, u), 0.35, -0.3);
   const b = ease(t, 0.8, 2.2);
-  chartStrip(560, 230, 620, 220, (v) => 0.2 * Math.sin(v * 9) + 0.9 * b * Math.exp(-(((v - 0.55) / 0.035) ** 2)), 0);
-  lab('Galileo, 1997 flyby · schematic, not data', 560, 220, ease(t, 0.2, 1), 18, muted, 'left', 'caps');
-  lab('a bend in the field + radio noise', 870, 510, b, 24, coral, 'center', 'title');
+  // Field direction along the pass: straight, then bent where the plume would be.
+  for (let i = 0; i < 9; i++)
+    for (let j = 0; j < 3; j++) {
+      const x = 600 + i * 66,
+        y = 270 + j * 80,
+        bend = b * 0.9 * Math.exp(-(((i - 4) / 1.6) ** 2)) * (j === 1 ? 1 : 0.6),
+        ang = -0.15 + bend + 0.04 * Math.sin(g * 1.2 + i);
+      c.globalAlpha = 0.85;
+      arrow(x - 22 * Math.cos(ang), y - 22 * Math.sin(ang), x + 22 * Math.cos(ang), y + 22 * Math.sin(ang), bend > 0.2 ? coral : '#e9e6ff', 3);
+      c.globalAlpha = 1;
+    }
+  // radio noise: rings pulsing out from the bend
+  for (let k = 0; k < 3; k++) {
+    const q = (g * 0.6 + k / 3) % 1;
+    c.beginPath();
+    c.arc(864, 350, 30 + 130 * q, 0, tau);
+    c.strokeStyle = `rgba(240,135,143,${(1 - q) * 0.5 * on(t, 'a burst of radio', 1)})`;
+    c.lineWidth = 2;
+    c.stroke();
+  }
+  lab('Galileo, 1997 flyby', 600, 210, ease(t, 0.2, 1), 18, muted, 'left', 'caps');
+  lab('a bend in the field + radio noise', 864, 540, b, 24, coral, 'center', 'title');
   lab('2018 reanalysis of magnetic and plasma-wave data', 104, 636, ease(t, 0.3, 1.2), 22, ink);
 }
 function nights17(t: number, g: number) {
@@ -244,7 +264,7 @@ function chainShake(t: number, g: number) {
 }
 function webbPhoto(t: number, g: number) {
   night(g, 0.25, 60, 139);
-  framed(P.webbEuropa, 860, 320, 380, 380, 1.55 + 0.02 * t, 0.5, 0.5);
+  framed(P.webbEuropa, 860, 340, 460, 460, 1.55 + 0.02 * t, 0.5, 0.5);
   const k = ease(t, 0.8, 2);
   if (k > 0) {
     c.save();
@@ -253,7 +273,7 @@ function webbPhoto(t: number, g: number) {
     c.strokeStyle = '#fff4eaa0';
     c.lineWidth = 2.5;
     c.beginPath();
-    c.arc(860, 320, 175, 0, tau);
+    c.arc(860, 340, 212, 0, tau);
     c.stroke();
     c.restore();
   }
@@ -262,15 +282,21 @@ function webbPhoto(t: number, g: number) {
   caption(t, '', 'NASA, ESA, CSA, G. Villanueva (NASA/GSFC), S. Trumbo (Cornell), A. Pagan (STScI) · CC BY 4.0');
 }
 function junoNightPhoto(t: number, g: number) {
-  night(g, 0.25, 60, 140);
-  framed(P.junoNight, 900, 340, 340, 578, 1.0 + 0.015 * t, 0.5, 0.5);
+  // Full-bleed: Europa lit by Jupiter-shine, panning down the portrait frame.
+  dark();
+  framed(P.junoNight, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.01 * t, 0.5, mix(0.3, 0.55, ease(t, 0, 6)));
+  c.fillStyle = grad(0, 0, 620, 0, ['#0d0a1ee8', '#0d0a1e00']);
+  c.fillRect(-40, -40, 660, H + 80);
+  scrim(200);
   lab('Juno, 2022:', 104, 230, ease(t, 0.2, 1), 30, ink, 'left', 'title');
   lab('searched the edge for eruptions', 104, 280, ease(t, 0.5, 1.3), 24, ink);
   lab('none detected', 104, 350, on(t, 'juno detected none', 1), 34, coral, 'left', 'title');
   caption(t, '', 'Europa lit by Jupiter-shine · NASA/JPL-Caltech/SwRI/MSSS · Brian Swift, CC BY 3.0');
+  void g;
 }
 function detectorJitter(t: number, g: number) {
   night(g, 0.25, 60, 141);
+  tag();
   const n = 11,
     cell = 36,
     r = 3.3;
@@ -281,7 +307,7 @@ function detectorJitter(t: number, g: number) {
     return s / 16;
   };
   const panels: [number, string][] = [
-    [190, 'observed · schematic'],
+    [190, 'observed'],
     [740, 'minus a model of the disc'],
   ];
   panels.forEach(([x0, name], p) => {
@@ -308,44 +334,47 @@ function detectorJitter(t: number, g: number) {
   lab('a tiny offset on the detector can mimic a plume', 104, 636, on(t, 'small errors in', 1), 22, coral);
 }
 function confidence(t: number, g: number) {
-  // The re-hook: Hubble's two plume candidates, the stake from the opening, and a small honest bar.
+  // The re-hook. The number belongs to Roth's own 2012 south-pole signal, so that image sits under it;
+  // Sparks' separate transit candidates were shown in chapter 13. Two threshold labels, no moving bar.
   night(g, 0.2, 40, 143);
-  framed(P.plumes, 640, 300, 1200, 600, 1.0 + 0.01 * t, 0.5, 0.5);
-  c.fillStyle = grad(0, H - 300, 0, 300, ['#0d0a1e00', '#0d0a1ef0']);
-  c.fillRect(-40, H - 300, W + 80, 340);
-  lab('The link that broke this year', 104, 112, ease(t, 0.1, 0.9), 30, coral, 'left', 'title');
-  const x0 = 104,
-    x1 = 604,
-    y = 560;
-  const fall = ease(t, 0.8, 2.6),
-    v = mix(99.9, 89.6, fall);
-  const X = (p: number) => mix(x0, x1, (p - 80) / 20);
-  c.fillStyle = '#16122ee0';
-  c.fillRect(x0, y - 14, x1 - x0, 28);
-  c.fillStyle = v < 90 ? coral : '#fff4ea';
-  c.fillRect(x0, y - 14, X(v) - x0, 28);
-  // below 90% the exact value is not published: show the end as a fading range
-  if (fall > 0.95) {
-    c.fillStyle = grad(X(85), 0, X(90) - X(85), 0, ['#f0878f00', '#f0878f']);
-    c.fillRect(X(85), y - 14, X(90) - X(85), 28);
+  tag('composite · Hubble pixels on a Galileo globe');
+  framed(P.plumeGfx, 880, 350, 620, 620, 1.05 + 0.012 * t, 0.5, 0.52);
+  lab('The link that broke this year', 104, 200, ease(t, 0.1, 0.9), 32, coral, 'left', 'title');
+  lab('Roth’s 2012 south-pole signal', 104, 250, ease(t, 0.4, 1.2), 22, ink);
+  const a1 = on(t, 'their own confidence', 1),
+    a2 = on(t, 'to below ninety', 0.8);
+  lab('2014 paper: 99.9% confident', 104, 340, a1, 30, ink, 'left', 'title');
+  if (a2 > 0) {
+    c.save();
+    c.globalAlpha = a2 * capA();
+    line([[100, 330], [100 + 400 * a2, 330]], coral, 3);
+    c.restore();
   }
-  for (const p of [80, 90, 100]) lab(p + '%', X(p), y + 40, 1, 18, muted, 'center');
-  line([[X(90), y - 22], [X(90), y + 18]], '#fff4eac0', 2);
-  lab(v < 90 ? 'below 90%' : '99.9%', x1 + 24, y + 9, 1, 30, v < 90 ? coral : ink, 'left', 'title');
-  lab('the team’s confidence in the plume signal', 104, 636, ease(t, 0.2, 1), 20, muted);
-  caption(t, '', '');
-  lab('Hubble candidates 2014, 2016 · NASA/ESA/W. Sparks (STScI)/USGS', W - 104, 112, ease(t, 0.3, 1.2), 17, muted, 'right');
+  lab('2026 re-check: below 90%', 104, 400, a2, 30, coral, 'left', 'title');
+  lab('the team’s confidence that the glow is a plume', 104, 590, ease(t, 0.4, 1.2), 20, muted);
+  caption(t, '', 'Hubble data over a Galileo image · NASA/ESA/L. Roth (SwRI/University of Cologne)');
 }
 
 // ── 15 ────────────────────────────────────────────────────────────────────
 function brokenLink(t: number, g: number) {
+  // Not proof of absence: small or rare plumes could still slip between looks.
   night(g, 0.3, 100, 147);
-  tag();
-  const L = fullChain();
-  L[4].crack = 0.45 + 0.55 * on(t, 'it does mean', 2);
-  chain(L, 640, 330, 830, g);
+  tag('schematic · plumes: artist’s impression');
+  limb(560, 1400, 0.3 + 0.02 * g);
+  const looks = 6;
+  for (let i = 0; i < looks; i++) {
+    const x = 220 + i * 168,
+      seen = (Math.floor(g * 0.8) + i) % looks === 0;
+    plume(x, 562, seen ? 150 : 40 + 30 * hash(i), g + i, (seen ? 0.85 : 0.35) * on(t, 'plumes that are small', 1), 0.3);
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = 304 + i * 168;
+    c.setLineDash([4, 10]);
+    line([[x, 180], [x, 520]], `rgba(255,244,234,${0.25 * ease(t, 0.3, 1.2)})`, 2);
+    c.setLineDash([]);
+  }
   lab('not proof that Europa has no plumes', 640, 150, ease(t, 0.1, 1), 26, ink, 'center');
-  lab('small or rare plumes could still hide', 104, 590, on(t, 'plumes that are small', 1), 22, ink);
+  lab('small or rare plumes could still slip between looks', 104, 590, on(t, 'plumes that are small', 1), 22, ink);
   lab('but the easy sample may not be waiting', 104, 636, on(t, 'it does mean', 1), 22, coral);
 }
 const enceladusPhoto = photo('geysers', 0.55, 0.6, 'Enceladus: plumes under pressure too', 'Enceladus jets · Cassini · NASA/JPL/SSI', 1.06, 0.03, (t) => {
@@ -392,21 +421,18 @@ function sublimation(t: number, g: number) {
 const chainHolds = photo('junoGill', 0.5, 0.45, 'The ocean never rested on plumes alone', 'Europa from JunoCam, 2022 · NASA/JPL-Caltech/SwRI/MSSS · Kevin M. Gill, CC BY 3.0', 1.12, 0.02);
 
 // ── 17 ────────────────────────────────────────────────────────────────────
-function taraGlobe(t: number, g: number) {
-  night(g, 0.3, 120, 153);
-  tag('location schematic');
-  const o = { lon: lonFacing(mix(150, 75, ease(t, 0, 4.5))), tilt: -0.1 },
-    x = 640,
-    y = 380,
-    R = 270;
-  eGlobe(x, y, R, o);
-  const [px, py, z] = ePoint(x, y, R, o, -10, 75);
-  const k = ease(t, 1.5, 3) * clamp(z * 4);
-  lensGlow(px, py, 110, yellow, 0.75 * k);
-  ringAt(px, py, 70, k);
-  lab('Tara Regio', px + 86, py - 6, k, 26, ink, 'left', 'title');
-  lab('a young chaos region, yellowish', px + 86, py + 26, on(t, 'has a yellowish', 1), 18, muted);
-}
+const taraReal = photo('taraGal', 0.5, 0.5, 'Tara Regio: a yellowish tint', 'Galileo · natural and enhanced colour · NASA/JPL/University of Arizona', 1.0, 0.012, (t, _g, pt) => {
+  const k = on(t, 'has a yellowish', 1.2);
+  for (const [fx, fy] of [[0.282, 0.49], [0.625, 0.495]] as [number, number][]) {
+    const [x, y] = pt(fx, fy);
+    ringAt(x, y, 62, k);
+  }
+  const [lx, ly] = pt(0.333, 0.73),
+    [rx, ry] = pt(0.676, 0.73);
+  lab('natural colour', lx, ly, ease(t, 0.4, 1.2), 18, muted, 'center', 'caps');
+  lab('enhanced colour', rx, ry, ease(t, 0.4, 1.2), 18, muted, 'center', 'caps');
+  lab('Back to the surface', 104, 150, ease(t, 0.1, 0.9), 26, ink, 'left', 'title');
+});
 const saltLabPhoto = photo('saltLab', 0.45, 0.55, 'Table salt + Europa-like radiation → yellow', 'Europa simulation chamber, JPL · NASA/JPL-Caltech', 1.04, 0.02, (t, _g, pt) => {
   const [x, y] = pt(0.415, 0.594);
   ringAt(x, y, 70, on(t, 'blasted ordinary', 1.2));
@@ -523,34 +549,56 @@ function co2Rise(t: number, g: number) {
   night(g, 0.25, 60, 163);
   tag();
   const top = 200,
-    bot = 470;
-  c.fillStyle = grad(0, top, 0, bot - top, ['#ffffff', '#cfc8f5', '#8f86d0']);
+    bot = 470,
+    cx = 800;
+  c.fillStyle = grad(0, top, 0, bot - top, ['#cfc6ee', '#a99ee0', '#7d72c0']);
   c.fillRect(104, top, W - 208, bot - top);
   c.fillStyle = grad(0, bot, 0, 180, ['#6d7fe0', '#141a52']);
   c.fillRect(104, bot, W - 208, 180);
   // channel to the young patch
   c.fillStyle = '#3b4fb0';
   c.beginPath();
-  c.moveTo(610, top);
-  c.lineTo(670, top);
-  c.lineTo(700, bot);
-  c.lineTo(580, bot);
+  c.moveTo(cx - 30, top);
+  c.lineTo(cx + 30, top);
+  c.lineTo(cx + 60, bot);
+  c.lineTo(cx - 60, bot);
   c.fill();
-  lensGlow(640, top, 160, yellow, 0.45);
-  lab('Tara Regio', 640, top - 24, 1 - on(t, 'later', 0.6), 22, ink, 'center');
+  lensGlow(cx, top, 160, yellow, 0.45);
+  lab('Tara Regio', cx, top - 24, 1 - on(t, 'later', 0.6), 22, ink, 'center');
   for (let i = 0; i < 9; i++) {
     const u = (hash(i) + g * 0.12) % 1;
-    const y = mix(bot + 120, top + 10, u),
-      x = 640 + 30 * Math.sin(u * 8 + i) * (y > bot ? 3 : 1);
+    const y = mix(bot + 110, top + 10, u),
+      x = cx + 30 * Math.sin(u * 8 + i) * (y > bot ? 2 : 1);
     co2Mol(x, y, 0.8, Math.min(1, (1 - u) * 4) * ease(t, 0.2, 1));
+  }
+  // "the ice there is still changing": the patch's surface shimmers between two states
+  const ch = on(t, 'later webb', 1);
+  if (ch > 0) {
+    for (const [i, yr] of [[0, '2023'], [1, '2025']] as [number, string][]) {
+      const x = 960 + i * 110,
+        y = 120,
+        sh = 0.5 + 0.5 * Math.sin(g * 2 + i * 2);
+      c.globalAlpha = ch;
+      c.fillStyle = grad(x - 40, y - 30, 80, 60, i ? ['#fff1c8', '#c9b6ff'] : ['#c9b6ff', '#6d5fc4']);
+      c.fillRect(x - 40, y - 30, 80, 60);
+      c.fillStyle = `rgba(255,244,234,${0.3 * sh})`;
+      c.fillRect(x - 40, y - 30, 80 * sh, 60);
+      c.globalAlpha = 1;
+      lab(yr, x, y + 54, ch, 18, muted, 'center');
+    }
+    arrow(1006, 120, 1024, 120, `rgba(255,244,234,${ch})`, 3);
   }
   lab('likely from inside, probably the ocean', 104, 590, on(t, 'likely came from', 1), 26, ink, 'left', 'title');
   lab('arrived recently · how it got up intact: still uncertain', 104, 636, on(t, 'and arrived recently', 1), 22, ink);
-  lab('later Webb looks: the ice there is still changing', 104, 108, on(t, 'later', 1), 22, muted);
+  lab('later Webb looks: the ice there is still changing', 104, 150, on(t, 'later', 1), 22, ink);
 }
 function clueStack(t: number, g: number) {
-  night(g, 0.3, 80, 167);
-  tag();
+  // Three clues stacked over the real Tara Regio picture, each layer outlined from the start.
+  dark();
+  framed(P.taraGal, W / 2, H / 2, W + 80, H + 80, 1.35 + 0.01 * t, 0.3, 0.5);
+  c.fillStyle = '#0d0a1ec8';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  tag('layers: schematic');
   const layers: [string, string, string[]][] = [
     ['broken terrain', 'broken terrain', ['#fff4ea', '#c9b6ff', '#6d5fc4']],
     ['ocean salt', 'ocean salt', ['#fff1c8', yellow, '#a07a3a']],
@@ -558,17 +606,22 @@ function clueStack(t: number, g: number) {
   ];
   layers.forEach(([name, p, cols], i) => {
     const a = i === 0 ? Math.max(ease(t, 0, 0.6), on(t, p, 0.8)) : on(t, p, 0.8);
-    if (a <= 0.01) return;
     const y = 470 - i * 110 - 30 * (1 - a),
       cx = 760;
     c.save();
-    c.globalAlpha = a;
     c.beginPath();
     c.moveTo(cx - 300, y);
     c.lineTo(cx, y - 80);
     c.lineTo(cx + 300, y);
     c.lineTo(cx, y + 80);
     c.closePath();
+    c.globalAlpha = 0.35 * ease(t, 0, 0.8);
+    c.setLineDash([8, 8]);
+    c.strokeStyle = '#e9e6ff';
+    c.lineWidth = 2;
+    c.stroke();
+    c.setLineDash([]);
+    c.globalAlpha = a;
     c.fillStyle = grad(cx - 300, y - 80, 600, 160, cols);
     c.fill();
     c.strokeStyle = '#0d0a1e';
@@ -579,6 +632,8 @@ function clueStack(t: number, g: number) {
   });
   lab('One patch of ice', 104, 200, ease(t, 0.1, 0.9), 30, ink, 'left', 'title');
   lab('three clues stacked', 104, 246, on(t, 'three clues', 1), 24, muted);
+  lab('Tara Regio · Galileo · NASA/JPL/University of Arizona', 104, 636, ease(t, 0.4, 1.2), 18, muted);
+  void g;
 }
 
 // ── 19 ────────────────────────────────────────────────────────────────────
@@ -672,7 +727,7 @@ function junoOxygen(t: number, g: number) {
   const k = on(t, 'about a thousand', 1);
   lab('Juno measured it in 2022 · published 2024', 104, 150, ease(t, 0.2, 1.1), 22, ink);
   lab('≈ 1,000 tonnes a day', 104, 590, k, 36, ink, 'left', 'title');
-  lab('at the low end of earlier estimates · JunoCam image: Björn Jónsson, CC BY 3.0 · NASA/JPL-Caltech/SwRI/MSSS', 104, 636, on(t, 'at the low end', 1), 17, muted);
+  lab('at the low end of earlier estimates · JunoCam image: Björn Jónsson, CC BY 3.0 · NASA/JPL-Caltech/SwRI/MSSS', 104, 636, on(t, 'at the low end', 1), 18, muted);
   void g;
 }
 function seafloor(t: number, g: number) {
@@ -710,18 +765,39 @@ function seafloor(t: number, g: number) {
 
 // ── 20 · payoff ───────────────────────────────────────────────────────────
 function junoStripPhoto(t: number, g: number) {
-  night(g, 0.2, 60, 181);
-  framed(P.junoStrip, 640, 320, 1220, 300, 1.25 + 0.02 * t, mix(0.2, 0.8, ease(t, 0, 6.5)), 0.5);
+  // Full-bleed, panning along Juno's long strip.
+  dark();
+  framed(P.junoStrip, W / 2, H / 2, W + 80, H + 80, 1.0, mix(0.15, 0.85, ease(t, 0, 8)), 0.5);
+  scrim(240);
   caption(t, '29 September 2022 · 352 km above Europa', 'Juno’s first close image · NASA/JPL-Caltech/SwRI/MSSS', 0.3);
+  void g;
 }
 const junoGillPhoto = photo('junoGill', 0.45, 0.42, 'The closest look since Galileo’s flip test', 'JunoCam · processing Kevin M. Gill, CC BY 3.0 · NASA/JPL-Caltech/SwRI/MSSS', 1.04, 0.025);
 const junoClosePhoto = photo('junoClose', 0.5, 0.5, 'Filling gaps Galileo never saw sharply', 'JunoCam · processing Paul Schenk, CC BY 3.0 · NASA/JPL-Caltech/SwRI/MSSS', 1.03, 0.02);
-const sruPhoto = photo('sru', 0.5, 0.5, 'Everything older than ≈ 90 million years: erased', 'Juno’s star-tracker camera, 29 Sep 2022 · NASA/JPL-Caltech/SwRI', 1.25, 0.02);
-const junoCresPhoto = photo('surface', 0.5, 0.45, 'A freshly resurfaced face', 'Europa in natural colour · Galileo · NASA/JPL-Caltech/SETI Institute', 1.04, 0.02);
+const sruPhoto = photo('sru', 0.5, 0.5, 'Everything older than ≈ 90 million years: erased', 'Juno’s star-tracker camera, 29 Sep 2022 · NASA/JPL-Caltech/SwRI', 1.25, 0.02, (t) => {
+  // Terrain age as a drawn beat: 90 million years on a 4.5-billion-year bar.
+  const k = on(t, 'older than about', 1),
+    x0 = 104,
+    x1 = 704,
+    y = 150;
+  if (k <= 0) return;
+  c.save();
+  c.globalAlpha = k * capA();
+  c.fillStyle = '#0d0a1ec0';
+  c.fillRect(x0 - 16, y - 46, x1 - x0 + 32, 110);
+  c.fillStyle = '#4b3f9a';
+  c.fillRect(x0, y, x1 - x0, 16);
+  c.fillStyle = coral;
+  c.fillRect(x1 - (x1 - x0) * (0.09 / 4.5), y - 6, Math.max(4, (x1 - x0) * (0.09 / 4.5)), 28);
+  c.restore();
+  lab('Europa’s age: 4.5 billion years', x0, y - 16, k, 18, muted);
+  lab('surface: under 90 million', x1, y + 46, k, 18, coral, 'right');
+});
+const junoCresPhoto = photo('surface', 0.5, 0.45, 'A freshly resurfaced face', 'Europa · Galileo · NASA/JPL-Caltech/SETI Institute', 1.04, 0.02);
 
 // ── 21 ────────────────────────────────────────────────────────────────────
 function iceColumn(top: number, bot: number) {
-  c.fillStyle = grad(0, top, 0, bot - top, ['#ffffff', '#d9d4ff', '#8f86d0', '#6d5fc4']);
+  c.fillStyle = grad(0, top, 0, bot - top, ['#b9addb', '#9a8fd0', '#7d72c0', '#5c4678']);
   c.fillRect(104, top, W - 208, bot - top);
   c.fillStyle = grad(0, bot, 0, 140, ['#6d7fe0', '#141a52']);
   c.fillRect(104, bot, W - 208, 160);
@@ -743,14 +819,14 @@ function mwr(t: number, g: number) {
     c.globalAlpha = 1;
     lensGlow(480 + i * 160, d, 50, ['#c9b6ff', '#ffd9c9', '#f0878f'][i], 0.6 * k);
   });
-  lab('microwave radiometer', 104, 150, ease(t, 0.2, 1), 22, ink, 'left', 'caps');
+  lab('microwave radiometer', 104, 112, ease(t, 0.2, 1), 22, ink, 'left', 'caps');
   lab('listening to the warmth of the ice at different depths', 104, 636, k, 22, ink);
 }
 function shell29(t: number, g: number) {
   night(g, 0.25, 60, 187);
   tag('schematic (to scale)');
-  const x = 560,
-    w = 300,
+  const x = 400,
+    w = 520,
     top = 150,
     k = 10.5;
   const Y = (km: number) => top + km * k;
@@ -774,9 +850,10 @@ function shell29(t: number, g: number) {
     lab('± 10 km', x + w + 64, Y(29) + 40, e, 22, ink);
   }
   // lime only while "kilometres" is being said
-  const km = cue('kilometers') < Infinity ? cue('kilometers') : cue('kilometres');
+  // cue() returns a large sentinel for a phrase that is not in the take: take the spelling that is.
+  const km = Math.min(cue('kilometers'), cue('kilometres'));
   const n = on(t, 'about twentynine kilometres', 0.6),
-    spoken = n * (1 - ease(t, km + 0.5, km + 0.7));
+    spoken = n * (1 - ease(t, km + 0.42, km + 0.52));
   lab('29 km', x + w + 64, Y(29) + 6, spoken, 44, lime, 'left', 'title');
   lab('29 km', x + w + 64, Y(29) + 6, n - spoken, 44, ink, 'left', 'title');
   iceLab('cold, rigid outer shell', x + w / 2, Y(14), ease(t, 0.2, 1) * on(t, 'the cold', 1), 22);
@@ -812,16 +889,29 @@ function convect(t: number, g: number) {
 function pores(t: number, g: number) {
   night(g, 0.25, 60, 193);
   tag();
-  c.fillStyle = grad(0, 140, 0, 460, ['#ffffff', '#d9d4ff', '#9f96dc']);
+  c.fillStyle = grad(0, 170, 0, 410, ['#c9c0ee', '#a99ee0', '#7d72c0']);
   c.fillRect(300, 170, 680, 410);
+  c.save();
+  c.beginPath();
+  c.rect(300, 170, 680, 410);
+  c.clip();
+  // the radiometer's signal scattering off the voids (pulses come down from above)
+  for (let k = 0; k < 3; k++) {
+    const q = (g * 0.35 + k / 3) % 1,
+      y = mix(170, 600, q);
+    c.fillStyle = `rgba(255,244,234,${0.18 * (1 - q)})`;
+    c.fillRect(300, y - 6, 680, 12);
+  }
   for (let i = 0; i < 90; i++) {
-    const x = 310 + hash(i) * 660,
+    const x = 310 + hash(i) * 660 + 6 * Math.sin(g * 0.4 + i),
       y = 182 + hash(i + 90) * 388,
-      r = 4 + 12 * hash(i + 180);
-    c.fillStyle = '#2a2160c0';
+      r = (4 + 12 * hash(i + 180)) * (1 + 0.08 * Math.sin(g * 1.3 + i)),
+      hit = Math.max(0, 1 - Math.abs(((g * 0.35 + 0.0) % 1) * 430 + 170 - y) / 30);
+    c.fillStyle = '#2a2160c8';
     c.beginPath();
     c.ellipse(x, y, r, r * 0.55, hash(i + 3) * 3, 0, tau);
     c.fill();
+    if (hit > 0) lensGlow(x, y, 14 + r, '#fff4ea', 0.5 * hit);
   }
   for (let i = 0; i < 14; i++) {
     let x = 310 + hash(i + 400) * 660,
@@ -834,6 +924,7 @@ function pores(t: number, g: number) {
     }
     line(pts, '#2a2160d0', 2.5);
   }
+  c.restore();
   const a = ease(t, 0.3, 1.2);
   line([[1010, 170], [1010, 580]], `rgba(255,244,234,${a})`, 3);
   lab('down', 1030, 330, on(t, 'reaching down', 1), 20, ink);
@@ -841,55 +932,56 @@ function pores(t: number, g: number) {
   lab('of metres', 1030, 386, on(t, 'reaching down', 1), 20, ink);
   line([[320, 610], [380, 610]], `rgba(255,244,234,${a})`, 3);
   lab('a few cm', 390, 618, a, 18, muted);
-  lab('riddled with tiny cracks and pores', 104, 130, ease(t, 0.1, 0.9), 24, ink);
+  lab('what look like tiny cracks and pores', 104, 130, ease(t, 0.1, 0.9), 24, ink);
 }
 
 function stillMore(t: number, g: number) {
-  // Reconciles "twice" with a thicker shell: even then, at least about a third more than Earth's oceans.
+  // ch21 r3: a worked example instead of a lower bound. Juno measured the shell in one region, not the
+  // ocean's depth. Thin case: 29–39 km of ice over a 60 km ocean ≈ 1.26× Earth's oceans; 100 km ≈ 2×.
   night(g, 0.25, 80, 195);
   tag('schematic (volumes to scale)');
   const r0 = 110;
   const a = ease(t, 0.1, 0.9),
     b = on(t, 'more water than', 1),
-    d = on(t, 'at least about', 1);
+    d = on(t, 'all of earths', 1);
   c.globalAlpha = a;
-  lensGlow(380, 360, r0 * 2, '#9fb4ff', 0.35);
-  sphere(380, 360, r0, water);
+  lensGlow(360, 360, r0 * 2, '#9fb4ff', 0.35);
+  sphere(360, 360, r0, water);
   c.globalAlpha = 1;
-  lab('all of Earth’s oceans', 380, 360 + r0 + 46, a, 22, ink, 'center');
-  const rMin = r0 * Math.cbrt(1.3),
-    rTwo = r0 * Math.cbrt(2);
+  lab('all of Earth’s oceans', 360, 360 + r0 + 46, a, 22, ink, 'center');
+  const rMin = r0 * Math.cbrt(1.26),
+    rTwo = r0 * Math.cbrt(2.07);
   if (b > 0) {
-    c.globalAlpha = b * 0.8;
+    c.globalAlpha = d * 0.8;
     c.setLineDash([8, 8]);
     c.beginPath();
-    c.arc(880, 360, rTwo, 0, tau);
+    c.arc(860, 360, rTwo, 0, tau);
     c.strokeStyle = '#c9b6ff';
     c.lineWidth = 2.5;
     c.stroke();
     c.setLineDash([]);
     c.globalAlpha = b;
-    lensGlow(880, 360, rMin * 2, '#9fb4ff', 0.4);
-    sphere(880, 360, rMin, water);
+    lensGlow(860, 360, rMin * 2, '#9fb4ff', 0.4);
+    sphere(860, 360, rMin, water);
     c.globalAlpha = 1;
   }
-  lab('Europa, even with a thicker shell', 880, 360 + rTwo + 40, b, 22, ink, 'center');
-  lab('≥ about 1.3×', 880, 360 + rTwo + 72, d, 26, ink, 'center', 'title');
-  lab('dashed: most estimates, ≈ 2×', 880, 360 - rTwo - 24, b, 18, muted, 'center');
-  lab('Even then: more water than Earth', 104, 112, ease(t, 0.1, 0.9), 26, ink, 'left', 'title');
+  lab('ocean only 60 km deep: ≈ 1.26×', 860, 360 + rTwo + 40, b, 22, ink, 'center');
+  lab('dashed: 100 km deep ≈ 2×', 860, 360 - rTwo - 24, d, 18, muted, 'center');
+  lab('Even then: most likely more water than Earth', 104, 112, ease(t, 0.1, 0.9), 26, ink, 'left', 'title');
+  lab('assumes 29–39 km of ice · Juno measured the shell in one region, not the ocean’s depth', 104, 636, d, 18, muted);
 }
 
 // ── 22 ────────────────────────────────────────────────────────────────────
 function caseChain(t: number, g: number) {
   dark();
   tag();
-  // each clue brings its own real picture behind the chain
+  // each clue brings its own real picture behind the chain (each image used at most twice in the film)
   const bgs: [string, string, number, number][] = [
-    ['', 'rafts', 0.45, 0.5],
-    ['tides that supply', 'jupiterVoy', 0.25, 0.45],
-    ['a magnetic field that', 'galColor', 0.3, 0.5],
-    ['salt and carbon', 'saltLab', 0.42, 0.58],
-    ['and one link that', 'plumes', 0.5, 0.5],
+    ['', 'ridges', 0.5, 0.5],
+    ['tides that supply', 'junoNight', 0.5, 0.4],
+    ['a magnetic field that', 'deploy', 0.5, 0.5],
+    ['salt and carbon', 'webbSpace', 0.5, 0.5],
+    ['and one link that', 'hubble', 0.5, 0.5],
   ];
   bgs.forEach(([p, key, fx, fy], i) => {
     const a = i === 0 ? 1 : on(t, p, 0.8);
@@ -918,7 +1010,7 @@ function junoBjornPayoff(t: number, g: number) {
   c.fillRect(-40, H - 260, W + 80, 300);
   lab('very likely more liquid water than every sea on Earth', 104, 560, on(t, 'there is very likely', 1), 26, ink);
   lab('sealed under ice that may be close to 30 km thick', 104, 600, on(t, 'sealed under ice', 1), 22, muted);
-  lab('JunoCam · NASA/JPL-Caltech/SwRI/MSSS · image processing Björn Jónsson (CC BY 3.0)', 104, 640, ease(t, 0.4, 1.3), 17, muted);
+  lab('JunoCam · NASA/JPL-Caltech/SwRI/MSSS · image processing Björn Jónsson (CC BY 3.0)', 104, 640, ease(t, 0.4, 1.3), 18, muted);
   void g;
 }
 
@@ -949,7 +1041,7 @@ function clipperSpan(t: number, g: number) {
   line([[cx - 495, 470], [cx + 495, 470]], `rgba(255,244,234,${a})`, 3);
   line([[cx - 495, 458], [cx - 495, 482]], `rgba(255,244,234,${a})`, 3);
   line([[cx + 495, 458], [cx + 495, 482]], `rgba(255,244,234,${a})`, 3);
-  lab('≈ 30 m', cx, 520, a, 34, ink, 'center', 'title');
+  lab('≈ 30 m', cx, 520, Math.max(a * 0.4, on(t, 'spans about', 0.8)), 34, ink, 'center', 'title');
   // a person for scale: 1.8 m at 33 px per metre
   c.globalAlpha = a;
   sphere(cx + 560 - 50, 470 - 60 + 8, 7, ['#fff4ea', '#c9b6ff', '#6d5fc4', '#2a2160']);
@@ -994,7 +1086,7 @@ function cruise(t: number, g: number) {
   craft('clipper', path[n - 1][0], path[n - 1][1], 0.28, 0);
   const pass = (i: number) => (n >= i * 20 ? 1 : 0);
   const nodes: [number, string, string][] = [
-    [0, 'launch · 14 Oct 2024', 'right'],
+    [0, 'launch · 14 Oct 2024', 'left'],
     [2, 'Mars · 1 Mar 2025', 'right'],
     [4, 'Earth · 3 Dec 2026', 'left'],
     [6, 'Jupiter · April 2030', 'left'],
@@ -1003,34 +1095,34 @@ function cruise(t: number, g: number) {
     const [x, y] = knots[i];
     const a = pass(i);
     dot(x, y, 7, '#fff4ea');
-    lab(s, x + (al === 'left' ? 20 : -20), y - 18, a, 20, ink, al as CanvasTextAlign);
+    lab(s, x + (al === 'left' ? 20 : -20), y + (i === 0 ? 40 : -18), a, 20, ink, al as CanvasTextAlign);
   });
   const m = pass(2);
   if (m) {
     const [mx, my] = knots[2];
-    framed(P.marsIR, mx - 110, my + 115, 140, 140, 1.0, 0.5, 0.5);
-    lab('Mars in infrared', mx - 110, my + 210, 1, 18, muted, 'center');
+    framed(P.marsIR, mx - 150, my + 150, 230, 230, 1.0, 0.5, 0.5);
+    lab('Mars in infrared', mx - 150, my + 290, 1, 18, muted, 'center');
   }
 }
 function earthViews(t: number, g: number) {
-  night(g, 0.2, 80, 201);
-  const cr = on(t, 'this crescent', 1.2),
-    out1 = 1 - clamp(cr * 2),
-    in2 = clamp(cr * 2 - 1);
-  const cres = in2;
-  c.globalAlpha = out1;
-  framed(P.earthIR, 640, 300, 1000, 562, 1.0 + 0.02 * t, 0.5, 0.5);
-  c.globalAlpha = 1;
-  lab('Earth on approach, Dec 2026 · both panels infrared', 104, 636, ease(t, 0.3, 1.2) * out1, 20, ink);
-  lab('E-THEMIS · NASA/JPL-Caltech/ASU', 104, 112, ease(t, 0.5, 1.4) * out1, 17, muted);
-  if (cres > 0) {
-    // the raw star-tracker frame is tiny (320 × 180): shown small, not enlarged
-    c.globalAlpha = cres;
-    framed(P.crescent, 640, 320, 480, 270, 1.0, 0.5, 0.5);
+  dark();
+  const cr = on(t, 'this crescent', 1.2);
+  framed(P.earthIR, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.015 * t, 0.5, 0.5);
+  scrim(220);
+  lab('Earth on approach, Dec 2026 · infrared', 104, 590, ease(t, 0.3, 1.2) * (1 - cr), 22, ink);
+  lab('E-THEMIS · NASA/JPL-Caltech/ASU', 104, 636, ease(t, 0.5, 1.4) * (1 - cr), 18, muted);
+  if (cr > 0) {
+    // the raw star-tracker frame is only 320 × 180: shown near native size, not blown up
+    c.fillStyle = `rgba(13,10,30,${0.75 * cr})`;
+    c.fillRect(-40, -40, W + 80, H + 80);
+    c.globalAlpha = cr;
+    framed(P.crescent, 900, 300, 400, 225, 1.0, 0.5, 0.5);
     c.globalAlpha = 1;
-    lab('…and a crescent on the way out', 104, 636, cres, 20, ink);
-    lab('raw star-tracker frame · NASA/JPL-Caltech', 104, 112, cres, 17, muted);
+    lab('…and a crescent on the way out', 104, 300, cr, 28, ink, 'left', 'title');
+    lab('raw star-tracker frame, near actual size', 104, 340, cr, 18, muted);
+    lab('NASA/JPL-Caltech', 104, 636, cr, 18, muted);
   }
+  void g;
 }
 
 // ── 24 ────────────────────────────────────────────────────────────────────
@@ -1092,7 +1184,32 @@ function petals(t: number, g: number) {
   eGlobe(cx + rE * Math.cos(g * 0.2), cy + rE * Math.sin(g * 0.2), 20, { glow: 0.8 });
   lab(String(cnt), 104, 300, ease(t, 0.3, 1), 90, ink, 'left', 'title');
   lab('flybys of Europa', 104, 350, ease(t, 0.3, 1), 22, muted);
-  lab('as low as 25 km', 104, 636, on(t, 'as low as', 1), 28, ink, 'left', 'title');
+  // 25 km: a close-up inset of the pass over the ice, with the clearance drawn to scale
+  const lo = on(t, 'as low as', 1);
+  if (lo > 0) {
+    const bx = 860,
+      by = 470,
+      bw = 320,
+      bh = 150,
+      km = bh / 60;
+    c.save();
+    c.globalAlpha = lo * capA();
+    c.fillStyle = '#0d0a1ee0';
+    c.fillRect(bx, by, bw, bh);
+    c.fillStyle = grad(0, by + bh - 14, 0, 14, ['#c9c0ee', '#7d72c0']);
+    c.fillRect(bx, by + bh - 14, bw, 14);
+    c.strokeStyle = '#fff4ea60';
+    c.strokeRect(bx, by, bw, bh);
+    const cx2 = bx + bw * 0.55,
+      cy2 = by + bh - 14 - 25 * km;
+    line([[bx + 10, cy2 - 30], [cx2, cy2], [bx + bw - 10, cy2 - 30]], '#f0878f', 2);
+    craft('clipper', cx2, cy2, 0.14, 0);
+    line([[cx2 + 30, cy2], [cx2 + 30, by + bh - 14]], '#fff4ea', 2);
+    c.restore();
+    lab('25 km', cx2 + 40, by + bh - 30, lo, 20, ink);
+    lab('closest pass, to scale', bx, by - 12, lo, 18, muted);
+  }
+  lab('as low as 25 km', 104, 636, lo, 28, ink, 'left', 'title');
 }
 function radarCut(t: number, g: number) {
   night(g, 0.25, 60, 211);
@@ -1150,7 +1267,7 @@ function flyThrough(t: number, g: number) {
 // ── 25 ────────────────────────────────────────────────────────────────────
 function juicePhoto(t: number, g: number) {
   night(g, 0.25, 80, 219);
-  framed(P.juiceEarth, 880, 330, 560, 560, 1.02 + 0.015 * t, 0.5, 0.5);
+  framed(P.juiceEarth, 900, 360, 700, 700, 1.0 + 0.012 * t, 0.5, 0.5);
   lab('It will not be alone', 104, 200, ease(t, 0.1, 0.9), 30, ink, 'left', 'title');
   lab('ESA’s Juice · launched April 2023', 104, 250, on(t, 'europes juice', 1), 22, ink);
   lab('Earth, seen by Juice', 104, 330, on(t, 'in september this', 1), 26, ink, 'left', 'title');
@@ -1186,19 +1303,25 @@ function juiceTimeline(t: number, g: number) {
   const u = ease(t, 0, 7.5);
   craft('juice', X(mix(2027, 2035, u)), y + 110, 0.4, 0);
   lab('Juice', X(mix(2027, 2035, u)), y + 180, 1, 18, muted, 'center');
+  // Ganymede waiting at the far end of the line
+  sphere(X(2034.9), y - 230, 30, ['#ffffff', '#d6cbe0', '#6a6080', '#1a1630']);
+  lab('Ganymede', X(2034.9), y - 180, on(t, 'settling into orbit', 1), 18, muted, 'center');
+  lab('Juice’s route to Jupiter', 104, 150, ease(t, 0.1, 0.9), 26, ink, 'left', 'title');
 }
 function ganymedeAurora(t: number, g: number) {
-  night(g, 0.25, 80, 227);
-  framed(P.ganymede, 820, 350, 540, 600, 1.05 + 0.015 * t, 0.7, 0.5);
+  dark();
+  framed(P.ganymede, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.01 * t, 0.5, mix(0.35, 0.5, ease(t, 0, 8)));
+  c.fillStyle = grad(0, 0, 640, 0, ['#0d0a1ee8', '#0d0a1e00']);
+  c.fillRect(-40, -40, 680, H + 80);
   tag('aurora ovals: schematic');
   const rock = on(t, 'auroras rock', 1),
     sw = 0.18 * Math.sin(g * 1.6) * (0.4 + 0.6 * rock);
   c.save();
-  c.translate(860, 350);
+  c.translate(860, 360);
   c.rotate(sw);
-  for (const yy of [-210, 210]) {
+  for (const yy of [-230, 230]) {
     c.beginPath();
-    c.ellipse(0, yy, 150, 32, 0, 0, tau);
+    c.ellipse(0, yy, 170, 34, 0, 0, tau);
     c.strokeStyle = `rgba(201,182,255,${0.5 * ease(t, 1, 2) * capA()})`;
     c.lineWidth = 10;
     c.stroke();
@@ -1239,87 +1362,112 @@ function twoCraft(t: number, g: number) {
 
 // ── 26 ────────────────────────────────────────────────────────────────────
 function chainFinal(t: number, g: number) {
-  night(g, 0.3, 100, 233);
-  tag();
-  const L = fullChain();
-  L.forEach((l, i) => (l.glow = i < 4 ? 0.5 : 0));
-  L[4].crack = 0.55;
-  L[4].dim = 1;
-  c.save();
-  c.translate(640, 220);
-  c.scale(0.72, 0.72);
-  c.translate(-640, -220);
-  chain(L, 640, 220, 830, g);
-  c.restore();
+  // The verdict over real terrain (Galileo, chaos near Agenor Linea), not another chain.
+  dark();
+  framed(P.agenor, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.012 * t, 0.5, 0.5);
+  c.fillStyle = '#0d0a1ea8';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  lab('So the chain holds, but it is not closed', 640, 200, ease(t, 0.1, 0.9), 30, ink, 'center', 'title');
   const qa: [string, string, string, number][] = [
-    ['An ocean under the ice?', 'almost certainly', 'almost certainly', 430],
-    ['More water than Earth?', 'probably, perhaps 2×', 'probably perhaps twice', 500],
-    ['Anything alive in it?', 'no one knows', 'no one knows', 570],
+    ['An ocean under the ice?', 'almost certainly', 'almost certainly', 330],
+    ['More water than Earth?', 'probably, perhaps 2×', 'probably perhaps twice', 400],
+    ['Anything alive in it?', 'no one knows', 'no one knows', 470],
   ];
   qa.forEach(([q, a, p, y]) => {
-    lab(q, 600, y, on(t, p, 0.6) * 0.95 + (on(t, p, 0.6) > 0 ? 0 : 0), 26, muted, 'right');
+    lab(q, 600, y, on(t, p, 0.6) * 0.95, 26, muted, 'right');
     lab(a, 640, y, on(t, p, 0.8), 28, ink, 'left', 'title');
   });
-  lab('…and nothing sent so far could tell', 640, 626, on(t, 'and nothing we have', 1), 20, muted);
+  lab('…and nothing sent so far could tell', 640, 526, on(t, 'and nothing we have', 1), 20, muted);
+  lab('chaos near Agenor Linea · Galileo · NASA/JPL-Caltech/SETI Institute', 104, 636, ease(t, 0.4, 1.2), 18, muted);
+  void g;
 }
 function junoCresFinal(t: number, g: number) {
-  night(g, 0.25, 60, 237);
-  framed(P.junoStrip, 640, 470, 1220, 290, 1.12 + 0.015 * t, mix(0.75, 0.35, ease(t, 0, 12)), 0.5);
+  dark();
+  framed(P.junoStrip, W / 2, H / 2, W + 80, H + 80, 1.0, mix(0.8, 0.3, ease(t, 0, 12)), 0.5);
+  c.fillStyle = grad(0, 0, 0, 360, ['#0d0a1ee8', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 400);
   lab('No landing. No direct search for life.', 104, 130, ease(t, 0.2, 1.1), 24, ink);
   lab('Is the water really there?', 104, 200, on(t, 'whether the water', 1), 28, ink, 'left', 'title');
   lab('How deep does it run?', 104, 248, on(t, 'how deep it runs', 1), 28, ink, 'left', 'title');
   lab('Could life exist there?', 104, 296, on(t, 'where life could', 1), 28, ink, 'left', 'title');
-  lab('Juno’s first close image, 2022 · NASA/JPL-Caltech/SwRI/MSSS', 104, 660, ease(t, 0.6, 1.5), 17, muted);
+  scrim(160);
+  lab('Juno’s first close image, 2022 · NASA/JPL-Caltech/SwRI/MSSS', 104, 636, ease(t, 0.6, 1.5), 18, muted);
   void g;
 }
 function bookend(t: number, g: number) {
-  night(g, 0.3, 120, 239);
-  framed(P.earthIR, 380, 320, 560, 315, 1.0 + 0.01 * t, 0.25, 0.5);
-  framed(P.juiceEarth, 920, 320, 380, 380, 1.02 + 0.01 * t, 0.5, 0.5);
-  lab('Europa Clipper, Dec 2026 (infrared)', 380, 510, ease(t, 0.3, 1.2), 18, muted, 'center');
-  lab('Juice, Sep 2026', 920, 545, ease(t, 0.5, 1.4), 18, muted, 'center');
-  lab('the only ocean world where we know life exists', 640, 620, on(t, 'they looked back', 1), 26, ink, 'center', 'title');
+  // Both looks back at Earth, full-frame one after the other.
+  dark();
+  const b = on(t, 'they looked back', 1.2);
+  framed(P.earthIR, W / 2, H / 2, W + 80, H + 80, 1.02 + 0.012 * t, 0.5, 0.5);
+  if (b > 0) {
+    c.globalAlpha = b;
+    c.fillStyle = '#0d0a1e';
+    c.fillRect(-40, -40, W + 80, H + 80);
+    framed(P.juiceEarth, 760, 340, 720, 720, 1.0 + 0.01 * t, 0.5, 0.5);
+    c.globalAlpha = 1;
+  }
+  scrim(220);
+  lab('Europa Clipper, Dec 2026 (infrared) · NASA/JPL-Caltech/ASU', 104, 636, ease(t, 0.3, 1.2) * (1 - b), 18, muted);
+  lab('Juice, Sep 2026 · ESA/Juice/JMC · CC BY-SA 3.0 IGO', 104, 636, b, 18, muted);
+  lab('the only ocean world where we know life exists', 104, 590, on(t, 'they looked back', 1), 26, ink, 'left', 'title');
+  void g;
 }
 function ganymedeBridge(t: number, g: number) {
-  night(g, 0.25, 80, 240);
-  framed(P.ganymede, 900, 360, 560, 640, 1.08 + 0.02 * t, 0.6, 0.5);
+  dark();
+  framed(P.ganymede, W / 2, H / 2, W + 80, H + 80, 1.05 + 0.012 * t, 0.5, mix(0.55, 0.42, ease(t, 0, 10)));
+  c.fillStyle = grad(0, 0, 700, 0, ['#0d0a1ef0', '#0d0a1e00']);
+  c.fillRect(-40, -40, 740, H + 80);
   lab('Next door: Ganymede', 104, 200, ease(t, 0.1, 0.9), 30, ink, 'left', 'title');
   lab('an ocean with more water than', 104, 262, on(t, 'with more water', 1), 22, ink);
   lab('all of Earth’s surface?', 104, 292, on(t, 'with more water', 1), 22, ink);
-  lab('under ≈ 150 km of ice', 104, 340, on(t, 'under about a', 1), 22, muted);
+  lab('under ≈ 150 km of ice', 104, 340, on(t, 'under about a', 1), 22, ink);
   lab('How would anyone ever reach it?', 104, 440, on(t, 'how would anyone', 1), 32, coral, 'left', 'title');
-  lab('Ganymede from Juno, 2021', 104, 588, ease(t, 0.5, 1.4), 17, muted);
-  lab('NASA/JPL-Caltech/SwRI/MSSS', 104, 612, ease(t, 0.5, 1.4), 17, muted);
-  lab('ocean: Hubble 2015, NASA/ESA', 104, 636, ease(t, 0.5, 1.4), 17, muted);
+  lab('Ganymede from Juno, 2021', 104, 588, ease(t, 0.5, 1.4), 18, muted);
+  lab('NASA/JPL-Caltech/SwRI/MSSS', 104, 612, ease(t, 0.5, 1.4), 18, muted);
+  lab('ocean: Hubble 2015, NASA/ESA', 104, 636, ease(t, 0.5, 1.4), 18, muted);
+  void g;
 }
 
 function credits(t: number, g: number) {
-  // Compact block on the left; the right of the frame stays clean for end-screen elements.
+  // Two pages in a left column at 18 px; the right of the frame stays clean for end-screen elements.
   night(g, 0.3, 60, 241);
-  const rows = [
-    'Images: public domain (NASA) unless a licence is given',
-    'Opening JunoCam flyby: NASA/JPL/SwRI/MSSS/Gerald Eichstädt (CC BY)',
-    'Launch footage: NASA · onboard views: NASA/SpaceX',
-    'Clipper mission animation: NASA/JPL-Caltech',
-    'Galileo: NASA/JPL · NASA/JPL/DLR · NASA/JPL/Univ. of Arizona',
-    '   NASA/JPL-Caltech/SETI Institute · Voyager: NASA/JPL',
-    'JunoCam: NASA/JPL-Caltech/SwRI/MSSS; processing K. M. Gill,',
-    '   P. Schenk, B. Jónsson, B. Swift (each CC BY 3.0)',
-    'Juno star tracker: NASA/JPL-Caltech/SwRI',
-    'Hubble plumes: NASA/ESA/L. Roth · NASA/ESA/W. Sparks/USGS',
-    'Webb Europa: NASA, ESA, CSA, G. Villanueva, S. Trumbo,',
-    '   A. Pagan (CC BY 4.0) · Webb launch: ESA/CNES/Arianespace',
-    'Clipper Earth, Mars (IR): NASA/JPL-Caltech/ASU · NASA/JPL-Caltech',
-    'Juice Earth: ESA/Juice/JMC (CC BY-SA 3.0 IGO)',
-    'Sea ice: NASA/George Hale · Greenland: NASA IceBridge',
-    'Salt lab: NASA/JPL-Caltech · Galileo in Atlantis: NASA',
-    'Planet globes: Solar System Scope textures (CC BY 4.0)',
-    'Europa globe: USGS Voyager–Galileo mosaic',
-    'Diagrams are schematic; plumes are artist’s impressions',
+  const pages = [
+    [
+      'Images: public domain (NASA) unless noted',
+      'Opening flyby: reconstructed from real',
+      '   JunoCam images · NASA/JPL/SwRI/MSSS/',
+      '   Gerald Eichstädt (CC BY)',
+      'Launch: NASA · NASA/JPL-Caltech',
+      '   onboard views: NASA/SpaceX',
+      'Mission animation: NASA/JPL-Caltech',
+      'Galileo: NASA/JPL · NASA/JPL/DLR',
+      '   NASA/JPL/University of Arizona',
+      '   NASA/JPL-Caltech/SETI Institute',
+      'Voyager: NASA/JPL',
+      'Juno star tracker: NASA/JPL-Caltech/SwRI',
+    ],
+    [
+      'JunoCam: NASA/JPL-Caltech/SwRI/MSSS;',
+      '   K. M. Gill, P. Schenk, B. Jónsson,',
+      '   B. Swift (each CC BY 3.0)',
+      'Hubble: NASA/ESA/L. Roth · W. Sparks/USGS',
+      'Webb: NASA, ESA, CSA, G. Villanueva,',
+      '   S. Trumbo, A. Pagan (CC BY 4.0)',
+      'Clipper Earth, Mars: NASA/JPL-Caltech/ASU',
+      'Juice: ESA/Juice/JMC (CC BY-SA 3.0 IGO)',
+      'Sea ice: NASA · Greenland: NASA IceBridge',
+      'Globes: Solar System Scope (CC BY 4.0)',
+      '   and USGS Voyager–Galileo mosaic',
+      'Diagrams schematic · plumes: impressions',
+    ],
   ];
   text('The Moon With More Water Than Earth', 104, 120, 26, ink, 'left', 'title');
   text('Mysteries of the Sky', 104, 150, 16, '#a99cf0', 'left', 'caps');
-  rows.forEach((r, i) => lab(r, 104, 196 + i * 24, ease(t, 0.3 + i * 0.06, 0.9 + i * 0.06), 15, ink));
+  pages.forEach((rows, p) => {
+    const t0 = p * 5.4,
+      a = p === 0 ? 1 - ease(t, 5.0, 5.4) : ease(t, 5.4, 5.8);
+    rows.forEach((r, i) => lab(r, 104, 196 + i * 34, a * ease(t, t0 + 0.3 + i * 0.05, t0 + 0.8 + i * 0.05), 18, ink));
+  });
 }
 
 export const scenesB: Record<string, Scene> = {
@@ -1341,7 +1489,7 @@ export const scenesB: Record<string, Scene> = {
   enceladusPhoto,
   sublimation,
   chainHolds,
-  taraGlobe,
+  taraReal,
   saltLabPhoto,
   saltSpectrum,
   saltCrystal,

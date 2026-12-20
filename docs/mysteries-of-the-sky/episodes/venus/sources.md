@@ -53,8 +53,12 @@ Soviet surface images: raw frames released by the USSR Academy of Sciences (IPPI
 - PIA13001 `idunn`: NASA/JPL-Caltech/ESA (Magellan topography with Venus Express VIRTIS data).
 - PIA23791 `mariner`: Mariner 10, reprocessed by Kevin M. Gill, NASA/JPL-Caltech.
 - `wispr3`, `wispr4`: Parker Solar Probe WISPR, NASA/APL/NRL ([NASA release, Feb 2022](https://www.nasa.gov/solar-system/parker-solar-probe-captures-its-first-images-of-venus-surface-in-visible-light-confirmed/)).
-- `huygens.jpg`: [PIA07232, Huygens on Titan’s surface, 14 January 2005](https://photojournal.jpl.nasa.gov/catalog/PIA07232) (ESA/NASA/JPL/University of Arizona), border cropped. Used only in the Titan tease.
+- `huygens.jpg`: [PIA07232, first colour view of Titan's surface, Huygens, 14 January 2005](https://photojournal.jpl.nasa.gov/catalog/PIA07232) (ESA/NASA/JPL/University of Arizona; the full 903 × 1839 frame, as used in the Titan episode). Used full-bleed, uncropped content, only in the Titan tease, with the four-party credit on screen. ESA image terms: <https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos>.
 - Not used: Akatsuki (JAXA consent required for monetised use), the Herrick before/after vent figure (UAF), and the lava-tube paper's figures (CC BY-NC-ND). Those subjects are drawn as labelled schematics.
+
+- `nyx.jpg` (r4): a 1035 × 582 crop of the USGS Astrogeology Magellan global mosaic (FMAP left-look, layer `MAGELLAN`, WMS `planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map`), 43.5–53.5° E, 25.5–34.5° N, cut clear of the mosaic's data gaps. Nyx Mons is centred at 30° N, 48.5° E and is 875 km across ([USGS Gazetteer](https://planetarynames.wr.usgs.gov/Feature/4375)); the crop shows the Nyx Mons region, not the pit itself. Credit: USGS/NASA/JPL Magellan Mission (public domain). The measured/possible tube extent drawn over it is a schematic.
+- Derivatives, one per asset: `v13color` is the NSSDCA archive colour composite of Venera 13 camera A (red, green and blue scans); `T.v13neutral` is the same file grey-world balanced in the renderer; `v13a`, `v13b`, `v14a`, `v14b`, `v9`, `v10` are the NSSDCA raw frames, graded in the renderer (warm ramp; payoff frames half-graded). Thumbnail B is a 16:9 crop of `v13color` (contrast +8 %), no text. Thumbnail A is frame 0 (SDO/HMI, NASA Goddard SVS) with the channel lettering. Mitchell and Stryk reprocessings are not used anywhere, including thumbnails.
+- Backdrops added in r4: `durations` runs over the `v10` panorama (Venera 10's second use); `budget` runs over PIA00481 (Alpha Regio 3-D view, second use after `davinci`). Both credited on screen.
 
 ## Video footage (cold open, owner rule 2026-12-19)
 
@@ -83,3 +87,13 @@ r2 cold open order (superseded): HMI (0:00, Thumbnail A's source; 2× speed with
 - **PIA00007** credited NASA/JPL/USGS.
 - **Sif Mons (touchdown14)** is labelled as illustrative terrain, not the Venera 14 landing site.
 
+
+## r4 fact notes (review of r3)
+
+- **Magellan cycles (lookAngle):** Sulcanese et al. (Nature Astronomy 2024) compared cycle 1 (Sept 1990 – May 1991) and cycle 3 (Sept 1992 – 1993), both left-looking at different incidence angles ([EPSC2024-891](https://meetingorganizer.copernicus.org/EPSC2024/EPSC2024-891.html); [JPL release](https://www.jpl.nasa.gov/news/ongoing-venus-volcanic-activity-discovered-with-nasas-magellan-data/)). So the labels stay "cycle 1 · 1990–91" and "cycle 3 · 1992–93", both looking left. The two patches are one Magellan image of the Sif Mons flows (PIA00471) drawn at two brightnesses. They are labelled "simulated contrast: one radar image, two brightnesses" and are not the two cycles' data.
+- **Greaves et al. 2023 (GRL comment):** the abstract reports a 5.7σ candidate detection "suggesting ∼3 ppb of PH3 above the clouds" ([Cardiff ORCA PDF](https://orca.cardiff.ac.uk/164587/1/2023GL103539.pdf)). The chart keeps "~3 ppb · candidate, disputed". Cordiner et al.'s 2023 reply (doi:10.1029/2023GL106136) attributes the lines to artifacts.
+- **EnVision:** ESA's [factsheet](https://www.esa.int/Science_Exploration/Space_Science/Envision_factsheet) still gives launch in November 2031 (backup dates 2032/2033). The 2032 slip appears only in secondary sources, so the card keeps "target: Nov 2031 · as of late 2026".
+- **Thermos (ch08, re-voiced):** the narration now says "After about an hour on the surface, the inside had warmed to about sixty degrees", matching Mitchell's description of the Venera 9/10 design (~60 °C after about an hour), with no claim about Venera 9's final minute. Screen: "inside, after about an hour on the surface".
+- **Last photos (ch27, re-voiced):** "Until another probe falls through the clouds, there will be no new ones" replaces "they are all we have", which excluded the 1975 images.
+- **0:23:** the "the last photos" heading over Venera 13's frame is removed. Venera 13's panorama keeps "the first colour photographs from the surface of Venus". The Venera 14 frames carry "the last photographs" in the payoff.
+- **"As transmitted" → "archive colour composite"** throughout ch11. The NSSDCA colour frame is a composite of separate filter scans.

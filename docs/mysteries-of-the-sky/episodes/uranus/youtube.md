@@ -23,35 +23,33 @@ been partly bad timing. This film sorts the real mysteries from the possible flu
 what Webb has found since: rings and small moons whose ices resemble icy Kuiper belt objects, a
 29th moon and a cooling upper atmosphere.
 
-(Timestamps below are from r1; update after the r2 re-voice.)
-
 0:00 One visit, one strange day
-0:32 A planet that rolls
-1:02 Forty-two years of night
-1:35 What knocked it over?
-2:04 Colder than it should be
-2:35 A planet with a cold heart
-3:06 The only visitor
-3:35 A blank blue-green face
-4:03 Rings found by a blinking star
-4:30 Rings as dark as charcoal
-4:58 A moon put back together
-5:31 A magnetic field in the wrong place
-6:00 A tail twisted like a corkscrew
-6:23 Radiation with nothing to feed it
-6:56 The day it arrived
-7:19 The squeeze
-7:48 Four days in a hundred
-8:17 Moons that may be alive
-8:40 Other numbers, revised
-9:13 A planet out of season
-9:41 Webb's Uranus
-10:12 What the rings are made of
-10:39 The shattered visitor
-11:09 Moon number twenty-nine
-11:41 The air above the clouds
-12:07 Why go back
-12:40 One strange day
+0:36 A planet that rolls
+1:06 Forty-two years of night
+1:39 What knocked it over?
+2:07 Colder than it should be
+2:38 A planet with a cold heart
+3:09 The only visitor
+3:39 A blank blue-green face
+4:06 Rings found by a blinking star
+4:34 Rings as dark as charcoal
+5:02 A moon put back together
+5:35 A magnetic field in the wrong place
+6:03 A tail twisted like a corkscrew
+6:27 Radiation with nothing to feed it
+6:59 The day it arrived
+7:23 The squeeze
+7:54 Four days in a hundred
+8:25 Moons that may be alive
+8:48 Other numbers, revised
+9:21 A planet out of season
+9:49 Webb's Uranus
+10:21 What the rings are made of
+10:53 The shattered visitor
+11:23 Moon number twenty-nine
+11:57 The air above the clouds
+12:22 Why go back
+12:55 One strange day
 
 Key sources:
 - Jasinski et al., "The anomalous state of Uranus's magnetosphere during the Voyager 2 flyby", Nature Astronomy 9, 66 (2024), doi.org/10.1038/s41550-024-02389-3
@@ -71,12 +69,13 @@ Uranus, Voyager 2, James Webb Space Telescope, Uranus rings, Uranus moons, ice g
 
 ## Shorts candidates
 
-1. **"Voyager 2 met Uranus on its strangest day"**, ch15 + ch17 (6:56–7:48, about 52 s). It opens on
-   Voyager 2's departing crescent and covers the 2024 reanalysis: the solar-wind pressure had risen
+1. **"Voyager 2 met Uranus on its strangest day"**, ch01 0:00–0:09 (ESA/Webb rotation time-lapse
+   footage, "…only about four percent of the time"), then ch15 + ch17 (6:59–7:54), about 64 s. It
+   opens on real moving footage, then covers the 2024 reanalysis: the solar-wind pressure had risen
    almost fourfold in two days, to about twenty times its level a week earlier, and the sunward
    magnetosphere had lost an estimated four fifths of its volume.
    Hook: "The only spacecraft ever to visit Uranus arrived on one of its rarest days."
-2. **"What Uranus's rings are really made of"**, ch22 + ch23 (9:41–10:39, about 59 s). It opens
-   full-frame on Webb's ring image, then shows the 2026 NIRSpec result: water and CO₂ ice in a
+2. **"What Uranus's rings are really made of"**, ch22 + ch23 (9:49–10:53, about 64 s). It opens
+   on ESA/Webb's moving zoom footage onto the rings, then shows the 2026 NIRSpec result: water and CO₂ ice in a
    pattern that resembles icy Kuiper belt objects.
    Hook: "Webb looked at Uranus's rings and found something from the edge of the solar system."

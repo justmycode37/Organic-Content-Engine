@@ -274,8 +274,8 @@ function polarClock(t: number, g: number) {
   line([[x, y], [x + Math.cos(ha) * (R - 30), y + Math.sin(ha) * (R - 30)]], '#fff4e8', 3);
   uranus(x, y, 60, { tilt: -Math.PI / 2 + 0.13, light: [Math.cos(ha), 0, 0.3], spin: g });
   label('one Uranus year: 84 Earth years', x, y - R - 52, ease(t, 0.2, 1), 22, muted, 'center');
-  label('up to 42 years of daylight', 1176, 190, on(t, '42 years of daylight', 1), 26, ink, 'right', 'title');
-  label('up to 42 years of night', 104, 540, on(t, '42 years of night', 1), 26, ink, 'left', 'title');
+  label('up to 42 years of daylight', 1176, 190, on(t, 'fortytwo years of daylight', 1), 26, ink, 'right', 'title');
+  label('up to 42 years of night', 104, 540, on(t, 'fortytwo years of night', 1), 26, ink, 'left', 'title');
   label('near the poles', 104, 636, 1, 18, muted);
   tag('schematic');
 }
@@ -321,7 +321,7 @@ function equinoxDay(t: number, g: number) {
   skyImage('hst2007', 760, 350, 690, 1.0 + 0.02 * t, 0.5, 0.42);
   label('near the equinox', 104, 290, ease(t, 0.3, 1.1), 36, ink, 'left', 'title');
   label('sunlight on the equator, rings edge-on', 106, 336, ease(t, 0.6, 1.4), 22, ink);
-  label('a day and a night every 17 hours', 106, 376, on(t, 'one every 17', 1), 22, ink);
+  label('a day and a night every 17 hours', 106, 376, on(t, 'one every seventeen', 1), 22, ink);
   label('Hubble, 2007 · NASA, ESA, M. Showalter (SETI Institute)', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 // ── 04 What knocked it over? ───────────────────────────────────────────

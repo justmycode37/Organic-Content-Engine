@@ -4,7 +4,7 @@ Long-form script, then and now, site by site. Titan narrates every chapter.
 
 ## 01 · One shadow is missing
 
-From lunar orbit, three Apollo flags can still be found by their shadows. The first flag ever planted on the Moon cannot. This is where it stood: the place where people first walked on another world, photographed from above, decades later. The lander is still there. So are the paths the astronauts walked. In this film, we visit all six landing sites, and put the crews' own photographs beside the views from orbit. We will see what half a century has changed, why no telescope on Earth can show you any of it, what happened to that first flag, and how long these traces can last. This is Mysteries of the Sky.
+From lunar orbit, three Apollo flags are easy to find by their shadows. The first flag ever planted on the Moon casts none. This is where it stood: the place where people first walked on another world, photographed from above, decades later. The lander is still there. So are the paths the astronauts walked. In this film, we visit all six landing sites, to see what half a century has changed, and what happened to that first flag. This is Mysteries of the Sky.
 
 ## 02 · A camera that never stops
 
@@ -16,7 +16,7 @@ The trick is the Sun. On the Moon there is no air to scatter light, so a shadow 
 
 ## 04 · Tranquility Base, nineteen sixty-nine
 
-On the twentieth of July, nineteen sixty-nine, the lunar module Eagle landed on the Sea of Tranquility. Neil Armstrong and Buzz Aldrin spent about twenty-one and a half hours on the surface, but only two and a half of them outside. In that time, they planted a flag, set up experiments, collected rocks, and took the photographs that everyone remembers: Aldrin standing beside the flag, and a single bootprint pressed into the soil. Almost every picture from that walk shows Aldrin. Armstrong carried the camera for most of it.
+On the twentieth of July, nineteen sixty-nine, the lunar module Eagle landed on the Sea of Tranquility. Neil Armstrong and Buzz Aldrin spent about twenty-one and a half hours on the surface, but only two and a half of them outside. In that time, they planted a flag, set up experiments, collected rocks, and took the photographs that everyone remembers: Aldrin standing beside the flag, and a single bootprint pressed into the soil. Armstrong took most of the surface photographs, so he appears in only a few of them.
 
 ## 05 · Tranquility Base, today
 
@@ -56,11 +56,11 @@ Apollo seventeen landed on the eleventh of December, nineteen seventy-two, in th
 
 ## 14 · Taurus Littrow from twenty-one kilometres
 
-In August two thousand eleven, the orbiter dipped to about twenty-one kilometres above the surface, and took some of its sharpest views of the Apollo sites. This is Taurus Littrow from that pass. The descent stage of Challenger sits in the centre. Its shadow stretches across the soil. To the east, the rover sits where Cernan parked it. Rover tracks fan out in every direction, to the experiment station, to the craters they sampled. Dark specks mark the footpaths around the lander. Almost forty years after the last crew left, the trails are still there.
+In August two thousand eleven, the orbiter dipped to about twenty-one kilometres above the surface, and took some of its sharpest views of the Apollo sites. This is Taurus Littrow from one of those passes, about twenty-two kilometres up. The descent stage of Challenger sits in the centre. Its shadow stretches across the soil. To the east, the rover sits where Cernan parked it. Rover tracks fan out in every direction, to the experiment station, to the craters they sampled. Dark specks mark the footpaths around the lander. Almost forty years after the last crew left, the trails are still there.
 
 ## 15 · How we know the flags stand
 
-Back to the opening claim. A flag is too thin to see from orbit. But the orbiter passes over each site many times, at different times of the lunar day. Line those images up in order, and a small dark line beside each lander swings around a fixed point, as the Sun moves across the sky. Something is standing there, upright, about the height of a flag. These moving shadows are clear at Apollo twelve, sixteen and seventeen. At fourteen and fifteen they are hard to make out, although the camera team concluded that those flags stand too, and the rover's camera saw Apollo fifteen's flag still standing after the crew had left. At Tranquility Base, there is no shadow to follow at all. A shadow shows that something is standing. It cannot tell us what is left of the cloth.
+Back to the opening claim. A flag is thin, and from orbit its shadow is usually easier to find than the flag itself. At Apollo seventeen, the camera team marked both: the flag, and its shadow. But the orbiter passes over each site many times, at different times of the lunar day. Line those images up in order, and a small dark line beside each lander swings around a fixed point, as the Sun moves across the sky. Something is standing there, upright, about the height of a flag. These moving shadows are clear at Apollo twelve, sixteen and seventeen. At fourteen and fifteen they are hard to make out, although the camera team concluded that those flags stand too, and the rover's camera saw Apollo fifteen's flag still standing after the crew had left. At Tranquility Base, there is no shadow to follow at all. A shadow shows that something is standing. It cannot tell us what is left of the cloth.
 
 ## 17 · Why not just use a telescope?
 
@@ -100,8 +100,8 @@ People sometimes ask whether the landings really happened. The evidence does not
 
 ## 26 · Human eyes again
 
-In April twenty twenty-six, four astronauts on Artemis two flew around the Moon, the first people to see it up close since nineteen seventy-two. They did not land. At their closest, they passed about six and a half thousand kilometres above the surface. But they photographed the Moon's far side with their own cameras, including the great rings of the Orientale basin, and watched a crescent Earth sink behind the lunar horizon. For a few hours, human eyes were back near the places where those footprints still lie.
+In April twenty twenty-six, four astronauts on Artemis two flew around the Moon, the first people to see it up close since nineteen seventy-two. They did not land. At their closest, they passed about six and a half thousand kilometres above the surface, far too high to make out a flag, let alone its colours. But they photographed the Moon's far side with their own cameras, including the great rings of the Orientale basin, and watched a crescent Earth sink behind the lunar horizon. For a few hours, human eyes were back near the places where those footprints still lie.
 
 ## 27 · How long will they last?
 
-So how long will the traces last? The footprints are a few centimetres deep. If the top two centimetres are churned in about eighty-one thousand years, the paths we saw from orbit should fade within something like a hundred thousand years, much sooner than the millions often quoted. The descent stages, the rovers and the mirrors will last far longer. One question is still open: what the flags look like now, standing in full sunlight for more than half a century. The only way to know is for someone to go and look.
+So how long will the traces last? The footprints are a few centimetres deep, and tiny impacts keep churning the soil. The top two centimetres are turned over in about eighty-one thousand years. So we know how fast the surface changes, but not when the last trail will disappear. The descent stages, the rovers and the mirrors will last far longer. One question is still open: what the flags look like now, after more than half a century of lunar days and nights. The only way to know is for someone to go and look. Until then, the orbiter keeps passing overhead, and the shadows keep turning.

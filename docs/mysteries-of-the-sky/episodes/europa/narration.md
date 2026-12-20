@@ -88,7 +88,7 @@ In September twenty twenty-two, NASA's Juno spacecraft flew three hundred and fi
 
 ## 21 · Twenty-nine kilometres of ice
 
-Juno also measured something no camera could. Its microwave radiometer listened to the warmth of the ice at different depths. In the region it studied, the cold, rigid outer shell came out at about twenty-nine kilometres thick, give or take ten. If the deeper ice is warmer and slowly churning, the whole shell is thicker still. Even then, the ocean below should hold more water than all of Earth's oceans, at least about a third more. The ice is also riddled with tiny cracks and pores, only a few centimetres across, reaching down hundreds of metres.
+Juno also measured something no camera could. Its microwave radiometer listened to the warmth of the ice at different depths. In the region it studied, the cold, rigid outer shell came out at about twenty-nine kilometres thick, give or take ten. If the deeper ice is warmer and slowly churning, the whole shell is thicker still. Even then, the ocean below would most likely still hold more water than all of Earth's oceans. The radiometer also picked up what look like tiny cracks and pores, only a few centimetres across, reaching down hundreds of metres.
 
 ## 22 · The case so far
 

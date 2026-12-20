@@ -4,15 +4,15 @@ Long-form script, about 2,350 words, about 13 minutes. Titan narrates every chap
 
 ## 01 · Stones on another world
 
-These stones lie on the surface of Titan, Saturn's largest moon. They are in the only photographs ever taken on the ground of a world in the outer solar system. A probe called Huygens fell for two and a half hours through an orange sky to take them. Half of the pictures it took never reached Earth. By the end of this film, you'll know what it landed on, what was lost, and what Titan has been hiding ever since. This is Mysteries of the Sky.
+Only one probe has ever photographed Titan, Saturn's largest moon, from the ground. These stones are in those pictures, the only ones ever taken on the surface of a world in the outer solar system. The probe, Huygens, fell for two and a half hours through an orange sky to take them. Half of the pictures it took never reached Earth. By the end of this film, you'll know what it landed on, what was lost, and what Titan has been hiding ever since. This is Mysteries of the Sky.
 
 ## 02 · One command, never sent
 
-Those lost pictures were not destroyed. They were never heard. Huygens sent them on a radio channel that its relay, the Cassini spacecraft, was not listening to, because one command had never been sent. No one would find out until the probe was already falling. But why send a probe to fall at all? When Voyager One flew past in November nineteen eighty, Titan was a featureless orange ball, bigger than the planet Mercury and wrapped in thick, smoggy air. From space, the surface was a blank. To see it, something had to fall through.
+Those lost pictures were not destroyed. They were never heard. Huygens sent them on a radio channel that its relay, the Cassini spacecraft, was not listening to, because one command had never been sent. No one would find out until the probe was already falling. Why fall at all? When Voyager One flew past in nineteen eighty, Titan was a featureless orange ball, wrapped in thick, smoggy air. To see the surface, something had to fall through.
 
 ## 03 · A probe built to fall once
 
-That something was Huygens, built by the European Space Agency and named after the Dutch astronomer who discovered Titan in sixteen fifty-five. It was a disc two point seven metres across, about three hundred and twenty kilograms, with a heat shield on its face and six instruments inside. It had no engine and no way to steer. Its batteries were sized for about two and a half hours of work. For seven years, it rode bolted to the side of NASA's Cassini spacecraft. It would get exactly one afternoon, and no second chance.
+That something was Huygens, built by the European Space Agency and named after the astronomer who discovered Titan. It was a disc two point seven metres across, about three hundred and twenty kilograms, with a heat shield on its face and six instruments inside. It had no engine and no way to steer. Its batteries were sized for about two and a half hours of work. For seven years, it rode bolted to the side of NASA's Cassini spacecraft. It would get exactly one afternoon, and no second chance.
 
 ## 04 · The flaw found five years early
 
@@ -64,7 +64,7 @@ It landed at about four and a half metres per second, roughly the speed of a bal
 
 ## 17 · Stones of ice
 
-Then it looked. This is the view you saw at the start. Rounded stones lie scattered across a darker, finer ground, out to a flat horizon. The largest one near the probe, about eighty-five centimetres away, is about fifteen centimetres across. The stones are probably not rock but water ice, frozen as hard as rock at this temperature. And they are rounded, the way pebbles are rounded on Earth, worn smooth by tumbling in a flowing liquid. Huygens had landed in what looks like a dry riverbed.
+Then it looked. This is the view you saw at the start. Rounded stones lie scattered across a darker, finer ground, out to a flat horizon. The pale stone on the left, about eighty-five centimetres from the probe, is about fifteen centimetres across. The stones are probably not rock but water ice, frozen as hard as rock at this temperature. And they are rounded, the way pebbles are rounded on Earth, worn smooth by tumbling in a flowing liquid. Huygens had landed in what looks like a dry riverbed.
 
 ## 18 · Damp with methane
 
@@ -76,7 +76,7 @@ Overhead, Cassini kept listening. For seventy-two minutes, it recorded the probe
 
 ## 20 · The view from ten kilometres
 
-This is the view from ten kilometres up, stitched together from the pictures that survived. Hills scored with channels. A dark plain, where it would land. Many of the gaps are pictures that went to the silent channel. Huygens had answered the first question, what it landed on. But it left a bigger one. Those channels were carved by liquid that falls from the sky. Where does it fall, and where does all of it go?
+This is the view from ten kilometres up, stitched together from the pictures that survived. Hills scored with channels. A dark plain, where it would land. Half the pictures were lost, so the view is full of gaps. Huygens had answered the first question, what it landed on. But it left a bigger one. Those channels were carved by liquid that falls from the sky. Where does it fall, and where does all of it go?
 
 ## 21 · Rain on a desert
 
@@ -96,7 +96,7 @@ And beneath all of it, Titan may hide water. In twenty twelve, Cassini's team fo
 
 ## 25 · A signal no one can name
 
-Titan's chemistry keeps surprising us too. In twenty twenty-five, chemists at Chalmers University and NASA showed in the lab that frozen hydrogen cyanide can take methane and ethane into its crystals, a mix the old rule, like dissolves like, says should not happen. In twenty twenty-six, the James Webb Space Telescope found a dip in the infrared light from Titan, probably from its surface, at five point one one microns, that matches no known molecule, and the same dip on Pluto. And in December twenty twenty-six, astronomers using ALMA reported the first clear detection of methanimine in Titan's air, a possible step toward some of life's building blocks.
+Titan's chemistry keeps surprising us too. In twenty twenty-five, chemists at Chalmers University and NASA showed in the lab that frozen hydrogen cyanide can take methane and ethane into its crystals, a mix the old rule, like dissolves like, says should not happen. In twenty twenty-six, the James Webb Space Telescope found a dip in the infrared light from Titan, probably from its surface, at five point one one microns. Its cause remains unidentified, and the same dip appears on Pluto. And in December twenty twenty-six, astronomers using ALMA reported the first clear detection of methanimine in Titan's air, a possible step toward some of life's building blocks.
 
 ## 26 · Clouds over the lakes
 
@@ -108,4 +108,4 @@ To answer these questions, we have to go back. NASA's Dragonfly is a rotorcraft 
 
 ## 28 · The second set of photographs
 
-When Dragonfly opens its cameras, it will take only the second set of pictures ever made on Titan's ground, in the same sand sea that begins beside Huygens. Huygens landed on a damp floodplain of ice pebbles, soaked in methane. It lost half its pictures to a command no one sent. What Titan is hiding, an ocean or slush, and chemistry no one can name yet, is still open. For now, these stones are the only ones we have ever seen there. And that unnamed dip in Titan's light turns up again on Pluto, more than four times farther from the Sun. That is where the next mystery is waiting.
+When Dragonfly opens its cameras, it will take only the second set of pictures ever made on Titan's ground, in the same sand sea that begins beside Huygens. Huygens landed on what looks like a damp floodplain of ice pebbles, soaked in methane. It lost half its pictures to a command no one sent. What Titan is hiding, an ocean or slush, and chemistry no one can name yet, is still open. For now, these stones are the only ones we have ever seen there. And that unnamed dip in Titan's light turns up again on Pluto, over four times as far from the Sun, on average. That is where the next mystery is waiting.

@@ -169,11 +169,18 @@ function coldSurface(t: number, g: number) {
   c.fillRect(x - 12, Y(T), 24, y1 - Y(T) + 30);
   sphere(x, y1 + 46, 40, ['#ffffff', '#c9c4ff', '#6d5fc4', '#2a2160']);
   c.restore();
+  c.save();
+  c.globalAlpha = 0.75 * ease(t, 0.3, 1) * capA();
+  c.fillStyle = '#0d0a1e';
+  c.beginPath();
+  c.roundRect(x - 190, y0 - 30, 150, y1 - y0 + 70, 18);
+  c.fill();
+  c.restore();
   for (const v of [0, -100, -130, -200]) {
     line([[x - 40, Y(v)], [x - 26, Y(v)]], '#fff4eac0', 2);
     lab(v === 0 ? '0 °C' : '−' + -v + ' °C', x - 52, Y(v) + 7, ease(t, 0.3, 1) * (v === -130 ? Math.max(0.5, k) : 0.8), v === -130 ? 24 : 18, v === -130 ? ink : muted, 'right');
   }
-  caption(t, 'Even at noon: about −130 °C at the warmest', 'chaos terrain · Galileo · NASA/JPL', 0.5);
+  caption(t, 'Even at noon: about −130 °C (≈ 140 K) at the warmest', 'chaos terrain · Galileo · NASA/JPL', 0.5);
 }
 function solidIce(t: number, g: number) {
   night(g, 0.3, 120, 17);
@@ -928,7 +935,7 @@ function terrain(key: string, t: number, fx: number, fy: number, zoom: number, d
   c.fillRect(-40, -40, W + 80, H + 80);
   void credit;
 }
-const terrainCredit = (t: number, s: string) => lab(s, 104, 636, ease(t, 0.3, 1.2), 17, muted);
+const terrainCredit = (t: number, s: string) => lab(s, 104, 636, ease(t, 0.3, 1.2), 18, muted);
 function layersCut(t: number, g: number) {
   terrain('rafts', t, 0.45, 0.5, 1.08, 0.5, '');
   void g;
@@ -1032,12 +1039,25 @@ function waterBalls(t: number, g: number) {
   }
   lab('≈ twice the water', 640, 150, on(t, 'roughly twice as', 1), 40, ink, 'center', 'title');
   const ca = ease(t, 0.3, 1.2);
-  lab('backdrop: JunoCam, P. Schenk (CC BY 3.0)', 104, 588, ca, 17, muted);
-  lab('NASA/JPL-Caltech/SwRI/MSSS', 104, 612, ca, 17, muted);
-  lab('Earth: Solar System Scope (CC BY 4.0)', 104, 636, ca, 17, muted);
+  lab('backdrop: JunoCam, P. Schenk (CC BY 3.0)', 104, 588, ca, 18, muted);
+  lab('NASA/JPL-Caltech/SwRI/MSSS', 104, 612, ca, 18, muted);
+  lab('Earth: Solar System Scope (CC BY 4.0)', 104, 636, ca, 18, muted);
 }
 
 // ── 10 ────────────────────────────────────────────────────────────────────
+const twiceReal = photo('surface', 0.5, 0.45, '≈ twice the water of all Earth’s oceans', 'Europa · Galileo · NASA/JPL-Caltech/SETI Institute', 1.04, 0.02, (t) => {
+  // the payoff over the real moon: the two water balls, small, to scale
+  const a = ease(t, 0.3, 1.1) * capA(),
+    r0 = 46,
+    r1 = r0 * Math.cbrt(2);
+  c.save();
+  c.globalAlpha = a;
+  sphere(980, 170, r0, water);
+  sphere(1110, 170, r1, water);
+  c.restore();
+  lab('Earth’s oceans', 980, 170 + r1 + 30, a, 18, ink, 'center');
+  lab('Europa’s (NASA estimate)', 1110, 170 + r1 + 56, a, 18, ink, 'center');
+});
 const galileoYears = photo('galileoBay', 0.45, 0.3, 'Almost eight years orbiting Jupiter', 'Galileo before release from Atlantis · 1989 · NASA', 1.2, -0.015);
 function contamination(t: number, g: number) {
   night(g, 0.3, 100, 89);
@@ -1097,7 +1117,7 @@ const theraPhoto = theraWindow(0.42, 0.47, '2011: Thera Macula', 'Galileo · NAS
   const [x, y] = pt(0.39, 0.4);
   ringAt(x, y, 110, on(t, 'a jumble of', 1.2));
   lab('Britney Schmidt and colleagues', 104, 112, on(t, 'britney schmidt', 1), 22, ink);
-  lab('broken ice, lower than the plains around it', 104, 572, on(t, 'sits lower than', 1), 18, muted);
+  lab('broken ice, lower than the plains around it', 104, 146, on(t, 'sits lower than', 1), 20, muted);
 });
 function lensSection(t: number, g: number) {
   night(g, 0.25, 60, 101);
@@ -1212,6 +1232,7 @@ function pocketsGlobe(t: number, g: number) {
 }
 
 export const scenesA: Record<string, Scene> = {
+  twiceReal,
   openPlate: (t) => openPlate(t),
   chainIntro,
   launchFlash,

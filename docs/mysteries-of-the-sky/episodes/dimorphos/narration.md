@@ -4,7 +4,7 @@ Long-form script, about 2,400 words, about 12½ minutes. Titan narrates every ch
 
 ## 01 · The wound
 
-This is the first world that people ever struck on purpose, and for the first time, we can see the wound. In twenty twenty-two, NASA flew a spacecraft straight into this small asteroid, Dimorphos, to see whether we could push a world off course. It worked, but nobody saw the damage up close. Now a European spacecraft called Hera has gone back to the scene, and what it found is not quite what anyone predicted. By the end of this film, you will know what the impact really did, why the push came out far stronger than the spacecraft alone could give, and the one measurement still missing. This is Mysteries of the Sky.
+We hit this asteroid on purpose, to push it off course. Four years later, we went back to look at the wound. In twenty twenty-two, NASA crashed a spacecraft called DART into this small asteroid, Dimorphos. The push worked, but nobody saw the damage up close. Now a European spacecraft called Hera has reached the scene, and found a crater almost as wide as the asteroid itself, which is not quite what anyone predicted. By the end of this film, you will know what the impact really did, why the push came out far stronger than the spacecraft alone could give, and the one measurement still missing. This is Mysteries of the Sky.
 
 ## 02 · A name for the damage
 
@@ -12,7 +12,7 @@ Why would anyone name an asteroid after damage that had not yet been done? In tw
 
 ## 03 · The perfect target
 
-Dimorphos is a moon. It circles a bigger asteroid called Didymos, Greek for twin, which is about three quarters of a kilometre wide. Dimorphos itself is only about a hundred and fifty metres across. The two are about one point two kilometres apart, and Dimorphos goes around once every eleven hours and fifty-five minutes. Neither of them is a danger to Earth, and no impact could make them one. That made the pair the perfect place to practise: hit the moon, and you change its little orbit, which telescopes on Earth can measure.
+Dimorphos is a moon. It circles a bigger asteroid called Didymos, Greek for twin, which is about three quarters of a kilometre wide. Dimorphos itself is only about a hundred and fifty metres across. The two are about one point two kilometres apart, and Dimorphos goes around once every eleven hours and fifty-five minutes. Neither of them is a danger to Earth, and DART's small push could not make them one. That made the pair the perfect place to practise: hit the moon, and you change its little orbit, which telescopes on Earth can measure.
 
 ## 04 · A clock made of shadows
 
@@ -60,7 +60,7 @@ Telescopes on Earth found clues that the models were right. From the way the ecl
 
 ## 15 · Three suspects
 
-Yet four years after the crash, this was still the only close-up of Dimorphos, taken eleven seconds before it was hit. The wound itself had never been seen. So the case had three suspects. Maybe DART dug a deep crater, like a bullet hole. Maybe the whole asteroid had slumped and changed its shape, leaving no clear crater at all. Or maybe, beneath the settling dust, it looked almost the same as before. Telescopes could narrow it down, but only a visit could settle it. Someone had to go back to the scene.
+Yet four years after the crash, this was still the last view of the whole moon, taken eleven seconds before it was hit. The wound itself had never been seen. So the case had three suspects. Maybe DART dug a deep crater, like a bullet hole. Maybe the whole asteroid had slumped and changed its shape, leaving no clear crater at all. Or maybe, beneath the settling dust, it looked almost the same as before. Telescopes could narrow it down, but only a visit could settle it. Someone had to go back to the scene.
 
 ## 17 · The detective
 
@@ -96,7 +96,7 @@ In December, Hera began to close in. On the thirteenth, it photographed Dimorpho
 
 ## 25 · The missing number
 
-The most important clue is still missing. Without the mass of Dimorphos, nobody can say exactly how big the debris push was, and beta stays a range, from about two to about five. Hera will weigh Dimorphos by feeling its tiny pull on the spacecraft as it flies past. Then, in January, it will release its two small satellites. Milani will map the minerals of Dimorphos and the dust around it. Juventas carries a radar to look inside an asteroid for the first time, and will then try to land on Dimorphos.
+The most important clue is still missing: the mass of Dimorphos. Without it, nobody can say exactly how big the debris push was. The first estimates put beta anywhere from about two to about five. In twenty twenty-six, the study of the pair's path around the Sun found that the debris had roughly doubled the spacecraft's push, but that was measured for the pair as a whole, from far away. Hera will weigh Dimorphos directly, by feeling its tiny pull on the spacecraft as it flies past. Then, in January, it will release its two small satellites. Milani will map the minerals of Dimorphos and the dust around it. Juventas carries a radar to look inside an asteroid for the first time, and will then try to land on Dimorphos.
 
 ## 26 · Why a nudge matters
 
@@ -104,4 +104,4 @@ Why does any of this matter? Because pushing an asteroid is not about knocking i
 
 ## 27 · Two forms
 
-So, what did DART do to Dimorphos? It shortened its orbit by thirty-three minutes. It threw out a tail and a swarm of boulders, nudged both asteroids around the Sun, flattened one face into a crater as wide as the asteroid itself, and left it tumbling. The name came true. Dimorphos now has two forms, before and after. What we still do not know is what lies inside it, how much it weighs, and whether the next asteroid would take the blow the same way. Hera is still there, still measuring. The next mystery is waiting.
+So, what did DART do to Dimorphos? It shortened its orbit by thirty-three minutes. It threw out a tail and a swarm of boulders, nudged both asteroids around the Sun, flattened one face into a crater as wide as the asteroid itself, and left it tumbling. The name came true. Dimorphos now has two forms, before and after. What we still do not know is what lies inside it, how much it weighs, and whether the next asteroid would take the blow the same way. Hera is still there, still measuring. And soon, Juventas will send radar waves through Dimorphos, to find out whether it is rubble all the way to its core.

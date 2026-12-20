@@ -8,12 +8,12 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'coldPole@0|and until 2025=coldSdo@6|nobody had ever=coldLaunch@10.5|from outside the plane=coldClimb@3|in over 400 years=archive|the poles stayed=rimSliver|to look at them=climbTease|by the end=promise|this is mysteries=title',
+  1: 'coldPole@0|and until twenty twentyfive=coldSdo@6|nobody had ever=coldLaunch@10.5|from outside the plane=coldClimb@3|in over four hundred years=archive|the poles stayed=rimSliver|to look at them=climbTease|by the end=promise|this is mysteries=title',
   2: 'eclipticPlane|so from earth=viewFromEarth|measuring the magnetic=coinRim',
   3: 'velocityTurn|doing it with=deltaV|they borrowed=slingTease',
   4: 'ulyssesDeploy|it flew out=ulyssesRoute|ulysses became the=ulyssesArt',
   5: 'windDial|pouring out of dark=coronalHole',
-  6: 'ulyssesTimeline|in june 2009=ulyssesEnd',
+  6: 'ulyssesTimeline|in june two thousand=ulyssesEnd',
   7: 'cycleCurve|at the quiet end=barMagnet|nasa calls it=seedPole',
   8: 'sunspotPairs|when the spots break=conveyor',
   9: 'flipCaps|astronomers have tracked=rimPixels|which raises a question=flipQuestion',

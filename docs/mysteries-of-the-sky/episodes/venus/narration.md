@@ -52,7 +52,7 @@ Here is the strange part. Venus is almost twice as far from the Sun as Mercury, 
 
 ## 08 · A thermos falling into a furnace
 
-To survive even an hour, a lander was built like a thermos. Its heart was a sealed titanium sphere about eighty centimetres across, joined with gold wire seals. Around it sat twelve centimetres of insulation. Inside was a block of lithium salt that melts at thirty degrees and soaks up heat as it does, the way ice keeps a drink cold. Before entry, the whole lander was chilled to ten degrees below zero. By the end of its signal, less than an hour after landing, the inside of Venera nine had warmed to about sixty degrees. On our clock, Venera thirteen has now been down for more than an hour.
+To survive even an hour, a lander was built like a thermos. Its heart was a sealed titanium sphere about eighty centimetres across, joined with gold wire seals. Around it sat twelve centimetres of insulation. Inside was a block of lithium salt that melts at thirty degrees and soaks up heat as it does, the way ice keeps a drink cold. Before entry, the whole lander was chilled to ten degrees below zero. After about an hour on the surface, the inside had warmed to about sixty degrees. On our clock, Venera thirteen has now been down for more than an hour.
 
 ## 09 · Falling through the clouds
 
@@ -104,4 +104,4 @@ Back on the surface, our clock has reached a hundred and twenty-seven minutes. V
 
 ## 27 · The next mystery
 
-Those panoramas from nineteen eighty-two remain our last look at Venus from the ground. Until another probe falls through the clouds, they are all we have. But far beyond the asteroid belt, there is one more world where a single probe fell through thick orange haze, landed, and took pictures before falling silent. The next mystery: the only photos ever taken on the surface of Titan.
+Those panoramas from nineteen eighty-two remain our last look at Venus from the ground. Until another probe falls through the clouds, there will be no new ones. But far beyond the asteroid belt, there is one more world where a single probe fell through thick orange haze, landed, and took pictures before falling silent. The next mystery: the only photos ever taken on the surface of Titan.

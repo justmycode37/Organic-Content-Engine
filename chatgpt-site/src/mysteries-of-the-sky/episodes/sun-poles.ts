@@ -1147,7 +1147,7 @@ function ulyssesTimeline(t: number, g: number) {
   });
   // the whole mission, and the polar orbit inside it
   const km = ease(t, 0.8, 1.8) * (1 - on(t, 'its second pair', 1));
-  const kp2 = on(t, '17 of them', 1) * (1 - on(t, 'its second pair', 1));
+  const kp2 = on(t, 'seventeen of them', 1) * (1 - on(t, 'its second pair', 1));
   c.save();
   c.globalAlpha = km;
   line([[X(1990.77), y0 - 40], [X(2009.5), y0 - 40]], '#ffe1cf', 2.5);
@@ -1157,8 +1157,8 @@ function ulyssesTimeline(t: number, g: number) {
   label('mission: more than 18 years', X(1990.77), y0 - 52, km, 22, ink, 'left');
   label('over the poles: ≈ 17 years', X(2009.5), y0 - 52, kp2, 22, coral, 'right');
   label('near maximum: fast and slow wind mixed everywhere', 640, 610, on(t, 'were mixed', 1), 22, ink, 'center');
-  const kp = on(t, 'pressure 20', 1);
-  num('−20%', X(2007.5), 300, kp, 40, 'center', t, 'pressure 20');
+  const kp = on(t, 'pressure twenty', 1);
+  num('−20%', X(2007.5), 300, kp, 40, 'center', t, 'pressure twenty');
   label('solar wind pressure', X(2007.5), 254, kp, 20, ink, 'center');
   label('vs the 1990s', X(2007.5), 334, kp, 18, muted, 'center');
 }

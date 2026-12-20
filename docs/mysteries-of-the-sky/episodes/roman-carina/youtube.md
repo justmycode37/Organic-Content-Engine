@@ -42,11 +42,11 @@ revealing ones that were already there?
 8:08 Strangers in the picture
 8:35 Reading ages in infrared light
 9:02 The test, and its trap
-9:28 Eta Carinae, just out of frame
+9:27 Eta Carinae, just out of frame
 9:54 The whole nebula, next
-10:22 What Roman cannot see
-10:48 Back out to a billion
-11:17 Making stars, or revealing them?
+10:21 What Roman cannot see
+10:47 Back out to a billion
+11:16 Making stars, or revealing them?
 
 Key sources:
 - NASA, "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex" (7 Dec 2026), and the narrated tour of the Carina Nebula Complex
