@@ -21,6 +21,11 @@ while [ -z "$MY" ]; do
       [ -n "$p" ] && ! kill -0 $p 2>/dev/null && rm -rf $L/slot$i
     fi
   done
+  freegb=$(df -g / | awk 'NR==2{print $4}')
+  if [ -z "$MY" ] && [ "${freegb:-0}" -lt "${MOTS_MIN_FREE_GB:-5}" ]; then   # disk gate: don't start heavy work below 5 GB free
+    [ -z "$warned" ] && { print -u2 "renderslot: only ${freegb} GB free (< ${MOTS_MIN_FREE_GB:-5} GB) - waiting for disk space"; warned=1 }
+    sleep 30; continue
+  fi
   if [ -z "$MY" ] && [ "$(nexthead)" = "$$" ]; then
     for i in $(seq 1 $N); do
       if mkdir $L/slot$i 2>/dev/null; then print $$ > $L/slot$i/pid; MY=slot$i; break; fi
