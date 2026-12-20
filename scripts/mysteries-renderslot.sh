@@ -1,28 +1,31 @@
 #!/bin/zsh
-# renderslot.sh <command...> : run CPU/memory-heavy work in the ONE machine-wide slot, FIRST COME FIRST SERVED.
+# renderslot.sh <command...> : run CPU/memory-heavy work in the shared machine-wide heavy-work slots, FIRST COME FIRST SERVED.
 # Covers renders, ships, and any ffmpeg transcode, footage cut or 4K decode longer than a single-frame grab.
-# Owner rule (2026-12-19): one heavy job at a time, nice 10, ffmpeg at most 4 threads (-threads 4), keep about 2 of the 10 cores free.
-# Fairness: each waiter takes a timestamped ticket in locks/queue. Only the oldest live ticket may take the slot,
-# and a finishing job hands the slot directly to the next ticket, so nobody can jump the queue.
+# Owner rules (2026-12-19/20): at most 2 heavy jobs at once (MOTS_SLOTS, default 2), each at nice 10,
+# ffmpeg at most 4 threads (-threads 4); stay around 8 of the 10 cores so the Mac stays usable.
+# Fairness: each waiter takes a timestamped ticket in locks/queue; only the oldest live ticket may take a free slot,
+# so nobody can jump the queue. Silicon Footnote's render-any.sh uses this same script.
 zmodload zsh/datetime
 L=~/.cache/mots-tools/locks; Q=$L/queue; mkdir -p $Q
+N=${MOTS_SLOTS:-2}
 T=$Q/$(printf '%.6f' $EPOCHREALTIME)-$$
 print -r -- "$PWD :: $*" > $T
+MY=""
 nexthead() { local t p; for t in $Q/*(N); do p=${t##*-}; if kill -0 $p 2>/dev/null; then print $p; return; else rm -f $t; fi; done }
-cleanup() {
-  rm -f $T
-  if [ "$(cat $L/slot1/pid 2>/dev/null)" = "$$" ]; then
-    local n=$(nexthead); if [ -n "$n" ]; then print $n > $L/slot1/pid; else rm -rf $L/slot1; fi
-  fi
-}
+cleanup() { rm -f $T; [ -n "$MY" ] && [ "$(cat $L/$MY/pid 2>/dev/null)" = "$$" ] && rm -rf $L/$MY }
 trap cleanup EXIT; trap 'exit 143' INT TERM HUP
-while true; do
-  [ "$(cat $L/slot1/pid 2>/dev/null)" = "$$" ] && break                       # slot handed to me
-  if [ -d $L/slot1 ]; then p=$(cat $L/slot1/pid 2>/dev/null)
-    [ -n "$p" ] && ! kill -0 $p 2>/dev/null && rm -rf $L/slot1                  # stale holder
+while [ -z "$MY" ]; do
+  for i in $(seq 1 $N); do                                                     # clear stale holders
+    if [ -d $L/slot$i ]; then p=$(cat $L/slot$i/pid 2>/dev/null)
+      [ -n "$p" ] && ! kill -0 $p 2>/dev/null && rm -rf $L/slot$i
+    fi
+  done
+  if [ "$(nexthead)" = "$$" ]; then
+    for i in $(seq 1 $N); do
+      if mkdir $L/slot$i 2>/dev/null; then print $$ > $L/slot$i/pid; MY=slot$i; break; fi
+    done
   fi
-  if [ "$(nexthead)" = "$$" ] && mkdir $L/slot1 2>/dev/null; then print $$ > $L/slot1/pid; break; fi
-  sleep 10
+  [ -z "$MY" ] && sleep 10
 done
 rm -f $T
 nice -n 10 "$@"; rc=$?
