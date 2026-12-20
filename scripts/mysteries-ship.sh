@@ -13,5 +13,5 @@ D="$HOME/Movies/Mysteries of the Sky/Ready to Post/$N"; mkdir -p "$D"
 ffmpeg -v error -y -ss $TS -i $W/video-01.mp4 -frames:v 1 $W/thumb-frame.png
 [ -f "$D/$N - Thumbnail.png" ] || cp $W/thumb-frame.png "$D/$N - Thumbnail.png"
 ffmpeg -v error -y -i "artifacts/mysteries-of-the-sky/$SLUG/$N.mp4" -map 0 -threads 4 -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a copy -c:s copy -map_metadata 0 -map_chapters 0 -movflags +faststart "$D/$N.mp4"
-REV=${REV:-r1}; mkdir -p artifacts/mysteries-of-the-sky/$SLUG/reviews/$REV; cp "$D/$N.mp4" artifacts/mysteries-of-the-sky/$SLUG/reviews/$REV/$REV.mp4
+REV=${REV:-r1}; mkdir -p artifacts/mysteries-of-the-sky/$SLUG/reviews/$REV; ln -f "$D/$N.mp4" artifacts/mysteries-of-the-sky/$SLUG/reviews/$REV/$REV.mp4  # hard link to the master: no extra disk
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$D/$N.mp4"
