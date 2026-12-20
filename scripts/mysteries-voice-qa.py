@@ -81,10 +81,26 @@ for tag in tags:
         kind = "NUM" if numeric(w) and (not h or numeric(h)) or (not w and numeric(h)) else "WORD"
         ctx = " ".join(want[max(0, a1 - 4):a1])
         hunks.append((kind, f"…{ctx} [{' '.join(w)}] → heard [{' '.join(h)}]"))
-    real = [h for k, h in hunks if k == "WORD"]
+    # A long silence inside a phrase in the TTS alignment often hides an extra, garbled utterance.
+    wj = work / f"{tag}.words.json"
+    if wj.exists():
+        ws = [w for w in json.loads(wj.read_text()).get("words", []) if w.get("type", "word") == "word"]
+        for a, b in zip(ws, ws[1:]):
+            if b["start"] - a["end"] > 0.8 and not re.search(r"[.,;:!?…—–)\"”]$", a["text"]):
+                hunks.append(("GAP", f"{b['start'] - a['end']:.2f} s silence inside a phrase: "
+                                     f"“{a['text']} … {b['text']}” at {a['end']:.2f} s"))
+        # ...or inside one stretched word (apollo-sites ch27: "the" lasted 1.02 s around a garbled insert).
+        for i, a in enumerate(ws[:-1]):
+            letters = re.sub(r"[^A-Za-z]", "", a["text"])
+            if re.search(r"\d", a["text"]) or letters.isupper() or re.search(r"[.!?…]$", a["text"]):
+                continue
+            dur = a["end"] - a["start"]
+            if dur > 0.7 and dur > 0.35 + 0.09 * len(letters):
+                hunks.append(("GAP", f"word “{a['text']}” stretched to {dur:.2f} s at {a['start']:.2f} s"))
+    real = [h for k, h in hunks if k in ("WORD", "GAP")]
     bad += bool(real)
     print(f"{tag}: {'OK' if not real else 'CHECK'}  words={len(want)} heard={len(heard)} "
-          f"word-hunks={len(real)} num-hunks={len(hunks) - len(real)}")
+          f"word/gap-hunks={len(real)} num-hunks={len(hunks) - len(real)}")
     for k, h in hunks:
         print(f"   {k:4} {h}")
 sys.exit(1 if bad else 0)
