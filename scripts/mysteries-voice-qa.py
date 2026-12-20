@@ -37,7 +37,9 @@ BRIT = {"centre": "center", "colour": "color", "colours": "colors", "metres": "m
         "kilometres": "kilometers", "kilometre": "kilometer", "grey": "gray", "analyse": "analyze", "disc": "disk",
         "discs": "disks", "catalogue": "catalog", "snowplough": "snowplow", "ploughing": "plowing", "sulphur": "sulfur",
         "energise": "energize", "modelling": "modeling", "modelled": "modeled", "sulphuric": "sulfuric",
-        "heres": "here is", "thats": "that is", "its'": "its", "whats": "what is", "theres": "there is"}
+        "heres": "here is", "thats": "that is", "its'": "its", "whats": "what is", "theres": "there is", "centimetres": "centimeters", "millimetres": "millimeters",
+        "tonnes": "tons", "vapour": "vapor", "travelling": "traveling", "manoeuvre": "maneuver", "practise": "practice",
+        "analyser": "analyzer", "analysed": "analyzed", "centred": "centered", "energised": "energized"}
 
 
 def norm(text):
