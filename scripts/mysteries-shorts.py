@@ -124,29 +124,27 @@ SHORTS = [
      ["A light that comes back", "The mirrors are fading"]),
     ("titan-landing", "titan", "2 h 27 min of falling. Then it hit the ground",
      ["The last kilometre", "Like damp sand"]),
-    ("titan-only-photos", "titan", "Only one probe ever photographed Titan's ground",
+    ("titan-only-photos", "titan", "Titan's ground: photographed only once",
      ["Stones on another world", "One command, never sent"]),
     ("venus-last-camera", "venus", "The last camera on Venus. Then nothing for 44 years",
      ["A hundred and twenty-seven minutes", "What is that lying in the dirt?"]),
     ("venus-hotter", "venus", "Twice as far from the Sun as Mercury, and hotter",
      ["Hotter than Mercury", "A thermos falling into a furnace"]),
-    ("sun-south-pole-mess", "sun-poles", "The first magnetic map of the Sun's south pole: a mess",
+    ("sun-south-pole-mess", "sun-poles", "The Sun's south pole is a magnetic mess",
      ["A pole in pieces", "Caught in the act"]),
-    ("sun-venus-ladder", "sun-poles", "Getting close to the Sun was easy. Getting above it wasn't",
+    ("sun-venus-ladder", "sun-poles", "Venus is the ladder to the Sun's poles",
      ["Built to face the Sun", "A planet for a ladder"]),
-    ("europa-more-water", "europa", "More water than all of Earth's oceans, under this ice?",
-     ["A sea nobody has seen", "A moon that should be frozen solid"]),
     ("europa-plumes", "europa", "Europa's famous water plumes may not exist",
      ["The link that broke", "What one broken link means"]),
+    # europa-more-water and dart-went-back were dropped after review: their ch01 openings end on
+    # "this film" promises and cliffhangers that a Short never pays off.
     ("carina-cliff-sliver", "roman-carina", "Webb's famous cliffs fill under 1% of this frame",
      ["Level three: the famous sliver", "Three telescopes, one cliff"]),
     ("carina-billion-pixels", "roman-carina", "1.3 billion pixels, in nine hours of observing",
      ["Webb's famous cliff is a sliver", "A Hubble-sized mirror, a wider eye"]),
     ("dart-last-seconds", "dimorphos", "DART's last 11 seconds before it hit an asteroid",
      ["The last eleven seconds", "What the witness saw"]),
-    ("dart-went-back", "dimorphos", "We hit this asteroid on purpose. Then we went back.",
-     ["The wound", "A name for the damage"]),
-    ("uranus-strangest-day", "uranus", "The only Uranus visit came on a 4%-of-the-time day",
+    ("uranus-strangest-day", "uranus", "Voyager 2 met Uranus on a 1-in-25 day",
      ["One visit, one strange day", "The squeeze"]),
     ("uranus-rings-moons", "uranus", "Webb found Kuiper-belt ice around Uranus",
      ["Webb's Uranus", "What the rings are made of"]),
@@ -216,8 +214,11 @@ def frame_overlay(hook, episode_title):
     for line in lines:
         d.text((W / 2, y), " ".join(w["text"] for w in line), font=big, fill=CREAM + (255,), anchor="mm")
         y += 82
-    foot = font("Georgia Italic.ttf", 34)
-    d.text((W / 2, 1600), f"Full episode: {episode_title}", font=foot, fill=CREAM + (175,), anchor="mm")
+    # Just under the picture: clear of the captions, YouTube's bottom overlay and the right-edge buttons.
+    label, size = f"Full episode: {episode_title}", 32
+    while size > 22 and d.textlength(label, font=font("Georgia Italic.ttf", size)) > 860:
+        size -= 1
+    d.text((W / 2, 1282), label, font=font("Georgia Italic.ttf", size), fill=CREAM + (175,), anchor="mm")
     shadow = img.filter(ImageFilter.GaussianBlur(6))
     base = Image.new("RGBA", (W, H), (8, 6, 16, 0))
     base.putalpha(Image.eval(shadow.getchannel("A"), lambda a: int(a * 0.7)))
