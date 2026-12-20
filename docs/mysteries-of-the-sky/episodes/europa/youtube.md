@@ -8,7 +8,7 @@ Europa: The Moon With More Water Than Earth
 
 ## Thumbnail words
 
-- Thumbnail A: `UNDER | THE ICE?`, red accent on "THE ICE?", small corner note "real JunoCam image". Graded from a
+- Thumbnail A: `UNDER | THE ICE?`, red accent on "THE ICE?", small corner note "JunoCam" (r4; the frame is from Eichstädt's reconstruction built from real JunoCam images, labelled "reconstructed from real JunoCam images" in the film). Graded from a
   real JunoCam frame of Europa's cracked ice: Gerald Eichstädt's reconstruction of Juno's 29 Sep 2022 flyby,
   frame at 3.0 s of the source, which is ≈ 0:02 of the film. Frame 0 uses the same frame sequence with a LUT
   fitted to this thumbnail's grade, so the click and the first second match. No CGI.
@@ -29,25 +29,25 @@ this year. Then it follows Europa Clipper and Juice, the two spacecraft on their
 2:21 The disturbance
 2:48 The flip test
 3:15 The compass answers
-3:46 An ocean now, not then
-4:12 Two oceans of water
-4:40 Galileo's last orders
-5:06 A lake inside the ice
-5:31 A ridge in Greenland
-5:58 Vapour at the south pole
-6:23 Shadows against Jupiter
-6:51 The link that broke
-7:21 What one broken link means
-7:33 The yellow salt
-7:59 Carbon in the same place
-8:33 Ingredients, not life
-9:11 Three hundred and fifty kilometres
-9:41 Twenty-nine kilometres of ice
-10:13 The case so far
-10:41 Five and a half years to Jupiter
-11:06 Forty-nine passes
-11:36 A second explorer
-12:06 The only ocean we know
+3:47 An ocean now, not then
+4:14 Two oceans of water
+4:41 Galileo's last orders
+5:07 A lake inside the ice
+5:33 A ridge in Greenland
+5:59 Vapour at the south pole
+6:24 Shadows against Jupiter
+6:53 The link that broke
+7:22 What one broken link means
+7:35 The yellow salt
+8:00 Carbon in the same place
+8:35 Ingredients, not life
+9:13 Three hundred and fifty kilometres
+9:42 Twenty-nine kilometres of ice
+10:17 The case so far
+10:44 Five and a half years to Jupiter
+11:10 Forty-nine passes
+11:40 A second explorer
+12:10 The only ocean we know
 
 Key sources:
 - NASA Science, Europa facts; Kivelson et al. 2000, Science 289 (Galileo magnetometer, 3 Jan 2000 flyby)
@@ -57,22 +57,14 @@ Key sources:
 - NASA/JPL, Juno flyby of 29 Sep 2022 and the Juno microwave radiometer ice-shell result; Szalay et al. 2024 (oxygen)
 - NASA Europa Clipper mission pages and JPL, Dec 2026 Earth flyby release; ESA Juice mission pages
 - Levin et al. 2025, Nature Astronomy (Juno microwave radiometer: 29 ± 10 km shell; pores to hundreds of metres)
-- Video: JunoCam Europa flyby reconstructions by Gerald Eichstädt (NASA/JPL/SwRI/MSSS, CC BY); NASA Europa Clipper launch coverage and highlights (14 Oct 2024; onboard views NASA/SpaceX); NASA/JPL-Caltech, Europa Clipper mission animations
+- Video: JunoCam Europa flyby reconstructions by Gerald Eichstädt (NASA/JPL/SwRI/MSSS, CC BY); NASA Europa Clipper launch coverage and highlights (14 Oct 2024; onboard views NASA/SpaceX)
 - Image licences: public domain (NASA) unless noted; JunoCam processing by Kevin M. Gill, Paul Schenk, Björn Jónsson and Brian Swift (CC BY 3.0); Webb Europa image (CC BY 4.0); Juice Earth image ESA/Juice/JMC (CC BY-SA 3.0 IGO); planet globe textures Solar System Scope (CC BY 4.0)
+- Changes: all images and clips were cropped, colour-graded and animated; the opening JunoCam flyby is reconstructed from real JunoCam images (Eichstädt). Licences: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · CC BY-SA 3.0 IGO https://creativecommons.org/licenses/by-sa/3.0/igo/ (the graded Juice image is shared under the same licence)
+- Asset pages: PIA26331 https://www.jpl.nasa.gov/images/pia26331-a-junocam-view-of-europa/ · PIA21443 https://science.nasa.gov/photojournal/hubble-sees-recurring-plume-erupting-from-europa/ · PIA17660 https://photojournal.jpl.nasa.gov/catalog/PIA17660 · PIA01295 (Tara Regio, Galileo) · PIA23873 (chaos near Agenor Linea) · Webb weic2323a https://esawebb.org/images/weic2323a/ · JunoCam flyby movies https://www.missionjuno.swri.edu/junocam/processing?id=14005 and ?id=14076 · PIA04866 (Jupiter, Cassini) https://photojournal.jpl.nasa.gov/catalog/PIA04866
 
 Narrated with a synthetic voice; imagery from NASA/ESA/ESO (credits in the film).
 
-## Shorts candidates
+## Shorts
 
-Both open on moving footage at frame 0 (owner rule 2026-12-19).
-
-1. **ch01 + ch02** "A sea nobody has seen" + "A moon that should be frozen solid" (0:00–0:23.4 + 0:25.5–0:52.6
-   of the film, ≈ 50.5 s; ch01 cut at 23.4 s, before the "This is Mysteries of the Sky" sting at 23.62 s). Opens on
-   real JunoCam footage of Europa turning past (Eichstädt reconstruction, CC BY), cutting every ~2 s through
-   Earth from Clipper's upper stage, the Falcon Heavy launch and the evidence-chain row.
-   Hook: "There may be more water under this ice than in all of Earth's oceans."
-   Resolves: why, by every simple rule, Europa should be ice all the way down, and what first said otherwise.
-2. **ch14 + ch15** "The link that broke" + "What one broken link means" (6:51.8–7:33.7 of the film, ≈ 41.9 s:
-   29.5 s + 12.5 s). Opens on the NASA/JPL animation of Europa Clipper crossing a plume (tagged "animation").
-   Hook: "Europa's famous water plumes may not exist."
-   Resolves: why losing the plumes does not sink the ocean (the other links still hold).
+Final Shorts (whole chapters only): see shorts.md. Short 1 = ch01 + ch02 (0:00.00–0:52.58); Short 2 = ch14 + ch15
+(6:53.17–7:35.08). Both open on moving JunoCam flyby reconstructions (Eichstädt, CC BY).

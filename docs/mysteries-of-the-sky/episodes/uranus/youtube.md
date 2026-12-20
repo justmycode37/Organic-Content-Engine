@@ -8,19 +8,20 @@ Uranus: The Weirdest Planet We've Only Visited Once
 
 ## Thumbnail words
 
-- Thumbnail A: `ONE VISIT | BAD TIMING?`, red accent on "BAD TIMING?". It is made from a frame in
-  the first 3 s of the film, with exactly the film's grade: ESA/Webb's rotation time-lapse of Uranus
-  (weic2602c), which is frame 0.
+- Thumbnail A: `ONE VISIT | BAD TIMING?`, red accent on "BAD TIMING?" on a dark scrim. It is made
+  from frame 0 of the film, with exactly the film's grade: ESA/Webb's rotation time-lapse of Uranus
+  (weic2602c) at its brightest two-band auroral phase.
 - Thumbnail B: the same frame with no text.
 
 ## Description
 
-Uranus rolls around the Sun on its side, gives off almost no heat of its own, and carries a
-magnetic field tilted far from its axis, and nearly everything we know about it up close comes
+Uranus rolls around the Sun on its side, seemed for decades to give off almost no heat of its own
+(new studies find about fifteen percent more energy out than in), and carries a magnetic field
+tilted far from its axis, and nearly everything we know about it up close comes
 from a few days in January 1986. In 2024, a new look at Voyager 2's data showed that the
 spacecraft arrived during a rare solar-wind squeeze, so some of Uranus's famous oddities may have
 been partly bad timing. This film sorts the real mysteries from the possible fluke, then follows
-what Webb has found since: rings and small moons whose ices resemble icy Kuiper belt objects, a
+what Webb has found since: small moons whose ices resemble water-rich Kuiper belt objects, a
 29th moon and a cooling upper atmosphere.
 
 0:00 One visit, one strange day
@@ -61,7 +62,7 @@ Key sources:
 - Elliot, Dunham and Mink, Nature 267, 328 (1977): discovery of the rings
 - National Academies, Origins, Worlds, and Life (2022 decadal survey), doi.org/10.17226/26522: Uranus Orbiter and Probe
 
-Narrated with a synthetic voice. Imagery: NASA, ESA, CSA, STScI, NASA/JPL-Caltech; ESA/Webb and ESA/Hubble images CC BY 4.0, cropped and graded; planet textures Solar System Scope, CC BY 4.0 (full credits in the film).
+Narrated with a synthetic voice. Imagery and footage: NASA, ESA, CSA, STScI, NASA/JPL-Caltech, USGS; Webb: J. DePasquale, N. Bartmann, M. El Moutamid, M. Hedman, P. Tiranti, H. Melin, M. Zamani; Hubble: A. Simon, M. H. Wong and the OPAL team, L. Lamy, L. Sromovsky, P. Fry, H. Hammel, K. Rages, M. Showalter. ESA/Webb and ESA/Hubble images and videos are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cropped and colour-graded. Planet texture maps: Solar System Scope, https://www.solarsystemscope.com/textures/ , CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Full credits in the film.
 
 ## Tags
 
@@ -69,13 +70,15 @@ Uranus, Voyager 2, James Webb Space Telescope, Uranus rings, Uranus moons, ice g
 
 ## Shorts candidates
 
-1. **"Voyager 2 met Uranus on its strangest day"**, ch01 0:00–0:09 (ESA/Webb rotation time-lapse
-   footage, "…only about four percent of the time"), then ch15 + ch17 (6:59–7:54), about 64 s. It
-   opens on real moving footage, then covers the 2024 reanalysis: the solar-wind pressure had risen
-   almost fourfold in two days, to about twenty times its level a week earlier, and the sunward
-   magnetosphere had lost an estimated four fifths of its volume.
+1. **"Voyager 2 met Uranus on its strangest day"**, about 52 s: ch01 0:00–0:08.9 (ESA/Webb rotation
+   time-lapse footage, ending on "…only about four percent of the time"), then ch15 from "In 2024, a
+   team led by Jamie Jasinski" (7:10.7) through the end of ch17 (7:54). It opens on real moving
+   footage, then covers the 2024 reanalysis: the solar-wind pressure had risen almost fourfold in
+   two days, to about twenty times its lows ten or eleven days earlier, and the sunward magnetosphere had lost
+   an estimated four fifths of its volume.
    Hook: "The only spacecraft ever to visit Uranus arrived on one of its rarest days."
-2. **"What Uranus's rings are really made of"**, ch22 + ch23 (9:49–10:53, about 64 s). It opens
-   on ESA/Webb's moving zoom footage onto the rings, then shows the 2026 NIRSpec result: water and CO₂ ice in a
-   pattern that resembles icy Kuiper belt objects.
+2. **"What Uranus's rings are really made of"**, about 48 s: ch22 0:00–0:16.4 (9:49–10:05.4, ending
+   on "…with storms at its edge."), then all of ch23 (10:21–10:53). It opens on ESA/Webb's moving
+   zoom footage onto the rings, then shows the 2026 NIRSpec result for Puck and Portia: water ice and a
+   carbon dioxide signature, with the small moons resembling water-rich Kuiper belt objects, ending on "the pieces of a visitor".
    Hook: "Webb looked at Uranus's rings and found something from the edge of the solar system."

@@ -4,7 +4,7 @@ Long-form script, about 2,400 words, about 12½ minutes. Titan narrates every ch
 
 ## 01 · One visit, one strange day
 
-Only one spacecraft has ever flown past Uranus, and we now think it arrived on one of its rarest days, the kind that comes only about four percent of the time. This is the planet, seen by the Webb telescope. It is tipped onto its side. It is as cold as Neptune, which is half again as far from the Sun. Its magnetic field is tilted, and pushed off-centre. And almost everything we know about it up close comes from a few days in January, nineteen eighty-six. By the end of this film, you will know which of those oddities are real, which one may have been a fluke of timing, and what Webb has found since. This is Mysteries of the Sky.
+Only one spacecraft has ever visited Uranus, and it may have arrived on one of its rarest days, the kind that comes about four percent of the time. So how much of what we know is bad timing? Uranus lies on its side. It is as cold as Neptune, though much closer to the Sun. Its magnetic field is tilted and off-centre. And almost all we know up close comes from a few days in January, nineteen eighty-six. This film sorts out which oddities are real, and what Webb has found since. This is Mysteries of the Sky.
 
 ## 02 · A planet that rolls
 
@@ -12,7 +12,7 @@ What would a year be like on a planet that rolls around the Sun? Most planets sp
 
 ## 03 · Forty-two years of night
 
-That tilt gives Uranus the strangest seasons in the solar system. For part of each orbit, one pole points almost straight at the Sun. The Sun circles in its sky for years on end, and never sets. Half an orbit later, the same pole faces away, into the dark. Near the poles, that means roughly forty-two years of daylight, followed by roughly forty-two years of night. Someone born at the north pole at sunset would be middle-aged before the next sunrise. Only near the equinoxes does the whole planet get an ordinary day and night, one every seventeen hours.
+That tilt gives Uranus the strangest seasons in the solar system. For part of each orbit, one pole points almost straight at the Sun. The Sun circles in its sky for years on end, and never sets. Half an orbit later, the same pole faces away, into the dark. Near the poles, that means roughly forty-two years of daylight, followed by roughly forty-two years of night. Someone born at the north pole at sunset would be middle-aged before the next sunrise. Only near the equinoxes do most latitudes get an ordinary day and night, one every seventeen hours.
 
 ## 04 · What knocked it over?
 
@@ -28,7 +28,7 @@ Uranus seemed to have no such heat. When Voyager two measured it, the planet gav
 
 ## 07 · The only visitor
 
-All of this rests on one visit. Voyager two left Earth on the twentieth of August, nineteen seventy-seven. It swung past Jupiter, then Saturn, and reached Uranus eight and a half years after launch. On the twenty-fourth of January, nineteen eighty-six, it passed about eighty-one thousand five hundred kilometres above the cloud tops. The closest, most detailed look lasted only about five and a half hours. Four days later, the space shuttle Challenger was lost, and Uranus vanished from the news. No spacecraft has been back since.
+All of this rests on one visit. Voyager two left Earth on the twentieth of August, nineteen seventy-seven. It swung past Jupiter, then Saturn, and reached Uranus eight and a half years after launch. On the twenty-fourth of January, nineteen eighty-six, it passed about eighty-one thousand five hundred kilometres above the cloud tops. The closest, most detailed look lasted only about five and a half hours. Four days later, the space shuttle Challenger was lost, and Uranus was overshadowed in the news. No spacecraft has been back since.
 
 ## 08 · A blank blue-green face
 
@@ -62,9 +62,11 @@ Inside that bubble, Voyager found two things that did not belong together. Its b
 
 Unless Voyager had simply arrived at the wrong moment. This is one of the last pictures it took of Uranus, a thin crescent, taken the day after its closest approach. Remember the strange day from the beginning of this film? In twenty twenty-four, a team led by Jamie Jasinski, at NASA's Jet Propulsion Laboratory, went back to Voyager's old data from the days before it arrived. They asked a simple question. What had the Sun been doing?
 
+(Chapter 16 is the on-screen credits card, with no narration; the build scripts play it after chapter 28, so chapter 16 has no heading here.)
+
 ## 17 · The squeeze
 
-The answer was in the solar wind. Voyager two had measured it on the way in, and for two days before the flyby, its pressure kept rising, almost fourfold. When Voyager arrived, the wind was pushing about twenty times harder than it had a week or so earlier. It had squashed the magnetosphere. A week earlier, by the team's estimate, Voyager would have crossed its outer edge about twenty-eight Uranus radii from the planet. Instead, it met that edge at about seventeen. On the side facing the Sun, the bubble had lost roughly four fifths of its volume.
+The answer was in the solar wind. Voyager two had measured it on the way in, and for two days before the flyby, its pressure kept rising, almost fourfold. When Voyager arrived, the wind was pushing about twenty times harder than at its lows, ten or eleven days earlier. It had squashed the magnetosphere. A week earlier, by the team's estimate, Voyager would have crossed its outer edge about twenty-eight Uranus radii from the planet. Instead, it met that edge at about seventeen. On the side facing the Sun, the bubble had lost roughly four fifths of its volume.
 
 ## 18 · Four days in a hundred
 
@@ -72,7 +74,7 @@ How unusual was that? The team estimated that Uranus is squeezed this hard only 
 
 ## 19 · Moons that may be alive
 
-That changes the story of the moons, too. If the plasma was missing because of the solar wind, it no longer proves that the moons are dead. Some may be active after all. Webb has found carbon dioxide ice concentrated on the moon Ariel, and hints that it comes from inside. A study of Miranda's surface suggests that within the last few hundred million years, it hid an ocean at least a hundred kilometres deep. A thin layer of it might even survive today.
+That changes the story of the moons, too. If the plasma was missing because of the solar wind, that weakens the case for quiet, inactive moons. Some may be active after all. Webb has found carbon dioxide ice concentrated on the moon Ariel, and hints that it comes from inside. A study of Miranda's surface suggests that within the last few hundred million years, it hid an ocean at least a hundred kilometres deep. A thin layer of it might even survive today.
 
 ## 20 · Other numbers, revised
 
@@ -88,7 +90,7 @@ Then came the James Webb Space Telescope. In infrared light, Uranus is no longer
 
 ## 23 · What the rings are made of
 
-In twenty twenty-six, a team at Caltech published what Webb's spectrograph saw when it was aimed at the rings, and at four of the small moons that orbit among them. Reflected sunlight carries the fingerprints of what a surface is made of. The team found water ice and carbon dioxide ice, in a pattern that closely matches water-rich bodies in the Kuiper belt, the icy zone beyond Neptune. And the ice signatures grow deeper farther from the planet. To the team, these rings and moons look less like local material, and more like the pieces of a visitor.
+In twenty twenty-six, a team at Caltech published what Webb's spectrograph saw when it was aimed at two small moons, Puck and Portia. The same observations also caught the rings, plus two more moons. Reflected sunlight carries the fingerprints of what a surface is made of. The team found water ice, along with a carbon dioxide signature, and the small moons closely resemble water-rich bodies in the Kuiper belt, the icy zone beyond Neptune. And the ice signatures grow deeper farther from the planet. To the team, these rings and moons look less like local material, and more like the pieces of a visitor.
 
 ## 24 · The shattered visitor
 
@@ -96,7 +98,7 @@ Where could that visitor have come from? The team offers two possibilities. Perh
 
 ## 25 · Moon number twenty-nine
 
-Webb is still finding pieces. On the second of February, twenty twenty-five, in a series of ten forty-minute exposures, it caught a faint dot moving with Uranus. It was a new moon, so far known only by a catalogue number, and probably only about ten kilometres across. It circles about fifty-six thousand kilometres from the planet's centre, between the orbits of two other small moons, Ophelia and Bianca. Even at its closest, Voyager two stayed about twice as far out, and the moon was far too small and faint for its cameras. It is the twenty-ninth known moon of Uranus.
+Webb is still finding pieces. On the second of February, twenty twenty-five, in a series of ten forty-minute exposures, it caught a faint dot moving with Uranus. It was a new moon, so far known only by a catalogue number, and probably only about ten kilometres across. It circles about fifty-six thousand kilometres from the planet's centre, between the orbits of two other small moons, Ophelia and Bianca. Even at its closest, Voyager two stayed about twice as far out, and the moon was probably too faint for its cameras to pick out. It is the twenty-ninth known moon of Uranus.
 
 ## 26 · The air above the clouds
 

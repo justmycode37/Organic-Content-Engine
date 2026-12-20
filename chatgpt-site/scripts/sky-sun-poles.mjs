@@ -8,7 +8,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'coldPole@0|and until twenty twentyfive=coldSdo@6|nobody had ever=coldLaunch@10.5|from outside the plane=coldClimb@3|in over four hundred years=archive|the poles stayed=rimSliver|to look at them=climbTease|by the end=promise|this is mysteries=title',
+  1: 'coldPole@0|and until twenty twentyfive=coldSdo@6|nobody had ever=coldLaunch@10.5|from outside the plane=coldClimb@3|for over four hundred years=coldViews@0|the poles stayed=rimSliver|though the suns=rimMemory|to see them=climbTease|by the end=promise|this is mysteries=title',
   2: 'eclipticPlane|so from earth=viewFromEarth|measuring the magnetic=coinRim',
   3: 'velocityTurn|doing it with=deltaV|they borrowed=slingTease',
   4: 'ulyssesDeploy|it flew out=ulyssesRoute|ulysses became the=ulyssesArt',
@@ -24,21 +24,21 @@ const plan = {
   14: 'soloVenus|each time it swings=venusLadder|through all of that=oldAngle',
   15: 'mosaicHero|but look at the top=mosaicPoles|400 years of solar=archiveEcho',
   17: 'flyby2025|but for the first=viewLift|in midmarch=pointing|and solar orbiter took=tiltHero',
-  18: 'footPole@3.6|where every older=southPoleZoom|in visible light=phiVisible|in the magnetic map=magPeek|and a month later=northPole',
+  18: 'footPole@0|where every older=southPoleZoom|in visible light=phiVisible|in the magnetic map=footMag@9|and a month later=northPole',
   19: 'footMag@0|made by the=magnetogram',
   20: 'bothPoles|another team tracked=networkDrift|the conveyor had been=conveyorEnd',
   21: 'slantView|the best views=orbitWindow|the fast wind=openList',
   22: 'flyby2026|each step trades=viewLadder',
   23: 'seedGrowth|and this time=highWatch|whether the seed=stormySun',
-  24: 'dynamoCut|does the poleward=flowCells|and why around 2008=weakCycle',
+  24: 'flowCells',
   25: 'recap|our star is not=sphereTurn|the next mystery=venusBridge',
   16: 'credits',
 };
 // Real footage, already moving at frame 0 (owner rule 2026-12-19): the cold open, the launch,
 // the first look at the pole and the moving magnetic map. Clips are pre-cut and graded to
 // 1280x720/24 fps in the work folder (foot-*.mp4); captions and credits ride on PNG overlays.
-const FOOT = ['coldPole', 'coldSdo', 'coldLaunch', 'coldClimb', 'footLaunch', 'footRise', 'footPole', 'footMag'];
-const archives = { coldPole: 'foot-coldPole', coldSdo: 'foot-coldSdo', coldLaunch: 'foot-launchRise', coldClimb: 'foot-venus', footLaunch: 'foot-launchPad', footRise: 'foot-ascent', footPole: 'foot-footPole', footMag: 'foot-mag' };
+const FOOT = ['coldPole', 'coldSdo', 'coldLaunch', 'coldClimb', 'coldViews', 'footLaunch', 'footRise', 'footPole', 'footMag'];
+const archives = { coldPole: 'foot-coldPole3', coldSdo: 'foot-coldSdo', coldLaunch: 'foot-launchRise', coldClimb: 'foot-venus', coldViews: 'foot-coldViews', footLaunch: 'foot-launchPad', footRise: 'foot-ascent', footPole: 'foot-footPole2', footMag: 'foot-mag2' };
 const archiveOverlays = Object.fromEntries(FOOT.map((k) => [k, join(work, 'ov-' + k + '.png')]));
 // music-only holds after the big reveals: title sting, the first polar image, the mess, the bridge
 const pads = { 1: 2.0, 17: 1.8, 18: 2.3, 19: 2.0, 25: 2.5 };

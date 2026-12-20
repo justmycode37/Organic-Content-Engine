@@ -1,10 +1,10 @@
-# Mercury, the Hardest Planet to Reach
+# Mercury: The Closest Planet Is the Hardest to Reach
 
 Long-form script, problem to solution, about 2,450 words in 25 chapters. Titan narrates every chapter. Facts checked on 2026-12-19 against ESA, NASA, JHUAPL and the papers in sources.md.
 
 ## 01 · Closest, and hardest
 
-Mercury is the closest planet to the Sun, and the hardest planet in the solar system to stop at. Getting into orbit around it takes more energy than sending a probe all the way to Pluto. On the twenty-first of November, twenty twenty-six, after eight years and nine planetary flybys, the European and Japanese mission BepiColombo finally made it, and even then, its main burn stopped early. By the end of this film, you will know why the planet closest to the Sun is the hardest to reach, and why a world that bakes at four hundred and thirty degrees is hiding ice. This is Mysteries of the Sky.
+Mercury is the closest planet to the Sun, and the hardest planet in the solar system to stop at. Getting into orbit around it takes more energy than sending a probe all the way past Pluto. In November twenty twenty-six, after eight years and nine planetary flybys, the European and Japanese mission BepiColombo finally made it, and even then, its main burn stopped early. By the end of this film, you will know why the planet closest to the Sun is the hardest to reach, and why a world that bakes at four hundred and thirty degrees is hiding ice. This is Mysteries of the Sky.
 
 ## 02 · Falling is the easy part
 
@@ -20,7 +20,7 @@ With ordinary rocket fuel, just being captured by Mercury from that speed means 
 
 ## 05 · Borrowing from planets
 
-A gravity assist is a trade with a moving world. Fly across the path in front of a planet as it travels around the Sun, and its gravity tugs you backwards, so you leave slower than you came, measured against the Sun. The planet gains exactly the momentum you lost, but it is so massive that its own speed barely changes at all. The flyby costs no fuel at all. The catch is time. Every pass has to be lined up years in advance, and each one only takes off a little speed.
+A gravity assist is a trade with a moving world. Fly across the path in front of a planet as it travels around the Sun, and its gravity tugs you backwards, so you leave slower than you came, measured against the Sun. The planet gains exactly the momentum you lost, but it is so massive that its own speed barely changes at all. Ideally, the flyby itself costs no fuel at all. The catch is time. Every pass has to be lined up years in advance, and each one only takes off a little speed.
 
 ## 06 · The first slingshot
 
@@ -44,7 +44,7 @@ For four years, MESSENGER circled Mercury more than four thousand times, and too
 
 ## 11 · Ice beside the Sun
 
-In nineteen ninety-one, radio telescopes on Earth bounced radar off Mercury and saw bright patches at its poles, echoing back the way ice does. On a planet where the daytime ground reaches four hundred and thirty degrees Celsius, that seemed absurd. Here is the trick. Mercury's spin axis is almost perfectly upright, tilted by only about a thirtieth of a degree. At the poles, the Sun just skims the horizon. The floors of deep craters there never see direct sunlight at all, and stay colder than minus one hundred and seventy degrees.
+In nineteen ninety-one, radio telescopes on Earth bounced radar off Mercury and saw bright patches at its poles, echoing back the way ice does. On a planet where the daytime ground reaches four hundred and thirty degrees Celsius, that seemed absurd. Here is the trick. Mercury's spin axis is almost perfectly upright, tilted by only about a thirtieth of a degree. At the poles, the Sun just skims the horizon. The floors of deep craters there never see direct sunlight at all, and the coldest of them stay below minus one hundred and seventy degrees.
 
 ## 12 · Proof under a dark blanket
 
@@ -76,7 +76,7 @@ Then came the long fall inward, and the flybys. Earth, in April twenty twenty. V
 
 ## 20 · Eyes on the way past
 
-BepiColombo's real science cameras were hidden inside the stack, so all it could see on the way were three small monitoring cameras, built to check its own antennas and booms. They became its eyes. On the first Mercury flyby, they caught the planet from a few thousand kilometres away, with parts of the spacecraft in the foreground. And on the sixth, in January twenty twenty-five, one of them looked straight across the north pole, at the craters whose floors never see the Sun: Prokofiev, Kandinsky, Tolkien and Gordimer.
+BepiColombo's real science cameras were hidden inside the stack, so all it could see on the way were three small monitoring cameras, built to check its own antennas and booms. They became its eyes. On the first Mercury flyby, they caught the planet from a few thousand kilometres away, with parts of the spacecraft in the foreground. And on the sixth, in January twenty twenty-five, one of them looked straight across the north pole, at craters where parts of the floors never see the Sun: Prokofiev, Kandinsky, Tolkien and Gordimer.
 
 ## 21 · The engine that faltered
 

@@ -2,15 +2,15 @@
 // and HMI frames, Ulysses on STS-41, the Ulysses wind plot, Parker's WISPR frames and launch,
 // SoloHI's Venus and the EUI mosaic are real images, palette-graded (magnetograms keep their two
 // polarities as coral and lilac). Globes, orbits, the conveyor belt, the current sheet, the
-// cut-away and all gauges are schematic. Sunspot curves are traced from SILSO's smoothed series.
+// cut-away and all gauges are schematic. Sunspot curves are NOAA SWPC's smoothed series.
 // Chartreuse marks measured values only, while they are spoken.
 import { c, W, H } from './stage.ts';
-import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, grade, load, cover, setTimeline, episodeFrame, arriveByMosaic, cutTo, cue as shotCue } from './aurora-core.ts';
+import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, grade, load, cover, setTimeline, episodeFrame, arriveByMosaic, cutTo, cue as shotCue, type Cue } from './aurora-core.ts';
 import { path, dot } from './aurora-scenes.ts';
 import { cue as phraseAt, lime, hash, on, dusk, sphere, framed, framedPoint, label as kitLabel, stars, photoShot, grad, line, lensGlow, arrow as kitArrow, globe, scrim } from './sky-kit.ts';
 import { preparePlanets } from '../index.ts';
 import words from './sun-poles/words.json';
-import silso from './sun-poles/silso-smoothed.json';
+import silso from './sun-poles/sunspots-noaa.json';
 import cutList from './sun-poles/cuts.json';
 import tiltUrl from './sun-poles/tilt.jpg';
 import tiltSouthUrl from './sun-poles/tilt-south.jpg';
@@ -358,7 +358,7 @@ function texBall(cx: number, cy: number, r: number, B: number, spin: number) {
 }
 type Patch = { lat: number; lon: number; s: number; col: string; a?: number };
 /** The Sun as a graded, glowing sphere seen from latitude B, with an optional grid and surface patches. */
-function sunBall(cx: number, cy: number, r: number, B: number, o: { spin?: number; grid?: number; patches?: Patch[]; poles?: number; equator?: number; glow?: number; roll?: number } = {}) {
+function sunBall(cx: number, cy: number, r: number, B: number, o: { spin?: number; grid?: number; patches?: Patch[]; poles?: number; equator?: number; glow?: number; roll?: number; tex?: boolean } = {}) {
   if (o.roll) {
     c.save();
     c.translate(cx, cy);
@@ -370,7 +370,18 @@ function sunBall(cx: number, cy: number, r: number, B: number, o: { spin?: numbe
   const spin = o.spin ?? 0;
   lensGlow(cx, cy, r * 2.1, '#f0878f', 0.3 * (o.glow ?? 1));
   lensGlow(cx, cy, r * 1.35, '#ffe1cf', 0.3 * (o.glow ?? 1));
-  texBall(cx, cy, r, B, spin);
+  if (o.tex) texBall(cx, cy, r, B, spin);
+  else {
+    // schematic Sun: a plain warm disc, so drawn globes never pass for imagery
+    const pg = c.createRadialGradient(cx - r * 0.25, cy - r * 0.3, r * 0.1, cx, cy, r);
+    pg.addColorStop(0, '#fff4ea');
+    pg.addColorStop(0.55, '#ffd9a8');
+    pg.addColorStop(1, '#f0878f');
+    c.fillStyle = pg;
+    c.beginPath();
+    c.arc(cx, cy, r, 0, tau);
+    c.fill();
+  }
   // limb darkening, so the ball reads as a sphere
   const ld = c.createRadialGradient(cx, cy, r * 0.55, cx, cy, r);
   ld.addColorStop(0, '#0d0a1e00');
@@ -469,7 +480,8 @@ function latGauge(x: number, y: number, R: number, B: number, a = 1, value?: str
   label('N pole', x + 8, y - R - 14, a, 18, muted, 'left');
   label('S pole', x + 8, y + R + 34, a, 18, muted, 'left');
   if (value) label(value, x + R + 40, y + 12, a, 40, valueCol, 'left', 'title');
-  label('viewing latitude', x + R + 42, y + 44, a, 18, muted, 'left');
+  label('maximum', x + R + 42, y + 44, a, 18, muted, 'left');
+  label('viewing latitude', x + R + 42, y + 66, a, 18, muted, 'left');
 }
 let ringPart: 'both' | 'front' = 'both';
 /** Redraw only the near halves of rings, after the Sun, so orbits pass in front of it. */
@@ -584,7 +596,7 @@ function snAxes(x0: number, y0: number, x1: number, y1: number, ya: number, yb: 
     line([[x, y1], [x, y1 + 9]], '#c9b9dd99', 2);
     label(String(yr), x, y1 + 36, a, 19, muted, 'center');
   }
-  label('sunspot number (13-month smoothed) · SILSO, Royal Observatory of Belgium', x1, y1 + 70, a * 0.9, 18, muted, 'right');
+  label('sunspot number (13-month smoothed) · NOAA SWPC', x1, y1 + 70, a * 0.9, 18, muted, 'right');
 }
 function sidePhoto(key: string, title: string, sub: string, o: { x?: number; w?: number; h?: number; fx?: number; fy?: number; z?: number; rate?: number; left?: boolean } = {}) {
   return (t: number, g: number) => {
@@ -603,6 +615,53 @@ function full(key: string, z: number, rate: number, fx: number, fy: number, t: n
   c.fillStyle = '#0d0a1e';
   c.fillRect(-40, -40, W + 80, H + 80);
   framed(P[key], W / 2, H / 2, W + 80, H + 80, z + rate * t, fx, fy);
+}
+let softCv: HTMLCanvasElement | null = null;
+/** Like framed(), but the photo dissolves into the background on all sides: no box edge. */
+function soft(img: HTMLCanvasElement, cx: number, cy: number, w: number, h: number, zoom: number, fx = 0.5, fy = 0.5) {
+  const O = 80;
+  if (!softCv) {
+    softCv = document.createElement('canvas');
+    softCv.width = W + 2 * O;
+    softCv.height = H + 2 * O;
+  }
+  const x = softCv.getContext('2d')!;
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over';
+  x.clearRect(0, 0, softCv.width, softCv.height);
+  const s = Math.max(w / img.width, h / img.height) * zoom,
+    iw = img.width * s,
+    ih = img.height * s;
+  const ix = Math.min(cx - w / 2, Math.max(cx + w / 2 - iw, cx - fx * iw)),
+    iy = Math.min(cy - h / 2, Math.max(cy + h / 2 - ih, cy - fy * ih));
+  x.save();
+  x.beginPath();
+  x.rect(cx - w / 2 + O, cy - h / 2 + O, w, h);
+  x.clip();
+  x.drawImage(img, ix + O, iy + O, iw, ih);
+  x.restore();
+  x.globalCompositeOperation = 'destination-in';
+  x.translate(cx + O, cy + O);
+  x.scale(w / 2, h / 2);
+  const m = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+  m.addColorStop(0, '#000');
+  m.addColorStop(0.58, '#000');
+  m.addColorStop(0.8, '#00000099');
+  m.addColorStop(1, '#0000');
+  x.fillStyle = m;
+  x.fillRect(-1.5, -1.5, 3, 3);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over';
+  c.drawImage(softCv, -O, -O);
+}
+function seqLabels(t: number, items: [string, string, string?][], x: number, y: number, size: number, align: CanvasTextAlign) {
+  const at = items.map(([ph]) => (ph ? phraseAt(ph) : 0));
+  items.forEach(([, s, col], i) => {
+    if (at[i] > 1e3) return;
+    const next = at.slice(i + 1).find((v) => v < 1e3);
+    const a = (i === 0 && !items[0][0] ? ease(t, 0.2, 0.9) : ease(t, at[i] - 0.05, at[i] + 0.4)) * (next === undefined ? 1 : 1 - ease(t, next - 0.35, next - 0.08));
+    label(s, x, y, a, size, col ?? ink, align);
+  });
 }
 function ringAt(x: number, y: number, r: number, a: number, col = '#fff4ea', w = 3) {
   if (a <= 0.01) return;
@@ -679,7 +738,7 @@ function archiveGrid(t: number, g: number, o: { collapse?: number; eq?: number; 
       c.restore();
     }
     // the poles: always on the rim
-    const ra = (o.rims ?? 0) * a;
+    const ra = (o.rims ?? 0) * a * (k === 'scheinerB' || k === 'scheinerA' ? 0 : 1);
     if (ra > 0.01) {
       c.save();
       c.globalAlpha = ra;
@@ -751,20 +810,23 @@ function climbTease(t: number, g: number) {
   note('schematic', 1, 636);
 }
 function promise(t: number, g: number) {
-  // Three fast, full-frame flash-forwards: the first look, the hidden field, the climb.
+  // Three fast, full-frame flash-forwards: the first look, both signs at one pole, the climb.
   const at = (ph: string, fb: number) => {
     const x = phraseAt(ph);
     return x > 1e3 ? fb : x - 0.2;
   };
-  const s1 = at('was hiding', 1.8),
-    s2 = at('much higher', 3.6);
-  const k1 = ease(t, s1, s1 + 0.3),
-    k2 = ease(t, s2, s2 + 0.3);
-  full('tiltSouth', 1.12, 0.05, 0.5, 0.6, t);
+  const s1 = at('both magnetic signs', 2.6),
+    s2 = at('much higher', 5.0);
+  const k1 = ease(t, s1, s1 + 0.25),
+    k2 = ease(t, s2, s2 + 0.25);
+  full('soloSun', 1.06, 0.06, 0.5, 0.5, t);
   if (k1 > 0) {
     c.save();
     c.globalAlpha = k1;
-    full('spice', 1.08, 0.05, 0.5, 0.5, t);
+    full('phiMag', 1.0 + 0.05 * (t - s1), 0, 0.53, 0.66, t);
+    const [px, py] = framedPoint(P.phiMag, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.05 * (t - s1), 0.53, 0.66, 0.53, 0.69);
+    ringAt(px - 60, py - 40, 38, ease(t, s1 + 0.2, s1 + 0.5), '#f0878f', 4);
+    ringAt(px + 70, py - 20, 38, ease(t, s1 + 0.4, s1 + 0.7), '#9ea6ff', 4);
     c.restore();
   }
   if (k2 > 0) {
@@ -772,16 +834,23 @@ function promise(t: number, g: number) {
     c.globalAlpha = k2;
     night(g, 80, 13);
     const tt = t - s2;
-    staircase(t, g, mix(7, 33, ease(tt, 0.1, 1.6)) * D, {});
+    staircase(t, g, mix(7, 33, ease(tt, 0.1, 1.4)) * D, {});
     c.restore();
   }
   scrim(200);
   label('how we finally looked', 104, 600, ease(t, 0.1, 0.4) * (1 - k1), 30, ink, 'left', 'title');
-  label('what the pole was hiding', 104, 600, k1 * (1 - k2), 30, ink, 'left', 'title');
+  label('one pole, both magnetic signs', 104, 600, k1 * (1 - k2), 30, ink, 'left', 'title');
   label('how much higher we are going', 104, 600, k2, 30, ink, 'left', 'title');
-  label('Solar Orbiter EUI, March 2025 · ESA & NASA/Solar Orbiter/EUI team', 104, 650, 1 - k1, 18, muted);
-  label('Solar Orbiter SPICE, March 2025 · ESA & NASA/Solar Orbiter/SPICE team', 104, 650, k1 * (1 - k2), 18, muted);
+  label('Solar Orbiter · artist’s impression · ESA/ATG medialab', 104, 650, 1 - k1, 18, muted);
+  label('Solar Orbiter PHI magnetic map, south pole, March 2025 · ESA & NASA/Solar Orbiter/PHI team', 104, 650, k1 * (1 - k2), 18, muted);
   label('schematic · tilt exaggerated ×2', 104, 650, k2, 18, muted, 'left', 'caps');
+}
+function rimMemory(t: number) {
+  // a real magnetic map at the last minimum: the polar field, the cycle's memory, sits at the rim
+  full('minMag', 1.12 + 0.04 * t, 0, 0.5, 0.2, t);
+  scrim(200);
+  label('the cycle’s memory: the polar field', 104, 600, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
+  label('SDO/HMI magnetogram, Dec 2019 · NASA', 104, 650, 1, 18, muted);
 }
 function title(t: number) {
   c.fillStyle = '#0d0a1e';
@@ -819,9 +888,9 @@ function viewFromEarth(t: number, g: number) {
   // A real full disc from Earth's side: both poles sit on the rim.
   const z = 1.0 + 0.012 * t;
   dusk(g, 0.3);
-  framed(P.spots, 820, 360, 640, 640, z, 0.5, 0.5);
+  soft(P.spots, 820, 360, 640, 640, z, 0.5, 0.5);
   const k = on(t, 'thin sliver', 1.2) || ease(t, 6, 7.5);
-  latGauge(190, 360, 140, 7.25 * D, ease(t, 0.3, 1.2), '7°');
+  latGauge(190, 360, 140, 7.25 * D, ease(t, 0.3, 1.2), '±7.25°');
   label('the view from Earth', 104, 120, ease(t, 0.2, 1), 28, ink, 'left');
   const [nx, ny] = framedPoint(P.spots, 820, 360, 640, 640, z, 0.5, 0.5, 0.5, 0.12),
     [sx, sy] = framedPoint(P.spots, 820, 360, 640, 640, z, 0.5, 0.5, 0.5, 0.88);
@@ -841,7 +910,7 @@ function viewFromEarth(t: number, g: number) {
 function coinRim(t: number, g: number) {
   dusk(g, 0.4);
   // already turning on the first frame; face-on long enough for the words to read
-  const ang = mix(Math.PI / 2 - 0.18 * Math.sin(t * 1.6), 0.1 + 0.03 * Math.sin(t * 1.2), ease(t, 1.0, 3.2));
+  const ang = mix(Math.PI / 2 - 0.35 * Math.sin(Math.min(t, 1.2) * 1.3), 0.1 + 0.03 * Math.sin(t * 1.2), ease(t, 0, 2.6));
   const cx = 640,
     cy = 330,
     R = 220,
@@ -890,7 +959,7 @@ function velocityTurn(t: number, g: number) {
   // velocity along the orbit, then turned out of the plane
   const v = 300,
     k1 = ease(t, 0.8, 2.2),
-    turn = on(t, '90 degrees', 2.5);
+    turn = on(t, 'ninety degrees', 2.5);
   const dirX = Math.cos(0.08),
     dirY = -Math.sin(0.08);
   const ang = turn * (Math.PI / 2);
@@ -908,7 +977,7 @@ function velocityTurn(t: number, g: number) {
     c.stroke();
     label('90°', ex + 80, ey - 70, turn, 34, coral, 'left', 'title');
   }
-  num('29.8 km/s', ex + 140, ey + 50, on(t, 'almost 30', 1), 36, 'left', t, 'almost 30');
+  num('29.8 km/s', ex + 140, ey + 50, on(t, 'almost thirty', 1), 36, 'left', t, 'almost thirty');
   label('sideways, in the plane', ex + 140, ey + 84, on(t, 'sideways', 1), 20, muted, 'left');
   label('to pass over a pole: turn it upward', 1180, 120, on(t, 'to fly over', 1), 24, ink, 'right');
   note('schematic', 1, 636);
@@ -921,7 +990,7 @@ function deltaV(t: number, g: number) {
   const L = 29.8 * s;
   const a1 = ease(t, 0.2, 1),
     a2 = ease(t, 0.8, 1.6),
-    a3 = on(t, 'change in speed', 1.6);
+    a3 = on(t, 'change in velocity', 1.6);
   arrow(ox, oy, ox + L * a1, oy, '#c9b9dd', 6);
   arrow(ox, oy, ox, oy - L * a2, '#ffe1cf', 6);
   if (a3 > 0) arrow(ox + L, oy, ox + L * (1 - a3), oy - L * a3, coral, 7);
@@ -935,10 +1004,9 @@ function deltaV(t: number, g: number) {
   label('old velocity: 29.8 km/s', ox + L / 2, oy + 44, a1, 22, muted, 'center');
   label('new velocity:', ox - 20, oy - L / 2 - 14, a2, 22, muted, 'right');
   label('29.8 km/s', ox - 20, oy - L / 2 + 16, a2, 22, muted, 'right');
-  label('≈ 42 km/s', ox + L / 2 + 40, oy - L / 2 - 40, a3, 52, coral, 'left', 'title');
-  label('the change a rocket must supply', ox + L / 2 + 44, oy - L / 2 + 2, a3, 22, ink, 'left');
-  label('far more than any rocket has given a spacecraft', 1176, 110, on(t, 'far more than', 1), 24, ink, 'right');
-  note('schematic · 42 = 29.8 × √2', 1, 636, true);
+  label('Δv ≈ 42.1 km/s', ox + L / 2 + 40, oy - L / 2 - 40, a3, 52, coral, 'left', 'title');
+  label('change in velocity, just to turn', ox + L / 2 + 44, oy - L / 2 + 2, a3, 22, ink, 'left');
+  note('schematic · Δv = 29.8 × √2 ≈ 42.1 km/s', 1, 110, true);
 }
 function slingTease(t: number, g: number) {
   night(g, 90, 25);
@@ -1021,8 +1089,8 @@ function ulyssesRoute(t: number, g: number) {
 function ulyssesArt(t: number, g: number) {
   dusk(g, 0.45);
   stars(g, 90, 31, 0.4);
-  framed(P.ulyssesArt, 860, 340, 600, 450, 1.02 + 0.01 * t, 0.5, 0.5);
-  label('Ulysses · artist’s impression · ESA', 860, 610, 1, 18, muted, 'center');
+  soft(P.ulyssesArt, 860, 340, 600, 450, 1.02 + 0.01 * t, 0.5, 0.5);
+  label('Ulysses · artist’s impression · ESA', 860, 610, 1 - ease(t, 7, 7.6), 18, muted, 'center');
   label('First over both poles', 104, 300, ease(t, 0.3, 1.2), 40, ink, 'left', 'title');
   label('south 1994 · north 1995', 106, 344, ease(t, 0.8, 1.6), 22, muted);
   const k = on(t, 'no camera', 0.8);
@@ -1043,19 +1111,17 @@ function ulyssesArt(t: number, g: number) {
 
 // ── 05 What Ulysses felt ──────────────────────────────────────────────────
 function windDial(t: number, g: number) {
-  // Ulysses' first orbit near solar minimum, redrawn as a polar plot: distance from the
-  // centre is wind speed, angle is solar latitude (after McComas et al.).
+  // Ulysses' first orbit near solar minimum: slow wind near the equator, fast wind over the poles.
+  // Schematic: two speeds as arrows, lengths to scale (after McComas et al.); no measured samples drawn.
   night(g, 70, 19);
-  const cx = 430,
+  const cx = 440,
     cy = 370,
     R0 = 46,
     kv = 0.31; // px per km/s
-  const zoom = 1 + 0.05 * ease(t, 0, 20);
-  c.save();
-  c.translate(cx, cy);
-  c.scale(zoom, zoom);
-  c.translate(-cx, -cy);
+  const kr = ease(t, 0.2, 1);
   for (const v of [400, 800]) {
+    c.save();
+    c.globalAlpha = kr;
     c.strokeStyle = '#c9b9dd44';
     c.lineWidth = 1.4;
     c.setLineDash([4, 6]);
@@ -1063,44 +1129,45 @@ function windDial(t: number, g: number) {
     c.arc(cx, cy, R0 + v * kv, 0, tau);
     c.stroke();
     c.setLineDash([]);
-    label(v + ' km/s', cx + R0 + v * kv + 8, cy - 10, ease(t, 0.2, 1), 18, muted, 'left');
+    c.restore();
+    const rr = R0 + v * kv;
+    label(v + ' km/s', cx + rr * Math.cos(-28 * D) + 6, cy - rr * Math.sin(-28 * D) + 18, kr, 18, muted, 'left');
   }
-  line([[cx - 330, cy], [cx + 330, cy]], '#c9b9dd55', 1.4);
-  label('equator', cx - 330, cy - 10, ease(t, 0.2, 1), 18, muted, 'left');
+  line([[cx - 300, cy], [cx + 300, cy]], '#c9b9dd55', 1.4);
+  label('equator', cx - 296, cy - 10, kr, 18, muted, 'left');
   lensGlow(cx, cy, 80, '#ffd9a8', 0.8);
   dot(cx, cy, 16, '#fff4ea');
-  const speed = (lat: number, i: number) => {
-    const a = Math.abs(lat),
-      fast = clamp((a - 18) / 14);
-    const gust = 90 * Math.sin(i * 1.7) * Math.sin(i * 0.43 + 1) * (1 - fast);
-    return mix(360 + gust, 745 + 18 * Math.sin(i * 0.9), fast);
-  };
-  const k = ease(t, 0.2, 9);
-  for (const side of [1, -1]) {
-    let prev: [number, number] | null = null;
-    const n = 180;
-    for (let i = 0; i <= n * k; i++) {
-      const lat = mix(-80, 80, i / n);
-      const r = R0 + speed(lat, i + (side > 0 ? 0 : 57)) * kv,
-        th = lat * D;
-      const p: [number, number] = [cx + side * r * Math.cos(th), cy - r * Math.sin(th)];
-      if (prev) line([prev, p], lat > 0 ? '#f0878f' : '#9ea6ff', 2.6);
-      prev = p;
-    }
-  }
-  c.restore();
-  const k1 = on(t, 'slow and gusty', 1),
+  const k1 = Math.max(on(t, 'slow and gusty', 1), ease(t, 0.6, 1.6)),
     k2 = on(t, 'fast and steady', 1);
-  ringAt(cx + (R0 + 360 * kv) * zoom, cy, 40, k1 * (1 - k2 * 0.6), '#9ea6ff', 3);
+  // wind arrows: slow ones fan out near the equator, fast ones over both poles; dots stream along them
+  const rays: [number, number, number][] = [];
+  for (const la of [-14, 0, 14]) for (const side of [1, -1]) rays.push([la, side, 350]);
+  for (const la of [40, 58, 76]) for (const side of [1, -1]) for (const hemi of [1, -1]) rays.push([hemi * la, side, 750]);
+  rays.forEach(([la, side, v], i) => {
+    const k = v > 500 ? k2 : k1;
+    if (k <= 0.01) return;
+    const th = la * D,
+      dx = side * Math.cos(th),
+      dy = -Math.sin(th),
+      r1 = R0 + 4,
+      r2 = R0 + v * kv * k;
+    const col = la > 0 || (la === 0 && side > 0) ? '#f0878f' : '#9ea6ff';
+    arrow(cx + dx * r1, cy + dy * r1, cx + dx * r2, cy + dy * r2, col, 3.4 * k);
+    for (let j = 0; j < 3; j++) {
+      const u = (g * (v / 900) + j / 3 + i * 0.13) % 1,
+        rr = mix(r1, r2 - 14, u);
+      dot(cx + dx * rr, cy + dy * rr, 2.6 * k, '#fff4ea');
+    }
+  });
   label('slow, near the equator', 850, 380, k1, 24, ink, 'left');
   num('≈ 350 km/s', 850, 424, on(t, 'around 350', 1), 40, 'left', t, 'around 350');
   label('fast, over the poles', 850, 170, k2, 24, ink, 'left');
   num('≈ 750 km/s', 850, 216, on(t, 'about 750', 1), 40, 'left', t, 'about 750');
-  arrow(840, 160, cx + (R0 + 745 * kv) * zoom * Math.cos(60 * D) + 14, cy - (R0 + 745 * kv) * zoom * Math.sin(60 * D) + 10, '#ffe1cf', 3 * k2);
-  label('Ulysses, first orbit, 1992–97', 850, 548, ease(t, 0.5, 1.5), 20, ink, 'left');
-  label('coral: field out · lilac: field in', 850, 580, ease(t, 1, 2), 18, muted, 'left');
-  label('redrawn after McComas et al. · ESA/NASA', 850, 610, ease(t, 1, 2), 18, muted, 'left');
-  note('schematic', 1, 636, true);
+  const kc = ease(t, 1.2, 2.2);
+  label('Ulysses, first orbit, 1992–97', 850, 548, kc, 20, ink, 'left');
+  label('arrow length = typical speed', 850, 580, kc, 18, muted, 'left');
+  label('speeds after McComas et al.', 850, 610, kc, 18, muted, 'left');
+  note('schematic', kc, 636, true);
 }
 function coronalHole(t: number) {
   full('min171', 1.25, 0.03, 0.5, 0.86, t);
@@ -1156,7 +1223,7 @@ function ulyssesTimeline(t: number, g: number) {
   c.restore();
   label('mission: more than 18 years', X(1990.77), y0 - 52, km, 22, ink, 'left');
   label('over the poles: ≈ 17 years', X(2009.5), y0 - 52, kp2, 22, coral, 'right');
-  label('near maximum: fast and slow wind mixed everywhere', 640, 610, on(t, 'were mixed', 1), 22, ink, 'center');
+  label('near maximum: fast and slow wind mixed everywhere', 640, 92, on(t, 'were mixed', 1) * (1 - on(t, 'on its third', 1)), 22, ink, 'center');
   const kp = on(t, 'pressure twenty', 1);
   num('−20%', X(2007.5), 300, kp, 40, 'center', t, 'pressure twenty');
   label('solar wind pressure', X(2007.5), 254, kp, 20, ink, 'center');
@@ -1167,7 +1234,7 @@ function ulyssesEnd(t: number, g: number) {
   stars(g, 90, 33, 0.3);
   c.save();
   c.globalAlpha = 0.6 + 0.4 * (1 - ease(t, 2, 6));
-  framed(P.ulyssesArt, 860, 340, 600, 450, 1.06 + 0.01 * t, 0.45, 0.5);
+  soft(P.ulyssesArt, 860, 340, 600, 450, 1.06 + 0.01 * t, 0.45, 0.5);
   c.restore();
   label('Ulysses · artist’s impression · ESA', 860, 610, 1, 18, muted, 'center');
   label('1990 – 2009', 104, 300, ease(t, 0.3, 1.2), 48, ink, 'left', 'title');
@@ -1207,7 +1274,7 @@ function cycleCurve(t: number, g: number) {
 const cue11 = () => phraseAt('11 years');
 function barMagnet(t: number, g: number) {
   dusk(g, 0.3);
-  framed(P.minMag, 330, 350, 500, 560, 1.05 + 0.01 * t, 0.5, 0.5);
+  soft(P.minMag, 330, 350, 500, 560, 1.05 + 0.01 * t, 0.5, 0.5);
   label('SDO/HMI magnetogram, Dec 2019 · NASA', 330, 660, 1, 18, muted, 'center');
   label('solar minimum: almost no spots', 330, 80 + 20, ease(t, 0.3, 1.2), 20, ink, 'center');
   // schematic: a dipole field around the Sun at minimum
@@ -1230,7 +1297,7 @@ function barMagnet(t: number, g: number) {
     }
   }
   const kp = on(t, 'strongest at the poles', 1);
-  sunBall(cx, cy, r, 0.12, { spin: g * 0.04, patches: capPatches(1, '#f0878f', 60, kp, 7).concat(capPatches(-1, '#9ea6ff', 60, kp, 9)) });
+  sunBall(cx, cy, r, 0.12, { tex: true, spin: g * 0.04, patches: capPatches(1, '#f0878f', 60, kp, 7).concat(capPatches(-1, '#9ea6ff', 60, kp, 9)) });
   label('like a bar magnet', cx, 90, on(t, 'bar magnet', 1), 26, ink, 'center');
   label('strongest at the poles', cx, 566, kp, 22, ink, 'center');
   const ks = on(t, 'how strong that', 1);
@@ -1278,7 +1345,7 @@ function sunspotPairs(t: number, g: number) {
   line([[ax - 100, (ay + by) / 2], [bx + 100, (ay + by) / 2]], '#c9b9dd88', 2);
   c.setLineDash([]);
   c.restore();
-  label('tilted: one spot sits closer to the pole', 1180, 470, kp, 22, ink, 'right');
+  label('tilted, on average: one spot sits closer to the pole', 1180, 470, kp, 22, ink, 'right');
 }
 /** The flux-transport conveyor on a globe: decaying pairs feed the pole with the opposite sign. */
 function conveyorGlobe(cx: number, cy: number, r: number, B: number, t: number, g: number, o: { drift: number; cancel: number; build: number; mixed?: number }) {
@@ -1305,7 +1372,7 @@ function conveyorGlobe(cx: number, cy: number, r: number, B: number, t: number, 
     newA = o.build;
   caps.push(...capPatches(1, '#9ea6ff', 66, oldA, 13, '#f0878f', o.mixed ?? 0), ...capPatches(-1, '#f0878f', 66, oldA, 15, '#9ea6ff', o.mixed ?? 0));
   caps.push(...capPatches(1, '#f0878f', 66, newA, 17), ...capPatches(-1, '#9ea6ff', 66, newA, 19));
-  sunBall(cx, cy, r, B, { spin, grid: 0.35, patches: [...caps, ...pairs] });
+  sunBall(cx, cy, r, B, { tex: true, spin, grid: 0.35, patches: [...caps, ...pairs] });
   // the surface current: arrows along meridians toward both poles
   if (o.drift > 0.02)
     for (let i = 0; i < 6; i++)
@@ -1342,7 +1409,7 @@ function flipCaps(t: number, g: number) {
   // a 22-year clock: two flips per turn
   const turn = ease(t, 0.5, 12) * 0.98;
   const sw = on(t, 'north becomes south', 2);
-  sunBall(cx, cy, 210, 0.2, { spin: g * 0.04, patches: [...capPatches(1, '#9ea6ff', 64, 1 - sw, 21), ...capPatches(-1, '#f0878f', 64, 1 - sw, 23), ...capPatches(1, '#f0878f', 64, sw, 25), ...capPatches(-1, '#9ea6ff', 64, sw, 27)] });
+  sunBall(cx, cy, 210, 0.2, { tex: true, spin: g * 0.04, patches: [...capPatches(1, '#9ea6ff', 64, 1 - sw, 21), ...capPatches(-1, '#f0878f', 64, 1 - sw, 23), ...capPatches(1, '#f0878f', 64, sw, 25), ...capPatches(-1, '#9ea6ff', 64, sw, 27)] });
   const R = 120,
     ox = 250,
     oy = 380;
@@ -1387,33 +1454,35 @@ function rimPixels(t: number) {
   label('SDO/HMI magnetogram, north limb, 8 Oct 2024 · NASA', 104, 670, ease(t, 0.5, 1.5), 18, muted);
 }
 function flipQuestion(t: number, g: number) {
-  night(g, 90, 41);
-  const f = 0.5 + 0.5 * Math.sin(g * 3);
-  sunBall(640, 470, 250, -0.35, { spin: g * 0.05, patches: [...capPatches(-1, '#f0878f', 64, f, 29), ...capPatches(-1, '#9ea6ff', 64, 1 - f, 31)] });
+  // A real magnetic map of the north polar region, from Earth: the question hangs over it.
+  full('magNorth', 1.25 + 0.03 * t, 0, 0.5, 0.12, t);
+  scrim(220);
+  c.fillStyle = grad(0, 0, 0, 260, ['#0d0a1ee0', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 300);
   label('what does a pole look like while it flips?', 640, 120, ease(t, 0.2, 1), 30, ink, 'center', 'title');
-  note('schematic', 1, 636);
+  label('north polar region in magnetic light · SDO/HMI · NASA', 104, 670, 1, 18, muted);
 }
 
 // ── 10 A star at full strength ────────────────────────────────────────────
 function solarMax(t: number, g: number) {
   dusk(g, 0.25);
-  const x0 = 140,
+  const x0 = 176,
     x1 = 1140,
     y0 = 170,
     y1 = 540;
   snAxes(x0, y0, x1, y1, 2008, 2027, 2);
   const { X, Y } = snCurve(x0, y0, x1, y1, 2008, 2027, 200, ease(t, 0.2, 4));
   const k = on(t, 'peaked that same', 1);
-  lensGlow(X(2024.79), Y(160.9), 50, '#ffe1cf', 0.6 * k);
-  dot(X(2024.79), Y(160.9), 7 * k, '#fff4ea');
-  num('160.9', X(2024.79) - 20, Y(160.9) - 30, k, 40, 'right', t, 'peaked that same');
-  label('peak: October 2024', X(2024.79) - 20, Y(160.9) + 6, k, 20, ink, 'right');
+  lensGlow(X(2024.79), Y(153.6), 50, '#ffe1cf', 0.6 * k);
+  dot(X(2024.79), Y(153.6), 7 * k, '#fff4ea');
+  label('153.6', X(2024.79) - 20, Y(153.6) - 30, k, 40, ink, 'right', 'title');
+  label('peak: October 2024', X(2024.79) - 20, Y(153.6) + 6, k, 20, ink, 'right');
   label('NASA & NOAA, 15 Oct 2024: “solar maximum period”', 640, 110, on(t, 'announced', 1), 22, ink, 'center');
   label('cycle 24', X(2014.3), Y(130), ease(t, 1.5, 2.5), 20, muted, 'center');
   label('cycle 25', X(2023.5), Y(185) - 0, ease(t, 3, 4) * (1 - k), 20, muted, 'center');
   const kn = on(t, 'past the peak', 1);
-  arrow(X(2025.3), Y(150), X(2026.3), Y(112), '#ffe1cf', 3 * kn);
-  label('now: past the peak', X(2026.4), Y(104), kn * (1 - k), 22, ink, 'right');
+  label('now: past the peak', 1150, 150, kn, 22, ink, 'right');
+  arrow(1080, 164, X(2026.0), Y(120) - 12, '#ffe1cf', 3 * kn);
 }
 function may2024(t: number) {
   const k = on(t, 'strongest geomagnetic', 1.5);
@@ -1483,7 +1552,7 @@ function polesForecast(t: number, g: number) {
   if (kn > 0) line([[640 - 250, 102], [640 + 250, 102]], '#f0878f', 3 * kn);
   const kc = on(t, 'how strong the next', 1);
   // polar field at each minimum (schematic bars) → the height of the cycle after it
-  const mins: [number, number, number][] = [[2008.9, 0.55, 116.4], [2019.9, 0.6, 160.9]];
+  const mins: [number, number, number][] = [[2008.9, 0.55, 124.9], [2019.9, 0.6, 153.6]];
   mins.forEach(([yr, f, peak], i) => {
     const a = kc * ease(t, phraseAt('how strong the next') + i * 0.6, phraseAt('how strong the next') + 0.8 + i * 0.6);
     if (a <= 0.01) return;
@@ -1528,7 +1597,8 @@ function closerOrHigher(t: number, g: number) {
   note('schematic', 1, 690);
 }
 function parkerPhoto(t: number, g: number) {
-  full('parkerLaunch', 1.04, 0.02, 0.5, 0.4, t);
+  dusk(g, 0.3);
+  soft(P.parkerLaunch, 640, 360, 1240, 760, 1.0 + 0.02 * t, 0.5, 0.4);
   scrim(220);
   label('Parker Solar Probe lifts off', 104, 560, ease(t, 0.3, 1.2), 32, ink, 'left', 'title');
   label('12 Aug 2018 · Delta IV Heavy · NASA/Bill Ingalls', 106, 600, ease(t, 0.8, 1.6), 20, muted);
@@ -1539,6 +1609,12 @@ function parkerPerihelion(t: number, g: number) {
   const cx = 210,
     cy = 400,
     s = 62; // px per million km
+  // a slow push in, so the close pass fills the frame
+  const zp = 1 + 0.22 * ease(t, 0, 8);
+  c.save();
+  c.translate(470, cy);
+  c.scale(zp, zp);
+  c.translate(-470, -cy);
   sunBall(cx, cy, 0.696 * s, 0.05, { spin: g * 0.05, glow: 1.4 });
   const per = (6.12 + 0.696) * s; // centre distance: 6.12 million km above the surface + one radius
   const orbit = path((u) => {
@@ -1549,14 +1625,16 @@ function parkerPerihelion(t: number, g: number) {
     return [cx + r * Math.cos(th), cy - r * Math.sin(th) * 0.55];
   }, 120);
   line(orbit, '#c9b9dd', 2);
-  const k = ease(t, 0.3, 2.5);
-  const u = mix(0, 0.5, k);
-  const [px, py] = orbit[Math.floor(u * 120)];
+  const tv = phraseAt('nearly 700000');
+  const k = tv < 1e3 ? ease(t, 0.3, tv + 1.4) : ease(t, 0.3, 6);
+  const u = mix(0.02, 0.86, k);
+  const [px, py] = orbit[Math.min(120, Math.floor(u * 120))];
   craft(px, py, 1.1, 0, 1, true);
   const kd = on(t, 'about 6', 1);
   c.setLineDash([6, 6]);
   line([[cx + 0.696 * s, cy], [cx + per, cy]], '#ffe1cf', 2 * kd + 0.01);
   c.setLineDash([]);
+  c.restore();
   // the distance settles to ink before the speed lights up: one lime number at a time
   const hold = Math.max(0.6, Math.min(3.5, phraseAt('nearly 700000') - phraseAt('about 6') - 1.1));
   num('6.1 million km', (cx + per) / 2 + 60, cy + 50, kd, 34, 'center', t, 'about 6', hold);
@@ -1566,31 +1644,38 @@ function parkerPerihelion(t: number, g: number) {
   num(v.toLocaleString('en-US') + ' km/h', 1180, 180, ks, 46, 'right', t, 'nearly 700000');
   label('fastest human-made object', 1180, 216, on(t, 'faster than any', 1), 20, ink, 'right');
   label('through the corona, again and again', 1180, 560, on(t, 'again and again', 1), 22, ink, 'right');
-  note('schematic · Sun and distance to scale', 1, 690);
+  note('schematic · Sun and distance to scale', 1, 636);
 }
 function parkerFlat(t: number, g: number) {
   dusk(g, 0.3);
   const cx = 640,
     cy = 400,
     el = 0.06;
+  const zf = 1 + 0.12 * ease(t, 0, 7);
+  c.save();
+  c.translate(640, 380);
+  c.scale(zf, zf);
+  c.translate(-640, -380);
   ring3(cx, cy, 420, 3.4 * D, el, '#f0878f', 3);
   sunBall(cx, cy, 150, 0.06, { spin: g * 0.04, poles: 1 });
   onlyFront(() => ring3(cx, cy, 420, 3.4 * D, el, '#f0878f', 3));
   const [px, py] = onRing(cx, cy, 420, 3.4 * D, el, 0.3 + 0.1 * t);
-  craft(px, py, 1, 0, 1, true);
+  craft(px, py, 1.7, 0, 1, true);
   // its line of sight to the pole only grazes it
   const k = on(t, 'from the side', 1) || ease(t, 3, 4);
   c.setLineDash([8, 8]);
   line([[px, py], [cx, cy - 150]], '#ffe1cf', 2.5 * k + 0.01);
   c.setLineDash([]);
+  c.restore();
   label('Parker’s orbit: close to the plane', 640, 600, ease(t, 0.3, 1.2), 24, ink, 'center');
   label('the pole: still seen from the side', 640, 110, k, 26, ink, 'center');
-  note('schematic', 1, 690);
+  note('schematic', 1, 636);
 }
 
 // ── 12 The edge of the field ──────────────────────────────────────────────
 function wispr(t: number, g: number) {
-  full('wisprB', 1.06, 0.025, 0.5, 0.5, t);
+  dusk(g, 0.3);
+  soft(P.wisprB, 700, 360, 1000, 760, 1.0 + 0.02 * t, 0.5, 0.5);
   scrim(240);
   label('Inside the corona', 104, 150, ease(t, 0.3, 1.2), 40, ink, 'left', 'title');
   label('Parker’s WISPR camera, 24–25 Dec 2024', 106, 194, ease(t, 0.8, 1.6), 20, muted);
@@ -1681,7 +1766,7 @@ function soloLaunch(t: number, g: number) {
 }
 function soloShield(t: number, g: number) {
   dusk(g, 0.35);
-  framed(P.solo, 760, 360, 860, 620, 1.0 + 0.02 * t, 0.5, 0.48);
+  soft(P.solo, 760, 360, 860, 620, 1.0 + 0.02 * t, 0.5, 0.48);
   const k = ease(t, 0.3, 1.5);
   lensGlow(760, 300, 220, '#f0878f', 0.35 * k * (0.8 + 0.2 * Math.sin(g * 3)));
   label('heat shield', 104, 260, k, 32, ink, 'left', 'title');
@@ -1755,7 +1840,7 @@ const campfires = (t: number, g: number) => {
 function soloVenus(t: number, g: number) {
   dusk(g, 0.4);
   const z = 1.03 + 0.03 * t;
-  framed(P.solohi, 800, 360, 800, 720, z, 0.35, 0.6);
+  soft(P.solohi, 800, 360, 800, 720, z, 0.35, 0.6);
   const [vx, vy] = framedPoint(P.solohi, 800, 360, 800, 720, z, 0.35, 0.6, 0.19, 0.6875);
   ringAt(vx, vy, 34, ease(t, 0.8, 1.6), '#fff4ea', 3);
   label('Venus', vx, vy - 50, ease(t, 0.8, 1.6), 22, ink, 'center');
@@ -1816,7 +1901,7 @@ function oldAngle(t: number, g: number) {
   // the same view as from home: a real SDO disc, the equator straight across
   dusk(g, 0.3);
   const z = 1.0 + 0.012 * t;
-  framed(P.oct193, 820, 360, 640, 640, z, 0.5, 0.5);
+  soft(P.oct193, 820, 360, 640, 640, z, 0.5, 0.5);
   const k = ease(t, 0.6, 1.6);
   c.save();
   c.globalAlpha = k;
@@ -1828,7 +1913,7 @@ function oldAngle(t: number, g: number) {
   c.stroke();
   c.setLineDash([]);
   c.restore();
-  latGauge(190, 360, 140, 7 * D, 1, '≈ 7°');
+  latGauge(190, 360, 140, 7.25 * D, 1, '±7.25°');
   label('still the view from home', 104, 110, ease(t, 0.3, 1.2), 28, ink, 'left');
   label('SDO/AIA 193 Å, Oct 2024 · NASA', 1176, 636, 1, 18, muted, 'right');
 }
@@ -1879,7 +1964,7 @@ function flyby2025(t: number, g: number) {
 function viewLift(t: number, g: number) {
   dusk(g, 0.3);
   const B = -mix(7, 17, ease(t, 0.3, 4)) * D;
-  sunBall(800, 340, 270, B, { spin: g * 0.04, grid: 0.65, poles: 1 });
+  sunBall(800, 340, 270, B, { tex: true, spin: g * 0.04, grid: 0.65, poles: 1 });
   latGauge(170, 360, 150, B, 1, Math.round(-B / D) + '° below');
   label('the south pole comes into view', 800, 636, ease(t, 2, 3), 24, ink, 'center');
   note('schematic', 1, 640);
@@ -1920,23 +2005,33 @@ function tiltHero(t: number) {
   label('Solar Orbiter EUI, March 2025 · ESA & NASA/Solar Orbiter/EUI team', 104, 650, ease(t, 1, 2), 18, muted);
 }
 function southPoleZoom(t: number) {
-  const k = ease(t, 6.5, 7.6);
-  full('tiltSouth', 1.03, 0.025, 0.5, 0.55, t);
-  if (k > 0) {
-    c.save();
-    c.globalAlpha = k;
-    full('southPole', 1.04, 0.02, 0.5, 0.5, t);
-    c.restore();
-  }
+  // EUI's tilted view of the south pole, March 2025, lifted so the faint bright points read.
+  const z = 1.03 + 0.016 * t,
+    fx = 0.5,
+    fy = 0.38;
+  full('tiltSouth', z, 0, fx, fy, t);
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  c.globalAlpha = 0.45;
+  framed(P.tiltSouth, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
+  c.restore();
   scrim(200);
-  label('grainy carpet of hot gas', 104, 150, on(t, 'grainy carpet', 1) * (1 - k), 26, ink, 'left');
-  label('bright points', 104, 190, on(t, 'bright points', 1) * (1 - k), 22, muted, 'left');
-  label('loops crowd the latitudes above', 1176, 110, on(t, 'glowing loops', 1) * (1 - k), 22, ink, 'right');
-  label('the south pole, March 2025', 104, 600, k, 24, ink, 'left');
-  label('Solar Orbiter EUI · ESA & NASA/Solar Orbiter/EUI team', 104, 650, 1, 18, muted);
+  const pt = (px: number, py: number) => framedPoint(P.tiltSouth, W / 2, H / 2, W + 80, H + 80, z, fx, fy, px, py);
+  const kb = on(t, 'bright points', 1.2),
+    kl = on(t, 'glowing loops', 1.2);
+  [[0.641, 0.303], [0.573, 0.26], [0.487, 0.443], [0.251, 0.585]].forEach(([px, py], i) => {
+    const [x, y] = pt(px, py);
+    ringAt(x, y, 26, kb * ease(t, phraseAt('bright points') + i * 0.15, phraseAt('bright points') + 0.4 + i * 0.15), '#fff4ea', 2.5);
+  });
+  for (const [px, py] of [[0.82, 0.22], [0.68, 0.1]]) {
+    const [x, y] = pt(px, py);
+    ringAt(x, y, 50, kl, '#ffe1cf', 3);
+  }
+  seqLabels(t, [['', 'the south pole, March 2025'], ['grainy carpet', 'a grainy carpet of hot gas'], ['bright points', 'small bright points'], ['glowing loops', 'loops crowd the latitudes above']], 104, 600, 24, 'left');
+  label('Solar Orbiter EUI, 17.4 nm, brightened · ESA & NASA/Solar Orbiter/EUI team', 104, 650, 1, 18, muted);
 }
 function phiVisible(t: number) {
-  full('phiVis25', 1.04, 0.03, 0.5, 0.5, t);
+  full('phiVis25', 1.06 + 0.06 * t, 0, mix(0.44, 0.56, ease(t, 0, 3)), 0.5, t);
   scrim(200);
   label('in visible light: calm', 104, 600, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
   label('Solar Orbiter PHI, south pole, March 2025 · ESA & NASA/Solar Orbiter/PHI team', 104, 650, 1, 18, muted);
@@ -1948,12 +2043,19 @@ function magPeek(t: number) {
   label('Solar Orbiter PHI magnetic map, south pole, March 2025 · ESA & NASA/Solar Orbiter/PHI team', 104, 650, 1, 18, muted);
 }
 function northPole(t: number, g: number) {
-  // the real north pole, 25–29 April 2025, from the other half of the orbit
-  full('northEUI', 1.04, 0.025, 0.5, 0.4, t);
+  // the real north pole, April 2025, from the other half of the orbit: a slow pan in to the dark coronal hole
+  const z = 1.04 + 0.03 * t,
+    fx = mix(0.5, 0.56, ease(t, 0, 8)),
+    fy = mix(0.4, 0.5, ease(t, 0, 8));
+  full('northEUI', z, 0, fx, fy, t);
   scrim(200);
+  const kh = on(t, 'other half', 1.2) || ease(t, 3, 4);
+  const [hx, hy] = framedPoint(P.northEUI, W / 2, H / 2, W + 80, H + 80, z, fx, fy, 0.55, 0.54);
+  ringAt(hx, hy, 120, kh, '#fff4ea', 3);
+  label('dark coronal hole', hx, hy - 136, kh, 20, ink, 'center');
   label('April 2025: the north pole', 104, 560, ease(t, 0.3, 1.2), 34, ink, 'left', 'title');
   label('first time from above the equator', 106, 600, ease(t, 0.8, 1.6), 20, muted, 'left');
-  label('Solar Orbiter EUI · ESA & NASA/Solar Orbiter/EUI team, ROB', 104, 650, 1, 18, muted);
+  label('Solar Orbiter EUI · ESA & NASA/Solar Orbiter/EUI team · D. Berghmans/ROB', 104, 650, 1, 18, muted);
 }
 
 // ── 19 A pole in pieces ───────────────────────────────────────────────────
@@ -2008,49 +2110,68 @@ function magnetogram(t: number, g: number) {
 
 // ── 20 Caught in the act ──────────────────────────────────────────────────
 function bothPoles(t: number, g: number) {
-  // both poles, real images side by side; the net sign had flipped at each
+  // A diagram, not imagery: the net magnetic sign at each pole, as PHI weighed it.
   dusk(g, 0.3);
-  const k = on(t, 'already reversed', 1.2);
-  const z = 1.04 + 0.012 * t;
-  framed(P.northEUI, 330, 350, 520, 440, z, 0.5, 0.4);
-  framed(P.spice, 950, 350, 520, 440, z, 0.5, 0.55);
-  label('north pole · EUI, April 2025', 330, 600, 1, 18, muted, 'center');
-  label('south pole · SPICE, March 2025', 950, 600, 1, 18, muted, 'center');
-  label('weighed from ≈ 15° · PHI team, Calchetti et al., ApJL', 640, 96, ease(t, 0.3, 1.2), 22, ink, 'center');
-  for (const x of [330, 950]) {
+  const k = on(t, 'already reversed', 1.4);
+  const x0 = 640,
+    L = 300;
+  label('net magnetic sign at each pole', 640, 112, ease(t, 0.2, 1), 30, ink, 'center', 'title');
+  label('weighed from ≈ 15° latitude by the PHI team', 640, 150, ease(t, 0.6, 1.4), 20, muted, 'center');
+  // the zero line and the two sides
+  const ka = ease(t, 0.4, 1.2);
+  line([[x0, 220], [x0, 520]], '#c9b9dd88', 2 * ka + 0.01);
+  label('old sign', x0 - L / 2 - 20, 548, ka, 20, muted, 'center', 'caps');
+  label('new sign', x0 + L / 2 + 20, 548, ka, 20, muted, 'center', 'caps');
+  [['north pole', 300, 0.0], ['south pole', 440, 0.25]].forEach(([name, y, lag]) => {
+    const yy = y as number;
+    // before the cue the old field slowly weakens; on the cue the bar swings through zero
+    const pre = 1 - 0.35 * ease(t, 0.5, 6),
+      kk = ease(t, phraseAt('already reversed') + (lag as number), phraseAt('already reversed') + 1.1 + (lag as number));
+    const v = mix(-pre, 0.8, kk); // −1 old sign … +1 new sign
+    const w = v * L;
     c.save();
-    c.globalAlpha = k;
-    c.fillStyle = '#0d0a1ecc';
-    c.fillRect(x - 130, 330, 260, 56);
+    c.globalAlpha = ka;
+    c.fillStyle = v < 0 ? '#9ea6ff' : '#f0878f';
+    c.fillRect(Math.min(x0, x0 + w), yy - 22, Math.abs(w), 44);
     c.restore();
-    label('reversed', x, 370, k, 30, '#ffe1cf', 'center', 'title');
-  }
-  label('ESA & NASA/Solar Orbiter EUI and SPICE teams', 640, 634, 1, 18, muted, 'center');
+    label(name as string, 104, yy + 8, ka, 24, ink, 'left');
+    label('reversed', x0 + 0.8 * L + 24, yy + 10, kk, 26, '#ffe1cf', 'left', 'title');
+  });
+  note('schematic · after Calchetti et al., ApJL (Solar Orbiter PHI, 2025)', 1, 636);
 }
 function networkDrift(t: number, g: number) {
-  // EUI view of the south pole; marks show the measured drift (schematic tracking)
+  // EUI view of the south pole as a backdrop; the arrows illustrate the measured drift.
   full('euiFrame', 1.05, 0.02, 0.5, 0.55, t);
   scrim(220);
   const k = on(t, 'drifting poleward', 1.5) || ease(t, 2, 3) * 0.6;
-  for (let i = 0; i < 12; i++) {
-    const x = 160 + i * 84 + 20 * hash(i),
-      y0 = 240 + 110 * hash(i + 5),
-      y = y0 + 70 * ((g * 0.08 + hash(i + 2)) % 1);
+  c.save();
+  c.globalAlpha = k;
+  c.fillStyle = '#0d0a1e66';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  c.restore();
+  // broad, flowing diagram arrows toward the pole (down), dashes marching
+  for (let i = 0; i < 5; i++) {
+    const x = 260 + i * 190,
+      y0 = 230,
+      y1 = 470;
     c.save();
-    c.globalAlpha = k;
+    c.globalAlpha = k * 0.9;
     c.strokeStyle = '#fff4ea';
-    c.lineWidth = 2;
+    c.lineWidth = 4;
+    c.setLineDash([18, 14]);
+    c.lineDashOffset = -g * 30;
     c.beginPath();
-    c.arc(x, y, 11, 0, tau);
+    c.moveTo(x, y0);
+    c.lineTo(x, y1 - 20);
     c.stroke();
     c.restore();
-    arrow(x, y + 16, x, y + 46, '#fff4eaaa', 2 * k);
+    arrow(x, y1 - 24, x, y1, '#fff4ea', 4 * k);
   }
-  label('pole ↓', 1176, 600, k, 22, ink, 'right');
+  label('toward the pole', 1176, 520, k, 22, ink, 'right');
   num('10–20 m/s', 1176, 140, on(t, 'about 10', 1), 44, 'right', t, 'about 10');
   label('poleward, almost as fast as lower down', 1176, 180, on(t, 'almost as fast', 1), 20, ink, 'right');
-  label('8 days of tracking, from 16 March 2025 · Chitta et al. 2025', 104, 600, on(t, 'eight days', 1), 22, ink, 'left');
-  label('Solar Orbiter EUI · ESA & NASA/Solar Orbiter/EUI team · marks: schematic', 104, 650, 1, 18, muted);
+  label('network tracked for 8 days in 30.4 nm images · Chitta et al. 2025', 104, 600, on(t, 'eight days', 1), 22, ink, 'left');
+  label('arrows: illustration · backdrop: Solar Orbiter EUI 17.4 nm · ESA & NASA/Solar Orbiter/EUI team', 104, 650, 1, 18, muted);
 }
 function conveyorEnd(t: number, g: number) {
   dusk(g, 0.25);
@@ -2110,12 +2231,12 @@ function openList(t: number, g: number) {
     k2 = on(t, 'coronal holes', 1),
     k3 = on(t, 'deep flows', 1);
   const [hx, hy] = framedPoint(P.tilt, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.72, 0.5, 0.86);
-  ringAt(hx, hy - 30, 150, k2, '#fff4ea', 3);
+  ringAt(hx, hy - 70, 85, k2, '#fff4ea', 3);
   label('dark coronal holes: where the fast wind starts?', 1176, 140, k1, 24, ink, 'right');
-  arrow(1000, 156, hx + 60, hy - 150, '#ffe1cf', 2.5 * k2);
-  arrow(hx - 220, hy - 120, hx - 220, hy + 60, '#9ea6ff', 4 * k3);
+  arrow(1000, 156, hx + 40, hy - 150, '#ffe1cf', 2.5 * k2);
+  arrow(hx - 300, hy - 50, hx - 300, hy - 230, '#9ea6ff', 4 * k3);
   label('deep flows back toward the equator?', 104, 300, k3, 24, ink, 'left');
-  label('still hard to measure from 17°', 104, 560, on(t, 'hard to measure', 1), 24, coral, 'left');
+  label('still hard to measure from 17°', 104, 604, on(t, 'hard to measure', 1), 24, coral, 'left');
   label('Solar Orbiter EUI, March 2025 · ESA & NASA/Solar Orbiter/EUI team · arrows: schematic', 104, 650, 1, 18, muted);
 }
 
@@ -2124,9 +2245,9 @@ function flyby2026(t: number, g: number) {
   night(g, 80, 73);
   const steps: [number, string, string][] = [
     [17, '2025: ≈ 17°', ''],
-    [24, '24 Dec 2026: ≈ 24°', 'tilts its orbit'],
-    [30, '2028: ≈ 30°', 'flybys follow'],
-    [33, 'June 2029: ≈ 33°', 'from june 2029'],
+    [24, '24 Dec 2026: ≈ 24°', 'orbit tilts'],
+    [24, '2028, 2029: Venus flybys', 'flybys follow'],
+    [33, 'from June 2029: ≈ 33°', 'from june twenty twentynine'],
   ];
   let incl = 17;
   let flash = 0;
@@ -2136,29 +2257,29 @@ function flyby2026(t: number, g: number) {
     flash = Math.max(flash, 1 - Math.abs(t - tt - 0.3) / 0.8);
   });
   // lime only while 24 or 33 is being spoken
-  const l24 = phraseAt('24 degrees'),
-    l33 = phraseAt('33 degrees');
+  const l24 = phraseAt('twentyfour degrees'),
+    l33 = phraseAt('thirtythree degrees');
   const lit = (t > l24 - 0.2 && t < l24 + 3) || (t > l33 - 0.2 && t < l33 + 3);
   staircase(t, g, incl * D, { flash: Math.max(0, flash), label: '≈ ' + Math.round(incl) + '°', labelCol: lit ? lime : ink, R: 300 });
   steps.forEach(([, lab, ph], i) => {
     const a = i === 0 ? 1 : on(t, ph, 0.8);
-    label(lab, 104, 120 + i * 36, a, 22, i === 0 ? muted : ink, 'left');
+    label(lab, 1176, 110 + i * 34, a, 21, i === 0 ? muted : ink, 'right');
   });
-  label('the high-latitude mission begins', 1176, 600, on(t, 'high latitude', 1), 26, ink, 'right');
-  note('planned · schematic · tilt exaggerated ×2', 1, 636);
+  label('the high-latitude mission begins', 1176, 566, on(t, 'highlatitude', 1), 26, ink, 'right');
+  note('ESA plan · tilt ×2 · schematic', 1, 636, true);
 }
 function viewLadder(t: number, g: number) {
   // the same south pole from 17°, 24° and 33° below: the polar cap opens up
   dusk(g, 0.3);
   [17, 24, 33].forEach((d, i) => {
-    const a = ease(t, 0.2 + i * 0.5, 1 + i * 0.5);
+    const a = i === 0 ? 1 : ease(t, -0.2 + i * 0.45, 0.4 + i * 0.45);
     const cx = 260 + i * 380,
       cy = 330,
       r = 150,
-      B = -d * D;
+      B = -2 * d * D;
     c.save();
     c.globalAlpha = a;
-    sunBall(cx, cy, r, B, { spin: g * 0.04 + i, grid: 0.5, poles: 1, glow: 0.6, patches: capPatches(-1, '#ffe1cf', 70, 0.9, 51 + i) });
+    sunBall(cx, cy, r, B, { tex: true, spin: g * 0.04 + i, grid: 0.5, poles: 1, glow: 0.6, patches: capPatches(-1, '#ffe1cf', 70, 0.9, 51 + i) });
     c.restore();
     // how much of the cap poleward of 70° is visible: a filled outline
     const ring = path((u) => {
@@ -2171,8 +2292,8 @@ function viewLadder(t: number, g: number) {
     c.restore();
     label(d + '° below', cx, 560, a, 30, ink, 'center', 'title');
   });
-  label('the polar cap (above 70°) opens up as the view steepens', 640, 100, ease(t, 0.5, 1.5), 24, ink, 'center');
-  note('schematic', 1, 636);
+  label('the polar cap (above 70°) opens up as the view steepens', 640, 100, ease(t, 0.2, 1.0), 24, ink, 'center');
+  note('schematic · viewing angle exaggerated ×2', 1, 636);
 }
 
 // ── 23 The seed of the next cycle ─────────────────────────────────────────
@@ -2206,7 +2327,7 @@ function seedGrowth(t: number, g: number) {
 function highWatch(t: number, g: number) {
   night(g, 80, 77);
   const k = ease(t, 0, 5);
-  sunBall(640, 470, 260, -0.55, { spin: g * 0.04, grid: 0.4, patches: capPatches(-1, '#9ea6ff', mix(80, 62, k), 1, 49) });
+  sunBall(640, 470, 260, -0.55, { tex: true, spin: g * 0.04, grid: 0.4, patches: capPatches(-1, '#9ea6ff', mix(80, 62, k), 1, 49) });
   craft(640, 120, 1.6, Math.PI, 1, true);
   c.setLineDash([8, 8]);
   line([[640, 150], [640, 300]], '#ffe1cf', 2.5);
@@ -2298,8 +2419,11 @@ function dynamoCut(t: number, g: number) {
   note('cut-away · schematic', 1, 636, true);
 }
 function flowCells(t: number, g: number) {
+  // ch 24: follow one patch of old field to the pole, then down: one deep loop, or stacked shallow ones?
   dusk(g, 0.25);
-  const quad = (cx: number, cy: number, R: number, cells: number, a: number) => {
+  const R = 360,
+    cy = 520;
+  const quad = (cx: number, cells: number, a: number) => {
     c.save();
     c.globalAlpha = a;
     c.fillStyle = grad(cx, cy - R, R, R, ['#c46d65', '#63374a']);
@@ -2311,40 +2435,75 @@ function flowCells(t: number, g: number) {
     c.fillStyle = '#2e1d2d';
     c.beginPath();
     c.moveTo(cx, cy);
-    c.arc(cx, cy, 0.7 * R, -Math.PI / 2, 0);
+    c.arc(cx, cy, 0.66 * R, -Math.PI / 2, 0);
     c.closePath();
     c.fill();
-    for (let k = 0; k < cells; k++) {
-      const r0 = 0.7 * R + (k * 0.3 * R) / cells,
-        r1 = 0.7 * R + ((k + 1) * 0.3 * R) / cells,
-        rm = (r0 + r1) / 2,
-        h = (r1 - r0) / 2 - 4;
-      const dir = (cells - k) % 2 ? 1 : -1;
-      const pts = path((u) => {
-        const th = mix(-1.45, -0.15, u);
-        return [cx + Math.cos(th) * (rm + h), cy + Math.sin(th) * (rm + h)];
-      }, 40);
-      line(pts, '#ffe1cf', 2.5);
-      const ph = ((g * 0.2 * dir) % 1 + 1) % 1;
-      const [ax, ay] = pts[Math.floor(ph * 39)];
-      dot(ax, ay, 4, '#fff4ea');
-      const pts2 = path((u) => {
-        const th = mix(-0.15, -1.45, u);
-        return [cx + Math.cos(th) * (rm - h), cy + Math.sin(th) * (rm - h)];
-      }, 40);
-      line(pts2, '#9ea6ff', 2.5);
-    }
+    c.restore();
+    label('pole', cx - 8, cy - R + 14, a, 18, muted, 'right');
+    label('equator', cx + R, cy + 28, a, 18, muted, 'right');
+  };
+  // a closed path in the meridional plane: poleward at the surface, down at the pole, back at depth rd, up at the equator
+  const loop = (cx: number, rd: number) => {
+    const P2 = (r: number, th: number): [number, number] => [cx + r * Math.cos(th), cy + r * Math.sin(th)];
+    const pts: [number, number][] = [];
+    const rs = 0.95 * R,
+      e = -0.08,
+      p = -1.47;
+    for (let i = 0; i <= 60; i++) pts.push(P2(rs, mix(e, p, i / 60)));
+    for (let i = 1; i <= 15; i++) pts.push(P2(mix(rs, rd, i / 15), p));
+    for (let i = 1; i <= 60; i++) pts.push(P2(rd, mix(p, e, i / 60)));
+    for (let i = 1; i <= 15; i++) pts.push(P2(mix(rd, rs, i / 15), e));
+    return pts; // 151 points; index 60 = the pole
+  };
+  const L1 = loop(180, 0.72 * R),
+    L2 = loop(720, 0.86 * R);
+  // the two alternatives: a single deep cell, or three stacked shallow ones (only the top one carries our patch)
+  const k1 = Math.max(on(t, 'one great loop', 1), ease(t, 0.2, 1) * 0.5),
+    k2 = Math.max(on(t, 'several stacked layers', 1), ease(t, 0.2, 1) * 0.5);
+  quad(180, 1, k1);
+  quad(720, 3, k2);
+  const drawLoop = (pts: [number, number][], a: number, col: string) => {
+    c.save();
+    c.globalAlpha = a;
+    line(pts.slice(60, 151), col, 2.5);
     c.restore();
   };
-  const k1 = on(t, 'one great loop', 1),
-    k2 = on(t, 'several stacked layers', 1);
-  quad(180, 600, 420, 1, Math.max(0.3, k1));
-  quad(720, 600, 420, 3, Math.max(0.3, k2));
-  label('one loop?', 360, 150, k1, 30, ink, 'center', 'title');
-  label('stacked layers?', 900, 150, k2, 30, ink, 'center', 'title');
-  label('measurements from Earth disagree', 640, 690 - 20, on(t, 'disagree', 1), 22, coral, 'center');
-  label('the poleward flow’s return trip', 104, 90 + 10, ease(t, 0.3, 1.2), 22, muted, 'left');
-  note('cross-sections · schematic', 1, 600);
+  const ks = on(t, 'does the flow sink', 1);
+  drawLoop(L1, ks * k1, '#9ea6ff');
+  drawLoop(L2, ks * k2, '#9ea6ff');
+  // the other stacked layers below the top cell
+  for (const [r0, r1] of [[0.8, 0.74], [0.72, 0.68]]) {
+    c.save();
+    c.globalAlpha = on(t, 'several stacked layers', 1) * 0.8;
+    for (const [rr, col] of [[r0, '#ffe1cf'], [r1, '#9ea6ff']] as const) line(path((u) => [720 + rr * R * Math.cos(mix(-1.45, -0.1, u)), cy + rr * R * Math.sin(mix(-1.45, -0.1, u))], 50), col, 2);
+    c.restore();
+  }
+  // the surface current, always shown
+  for (const cx of [180, 720]) line(path((u) => [cx + 0.95 * R * Math.cos(mix(-0.08, -1.47, u)), cy + 0.95 * R * Math.sin(mix(-0.08, -1.47, u))], 60), '#ffe1cf', 3);
+  // the patch: surface leg, a pause at the pole, then each return trip, then it keeps cycling
+  const ts = phraseAt('the surface current'),
+    tq = phraseAt('does the flow sink'),
+    t1 = phraseAt('one great loop'),
+    t2 = phraseAt('several stacked layers');
+  const surf = ease(t, ts < 1e3 ? ts : 2.6, (ts < 1e3 ? ts : 2.6) + 2.8) * 0.4;
+  const leg = (start: number, dur: number) => {
+    if (t < start) return surf;
+    const u = 0.4 + 0.6 * clamp((t - start) / dur);
+    return t - start < dur ? u : (0.4 + ((t - start - dur) / 7) * 1.0) % 1;
+  };
+  const u1 = leg(Math.min(tq < 1e3 ? tq : 7.2, t1 < 1e3 ? t1 - 1.5 : 8), 3.4),
+    u2 = leg(t2 < 1e3 ? t2 - 0.6 : 10, 2.6);
+  for (const [pts, u, a] of [[L1, u1, k1], [L2, u2, k2]] as const) {
+    const [px, py] = pts[Math.min(150, Math.floor(u * 150))];
+    lensGlow(px, py, 30, '#f0878f', 0.7 * a);
+    dot(px, py, 8, '#f0878f');
+  }
+  label('one great loop?', 180 + R / 2, 112, on(t, 'one great loop', 1), 30, ink, 'center', 'title');
+  label('stacked layers?', 720 + R / 2, 112, on(t, 'several stacked layers', 1), 30, ink, 'center', 'title');
+  seqLabels(t, [['the surface current', 'old field rides the surface flow to the pole'], ['how does it get back', '…but how does it get back?'], ['disagree', 'measurements from Earth disagree', coral], ['in many models', 'in many models, this return flow sets the pace of the cycle'], ['the answer depends', 'near the poles: barely measured']], 640, 600, 22, 'center');
+  const kp = on(t, 'the answer depends', 1);
+  for (const cx of [180, 720]) ringAt(cx + 0.83 * R * Math.cos(-1.4), cy + 0.83 * R * Math.sin(-1.4), 62, kp, '#fff4ea', 3);
+  note('cross-sections · schematic · flux-transport models', 1, 636, true);
 }
 function weakCycle(t: number, g: number) {
   dusk(g, 0.25);
@@ -2376,7 +2535,7 @@ function recap(t: number, g: number) {
   if (t < s1) {
     full('min171', 1.06, 0.02, 0.5, 0.5, t);
     scrim(200);
-    label('400 years, from one side', 104, 600, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
+    label('Over 400 years, from one side', 104, 600, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
     label('SDO/AIA 171 Å, Dec 2019 · NASA', 104, 650, 1, 18, muted);
   } else if (t < s2) {
     full('ulyssesDeploy', 1.1, 0.02, 0.5, 0.5, t);
@@ -2384,7 +2543,8 @@ function recap(t: number, g: number) {
     label('Ulysses: felt the wind, blind', 104, 600, ease(t, s1 + 0.2, s1 + 1), 30, ink, 'left', 'title');
     label('STS-41 · NASA', 104, 650, 1, 18, muted);
   } else if (t < s3) {
-    full('wisprB', 1.1, 0.02, 0.5, 0.5, t - s2);
+    dusk(g, 0.3);
+    soft(P.wisprB, 700, 360, 1000, 760, 1.02 + 0.02 * (t - s2), 0.5, 0.5);
     scrim(200);
     label('Parker: through the boundary', 104, 600, ease(t, s2 + 0.2, s2 + 1), 30, ink, 'left', 'title');
     label('WISPR · NASA/Johns Hopkins APL/NRL', 104, 650, 1, 18, muted);
@@ -2398,14 +2558,14 @@ function recap(t: number, g: number) {
 function sphereTurn(t: number, g: number) {
   night(g, 100, 83);
   const B = -mix(0, 60, ease(t, 0.2, 7)) * D;
-  sunBall(640, 380, 280, B, { spin: g * 0.05, grid: 0.5, poles: 1 });
+  sunBall(640, 380, 280, B, { tex: true, spin: g * 0.05, grid: 0.5, poles: 1 });
   label('a sphere with a top and a bottom', 640, 80, ease(t, 0.5, 1.5), 28, ink, 'center', 'title');
   note('schematic', 1, 690);
 }
 function venusBridge(t: number, g: number) {
   dusk(g, 0.45);
-  framed(P.solohi, 640, 360, 900, 700, 1.4 + 0.04 * t, 0.2, 0.58);
-  const [vx, vy] = framedPoint(P.solohi, 640, 360, 900, 700, 1.4 + 0.04 * t, 0.2, 0.58, 0.19, 0.6875);
+  soft(P.solohi, 640, 360, 900, 700, 1.12 + 0.03 * t, 0.2, 0.58);
+  const [vx, vy] = framedPoint(P.solohi, 640, 360, 900, 700, 1.12 + 0.03 * t, 0.2, 0.58, 0.19, 0.6875);
   ringAt(vx, vy, 40, ease(t, 0.5, 1.5), '#fff4ea', 3);
   label('Next: Venus', 104, 548, ease(t, 0.8, 1.8), 44, ink, 'left', 'title');
   label('the last photographs from its surface', 106, 590, ease(t, 1.4, 2.4), 22, muted);
@@ -2418,13 +2578,14 @@ function credits(t: number) {
   c.fillRect(-40, -40, W + 80, H + 80);
   const rows = [
     'Solar Orbiter EUI, PHI, SPICE, SoloHI · ESA & NASA/Solar Orbiter teams',
-    'Solar Orbiter EUI north pole · ESA & NASA/EUI team, ROB',
+    'EUI · D. Berghmans/ROB · mosaic processing E. Kraaikamp · PHI · J. Hirzberger',
     'Solar Orbiter illustrations · ESA/ATG medialab',
-    'Ulysses impression · ESA · wind plot after McComas et al.',
-    'Launch photos · NASA/Kim Shiflett, NASA/Bill Ingalls, NASA',
-    'SDO/AIA and HMI · NASA/SDO and the AIA and HMI teams',
+    'Ulysses impression · ESA · wind speeds after McComas et al.',
+    'Launch footage · NASA/Chris Chamberland · photos NASA/Bill Ingalls, NASA',
+    'SDO/AIA and HMI · NASA/SDO and the AIA and HMI teams · NASA SVS/T. Bridgman',
     'WISPR · NASA/Johns Hopkins APL/NRL',
-    'Sunspot numbers · SILSO, Royal Observatory of Belgium',
+    'Sunspot numbers · NOAA SWPC',
+    'Galileo 1612, Scheiner 1625/1630, Fizeau & Foucault 1845 (public domain)',
     'Globes, orbits, cut-aways and bars: schematic',
   ];
   text('The First Images of the Sun’s Poles', 104, 150, 34, ink, 'left', 'title');
@@ -2444,6 +2605,7 @@ const big = (f: (t: number, g: number) => void, k = 1.06) => (t: number, g: numb
 const scenes: Record<string, (t: number, g: number) => void> = {
   archive,
   rimSliver: (t) => rimSliver(t),
+  rimMemory,
   climbTease,
   promise,
   title: (t) => title(t),
@@ -2521,4 +2683,9 @@ const scenes: Record<string, (t: number, g: number) => void> = {
 void lim;
 void cutTo;
 arriveByMosaic(MOSAIC);
-Object.assign(window, { sunPolesFrame: episodeFrame(scenes) });
+// A canvas shot that follows real footage (or opens a chapter after footage) has no
+// canvas to dissolve from; it starts at full strength instead of dipping through night.
+const sceneFrame = episodeFrame(scenes);
+Object.assign(window, {
+  sunPolesFrame: (k: string, t: number, cur?: Cue) => sceneFrame(k, t, cur && !cur.prev ? { ...cur, prev: k.split('~')[0] } : cur),
+});

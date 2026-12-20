@@ -600,7 +600,7 @@ function scanGeom(t: number, g: number) {
     strip(P.v13a, 380 - 120 * m, 306 * 1.5 * (1 - 0.55 * m), 0.83);
     c.restore();
   }
-  tag('schematic · panorama: Venera 13, camera A · USSR Academy of Sciences / NSSDCA');
+  tag('schematic · inset: Venera 13 camera A, NSSDCA');
 }
 
 // ── 10 One stripe at a time ────────────────────────────────────────────────
@@ -1961,10 +1961,10 @@ function lookAngle(t: number, g: number) {
     label(String(s), bx - 16, by + 100, a, 22, i ? blush : muted, 'right');
   });
   head('same ground, different brightness', 640, 584, on(t, 'different viewing angles', 1), 24, blush, 'center');
-  head('the debate is still open', 640, 112, on(t, 'debate', 1), 24, ink, 'center', 'title');
-  label('simulated contrast:', 1010, 604, ease(t, 1.6, 2.4), 18, muted, 'center');
-  label('one radar image, two brightnesses', 1010, 628, ease(t, 1.6, 2.4), 18, muted, 'center');
-  tag('schematic · patches: one Magellan radar image of the Sif Mons flows, brightness adjusted · NASA/JPL');
+  head('the debate is still open', 640, 628, on(t, 'debate', 1), 24, ink, 'center', 'title');
+  label('simulated contrast:', 940, 128, ease(t, 1.6, 2.4), 18, muted, 'center');
+  label('one radar image, two brightnesses', 940, 152, ease(t, 1.6, 2.4), 18, muted, 'center');
+  tag('schematic · patches: one Magellan image of the Sif Mons flows · NASA/JPL');
 }
 // ── 21 A tunnel under Nyx Mons ─────────────────────────────────────────────
 function globeOrange(t: number, g: number) {
@@ -2402,7 +2402,7 @@ function budget(t: number, g: number) {
   const now = X(11.6) * ease(t, 0.3, 4) + X(0) * (1 - ease(t, 0.3, 4));
   lensGlow(now, ty, 30, '#ffe1cf', 0.8);
   dot(now, ty, 6, '#ffe1cf');
-  tag('data chart · NASA budget requests FY2026, FY2027 · US stopgap, Dec 2026 · behind: Alpha Regio, Magellan 3-D view · NASA/JPL (PIA00481)');
+  tag('data chart · NASA budget requests, US stopgap (Dec 2026) · behind: Alpha Regio · NASA/JPL (PIA00481)');
 }
 // ── 26 Minute one hundred and twenty-seven ─────────────────────────────────
 function signalNoise(t: number, g: number) {
@@ -2443,7 +2443,7 @@ const openQuestion = photo('maat2', 0.5, 0.4, 'Maat Mons, 3-D view from radar, h
 function titanTease(t: number, g: number) {
   // Huygens' own frame of Titan's surface, full bleed, pushing slowly down toward the stones.
   black();
-  framed(T.huygens, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.012 * t, 0.5, 0.3 + 0.014 * t);
+  framed(T.huygens, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.012 * t, 0.5, 0.5 + 0.008 * t);
   const side = c.createLinearGradient(0, 0, 700, 0);
   side.addColorStop(0, '#0d0a1ec8');
   side.addColorStop(1, '#0d0a1e00');

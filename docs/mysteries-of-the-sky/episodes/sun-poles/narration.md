@@ -4,7 +4,7 @@ Long-form script, about 2,400 words, about 12½ minutes. Titan narrates every ch
 
 ## 01 · The view nobody had
 
-This is the south pole of the Sun, and until twenty twenty-five, nobody had ever seen it from outside the plane of the planets. In over four hundred years of telescopes, every picture of our star was taken from almost the same angle, close to its equator. The poles stayed on the rim, seen edge-on, although the Sun's magnetic cycle seems to keep its memory there. To look at them, a spacecraft had to climb out of that plane, and the first one that made it there was blind. By the end of this film, you will know how we finally looked, what the pole was hiding, and how much higher we are about to go. This is Mysteries of the Sky.
+This is the south pole of the Sun, and until twenty twenty-five, nobody had ever seen it from outside the plane of the planets. For over four hundred years, every telescope saw our star from near its equator. The poles stayed on the rim, edge-on, though the Sun's magnetic cycle seems to keep its memory there. To see them, a spacecraft had to climb out of that plane, and the first one up there was blind. By the end of this film, you'll know how we finally looked, why one pole showed both magnetic signs, and how much higher we're going. This is Mysteries of the Sky.
 
 ## 02 · A star seen from one side
 
@@ -12,7 +12,7 @@ So why can't a telescope simply look at the top of the Sun? Because of where we 
 
 ## 03 · The price of a new angle
 
-Spacecraft cannot easily escape that plane either. Everything launched from Earth inherits Earth's motion: almost thirty kilometres per second, sideways, around the Sun. To fly over the Sun's poles, that motion has to be turned through ninety degrees. Doing it with a rocket alone, at Earth's distance from the Sun, would take a change in speed of about forty-two kilometres per second. That is far more than any rocket has ever given a spacecraft. So nobody tried to do it with a rocket. They borrowed the speed of a planet.
+Spacecraft cannot easily escape that plane either. Everything launched from Earth inherits Earth's motion: almost thirty kilometres per second, sideways, around the Sun. To fly over the Sun's poles, that motion has to be turned through ninety degrees. Doing it with a rocket alone, at Earth's distance from the Sun, would take a change in velocity of about forty-two kilometres per second, just to change direction. So nobody tried to do it with a rocket alone. They borrowed the speed of a planet.
 
 ## 04 · A climber without eyes
 
@@ -84,7 +84,7 @@ But from seventeen degrees, the view is still steep and slanting. The pole is vi
 
 ## 22 · Christmas Eve at Venus
 
-So the climb goes on. On the twenty-fourth of December, twenty twenty-six, Solar Orbiter passes Venus again, and the flyby tilts its orbit to about twenty-four degrees. That begins what ESA calls the high-latitude part of the mission. Two more Venus flybys follow, in twenty twenty-eight and twenty twenty-nine, and from June twenty twenty-nine, the orbit is tilted about thirty-three degrees. Each step trades a slanting view for a more direct one, over both poles in turn.
+So the climb goes on. After a Venus flyby on the twenty-fourth of December, twenty twenty-six, Solar Orbiter's orbit tilts to about twenty-four degrees. That begins what ESA calls the high-latitude part of the mission. Two more Venus flybys follow, in twenty twenty-eight and twenty twenty-nine, and from June twenty twenty-nine, the orbit is tilted about thirty-three degrees. Each step trades a slanting view for a more direct one, over both poles in turn.
 
 ## 23 · The seed of the next cycle
 
@@ -92,7 +92,7 @@ That timing matters. If the conveyor idea is right, the new polar fields should 
 
 ## 24 · What we still don't know
 
-And some of the biggest questions are still open. Where exactly does the Sun generate its magnetism: near the surface, or deep inside, where the rotating layers grind against each other? Does the poleward current turn back toward the equator in one great loop, or in several stacked layers? Different measurements made from Earth disagree. And why, around two thousand and eight, did the polar fields come out so weak that the next cycle was the feeblest in about a century? The answers depend on flows near the poles that nobody has measured well, because nobody could see them.
+And one of the biggest questions is still open. The surface current carries old magnetism up to the poles. But how does it get back? Does the flow sink and return toward the equator in one great loop, or in several stacked layers? Different measurements made from Earth disagree, and it matters, because in many models that return flow sets the pace of the whole cycle. The answer depends on flows near the poles that nobody has measured well, because nobody could see them.
 
 ## 25 · The other side of the Sun
 

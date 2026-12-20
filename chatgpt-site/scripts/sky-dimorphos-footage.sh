@@ -71,7 +71,7 @@ clip shadowSlow -i $HERA/shadowvid.gif -- "setpts=PTS*0.75,framerate=fps=24:inte
 # 7 · DRACO, the approach for ch08 at real time (6.5 s)
 clip dracoC -ss 23.5 -t 6.5 -i $SRC/stab.webm -- "$DCROP" "DART’s DRACO camera, the last seconds of approach · NASA/Johns Hopkins APL"
 # 8 · Hera's Mars flyby, 12 March 2025 (ESA, colourised; data overlays cropped away). 4K is scaled down first.
-MCROP="crop=2160:1215:840:470,scale=1280:720:flags=lanczos"
+MCROP="crop=1920:1080:960:600,scale=1280:720:flags=lanczos"
 MC="Hera framing camera, Mars flyby, 12 March 2025 (colourised, sped up) · ESA, CC BY-SA 3.0 IGO"
 clip marsA -ss 4 -t 10 -i $MARS/marsflyby.webm -- "$MCROP,setpts=PTS/1.2" "$MC"
 clip marsB -ss 70 -t 9 -i $MARS/marsflyby.webm -- "$MCROP" "Hera framing camera: Deimos in front of Mars, 12 March 2025 (colourised) · ESA, CC BY-SA 3.0 IGO"

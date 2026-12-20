@@ -12,22 +12,22 @@ const plan = {
   2: 'eggToDot|on a dark night=paranalSky|our star sits=smashWhere|the light reaching=lightTrip|and through an ordinary=vistaDot',
   3: 'paranalUTs|the farther apart=baselines|together they act=virtualMirror|each pair measures=uvFill',
   4: 'eggData|that is smaller on=busMoon|yet at that distance=eggSolar|the picture was published=eggPress',
-  5: 'eggTruth|onakas team suggested=twoShapers',
+  5: 'eggTruth|ohnakas team suggested=twoShapers',
   6: 'ladderOpen|the first rung=sunPhoto|yet even the earths=rulerIntro',
   7: 'rdorPhoto|its diameter is=rungRdor|in 2023 the alma=almaSky|and watched bubbles=rdorBubbles|put r doradus=rungRdorEarth',
   8: 'betelAlma|in the mid1990s=betelHst|its radius is about=rungBetel|a beam of light=lightCross',
   9: 'monsters|rw cephei in=rwCep|its radius is somewhere=rungRw',
   10: 'fieldWoh|in 2008=rungWoh|and ended the title=paperQ|in our solar system=rungWohOrbits|light would need two=lightCross2|and several billion=sunsInside|it gives out about=lumLamp',
   11: 'noEdge|rivals such as=vyPhoto|and the closeup shows=dustNotStar|what we can say=fieldRank|and one team now=rungTease',
-  12: 'n11Birth|times the mass=massBirth|when the hydrogen=swell|cool gas glows red=colourTemp',
+  12: 'n11Birth|was born with=massBirth|when the hydrogen=swell|cool gas glows red=colourTemp',
   13: 'oglePulse|with each beat=dustShells|then the heartbeat=ogleFalter',
   14: 'vistaHook|but a survey telescope=ogleTel|its records showed=ogleSurvey|between mid=colourJump|in a single year=colourSwatch',
-  15: 'prism|cool red supergiants=tioComb|spectra from 1986=specCards|but spectra taken=specLater',
-  17: 'paperAthens|had transformed from=redToYellow|its infrared spectrum=vltX|more than a thousand=thermo|they call it the=quoteAthens',
+  15: 'prism|cool red supergiants=tioComb|for woh g64 those=specCards|but spectra taken=specLater',
+  17: 'paperAthens|first posted in=paperDates|makes a bold=paperClaim|had transformed from=redToYellow|its infrared spectrum=vltX|more than a thousand=thermo|they call it the=quoteAthens',
   18: 'sameLight|from those spectra=rungShrink|about the size of=betelSame|they suggest two=twoCauses',
   19: 'heliumLine|so woh g64=binaryUV|nobody has seen=hiddenCompanion|but here is the=lmcCallback',
   20: 'hrMap',
-  21: 'chronology|jacco van loon=phoenixTitle|they had observed=saltPhoto|between november=saltLog',
+  21: 'chronology|jacco van loon=phoenixTitle|its title reads=phoenixRead|they had observed=saltPhoto|between november=saltLog',
   22: 'saltNight|their picture is=pairModel|and the systems total=lumSteady',
   23: 'longOrbit|that would fit the=shallowBands|it might even help=cocoonBinary|so for all their=agreement',
   24: 'ogleFade|even the athens team=vltAthens|so was it a=lmcTurn|or was it red=saltVeil|either way one=lmcWatch',
@@ -75,13 +75,11 @@ for (const [key, spec] of Object.entries(plan)) {
 // being discussed), cut on word boundaries about every six seconds. The scene's
 // own clock keeps running across these cuts.
 const framings = {
-  eggTruth: ['1.12:640:330', '1.1:600:420'],
   noEdge: ['1.1:560:360', '1.12:720:300'],
   colourTemp: ['1.1:500:380', '1.1:820:420'],
   oglePulse: ['1.1:500:360', '1.1:860:360'],
   dustShells: ['1.1:420:380', '1.1:820:380'],
   tioComb: ['1.12:500:360', '1.12:860:360'],
-  paperAthens: ['1.1:520:320', '1.1:700:400'],
   pairModel: ['1.1:460:380', '1.1:900:420'],
   rvWiggle: ['1.1:640:260', '1.1:640:480'],
   sn87Photo: ['1.1:560:380'],
@@ -126,7 +124,7 @@ let clock = 0,
   previous;
 for (const n of order) {
   offsets[n] = clock;
-  const length = n === 16 ? 11 : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
+  const length = n === 16 ? 14 : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
   const first = edits[n].split(',')[0].split(' ')[1];
   if (previous && !first.includes('@')) leads[n] = previous;
   const last = edits[n].split(',').at(-1).split(' ');
@@ -160,5 +158,6 @@ await renderSkyChapters({
   offsets,
   leads,
   pads,
+  creditsSeconds: 14,
   encode: { crf: '17', maxrate: '9000k', bufsize: '18000k' },
 });

@@ -8,8 +8,8 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'surf@0.6|saturns largest=appr@80|they are in=desc@142|ever taken=appr@84.5|of a world=desc@145|a probe called=appr@88|fell for=fallClock|half of the pictures=halfLost|by the end=promise|this is mysteries=title',
-  2: 'descgap@186|huygens sent them=deafReceiver|no one would=desc@124|when voyager one=voyagerBall|bigger than the=sizeCompare|wrapped in thick=hazeMaker|from space the=blankDisc',
+  1: 'surf@0.6|these stones are=surf@6|the only ones=appr@80|surface of a=desc@142|in the outer=appr@84.5|the probe huygens=fallClock|half of the pictures=halfLost|by the end=promise|this is mysteries=title',
+  2: 'gapsDrop|huygens sent them=deafReceiver|no one would=desc@124|when voyager one=voyagerBall|wrapped in thick=hazeMaker|to see the=blankDisc',
   3: 'kscLift|it was a disc=probeCutaway|and six instruments=instruments|it had no engine=kscInterior|for seven years=launch@0.5|it would get exactly=mounted',
   4: 'smedsTest|he played=dopplerPitch|the receivers software=flybyChange',
   5: 'release|cassini looked back=probeDotShot|then huygens coasted=coast|nothing could be=sealed',
@@ -17,16 +17,16 @@ const plan = {
   7: 'desc@112|a small pilot=chuteSequence|from the first parachute=descentClock|but fifteen minutes=chuteSwap|a slower fall=batteryBudget|so huygens dropped=desc@130',
   8: 'cameraSweep|at first there=hazeAll|the probe was swinging=swingSpin|the light was dim=lightLevel',
   9: 'twoChannels|but to send=splitImages|cassinis receiver for=deafReceiver|about three hundred=halfMosaic',
-  10: 'windExperiment|on earth radio=gbtListen|the 100metre=gbtShot|and parkes=parkesShot',
+  10: 'windExperiment|on earth radio=gbtListen|the hundredmetre=gbtShot|and parkes=parkesShot',
   11: 'windLadder|over the whole=driftTrack',
   12: 'desc12@100|then shapes=shapesAppear|haze still hung=orangeGlass|but the pictures kept=sharper',
   13: 'shoreShot|pale highlands=shoreLabels|huygens had been=floatProbe|but the plain=dryPlain',
-  14: 'desc14@193|it was a=lampOn|the probe was sinking=finalApproach|at 1138=touchdown',
-  15: 'desc@199|roughly the speed=impact|a penetrometer=penetrometer|huygens dug=digBounce|later lab tests=dampSand|@29.45=stonesReturn',
-  17: 'stonesReturn|the largest one=bigStone|the stones are probably=iceStones|huygens had landed=riverbed',
+  14: 'desc14@193|it was a=lampOn|the probe was sinking=finalApproach|at 1138=touchdown|after its first=desc14b@194',
+  15: 'impact|a penetrometer=penetrometer|huygens dug=digBounce|later lab tests=dampSand|@29.45=stonesReturn',
+  17: 'stonesReturn|the pale stone=bigStone|the stones are probably=iceStones|huygens had landed=riverbed',
   18: 'notDry|its gas analyser=methaneJump|the temperature was=coldGauge|huygens had found=floodplain',
   19: 'cassiniListens|but on earth=stillTalking|when parkes stopped=silent',
-  20: 'mercView|many of the gaps=mercGaps|huygens had answered=bigQuestion',
+  20: 'mercView|half the pictures=mercGaps|huygens had answered=bigQuestion',
   21: 'rainCycle|but the tropics=tropicsDry|in late september=delugeShot|over the following=fadeBack',
   22: 'northSeas|lakes and seas=lakes@12|the largest kraken=krakenSize|the second ligeia=ligeiaDepth|so clear that=ligeiaEcho|titan is the only=openLiquid',
   23: 'duneRadar|they are dunes=duneProfile|but they are not=organicSand|one of the great=shangriMap',
@@ -42,21 +42,25 @@ const plan = {
 // (footage-prep-r2.sh): HUD dots removed, altitude readout cropped, channel grade baked in.
 // Each clip carries its credit as a PNG overlay ("reconstruction from Huygens DISR images").
 const archives = {
-  desc: 'titan-desc2', descgap: 'titan-desc2', desc12: 'titan-desc2', desc14: 'titan-desc2',
+  desc: 'titan-desc2', desc12: 'titan-desc2', desc14: 'titan-desc2', desc14b: 'titan-desc2',
   appr: 'titan-appr2', surf: 'titan-surf2', lakes: 'titan-lakes', dfly: 'titan-dfly', soar: 'titan-soar', launch: 'titan-launch',
 };
 const footageGrade = 'noise=alls=2:allf=t';
 const archiveFilters = {
-  lakes: 'crop=1152:648:64:36,scale=1280:720,eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
+  // r3: the yellow-olive radar render mapped through the channel's dusk ramp (night, indigo, lilac, rose).
+  lakes: "crop=1152:648:64:36,scale=1280:720,hue=s=0,eq=gamma=0.92:contrast=1.08,curves=r='0/0.051 0.167/0.118 0.333/0.231 0.5/0.427 0.667/0.69 0.833/0.941 1/1':g='0/0.039 0.167/0.122 0.333/0.235 0.5/0.373 0.667/0.451 0.833/0.529 1/0.882':b='0/0.118 0.167/0.333 0.333/0.604 0.5/0.769 0.667/0.769 0.833/0.561 1/0.812'," + footageGrade,
   dfly: 'eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
   soar: 'eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
   // The NASA TV frame has thin black edges: crop them so the clip is full-bleed.
   launch: 'crop=1232:693:24:4,scale=1280:720,eq=contrast=1.04:saturation=0.9:gamma=0.97,' + footageGrade,
 };
-for (const k of ['desc', 'descgap', 'desc12', 'desc14', 'appr', 'surf']) archiveFilters[k] = footageGrade;
+for (const k of ['desc', 'desc12', 'desc14', 'desc14b', 'appr', 'surf']) archiveFilters[k] = footageGrade;
 const ov = (name) => join(work, 'ov-' + name + '.png');
 const archiveOverlays = Object.fromEntries(Object.keys(archives).map((k) => [k, ov(k)]));
-const pads = { 1: 2.2, 14: 1.2, 15: 2.45, 17: 2.2, 20: 1.6, 28: 2.6 };
+// r3: 1.6 s reveal holds after the shoreline (13), the northern seas (22) and the slush result (24).
+// Credits run about ten seconds; the last five or so stay clean for the end screen.
+const CREDITS = 16;
+const pads = { 1: 2.2, 13: 1.6, 14: 1.2, 15: 2.45, 17: 2.2, 20: 1.6, 22: 1.6, 24: 1.6, 28: 2.6 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -133,8 +137,8 @@ const framings = {
   rainCycle: ['1.08:640:380'],
   delugeShot: ['1.08:760:360'],
   hcnCrystal: ['1.08:640:380', '1.07:760:340'],
-  webbDip: ['1.08:820:380'],
-  webbKeckShot: ['1.1:520:330'],
+  webbDip: ['1.03:640:380'],
+  webbKeckShot: ['1.03:640:360'],
   methyl: ['1.08:640:380'],
   stonesEnd: ['1.06:640:400'],
 };
@@ -180,7 +184,7 @@ let clock = 0,
   previous;
 for (const n of order) {
   offsets[n] = clock;
-  const length = n === 16 ? 11 : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
+  const length = n === 16 ? CREDITS : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
   const first = edits[n].split(',')[0].split(' ')[1];
   if (previous && !first.includes('@')) leads[n] = previous;
   const last = edits[n].split(',').at(-1).split(' ');
@@ -208,5 +212,6 @@ await renderSkyChapters({
   offsets,
   leads,
   pads,
+  creditsSeconds: CREDITS,
   encode: { crf: '17', maxrate: '9000k', bufsize: '18000k' },
 });

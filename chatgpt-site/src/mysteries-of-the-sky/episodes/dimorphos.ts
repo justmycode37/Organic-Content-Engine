@@ -5,9 +5,9 @@
 // occultation, loops, tumbling and nudge diagrams are schematic. DART, Hera's CubeSats
 // and Juventas' radar are shown in artist's impressions where no photograph exists.
 import { c, W, H } from './stage.ts';
-import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text, grade, load, setTimeline, episodeFrame, arriveByMosaic, cutTo, lockCamera } from './aurora-core.ts';
+import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush, text as coreText, grade, load, setTimeline, episodeFrame, arriveByMosaic, cutTo, lockCamera, continuous, cue as shotCue } from './aurora-core.ts';
 import { dot } from './aurora-scenes.ts';
-import { lime, hash, on, cue, dusk, sphere, framed, framedPoint, label, stars, grad, line, lensGlow, arrow, scrim } from './sky-kit.ts';
+import { lime, hash, on, cue, dusk, sphere, framed, framedPoint, label as kitLabel, stars, grad, line, lensGlow, arrow, scrim } from './sky-kit.ts';
 import words from './dimorphos/words.json';
 import openUrl from './dimorphos/open.jpg';
 import d17kmUrl from './dimorphos/d17km.jpg';
@@ -17,7 +17,6 @@ import shade1214Url from './dimorphos/shade1214.jpg';
 import first1105Url from './dimorphos/first1105.jpg';
 import didymosAfcUrl from './dimorphos/didymosAfc.jpg';
 import halfhiddenUrl from './dimorphos/halfhidden.jpg';
-import deimosUrl from './dimorphos/deimos_afc_dlr.jpg';
 import enlCraterUrl from './dimorphos/enl_crater1107.jpg';
 import enlD17Url from './dimorphos/enl_d17km.jpg';
 import enlShadowUrl from './dimorphos/enl_shadow1203.jpg';
@@ -46,18 +45,42 @@ import liciaDartUrl from './dimorphos/liciaDart.jpg';
 import lcAUrl from './dimorphos/lc_a.jpg';
 import lcEUrl from './dimorphos/lc_e.jpg';
 import lcFUrl from './dimorphos/lc_f.jpg';
+import lukeRaysUrl from './dimorphos/lukeRays.jpg';
+import dracoTwoUrl from './dimorphos/dracoTwo.jpg';
+import dracoEarlyUrl from './dimorphos/dracoEarly.jpg';
+import seqAUrl from './dimorphos/seqA.jpg';
+import seqBUrl from './dimorphos/seqB.jpg';
+import seqCUrl from './dimorphos/seqC.jpg';
+import dracoCloseUrl from './dimorphos/dracoClose.jpg';
+import dracoPartialUrl from './dimorphos/dracoPartial.jpg';
+
+// Text leaves an outgoing shot within a quarter second and arrives in a mosaic shot only
+// once its tiles have settled, so no transition ever cuts through a caption.
+let gate = 1;
+const label = (...a: Parameters<typeof kitLabel>) => {
+  a[3] *= gate;
+  kitLabel(...a);
+};
+const text = (...a: Parameters<typeof coreText>) => {
+  if (gate <= 0.01) return;
+  c.save();
+  c.globalAlpha *= gate;
+  coreText(...a);
+  c.restore();
+};
 
 setTimeline(words as [string, number][]);
 const raw = {
   open: load(openUrl), d17km: load(d17kmUrl), crater1107: load(crater1107Url), shadow1203: load(shadow1203Url), shade1214: load(shade1214Url),
-  first1105: load(first1105Url), didymosAfc: load(didymosAfcUrl), halfhidden: load(halfhiddenUrl), deimos: load(deimosUrl),
+  first1105: load(first1105Url), didymosAfc: load(didymosAfcUrl), halfhidden: load(halfhiddenUrl),
   enlCrater: load(enlCraterUrl), enlD17: load(enlD17Url), enlShadow: load(enlShadowUrl), enlShade: load(enlShadeUrl),
   compare: load(compareUrl), eclipse1123: load(eclipse1123Url), boulders: load(bouldersUrl), heraLaunch: load(heraLaunchUrl), heraBuilt: load(heraBuiltUrl),
   juventasArt: load(juventasArtUrl), cubesatsArt: load(cubesatsArtUrl), stacked: load(stackedUrl), dracoFull: load(dracoFullUrl),
   dracoPenult: load(dracoPenultUrl), dracoPair: load(dracoPairUrl), dartArt: load(dartArtUrl), dartLaunch: load(dartLaunchUrl),
   controlRoom: load(controlRoomUrl), webbImpact: load(webbImpactUrl), hubble3: load(hubble3Url), hubbleTail: load(hubbleTailUrl),
   hubbleBoulders: load(hubbleBouldersUrl), soarTail: load(soarTailUrl), aftermath: load(aftermathUrl), liciaDart: load(liciaDartUrl),
-  lcA: load(lcAUrl), lcE: load(lcEUrl), lcF: load(lcFUrl),
+  lcA: load(lcAUrl), lcE: load(lcEUrl), lcF: load(lcFUrl), dracoTwo: load(dracoTwoUrl), dracoEarly: load(dracoEarlyUrl),
+  seqA: load(seqAUrl), seqB: load(seqBUrl), seqC: load(seqCUrl), dracoClose: load(dracoCloseUrl), dracoPartial: load(dracoPartialUrl), lukeRays: load(lukeRaysUrl),
 };
 const P: Record<string, HTMLCanvasElement> = {};
 // Grey spacecraft frames map onto a dusk ramp with plum, wine and brick in the shadows.
@@ -100,7 +123,7 @@ function soft(img: HTMLImageElement, lift: number, keep: number) {
 }
 const keep: Record<string, number> = { heraLaunch: 0.45, heraBuilt: 0.5, dartLaunch: 0.5, controlRoom: 0.5, liciaDart: 0.5, dartArt: 0.4, juventasArt: 0.3, cubesatsArt: 0.35 };
 const palette = ['webbImpact', 'hubble3', 'hubbleTail', 'hubbleBoulders', 'soarTail'];
-const lifts: Record<string, number> = { boulders: 1.25, dracoPair: 1.1, eclipse1123: 1.15, lcA: 0.95, lcE: 0.95, lcF: 0.95, aftermath: 0.98 };
+const lifts: Record<string, number> = { boulders: 1.25, dracoPair: 1.1, eclipse1123: 1.15, lcA: 0.95, lcE: 0.95, lcF: 0.95, aftermath: 0.98, lukeRays: 1.05 };
 Object.assign(window, {
   motionAssetsReady: Promise.all(Object.values(raw).map((i) => i.decode())).then(() => {
     for (const [k, img] of Object.entries(raw))
@@ -133,7 +156,7 @@ function ringAt(x: number, y: number, r: number, a: number, color = coral, w = 2
   c.restore();
 }
 function tag(s: string, a: number, y = 118) {
-  label(s, W - 104, y, a, 16, muted, 'right', 'caps');
+  label(s, W - 104, y, a, 18, muted, 'right', 'caps');
 }
 const schematic = (a: number) => tag('schematic', a);
 const artist = (a: number) => tag('artist’s impression', a);
@@ -204,15 +227,12 @@ function square(key: string, caption: string, o: SqOpts = {}) {
     label(caption, 104, 636, ease(t, 0.5, 1.5), 18, muted);
   };
 }
-/** A real image in a window with a thin warm border. */
+/** A real image in a window whose edges feather into the night. */
 function tile(key: string, cx: number, cy: number, w: number, h: number, z = 1.02, fx = 0.5, fy = 0.5, a = 1) {
   if (a <= 0.01) return;
   c.save();
   c.globalAlpha *= a;
   framed(P[key], cx, cy, w, h, z, fx, fy);
-  c.strokeStyle = '#efc9ae55';
-  c.lineWidth = 2;
-  c.strokeRect(cx - w / 2, cy - h / 2, w, h);
   c.restore();
 }
 const tilePoint = (key: string, cx: number, cy: number, w: number, h: number, z: number, fx: number, fy: number, px: number, py: number) =>
@@ -307,32 +327,32 @@ function orbit(cx: number, cy: number, rx: number, ry: number, a: number, color 
   c.stroke();
   c.restore();
 }
-/** A thin dark-paper strip with a light curve: two dips per orbit (passing in front, slipping behind). */
+/** Eclipse events on a time strip (schematic): a tall tick each time the moon passes in
+ *  front of Didymos, a shorter one each time it slips behind. No brightness values are drawn. */
 function lightCurve(x0: number, y0: number, w: number, h: number, upto: number, a: number, o: { period?: number; shift?: number; ghost?: boolean; color?: string; depth?: number } = {}) {
   if (a <= 0.01) return;
   const per = o.period ?? 0.25,
-    depth = o.depth ?? 0.42;
+    shift = o.shift ?? 0;
   c.save();
   c.globalAlpha *= a;
   c.fillStyle = '#140e26d8';
   c.beginPath();
   c.roundRect(x0 - 16, y0 - 16, w + 32, h + 32, 12);
   c.fill();
-  c.strokeStyle = '#efc9ae33';
-  c.lineWidth = 1.5;
-  c.stroke();
-  const f = (u: number) => {
-    const ph = (((u + (o.shift ?? 0)) / per) % 1 + 1) % 1;
-    const dip = (q: number, d: number) => d * Math.exp(-(((ph - q) / 0.035) ** 2));
-    return 1 - dip(0.25, depth) - dip(0.75, depth * 0.7);
-  };
-  const pts: number[][] = [];
-  for (let i = 0; i <= 300 * upto; i++) {
-    const u = i / 300;
-    pts.push([x0 + u * w, y0 + h * 0.15 + (1 - f(u)) * h * 1.4]);
-  }
-  if (pts.length > 1) line(pts, o.color ?? '#ffd9c9', 2.6);
-  if (pts.length > 1) dot(pts[pts.length - 1][0], pts[pts.length - 1][1], 5, '#ffffff');
+  const base = y0 + h * 0.85;
+  line([[x0, base], [x0 + w, base]], '#c9b9dd33', 1.5);
+  line([[x0, base], [x0 + w * upto, base]], '#c9b9dd99', 2);
+  for (let n = -1; n <= Math.ceil(1 / per) + 1; n++)
+    for (const [q, tall] of [
+      [0.25, 0.8],
+      [0.75, 0.5],
+    ]) {
+      const u = per * (n + q) - shift;
+      if (u < 0 || u > upto) continue;
+      const x = x0 + u * w;
+      line([[x, base], [x, base - h * tall]], o.color ?? '#ffd9c9', 3.5);
+    }
+  dot(x0 + w * upto, base, 5, '#ffffff');
   c.restore();
 }
 function counter(v: number, digits = 0) {
@@ -393,37 +413,43 @@ const dartBefore = photo('stacked', 0.5, 0.5, 'Dimorphos on DART’s final appro
     label('a spacecraft aimed straight at it', 106, 192, on(t, 'straight into', 0.8), 20, blush);
   },
 });
-const liciaBlast = square('aftermath', 'Three minutes after impact · LICIACube LUKE · ASI/NASA', {
-  w: 1160,
-  h: 760,
-  z: 1.0,
-  rate: 0.02,
-  fx: 0.5,
-  fy: 0.35,
-  over: (t) => {
-    label('it worked', 104, 150, ease(t, 0.2, 0.9), 36, ink, 'left', 'title');
-    label('but nobody saw the damage up close', 106, 192, on(t, 'but nobody', 0.8), 22, blush);
-  },
-});
-const heraCrater = square('crater1107', 'Hera’s framing camera, November 2026 · ESA', {
-  size: 1000,
-  cx: 700,
+const liciaBlast = square('lukeRays', 'LICIACube LUKE, 143 s after impact · ASI/NASA; Farnham et al. 2025, CC BY 4.0', {
+  w: W + 80,
+  h: W + 80,
   z: 1.0,
   rate: 0.03,
-  fx: 0.45,
-  fy: 0.4,
-  over: (t, _g, pt) => {
-    ringAt(...pt(259 / 1020, 192 / 1020), 52, ease(t, 0.3, 1.1));
-    label('Dimorphos', ...pt(259 / 1020, 270 / 1020), ease(t, 0.8, 1.5), 18, blush, 'center');
-    label('the scene, four years later', 104, 150, ease(t, 0.3, 1.1), 34, ink, 'left', 'title');
-    label('not what anyone predicted', 106, 192, on(t, 'not quite', 0.8), 22, coral, 'left', 'italic');
+  fx: 0.5,
+  fy: 0.5,
+  over: (t) => {
+    label('it worked', 104, 548, ease(t, 0.2, 0.9), 36, ink, 'left', 'title');
+    label('but nobody saw the damage up close', 106, 590, on(t, 'but nobody', 0.8), 24, blush);
   },
 });
-function promise(t: number, g: number) {
-  bg(g, 0.35, 70, 4);
+// The scene four years later: Hera's whole field, pushing in on the small moon.
+const CR_DIM: [number, number] = [259 / 1020, 192 / 1020];
+function heraCrater(t: number) {
+  fill();
+  const z = 1.3 + 0.07 * t;
+  framed(P.crater1107, 700, 560, 1100, 1100, z, CR_DIM[0], CR_DIM[1]);
+  const [x, y] = framedPoint(P.crater1107, 700, 560, 1100, 1100, z, CR_DIM[0], CR_DIM[1], CR_DIM[0], CR_DIM[1]);
+  ringAt(x, y, 46 * z, ease(t, 0.3, 1.1));
+  label('Dimorphos', x + 60 * z, y + 8, ease(t, 0.8, 1.5), 22, blush);
+  label('Didymos', x + 271 * z, y + 168 * z, ease(t, 1.2, 2), 20, muted, 'center');
+  scrim(200);
+  const k = on(t, 'not quite', 0.6);
+  label('the scene, four years later', 104, 590, ease(t, 0.3, 1.1) * (1 - k), 30, ink, 'left', 'title');
+  label('a crater almost as wide as the asteroid', 104, 590, k, 30, coral, 'left', 'title');
+  label('Hera’s framing camera, November 2026 · ESA', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+}
+// The film's three questions over Hera's 13 December view, which keeps drifting.
+function promise(t: number) {
+  fill();
   const out = 1 - ease(t, cue('this is mysteries') - 0.6, cue('this is mysteries') - 0.2);
-  tile('enlShade', 640, 290, 560, 440, 1.0 + 0.012 * t, 0.5, 0.5, ease(t, 0, 0.6) * out);
-  tag('Hera frame, enlarged', ease(t, 0.3, 1) * out, 540);
+  const z = 1.08 + 0.018 * t;
+  framed(P.open, W / 2, H / 2 - 30, W + 80, H + 80, z, OPEN_DIM[0] - 0.12, OPEN_DIM[1] + 0.1);
+  const [x, y] = framedPoint(P.open, W / 2, H / 2 - 30, W + 80, H + 80, z, OPEN_DIM[0] - 0.12, OPEN_DIM[1] + 0.1, OPEN_DIM[0], OPEN_DIM[1]);
+  ringAt(x, y, 56, on(t, 'what the impact', 0.8) * out, coral, 3);
+  scrim(260);
   const rows: [string, string][] = [
     ['what did it do?', 'what the impact'],
     ['why so strong?', 'why the push'],
@@ -431,21 +457,23 @@ function promise(t: number, g: number) {
   ];
   rows.forEach(([q, ph], i) => {
     const a = on(t, ph, 0.6) * out,
-      x = 114 + i * 362;
-    panel(x - 10, 562, 340, 64, a);
-    label(String(i + 1), x + 8, 606, a, 26, coral, 'left', 'title');
-    label(q, x + 42, 604, a, 24, ink, 'left', 'title');
+      x0 = 114 + i * 362;
+    panel(x0 - 10, 520, 340, 64, a);
+    label(String(i + 1), x0 + 8, 564, a, 26, coral, 'left', 'title');
+    label(q, x0 + 42, 562, a, 24, ink, 'left', 'title');
   });
+  label('Hera, 13 December 2026, from about 17 km · ESA', 104, 636, ease(t, 0.5, 1.3) * out, 18, muted);
 }
+// Title over the pair from about 29 km (Hera, December 2026).
 function title(t: number) {
   fill();
-  framed(P.enlD17, 900, 360, 760, 760, 1.02 + 0.015 * t, 0.5, 0.5);
+  framed(P.shadow1203, 900, 470, 860, 860, 1.0 + 0.02 * t, 0.62, 0.4);
   c.fillStyle = grad(0, 0, W * 0.7, 0, ['#0d0a1ef4', '#0d0a1e99', '#0d0a1e00']);
   c.fillRect(-40, -40, W * 0.8, H + 80);
-  label('Mysteries of the Sky', 104, 260, ease(t, 0.1, 0.7), 20, muted, 'left', 'caps');
-  label('Dimorphos', 100, 352, ease(t, 0.25, 0.9), 72, ink, 'left', 'title');
-  label('the asteroid we hit, seen up close at last', 104, 410, ease(t, 0.45, 1.1), 28, blush, 'left', 'italic');
-  label('Hera frame, enlarged · ESA', 104, 636, ease(t, 0.6, 1.3), 16, muted);
+  label('Mysteries of the Sky', 104, 260, ease(t, 0.1, 0.5), 20, muted, 'left', 'caps');
+  label('Dimorphos', 100, 352, ease(t, 0.15, 0.6), 72, ink, 'left', 'title');
+  label('the asteroid we hit, seen up close at last', 104, 410, ease(t, 0.3, 0.8), 28, blush, 'left', 'italic');
+  label('Didymos and Dimorphos, Hera framing camera · ESA', 104, 636, ease(t, 0.4, 1), 18, muted);
 }
 
 // ── 02 A name for the damage ──────────────────────────────────────────────
@@ -480,7 +508,7 @@ function formBefore(t: number, g: number) {
   label('form 1 · before', 660, 270, ease(t, 0.3, 1), 40, ink, 'left', 'title');
   label('seen by the spacecraft that hit it', 662, 318, ease(t, 0.6, 1.4), 22, blush);
   label('in the last seconds before the crash', 662, 352, on(t, 'last seconds', 0.8), 22, blush);
-  label('DART, 11 s before impact · ' + DRACO, 104, 636, ease(t, 0.5, 1.4), 16, muted);
+  label('DART, 11 s before impact · ' + DRACO, 104, 636, ease(t, 0.5, 1.4), 18, muted);
 }
 function formAfter(t: number, g: number) {
   bg(g, 0.25, 60, 9);
@@ -491,24 +519,68 @@ function formAfter(t: number, g: number) {
   label('by the spacecraft sent back', 106, 312, on(t, 'sent back', 0.8), 22, blush);
   label('to inspect the result', 106, 346, on(t, 'inspect', 0.8), 22, blush);
   tag('Hera frame, enlarged', ease(t, 0.6, 1.3), 620);
-  label('Hera, November 2026 · ESA', 104, 636, ease(t, 0.5, 1.4), 16, muted);
+  label('Hera, November 2026 · ESA', 104, 636, ease(t, 0.5, 1.4), 18, muted);
+}
+// The real pair first: DART's last whole view and Hera's view of the same moon.
+function formsPair(t: number, g: number) {
+  fill();
+  stars(g, 60, 9, 0.4);
+  const k1 = on(t, 'one form would', 0.8),
+    k2 = on(t, 'the other would', 0.8);
+  const greek = on(t, 'proposed dimorphos', 0.8) * (1 - k1);
+  const dimL = 1 - 0.55 * k2 * 1,
+    dimR = 1 - 0.55 * k1 * (1 - k2);
+  tile('dracoEarly', 340, 350, 560, 560, 1.3 + 0.012 * t, 0.5, 0.6, ease(t, 0, 0.5) * dimL);
+  tile('enlShade', 940, 350, 560, 560, 1.0 + 0.012 * t, 0.5, 0.5, ease(t, 0.2, 0.8) * dimR);
+  label('DART, 2022', 340, 118, ease(t, 0.4, 1) * (1 - greek), 20, muted, 'center', 'caps');
+  label('Hera, 2026', 940, 118, ease(t, 0.6, 1.2) * (1 - greek), 20, muted, 'center', 'caps');
+  // the question, then the name
+  const q = ease(t, 0.1, 0.7) * (1 - on(t, '2020', 0.6) * 0) * (1 - greek) * (1 - k1);
+  label('why name an asteroid after damage', 640, 600, q * (1 - on(t, 'kleomenis', 0.6)), 28, ink, 'center', 'title');
+  label('that had not yet been done?', 640, 636, q * (1 - on(t, 'kleomenis', 0.6)), 24, coral, 'center', 'italic');
+  label('2020 · Kleomenis Tsiganis, DART and Hera teams', 640, 600, on(t, 'kleomenis', 0.6) * (1 - greek) * (1 - k1), 24, ink, 'center');
+  if (greek > 0.01) {
+    c.save();
+    c.globalAlpha *= greek;
+    c.fillStyle = '#0d0a1ed0';
+    c.fillRect(-40, -40, W + 80, H + 80);
+    c.restore();
+    const word = 'Δίμορφος';
+    const shown = Math.floor(clamp((t - cue('proposed dimorphos')) / 1.2) * word.length + 0.001);
+    c.save();
+    c.globalAlpha *= greek;
+    text(word.slice(0, shown), 640, 350, 120, ink, 'center', 'title');
+    c.restore();
+    const h = on(t, 'having two forms', 0.6) * greek;
+    label('di- · two', 440, 430, greek, 30, coral, 'center', 'title');
+    label('morphē · form', 840, 430, greek, 30, coral, 'center', 'title');
+    label('“having two forms”', 640, 490, h, 30, blush, 'center', 'italic');
+  }
+  label('form 1 · seen by the spacecraft that hit it', 104, 600, k1 * (1 - k2), 26, ink, 'left', 'title');
+  label('in the last seconds before the crash', 104, 636, on(t, 'last seconds', 0.6) * (1 - k2), 20, blush);
+  label('form 2 · seen years later', 1176, 600, k2, 26, ink, 'right', 'title');
+  label('by the spacecraft sent back to inspect the result', 1176, 636, on(t, 'sent back', 0.6), 20, blush, 'right');
+  tag('Hera frame, enlarged', ease(t, 0.6, 1.2) * (1 - greek), 160);
+  label('DRACO · NASA/JHUAPL', 104, 160, ease(t, 0.6, 1.2) * (1 - greek), 18, muted);
 }
 function casePlan(t: number, g: number) {
-  bg(g, 0.3, 80, 10);
-  const steps: [string, string, string, string][] = [
-    ['the crime', '2022', 'dracoFull', 'first the crime'],
-    ['the evidence', '2022–2026', 'aftermath', 'then the evidence'],
-    ['the return', '2026', 'crater1107', 'the return'],
+  fill();
+  stars(g, 60, 10, 0.4);
+  const steps: [string, string, string, string, number, number, number][] = [
+    ['the crime', '2022', 'dracoPair', 'first the crime', 1.3, 0.5, 0.5],
+    ['the evidence', '2022–2026', 'lcA', 'then the evidence', 1.1, 0.5, 0.45],
+    ['the return', '2026', 'halfhidden', 'the return', 1.6, 0.42, 0.45],
   ];
-  steps.forEach(([name, when, key, ph], i) => {
-    const a = on(t, ph, 0.7),
-      cx = 260 + i * 380;
-    tile(key, cx, 330, 330, 300, key === 'crater1107' ? 2.2 : 1.1, key === 'crater1107' ? 0.27 : 0.5, key === 'crater1107' ? 0.22 : 0.4, a);
-    label(name, cx, 530, a, 30, ink, 'center', 'title');
-    label(when, cx, 568, a, 20, blush, 'center');
-    if (i < 2) arrow(cx + 175, 330, cx + 205, 330, '#efc9ae', 2.5);
+  steps.forEach(([name, when, key, ph, z, fx, fy], i) => {
+    const a = Math.max(on(t, ph, 0.7), 0.35 * ease(t, 0.2 + 0.3 * i, 0.8 + 0.3 * i)),
+      cx = 240 + i * 400;
+    tile(key, cx, 330, 370, 330, z + 0.02 * t, fx, fy, a);
+    label(name, cx, 540, a, 30, ink, 'center', 'title');
+    label(when, cx, 578, a, 20, blush, 'center');
+    if (i < 2) arrow(cx + 190, 330, cx + 214, 330, '#efc9ae', 2.5);
   });
-  label('this film follows the same plan', 640, 160, ease(t, 0.2, 1), 26, ink, 'center');
+  label('this film follows the same plan', 640, 130, ease(t, 0.2, 1), 26, ink, 'center');
+  label('DRACO · NASA/JHUAPL · LICIACube · ASI/NASA · Hera · ESA', 104, 636, ease(t, 0.5, 1.2), 18, muted);
 }
 
 // ── 03 The perfect target ─────────────────────────────────────────────────
@@ -520,23 +592,27 @@ const didymosPhoto = square('didymosAfc', 'Didymos, seen by Hera in November 202
   over: (t) => {
     label('Didymos', 104, 150, on(t, 'called didymos', 0.8), 40, ink, 'left', 'title');
     label('Greek for “twin”', 106, 194, on(t, 'greek for twin', 0.8), 22, blush);
-    label('about ¾ km wide', 106, 228, on(t, 'threequarters', 0.8), 22, blush);
+    label('about ¾ km wide', 106, 228, on(t, 'three quarters', 0.8), 22, blush);
   },
 });
-function pairScale(t: number, g: number) {
-  bg(g, 0.3, 90, 11);
-  const R = 220,
-    r = R * (150 / 760);
-  didymos(480, 380, R, g);
-  dimorphos(960, 330, r * 1.6, ease(t, 0, 0.6), { light: -2.6 });
-  label('Didymos', 480, 150, 1, 26, ink, 'center', 'title');
-  label('≈ 750 m', 480, 650, 1, 22, blush, 'center');
-  line([[260, 620], [700, 620]], '#efc9ae99', 2);
-  label('Dimorphos', 960, 200, ease(t, 0.3, 1), 26, ink, 'center', 'title');
-  label('≈ 150 m', 960, 470, on(t, '150 meters', 0.8), 22, blush, 'center');
-  line([[960 - r * 1.6, 440], [960 + r * 1.6, 440]], '#efc9ae99', 2);
-  label('(drawn ×1.6 for clarity)', 960, 510, ease(t, 1, 2), 18, muted, 'center');
-  schematic(1);
+// The real pair in one Hera frame: the size difference is visible, not drawn.
+const SH_DID: [number, number] = [0.485, 0.49],
+  SH_DIM: [number, number] = [579 / 1020, 309 / 1020];
+function pairScale(t: number) {
+  fill();
+  const z = 1.25 + 0.012 * t,
+    box: [number, number, number, number] = [700, 340, 1000, 1000];
+  framed(P.shade1214, ...box, z, 0.52, 0.45);
+  const [dx, dy] = framedPoint(P.shade1214, ...box, z, 0.52, 0.45, ...SH_DID),
+    [mx, my] = framedPoint(P.shade1214, ...box, z, 0.52, 0.45, ...SH_DIM);
+  scrim(180);
+  const r = 0.115 * 1000 * z;
+  ringAt(mx, my, 34, on(t, 'dimorphos itself', 0.6) || ease(t, 0.6, 1.2), coral, 3);
+  line([[dx - r, dy + r + 26], [dx + r, dy + r + 26]], '#efc9aecc', 2.5);
+  label('Didymos ≈ 750 m', dx, dy + r + 64, ease(t, 0.2, 1), 24, ink, 'center', 'title');
+  label('Dimorphos ≈ 150 m', mx + 50, my - 6, on(t, 'hundred and fifty', 0.8), 24, coral, 'left', 'title');
+  label('the little moon, one fifth as wide', 104, 150, on(t, 'hundred and fifty', 0.8), 30, ink, 'left', 'title');
+  label('Didymos and Dimorphos, Hera framing camera, December 2026 · ESA', 104, 636, ease(t, 0.4, 1.2), 18, muted);
 }
 function orbitRing(t: number, g: number) {
   bg(g, 0.3, 100, 12);
@@ -555,9 +631,9 @@ function orbitRing(t: number, g: number) {
   const k = ease(t, 0.2, 1);
   arrow(cx, cy + 200, cx + rx * k, cy + 200, '#efc9ae', 2.5);
   label('≈ 1.2 km apart', cx + 215, cy + 240, k, 24, ink, 'center');
-  const s = on(t, '11 hours', 0.6);
+  const s = on(t, 'eleven hours', 0.6);
   label('one orbit', 104, 160, s, 22, muted, 'left', 'caps');
-  label('11 h 55 min', 104, 220, s, 54, t > cue('11 hours') - 0.2 && t < cue('55 minutes') + 1.6 ? lime : ink, 'left', 'title');
+  label('11 h 55 min', 104, 220, s, 54, t > cue('eleven hours') - 0.2 && t < cue('fiftyfive minutes') + 1.6 ? lime : ink, 'left', 'title');
   schematic(1);
 }
 function safeOrbit(t: number, g: number) {
@@ -575,7 +651,7 @@ function safeOrbit(t: number, g: number) {
   dot(sx + 40 + Math.cos(d) * 420, sy - 10 + Math.sin(d) * 175, 7, '#ffd9c9');
   label('Didymos & Dimorphos', sx + 40 + Math.cos(d) * 420, sy - 10 + Math.sin(d) * 175 - 22, ease(t, 0.4, 1.2), 20, blush, 'center');
   label('no danger to Earth', 104, 160, on(t, 'danger to earth', 0.8), 34, ink, 'left', 'title');
-  label('and no impact could make them one', 106, 204, on(t, 'no impact', 0.8), 22, blush);
+  label('and DART’s small push could not make them one', 106, 204, on(t, 'darts small push', 0.8), 22, blush);
   schematic(1);
 }
 function practice(t: number, g: number) {
@@ -602,18 +678,17 @@ function practice(t: number, g: number) {
 }
 
 // ── 04 A clock made of shadows ────────────────────────────────────────────
-function pointLight(t: number, g: number) {
-  bg(g, 0.2, 160, 15);
-  const k = 1 - ease(t, cue('so how do') - 0.2, cue('so how do') + 1.5) * 0.3;
-  lensGlow(640, 360, 120 * k, '#ffe1cf', 0.55);
-  lensGlow(640, 360, 40, '#ffffff', 0.8);
-  dot(640, 360, 6, '#ffffff');
-  ringAt(640, 360, 70, ease(t, 0.6, 1.4), '#ffd9c9', 2);
-  label('the whole pair, through the largest telescopes', 640, 500, ease(t, 0.5, 1.3), 24, ink, 'center');
-  label('one point of light', 640, 540, on(t, 'single point', 0.8), 30, blush, 'center', 'italic');
-  label('so how do you time an orbit you cannot see?', 640, 180, on(t, 'so how do', 0.8), 30, ink, 'center', 'title');
-  schematic(1);
-}
+// What the largest telescopes see: the whole pair as one point (Webb, at impact).
+const pointLight = photo('webbImpact', 0.5, 0.5, 'Webb NIRCam, the pair at the moment of impact, 2022 · NASA, ESA, CSA, STScI', {
+  z: 1.0,
+  rate: 0.03,
+  over: (t, _g, pt) => {
+    ringAt(...pt(0.79, 0.44), 60, ease(t, 0.6, 1.4), '#ffd9c9', 2.5);
+    label('the whole pair, through the largest telescopes', 104, 150, ease(t, 0.3, 1.1), 30, ink, 'left', 'title');
+    label('one point of light', 106, 194, on(t, 'single point', 0.8), 26, blush, 'left', 'italic');
+    label('so how do you time an orbit you cannot see?', 104, 590, on(t, 'so how do', 0.8), 28, coral, 'left', 'title');
+  },
+});
 function edgeOn(t: number, g: number) {
   bg(g, 0.3, 100, 16);
   const tilt = mix(0.75, 0.06, ease(t, 0.4, 3.2));
@@ -658,7 +733,7 @@ function eclipseClock(t: number, g: number) {
   }
   const upto = clamp(t / 26);
   lightCurve(140, 420, 1000, 110, upto, ease(t, 0.3, 1), { period: per / 26, shift: 0 });
-  label('brightness of the pair', 140, 400, ease(t, 0.3, 1), 18, muted, 'left', 'caps');
+  label('eclipse times · tall: in front · short: behind', 140, 400, ease(t, 0.3, 1), 18, muted, 'left', 'caps');
   label('in front', 640, 600, on(t, 'in front', 0.6), 20, blush, 'center');
   label('behind · in its shadow', 640, 636, on(t, 'behind it', 0.6), 20, blush, 'center');
   label('the dips tick like a clock', 104, 150, on(t, 'ticks of a clock', 0.8), 30, ink, 'left', 'title');
@@ -793,27 +868,27 @@ function twoRoutes(t: number, g: number) {
   bg(g, 0.3, 100, 23);
   const tx = 1040,
     ty = 330;
-  didymos(tx + 70, ty + 40, 70, g);
-  dimorphos(tx - 30, ty - 30, 18, 1);
+  didymos(tx + 40, ty + 70, 140, g);
+  dimorphos(tx - 90, ty - 80, 34, 1);
   const k = ease(t, 0.2, 6);
-  line([[120, 360], [mix(120, tx - 30, k), mix(360, ty - 30, k)]], '#f0878f', 3);
-  craft(mix(120, tx - 30, k), mix(360, ty - 30, k), 0.7, 1 - ease(t, 5.8, 6.2));
+  line([[260, 360], [mix(260, tx - 90, k), mix(360, ty - 80, k)]], '#f0878f', 4);
+  craft(mix(260, tx - 90, k), mix(360, ty - 80, k), 1.1, 1 - ease(t, 5.8, 6.2));
   const pts: number[][] = [];
   const k2 = ease(t, 0.6, 9);
   for (let i = 0; i <= 60 * k2; i++) {
     const u = i / 60;
-    pts.push([mix(120, 1220, u), 470 + 90 * Math.sin(u * Math.PI) - 40 * u]);
+    pts.push([mix(120, 1180, u), 500 + 70 * Math.sin(u * Math.PI) - 40 * u]);
   }
-  if (pts.length > 1) line(pts, '#ffd9c9', 2.5);
-  if (pts.length) cube(pts[pts.length - 1][0], pts[pts.length - 1][1], 0.9, 1);
-  label('DART · straight in', 300, 320, ease(t, 0.3, 1), 22, coral);
-  label('LICIACube · its own route, minutes behind', 300, 600, on(t, 'took its own', 0.8), 22, blush);
-  label('passes ≈ 58 km away', 1060, 600, on(t, 'fly past', 0.8), 20, ink, 'right');
+  if (pts.length > 1) line(pts, '#ffd9c9', 3.5);
+  if (pts.length) cube(pts[pts.length - 1][0], pts[pts.length - 1][1], 1.5, 1);
+  label('DART · straight in', 220, 320, ease(t, 0.3, 1), 26, coral, 'left', 'title');
+  label('LICIACube · its own route, minutes behind', 104, 636, on(t, 'took its own', 0.8), 24, blush);
+  label('passes ≈ 58 km away', 1176, 590, on(t, 'fly past', 0.8), 24, ink, 'right', 'title');
   schematic(1);
 }
 function twoCams(t: number, g: number) {
   bg(g, 0.3, 100, 24);
-  cube(300, 360, 3, 1);
+  cube(260, 360, 4.2, 1);
   const cone = (ang: number, half: number, len: number, a: number, col: string) => {
     if (a <= 0.01) return;
     c.save();
@@ -829,11 +904,11 @@ function twoCams(t: number, g: number) {
     c.fill();
     c.restore();
   };
-  cone(-0.05, 0.05, 820, on(t, 'leia', 0.8), '#ffd9c9');
-  cone(0.1, 0.28, 700, on(t, 'luke', 0.8), '#a99cf0');
-  label('LEIA · narrow, black-and-white', 760, 300, on(t, 'leia', 0.8), 24, blush);
-  label('LUKE · wide, colour', 760, 520, on(t, 'luke', 0.8), 24, lilac);
-  label('photograph what the impact threw up', 104, 636, on(t, 'its job', 0.8), 22, ink);
+  cone(-0.12, 0.06, 900, on(t, 'leia', 0.8), '#ffd9c9');
+  cone(0.16, 0.3, 840, on(t, 'luke', 0.8), '#a99cf0');
+  label('LEIA · narrow, black-and-white', 700, 230, on(t, 'leia', 0.8), 30, blush, 'left', 'title');
+  label('LUKE · wide, colour', 700, 560, on(t, 'luke', 0.8), 30, lilac, 'left', 'title');
+  label('photograph what the impact threw up', 104, 150, on(t, 'its job', 0.8), 30, ink, 'left', 'title');
   schematic(1);
 }
 
@@ -863,36 +938,67 @@ function timelineBar(t: number, a: number) {
     label(what, X(m), below ? y + 104 : y - 78, k, 18, blush, 'center');
   });
 }
+/** DRACO's view as a noisy field: for hours only Didymos, a single point of light. */
+function camField(g: number, a = 1) {
+  fill();
+  c.save();
+  c.globalAlpha *= a;
+  for (let i = 0; i < 60; i++) dot(hash(i * 3) * W, hash(i * 5) * H, 0.8 + hash(i) * 1.2, '#c9b9dd66');
+  for (let i = 0; i < 1400; i++) dot(hash(i * 1.7 + Math.floor(g * 8)) * W, hash(i * 2.3 + Math.floor(g * 8)) * H, 0.7, '#ffffff10');
+  // the camera's frame corners
+  for (const [x, y, sx, sy] of [
+    [150, 90, 1, 1],
+    [1130, 90, -1, 1],
+    [150, 420, 1, -1],
+    [1130, 420, -1, -1],
+  ])
+    line([[x, y + 40 * sy], [x, y], [x + 40 * sx, y]], '#ffd9c966', 2);
+  lensGlow(700, 250, 40, '#ffffff', 0.7);
+  dot(700, 250, 4, '#ffffff');
+  c.restore();
+}
 function countdown(t: number, g: number) {
-  bg(g, 0.3, 90, 25);
+  camField(g);
   timelineBar(t, 1);
   label('26 September 2022', 104, 150, ease(t, 0.2, 1), 34, ink, 'left', 'title');
+  label('DART steers itself', 106, 194, on(t, 'took over', 0.8), 24, blush);
   const k = on(t, 'radio signal', 0.8);
   // a radio pulse crossing 11 million km in about 37 seconds, each way
   const u = ((t - cue('radio signal')) / 3) % 1;
   if (k > 0.01) {
-    dot(mix(160, 1120, u), 600, 6, '#ffd9c9');
-    line([[160, 600], [1120, 600]], '#c9b9dd44', 1.5);
-    label('Earth', 160, 640, k, 18, muted, 'center');
-    label('DART', 1120, 640, k, 18, muted, 'center');
-    label('radio: ≈ 37 s each way', 640, 580, k, 22, ink, 'center');
+    c.save();
+    c.globalAlpha *= k;
+    line([[160, 610], [1120, 610]], '#c9b9dd44', 1.5);
+    lensGlow(mix(160, 1120, u), 610, 26, '#ffd9c9', 0.6);
+    dot(mix(160, 1120, u), 610, 6, '#ffffff');
+    c.restore();
+    label('Earth', 104, 648, k, 18, muted);
+    label('DART', 1176, 648, k, 18, muted, 'right');
+    label('radio: ≈ 37 s each way', 640, 590, k, 24, ink, 'center', 'title');
   }
-  schematic(1);
-}
-function oneDot(t: number, g: number) {
-  fill();
-  for (let i = 0; i < 60; i++) dot(hash(i * 3) * W, hash(i * 5) * H, 0.8 + hash(i) * 1.2, '#c9b9dd66');
-  // noisy camera frame with a single bright point
-  for (let i = 0; i < 1400; i++) dot(hash(i * 1.7 + Math.floor(g * 8)) * W, hash(i * 2.3 + Math.floor(g * 8)) * H, 0.7, '#ffffff10');
-  lensGlow(700, 340, 40, '#ffffff', 0.7);
-  dot(700, 340, 4, '#ffffff');
-  ringAt(700, 340, 46, ease(t, 0.5, 1.2), '#ffd9c9', 2);
-  label('Didymos', 760, 330, ease(t, 0.8, 1.5), 22, blush);
-  label('for hours: one point of light', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
   tag('schematic of the camera view', 1);
 }
+function oneDot(t: number, g: number) {
+  camField(g);
+  ringAt(700, 250, 46, ease(t, 0.5, 1.2), '#ffd9c9', 2);
+  label('Didymos', 760, 240, ease(t, 0.8, 1.5), 24, blush);
+  label('for hours: one point of light', 104, 590, ease(t, 0.2, 1), 32, ink, 'left', 'title');
+  tag('schematic of the camera view', 1);
+}
+// The real frame: two targets resolved, the small one picked out.
 function countdown2(t: number, g: number) {
-  countdown(t + 100, g);
+  fill();
+  const z = 1.0 + 0.03 * t;
+  framed(P.dracoTwo, W / 2, 250, W + 80, H + 80, z, 0.49, 0.45);
+  const [x, y] = framedPoint(P.dracoTwo, W / 2, 250, W + 80, H + 80, z, 0.49, 0.45, 0.49, 0.45);
+  ringAt(x, y, 40, on(t, 'smaller fainter', 0.6), coral, 3);
+  label('Dimorphos', x + 50, y - 40, on(t, 'smaller fainter', 0.6), 24, coral, 'left', 'title');
+  const [dx, dy] = framedPoint(P.dracoTwo, W / 2, 250, W + 80, H + 80, z, 0.49, 0.45, 0.25, 0.75);
+  label('Didymos', dx, dy - 100, ease(t, 0.4, 1.2), 22, blush, 'center');
+  scrim(200);
+  timelineBar(t, 1);
+  label('DART’s camera, about an hour before impact · ' + DRACO, 104, 636, ease(t, 0.5, 1.3), 18, muted);
+  void g;
 }
 const dracoPair = square('dracoPair', 'Didymos (lower right) and Dimorphos, about 2½ minutes before impact · ' + DRACO, {
   size: 900,
@@ -929,46 +1035,55 @@ const dracoPenult = square('dracoPenult', 'Last complete image, 1.8 s before imp
     label('each pixel ≈ 5.5 cm', 106, 210, on(t, 'each pixel', 0.8), 26, blush);
   },
 });
+// DART's last frames in quick succession, as they came down.
+function boulderSeq(t: number) {
+  fill();
+  const keys = ['seqA', 'seqB', 'seqC'];
+  const i = Math.min(2, Math.floor(t / 0.65));
+  framed(P[keys[i]], W / 2, H / 2, W + 80, W + 80, 1.0 + 0.04 * t, 0.5, 0.5);
+  scrim(160);
+  label('then the boulders filled the frame', 104, 590, ease(t, 0.1, 0.5), 30, ink, 'left', 'title');
+  label('DART’s final seconds · ' + DRACO, 104, 636, ease(t, 0.2, 0.6), 18, muted);
+}
+// The real partial last image: only the top rows reached Earth.
 function partialFrame(t: number) {
   fill();
-  const z = 1.0 + 0.02 * t;
-  framed(P.dracoPenult, W / 2, H / 2, 1040, 720, z, 0.55, 0.4);
-  // the final frame never finished arriving: rows stop part-way down
-  const cut = mix(H + 40, 290, ease(t, 0.2, 1.6));
-  c.fillStyle = night;
-  c.fillRect(-40, cut, W + 80, H);
-  for (let i = 0; i < 40; i++) dot(hash(i) * W, cut + 4 + hash(i + 9) * 4, 1, '#ffd9c980');
-  label('the next picture only partly reached Earth', 640, 420, ease(t, 0.6, 1.4), 28, ink, 'center', 'title');
-  label('transmission ends', 640, 470, ease(t, 1.2, 2), 22, coral, 'center', 'caps');
-  tag('schematic of the partial frame', ease(t, 0.5, 1.2));
+  framed(P.dracoPartial, W / 2, H / 2 + 470, W + 80, W + 80, 1.0, 0.5, 0.04);
+  scrim(160);
+  label('the next picture only partly reached Earth', 104, 590, ease(t, 0.2, 0.9), 30, ink, 'left', 'title');
+  label('DART’s partial last image, about 1 s before impact · ' + DRACO, 104, 636, ease(t, 0.4, 1.1), 18, muted);
 }
-function impactClock(t: number, g: number) {
-  bg(g, 0.35, 80, 26);
-  label('23:14 UTC', 640, 260, ease(t, 0.1, 0.8), 84, ink, 'center', 'title');
-  label('26 September 2022', 640, 316, ease(t, 0.3, 1), 24, blush, 'center');
-  const k = on(t, '61 kilometers', 0.6);
-  label('6.1 km/s', 640, 470, k, 96, lime, 'center', 'title');
-  label('impact speed', 640, 520, k, 22, muted, 'center', 'caps');
-  const flash = ease(t, cue('the signal stopped') - 0.1, cue('the signal stopped') + 0.15) * (1 - ease(t, cue('the signal stopped') + 0.15, cue('the signal stopped') + 1));
-  if (flash > 0) {
-    c.fillStyle = `rgba(255,240,230,${0.7 * flash})`;
-    c.fillRect(-40, -40, W + 80, H + 80);
-  }
+// The surface rushing in, with the time and the speed over the real frame.
+function strike(t: number) {
+  fill();
+  framed(P.dracoClose, W / 2, H / 2, W + 80, W + 80, 1.0 + 0.08 * t, 0.5, 0.5);
+  c.fillStyle = 'rgba(13,10,30,0.35)';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  label('23:14 UTC · 26 September 2022', 104, 150, ease(t, 0.1, 0.6), 34, ink, 'left', 'title');
+  const k = on(t, '61 kilometers', 0.5);
+  label('6.1 km/s', 104, 300, k, 110, t > cue('61 kilometers') - 0.2 && t < cue('61 kilometers') + 2 ? lime : ink, 'left', 'title');
+  label('impact speed', 108, 350, k, 22, muted, 'left', 'caps');
+  label('DART’s last full-resolution view of the surface · ' + DRACO, 104, 636, ease(t, 0.3, 1), 18, muted);
 }
-const controlRoom = photo('controlRoom', 0.5, 0.45, 'DART mission operations, Johns Hopkins APL, 26 September 2022 · NASA', {
+// Loss of signal: the screen goes black.
+function lossSignal(t: number) {
+  fill();
+  label('signal lost', 640, 360, ease(t, 0.3, 0.7), 24, muted, 'center', 'caps');
+}
+const controlRoom = photo('controlRoom', 0.5, 0.4, 'DART mission operations, Johns Hopkins APL, 26 September 2022 · NASA', {
   z: 1.02,
-  rate: 0.015,
+  rate: 0.02,
+  scrimH: 260,
   over: (t) => {
-    label('the signal stopped', 104, 150, ease(t, 0.2, 1), 34, ink, 'left', 'title');
-    label('on purpose', 106, 192, ease(t, 0.8, 1.6), 22, blush, 'left', 'italic');
+    label('the signal stopped — on purpose', 104, 590, ease(t, 0.2, 1), 30, ink, 'left', 'title');
   },
 });
 
 // ── 09 What the witness saw ───────────────────────────────────────────────
 function tntBeat(t: number, g: number) {
   bg(g, 0.35, 80, 27);
-  craft(330, 330, 2.2, 1);
-  label('≈ 580 kg spacecraft', 330, 470, on(t, '600 kilograms', 0.8) || ease(t, 0.3, 1), 24, ink, 'center');
+  craft(400, 330, 1.9, 1);
+  label('≈ 580 kg spacecraft', 400, 470, on(t, '600 kilograms', 0.8) || ease(t, 0.3, 1), 24, ink, 'center');
   const k = on(t, 'tons of tnt', 0.8);
   c.save();
   c.globalAlpha = k;
@@ -1006,17 +1121,19 @@ function flyby58(t: number, g: number) {
   label('about 3 minutes later', 104, 150, on(t, 'three minutes', 0.8), 34, ink, 'left', 'title');
   schematic(1);
 }
-const aftermath = square('aftermath', 'LICIACube LUKE, about three minutes after impact · ASI/NASA', {
-  w: 1068,
-  h: 700,
+const aftermath = square('lukeRays', 'LICIACube LUKE, 143 s after impact · ASI/NASA; Farnham et al. 2025, CC BY 4.0', {
+  w: 1000,
+  h: 860,
+  cx: 700,
   cy: 400,
-  z: 1.0,
-  rate: 0.01,
-  fx: 0.5,
-  fy: 0.3,
+  z: 1.2,
+  rate: 0.015,
+  fx: 0.49,
+  fy: 0.5,
   over: (t, _g, pt) => {
-    ringAt(...pt(0.48, 0.07), 44, on(t, 'great cone', 0.8));
-    label('Didymos', ...pt(0.66, 0.5), on(t, 'its pictures', 0.8), 22, blush);
+    ringAt(...pt(0.49, 0.52), 56, on(t, 'great cone', 0.8));
+    label('Didymos', ...pt(0.52, 0.3), on(t, 'its pictures', 0.8), 22, blush, 'left');
+    label('Dimorphos, inside the debris', ...pt(0.56, 0.6), on(t, 'great cone', 0.8), 20, coral);
     label('a great cone of debris', 104, 150, on(t, 'great cone', 0.8), 34, ink, 'left', 'title');
     label('streamers and rays of rock and dust', 106, 192, on(t, 'streamers', 0.8), 22, blush);
   },
@@ -1028,7 +1145,7 @@ function dustSeq(t: number) {
   framed(P[keys[i]], W / 2, H / 2, 800, 740, 1.0 + 0.02 * t, 0.5, 0.5);
   label(['143 s', '178 s', '186 s'][i] + ' after impact', 104, 160, 1, 34, ink, 'left', 'title');
   label('the cloud hides the surface', 104, 590, on(t, 'it hid the surface', 0.8), 26, coral, 'left', 'italic');
-  label('LICIACube LEIA, processed · ASI/Farnham et al. 2025, CC BY 4.0', 104, 636, ease(t, 0.3, 1), 16, muted);
+  label('LICIACube LEIA, processed · ASI/Farnham et al. 2025, CC BY 4.0', 104, 636, ease(t, 0.3, 1), 18, muted);
 }
 function dustVeil(t: number, g: number) {
   fill();
@@ -1040,7 +1157,7 @@ function dustVeil(t: number, g: number) {
   }
   label('the blast was seen', 104, 160, on(t, 'seen the blast', 0.8), 34, ink, 'left', 'title');
   label('but not the wound', 104, 210, on(t, 'but not the wound', 0.8), 34, coral, 'left', 'title');
-  label('LICIACube LEIA, 186 s after impact · ASI/Farnham et al. 2025, CC BY 4.0', 104, 636, ease(t, 0.3, 1), 16, muted);
+  label('LICIACube LEIA, 186 s after impact · ASI/Farnham et al. 2025, CC BY 4.0', 104, 636, ease(t, 0.3, 1), 18, muted);
 }
 
 // ── 10 A comet made by hand ───────────────────────────────────────────────
@@ -1253,7 +1370,12 @@ function puzzle7(t: number, g: number) {
   label('where did the extra push come from?', 104, 600, ease(t, cue('changed by 33') + 0.8, cue('changed by 33') + 1.6), 24, coral, 'left', 'italic');
 }
 function recoilCone(t: number, g: number) {
-  bg(g, 0.3, 80, 37);
+  fill();
+  c.save();
+  c.globalAlpha = 0.55;
+  framed(P.hubbleTail, W / 2, H / 2, W + 80, H + 80, 1.06 + 0.012 * t, 0.4, 0.5);
+  c.restore();
+  void g;
   const cx = 520,
     cy = 380,
     k = ease(t, 0.3, 5);
@@ -1268,6 +1390,7 @@ function recoilCone(t: number, g: number) {
   label('recoil', cx + 260, cy - 30, on(t, 'recoils', 0.8), 26, coral, 'center', 'title');
   label('debris thrown backward', 120, 150, ease(t, 0.3, 1.2), 28, ink, 'left', 'title');
   label('acts like a rocket’s exhaust', 120, 194, on(t, 'exhaust', 0.8), 22, blush);
+  label('drawn over Hubble’s view of the real debris tail · NASA, ESA, J.-Y. Li (PSI)', 104, 636, ease(t, 0.5, 1.2), 18, muted);
   schematic(1);
 }
 function betaLedger(t: number, g: number) {
@@ -1305,12 +1428,12 @@ function dvBeat(t: number, g: number) {
 }
 
 // ── 13 A pile of rubble ───────────────────────────────────────────────────
-const rubblePhoto = square('dracoPenult', 'Boulders on Dimorphos, DART’s final seconds · ' + DRACO, {
-  w: 1040,
-  h: 720,
+const rubblePhoto = square('dracoClose', 'Boulders on Dimorphos, DART’s final seconds · ' + DRACO, {
+  w: W + 80,
+  h: H + 80,
   z: 1.0,
   rate: 0.02,
-  fy: 0.7,
+  fy: 0.5,
   over: (t) => {
     label('why did it throw out so much?', 104, 150, ease(t, 0.1, 0.8), 36, ink, 'left', 'title');
     label('because it is barely held together', 106, 194, on(t, 'barely held', 0.8), 22, coral, 'left', 'italic');
@@ -1419,7 +1542,7 @@ function sandVsRock(t: number, g: number) {
 function prediction(t: number, g: number) {
   bg(g, 0.3, 80, 43);
   const k = ease(t, 1, 5);
-  dimorphos(640, 380, 170, 1, { light: -2.4 });
+  dimorphos(640, 380, 170 + 4 * t, 1, { light: -2.4, rot: 0.03 * t });
   c.save();
   c.globalAlpha = k;
   rock(640, 380, 170 * (1 + 0.25 * k), 143 * (1 - 0.15 * k), 4, { light: -2.4, a: 0.85 });
@@ -1434,8 +1557,12 @@ function prediction(t: number, g: number) {
 function shapeMorph(t: number, g: number) {
   bg(g, 0.3, 80, 44);
   const k = on(t, 'but longer', 3);
-  rock(640, 360, 190 * (1 + 0.3 * k), 160 * (1 - 0.18 * k), 3, { light: -2.4 });
-  label('before: squat and rounded', 104, 150, on(t, 'squat', 0.8), 30, ink, 'left', 'title');
+  rock(640, 380, (190 + 3 * t) * (1 + 0.3 * k), (160 + 2 * t) * (1 - 0.18 * k), 3, { light: -2.4, rot: 0.12 * Math.sin(g * 0.25) });
+  const k0 = 1 - on(t, 'squat', 0.6);
+  label('telescopes on Earth found clues', 104, 150, ease(t, 0.2, 0.9) * k0, 30, ink, 'left', 'title');
+  label('from the way the eclipses changed', 106, 194, on(t, 'from the way', 0.8) * k0, 22, blush);
+  lightCurve(760, 120, 400, 60, clamp((t - cue('from the way')) / 5), on(t, 'from the way', 0.8) * k0, { period: 0.3, shift: 0.02 * t });
+  label('before: squat and rounded', 104, 150, ease(t, cue('squat') + 0.6, cue('squat') + 1.3), 30, ink, 'left', 'title');
   label('after: an oblong watermelon', 104, 600, on(t, 'oblong watermelon', 0.8), 34, coral, 'left', 'title');
   label('inferred from the eclipses · JPL-led team', 104, 640, ease(t, 0.5, 1.5), 18, muted);
   schematic(1);
@@ -1469,7 +1596,13 @@ function sunOrbit(t: number, g: number) {
   schematic(1);
 }
 function densitySand(t: number, g: number) {
-  bg(g, 0.3, 60, 47);
+  fill();
+  c.save();
+  c.globalAlpha = 0.5;
+  framed(P.first1105, W / 2, H / 2, W + 80, W + 80, 1.1 + 0.015 * t, 0.5, 0.6);
+  c.restore();
+  void g;
+  label('backdrop: Hera’s first close-up of the pair · ESA', 104, 636, ease(t, 0.5, 1.2), 18, muted);
   for (const [x, name, col] of [
     [420, 'Dimorphos', '#b79192'],
     [860, 'dry sand', '#d9bfa8'],
@@ -1485,14 +1618,14 @@ function densitySand(t: number, g: number) {
     c.restore();
     label(name, x, 280, a, 26, ink, 'center', 'title');
   }
-  label('≈ 1.5 t per m³', 420, 590, ease(t, 0.6, 1.4), 24, blush, 'center');
-  label('≈ 1.5–1.7 t per m³', 860, 590, on(t, 'dry sand', 0.8), 24, blush, 'center');
+  label('≈ 1.5 t per m³', 420, 580, ease(t, 0.6, 1.4), 24, blush, 'center');
+  label('≈ 1.5–1.7 t per m³', 860, 580, on(t, 'dry sand', 0.8), 24, blush, 'center');
   label('only about as dense as dry sand', 640, 160, on(t, 'as dense as', 0.8), 30, ink, 'center', 'title');
   schematic(1);
 }
 
 // ── 15 Three suspects (mid-point re-hook) ─────────────────────────────────
-const rehook = photo('stacked', 0.5, 0.45, 'Still the only close-up: Dimorphos on DART’s final approach · ' + DRACO, {
+const rehook = photo('stacked', 0.5, 0.45, 'The last view of the whole moon, 11 s before impact · ' + DRACO, {
   z: 1.12,
   rate: 0.025,
   over: (t) => {
@@ -1505,40 +1638,52 @@ const suspectsRows: [string, string, string][] = [
   ['a new shape', 'slumped, no clear crater', 'slumped'],
   ['almost no change', 'hidden under settling dust', 'or maybe beneath'],
 ];
-function suspectCard(i: number, x: number, y: number, a: number, g: number, check = 0) {
+function suspectCard(i: number, x: number, y: number, a: number, g: number, check = 0, live = 0, sc = 1) {
   if (a <= 0.01) return;
-  panel(x - 170, y - 190, 340, 380, a, '#1a1230f0');
+  c.save();
+  c.translate(x, y);
+  c.scale(sc, sc);
+  c.translate(-x, -y);
+  panel(x - 170, y - 210, 340, 420, a, '#1a1230f0');
   c.save();
   c.globalAlpha *= a;
   if (i === 0) {
-    dimorphos(x, y - 50, 90, 1, { crater: [Math.PI, 0.22, 0.4] });
+    dimorphos(x, y - 50, 104, 1, { crater: [Math.PI, 0.22, 0.1 + 0.3 * live] });
   } else if (i === 1) {
-    rock(x, y - 50, 112, 70, 3, { crater: [Math.PI, 0.9, 0.15] });
+    rock(x, y - 50, mix(100, 124, live), mix(86, 68, live), 3, { crater: [Math.PI, 0.9, 0.15 * live] });
   } else {
-    dimorphos(x, y - 50, 90, 1);
-    for (let k = 0; k < 30; k++) lensGlow(x + (hash(k) - 0.5) * 220, y - 50 + (hash(k + 1) - 0.5) * 160, 30, '#c9b9dd', 0.06 + 0.02 * Math.sin(g + k));
+    dimorphos(x, y - 50, 104, 1);
+    for (let k = 0; k < 30; k++) lensGlow(x + (hash(k) - 0.5) * 240 + 12 * Math.sin(g * 0.5 + k), y - 50 + (hash(k + 1) - 0.5) * 170 + 20 * live, 30, '#c9b9dd', 0.06 + 0.02 * Math.sin(g + k));
   }
   c.restore();
-  label('suspect ' + (i + 1), x, y - 150, a, 18, muted, 'center', 'caps');
-  label(suspectsRows[i][0], x, y + 100, a, 28, ink, 'center', 'title');
-  label(suspectsRows[i][1], x, y + 136, a, 18, blush, 'center');
+  label('suspect ' + (i + 1), x, y - 170, a, 18, muted, 'center', 'caps');
+  label(suspectsRows[i][0], x, y + 110, a, 30, ink, 'center', 'title');
+  label(suspectsRows[i][1], x, y + 150, a, 20, blush, 'center');
   if (check > 0.01) {
     c.save();
     c.globalAlpha = check;
     c.strokeStyle = '#ffd9c9';
     c.lineWidth = 7;
     c.beginPath();
-    c.moveTo(x + 100, y - 150);
-    c.lineTo(x + 122, y - 124);
-    c.lineTo(x + 160, y - 178);
+    c.moveTo(x + 110, y - 170);
+    c.lineTo(x + 132, y - 144);
+    c.lineTo(x + 170, y - 198);
     c.stroke();
     c.restore();
   }
+  c.restore();
 }
 function suspects(t: number, g: number) {
   bg(g, 0.3, 60, 48);
-  suspectsRows.forEach((r, i) => suspectCard(i, 260 + i * 380, 380, on(t, r[2], 0.7) || (i === 0 ? ease(t, 0.3, 1) : 0), g));
-  label('the case had three suspects', 640, 140, ease(t, 0.1, 0.8), 30, ink, 'center', 'title');
+  const starts = suspectsRows.map((r, i) => (i === 0 ? Math.min(cue(r[2]), 0.3) : cue(r[2])));
+  const active = starts.reduce((m, s0, i) => (t >= s0 - 0.2 ? i : m), 0);
+  suspectsRows.forEach((r, i) => {
+    const a = i === 0 ? Math.max(on(t, r[2], 0.6), ease(t, 0.3, 0.9)) : on(t, r[2], 0.6);
+    const focus = i === active ? 1 : 0.55;
+    const live = clamp((t - starts[i]) / 3);
+    suspectCard(i, 260 + i * 380, 390, a * focus, g, 0, live, i === active ? 1.05 : 0.94);
+  });
+  label('the case had three suspects', 640, 130, ease(t, 0.1, 0.8), 30, ink, 'center', 'title');
   schematic(1);
 }
 function backToScene(t: number, g: number) {
@@ -1607,15 +1752,15 @@ function massQ(t: number, g: number) {
   // a balance: Dimorphos on one pan, a question mark on the other
   const tilt = 0.12 * Math.sin(g * 0.8) * (1 - ease(t, 3, 6));
   c.save();
-  c.translate(640, 300);
+  c.translate(640, 330);
   c.rotate(tilt);
-  line([[-300, 0], [300, 0]], '#efc9ae', 5);
+  line([[-380, 0], [380, 0]], '#efc9ae', 6);
   c.restore();
-  line([[640, 300], [640, 560]], '#efc9ae', 5);
-  dimorphos(640 - 300 * Math.cos(tilt), 300 - 300 * Math.sin(tilt) - 60, 56, 1);
-  label('?', 640 + 300 * Math.cos(tilt), 300 + 300 * Math.sin(tilt) - 20, 1, 96, coral, 'center', 'title');
-  label('measure everything DART could not', 104, 150, on(t, 'measure everything', 0.8), 30, ink, 'left', 'title');
-  label('and finally weigh Dimorphos', 104, 636, on(t, 'put a mass', 0.8), 26, blush);
+  line([[640, 330], [640, 520]], '#efc9ae', 6);
+  dimorphos(640 - 380 * Math.cos(tilt), 330 - 380 * Math.sin(tilt) - 90, 84, 1);
+  label('?', 640 + 380 * Math.cos(tilt), 330 + 380 * Math.sin(tilt) - 30, 1, 130, coral, 'center', 'title');
+  label('measure everything DART could not', 104, 590, on(t, 'measure everything', 0.8), 30, ink, 'left', 'title');
+  label('and finally weigh Dimorphos', 104, 636, on(t, 'put a mass', 0.8), 24, blush);
   schematic(1);
 }
 
@@ -1637,35 +1782,11 @@ function marsRoute(t: number, g: number) {
   if (pts.length > 1) line(pts, '#ffd9c9', 3);
   if (pts.length) craft(pts[pts.length - 1][0], pts[pts.length - 1][1], 0.45, 1);
   label('Mars', mx, my + 150, 1, 22, ink, 'center', 'title');
-  label('12 March 2025', 104, 150, on(t, '12th of march', 0.8), 34, ink, 'left', 'title');
-  label('≈ 5,000 km above the planet', 106, 194, on(t, '5000', 0.8), 22, blush);
+  label('12 March 2025', 104, 150, ease(t, 0.1, 0.7), 34, ink, 'left', 'title');
+  label('≈ 5,000 km above the planet', 106, 194, ease(t, 0.3, 0.9), 22, blush);
   label('gravity bends the route', 106, 228, on(t, 'bend the route', 0.8), 22, blush);
   schematic(1);
 }
-const deimosPhoto = square('deimos', 'Deimos in front of Mars, Hera flyby, 12 March 2025 · ESA', {
-  size: 1000,
-  z: 1.0,
-  rate: 0.03,
-  fx: 0.54,
-  fy: 0.3,
-  over: (t, _g, pt) => {
-    ringAt(...pt(0.54, 0.29), 60, ease(t, 0.4, 1.2));
-    label('Deimos', 104, 150, on(t, 'deimos', 0.8), 40, ink, 'left', 'title');
-    label('from about 1,000 km', 106, 194, on(t, '1000', 0.8), 22, blush);
-  },
-});
-const rehearsal = square('deimos', 'Hera framing camera, Mars flyby · ESA', {
-  size: 1100,
-  z: 1.6,
-  rate: 0.04,
-  fx: 0.54,
-  fy: 0.29,
-  over: (t) => {
-    label('a dress rehearsal', 104, 150, ease(t, 0.2, 1), 36, ink, 'left', 'title');
-    label('small, dark, battered — seen racing past', 106, 194, on(t, 'small dark', 0.8), 22, blush);
-  },
-});
-
 // ── 19 Arrival ────────────────────────────────────────────────────────────
 const firstClose = square('first1105', 'Hera’s first close-up, 5 November 2026, from 60 km · ESA', {
   size: 760,
@@ -1735,7 +1856,7 @@ function eclipse1123(t: number, g: number) {
   label('23 November 2026', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
   label('Dimorphos’ shadow on Didymos', 104, 194, on(t, 'shadow fell', 0.8), 22, blush);
   label('seen from tens of kilometres', 1176, 590, on(t, 'tens of', 0.8), 22, ink, 'right');
-  label('Hera, released 23 Nov 2026 · ESA (small original)', 104, 636, ease(t, 0.5, 1.3), 16, muted);
+  label('Hera, released 23 Nov 2026 · ESA (small original)', 104, 636, ease(t, 0.5, 1.3), 18, muted);
 }
 const SHADE_SPOT: [number, number] = [574 / 1020, 479 / 1020];
 const shadePhoto = square('shade1214', 'Dimorphos’ shadow crossing Didymos, 10 December 2026 · ESA', {
@@ -1761,79 +1882,115 @@ function dipToSpot(t: number, g: number) {
   const k = on(t, 'a dark spot', 1);
   arrow(330, 450, mix(330, sx - 70, k), mix(450, sy, k), '#ffd9c9', 2.5);
   label('the tiny dip in light…', 104, 200, ease(t, 0.2, 1), 26, ink, 'left', 'title');
-  label('…is a dark spot moving over a mountain of rock', 104, 600, on(t, 'a dark spot', 0.8), 26, coral, 'left', 'italic');
-  label('Hera, 10 Dec 2026 · ESA', 640, 636, ease(t, 0.5, 1.2), 16, muted);
+  label('…is a dark spot moving over a mountain of rock', 104, 590, on(t, 'a dark spot', 0.8), 26, coral, 'left', 'italic');
+  label('Hera framing camera, 10 December 2026 · ESA', 104, 636, ease(t, 0.5, 1.2), 18, muted);
 }
 
 // ── 21 The crater (payoff) ────────────────────────────────────────────────
-const craterReveal = square('crater1107', 'Hera framing camera, November 2026 · ESA', {
-  size: 1040,
-  z: 2.0,
-  rate: 0.05,
-  fx: 259 / 1020,
-  fy: 192 / 1020,
-  over: (t, _g, pt) => {
-    ringAt(...pt(259 / 1020, 192 / 1020), 90, ease(t, 1.2, 2));
-    label('25 November · Berlin', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
-    label('the Hera team shows the wound', 106, 194, on(t, 'showed the wound', 0.8), 24, coral, 'left', 'italic');
-  },
-});
-function enlarged(key: string, caption: string, over?: (t: number, g: number, pt: (px: number, py: number) => [number, number]) => void, fx = 0.5, fy = 0.5, zoom = 1.0) {
-  return (t: number, g: number) => {
-    fill();
-    const z = zoom + 0.015 * t;
-    framed(P[key], W / 2, H / 2, 720, 720, z, fx, fy);
-    scrim(140);
-    over?.(t, g, (px, py) => framedPoint(P[key], W / 2, H / 2, 720, 720, z, fx, fy, px, py));
-    tag('enlarged; fine detail is softened', ease(t, 0.3, 1));
-    label(caption, 104, 636, ease(t, 0.4, 1.2), 16, muted);
-  };
+// Hera's whole field first, pushing in on the small moon; the wound is ringed when named.
+function craterHero(t: number) {
+  fill();
+  const z = 1.3 + 0.1 * t;
+  framed(P.crater1107, 700, 560, 1100, 1100, z, CR_DIM[0], CR_DIM[1]);
+  const [x, y] = framedPoint(P.crater1107, 700, 560, 1100, 1100, z, CR_DIM[0], CR_DIM[1], CR_DIM[0], CR_DIM[1]);
+  ringAt(x, y, 44 * z, on(t, 'showed the wound', 0.8), coral, 3);
+  label('Dimorphos', x + 56 * z, y - 30, ease(t, 0.6, 1.3), 22, blush);
+  scrim(200);
+  label('25 November 2026 · Berlin', 104, 548, ease(t, 0.2, 1), 30, ink, 'left', 'title');
+  label('the Hera team shows the wound', 106, 590, on(t, 'showed the wound', 0.8), 26, coral, 'left', 'italic');
+  label('Hera framing camera, November 2026 · ESA', 104, 636, ease(t, 0.4, 1.2), 18, muted);
 }
-const enlCrater = enlarged('enlCrater', 'Dimorphos, enlarged from Hera’s framing camera · ESA', (t) => {
-  label('not a neat hole', 104, 150, ease(t, 0.1, 0.8), 34, ink, 'left', 'title');
-  label('a crater the size of a sports stadium', 104, 590, on(t, 'sports stadium', 0.8), 26, blush);
-});
+const CR_BODY = { cx: 0.51, cy: 0.51, w: 0.5 },
+  DE_BODY = { cx: 0.51, cy: 0.575, w: 0.375 };
+const crZoom = (t: number) => 1.05 + 0.01 * t;
+/** The enlarged Hera view of Dimorphos with the crater's approximate extent. */
+function craterView(t: number, outline: number) {
+  const z = crZoom(t);
+  framed(P.enlCrater, W / 2, H / 2, 720, 720, z, CR_BODY.cx, CR_BODY.cy);
+  const pt = (px: number, py: number) => framedPoint(P.enlCrater, W / 2, H / 2, 720, 720, z, CR_BODY.cx, CR_BODY.cy, px, py);
+  if (outline > 0.01) {
+    const [x, y] = pt(CR_BODY.cx, CR_BODY.cy + 0.01),
+      rx = 0.2 * 720 * z,
+      ry = 0.14 * 720 * z;
+    c.save();
+    c.globalAlpha *= outline;
+    c.strokeStyle = coral;
+    c.lineWidth = 3;
+    c.setLineDash([12, 9]);
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, -0.08, 0, tau * outline);
+    c.stroke();
+    c.restore();
+  }
+  return pt;
+}
+// DART's last whole view dissolves into Hera's, the two bodies matched in size and place.
+function enlCrater(t: number, g: number) {
+  fill();
+  const k = ease(t, 0.4, 2.0);
+  const zd = crZoom(t) * (CR_BODY.w / DE_BODY.w);
+  if (k < 1) framed(P.dracoEarly, W / 2, H / 2, 720, 720, zd, DE_BODY.cx, DE_BODY.cy);
+  c.save();
+  c.globalAlpha *= k;
+  craterView(t, on(t, 'enormous', 1.4));
+  c.restore();
+  scrim(150);
+  label('before · DART, 2022', 104, 150, 1 - ease(t, 0.4, 1.0), 30, ink, 'left', 'title');
+  label('after · Hera, 2026', 104, 150, ease(t, 1.4, 2.0), 30, coral, 'left', 'title');
+  label('not a neat hole', 106, 194, on(t, 'neat hole', 0.6), 24, blush);
+  label('a crater the size of a sports stadium', 104, 590, on(t, 'sports stadium', 0.8), 26, ink, 'left', 'title');
+  label('crater outline approximate', 1176, 590, on(t, 'enormous', 0.8), 18, coral, 'right');
+  tag('Hera frame enlarged; fine detail is softened', k, 118);
+  label(k < 0.5 ? 'DART, 11 s before impact · ' + DRACO : 'Dimorphos, enlarged from Hera’s framing camera · ESA', 104, 636, ease(t, 0.2, 0.8), 18, muted);
+  void g;
+}
+// Orient first: edge to edge; then how much of that width the crater takes.
 function widthGauge(t: number, g: number) {
   fill();
-  const z = 1.05 + 0.01 * t;
-  framed(P.enlCrater, W / 2, H / 2, 720, 720, z, 0.5, 0.5);
-  // Dimorphos spans roughly 0.13–0.88 of the enlarged frame
-  const [x0, y0] = framedPoint(P.enlCrater, W / 2, H / 2, 720, 720, z, 0.5, 0.5, 0.13, 0.62);
-  const [x1] = framedPoint(P.enlCrater, W / 2, H / 2, 720, 720, z, 0.5, 0.5, 0.88, 0.62);
-  const k = on(t, 'entire width', 1.2);
-  line([[x0, y0 + 110], [x1, y0 + 110]], '#efc9ae88', 2);
-  label('full width', x1 + 14, y0 + 116, ease(t, 0.2, 1), 18, muted, 'left');
+  const T = t + 6.8;
+  const pt = craterView(T, 1);
+  const [x0, y0] = pt(0.26, 0.73),
+    [x1] = pt(0.76, 0.73);
+  const k0 = ease(t, 0.1, 0.9),
+    k = on(t, 'entire width', 1.4);
+  line([[x0, y0 - 10], [x0, y0 + 10]], '#efc9ae', 2);
+  line([[x1, y0 - 10], [x1, y0 + 10]], '#efc9ae', 2);
+  line([[x0, y0], [mix(x0, x1, k0), y0]], '#efc9aecc', 2.5);
+  label('Dimorphos, edge to edge', x0 - 16, y0 + 7, k0, 20, ink, 'right');
   c.save();
   c.globalAlpha = k;
-  c.fillStyle = 'rgba(240,135,143,0.25)';
-  c.fillRect(x0, y0 + 90, (x1 - x0) * 0.8 * k, 14);
+  c.fillStyle = 'rgba(240,135,143,0.7)';
+  const cw = (x1 - x0) * 0.8;
+  c.fillRect((x0 + x1) / 2 - (cw * k) / 2, y0 + 14, cw * k, 10);
   c.restore();
+  label('crater', x1 + 16, y0 + 26, k, 20, coral, 'left');
   const s = on(t, '80', 0.6);
-  label('≈ 80 %', 1100, 300, s, 72, t > cue('80') - 0.2 && t < cue('80') + 2.2 ? lime : ink, 'right', 'title');
-  label('by one estimate', 1100, 344, s, 20, muted, 'right');
+  label('≈ 80 %', 1176, 300, s, 72, t > cue('80') - 0.2 && t < cue('80') + 2.2 ? lime : ink, 'right', 'title');
+  label('of the width, by one estimate', 1176, 344, s, 20, muted, 'right');
   label('it stretches across nearly the entire width', 104, 150, ease(t, 0.1, 0.8), 28, ink, 'left', 'title');
-  tag('enlarged; fine detail is softened', 1);
-  label('Dimorphos, enlarged from Hera’s framing camera · ESA', 104, 636, ease(t, 0.4, 1.2), 16, muted);
+  tag('Hera frame enlarged; fine detail is softened', 1, 118);
+  label('Dimorphos, enlarged from Hera’s framing camera · ESA', 104, 636, 1, 18, muted);
+  void g;
 }
-const michelQuote = enlarged(
-  'enlD17',
-  'Dimorphos, 13 December 2026, enlarged · ESA',
-  (t) => {
-    c.fillStyle = grad(0, 0, W * 0.6, 0, ['#0d0a1ef0', '#0d0a1e00']);
-    c.fillRect(-40, -40, W * 0.66, H + 80);
-    label('“The face struck by DART has been', 104, 300, ease(t, 0.4, 1.2), 30, ink, 'left', 'italic');
-    label('flattened into an impact crater that', 104, 346, ease(t, 0.8, 1.6), 30, ink, 'left', 'italic');
-    label('extends across the asteroid’s', 104, 392, ease(t, 1.2, 2), 30, ink, 'left', 'italic');
-    label('entire width.”', 104, 438, on(t, 'entire width', 0.6), 30, coral, 'left', 'italic');
-    label('Patrick Michel · Hera principal investigator', 104, 500, ease(t, 0.6, 1.4), 20, blush);
-  },
-  0.42,
-  0.5,
-  1.0,
-);
+// The quote sits on a dark scrim, the rock to the right of it.
+function michelQuote(t: number) {
+  fill();
+  const z = 1.3 + 0.012 * t;
+  framed(P.enlD17, 900, 360, 760, 760, z, 0.5, 0.74);
+  c.fillStyle = grad(0, 0, W * 0.62, 0, ['#0d0a1ef6', '#0d0a1ee0', '#0d0a1e00']);
+  c.fillRect(-40, -40, W * 0.66, H + 80);
+  scrim(150);
+  label('“The face struck by DART has been', 104, 270, ease(t, 0.4, 1.2), 30, ink, 'left', 'italic');
+  label('flattened into an impact crater that', 104, 316, ease(t, 0.8, 1.6), 30, ink, 'left', 'italic');
+  label('extends across the asteroid’s', 104, 362, ease(t, 1.2, 2), 30, ink, 'left', 'italic');
+  label('entire width.”', 104, 408, on(t, 'entire width', 0.6), 30, coral, 'left', 'italic');
+  label('Patrick Michel · Hera principal investigator', 104, 470, ease(t, 0.6, 1.4), 22, blush);
+  tag('Hera frame, enlarged', ease(t, 0.3, 1), 118);
+  label('Dimorphos, 13 December 2026, enlarged · ESA', 104, 636, ease(t, 0.4, 1.2), 18, muted);
+}
 
 // ── 22 The crater face ────────────────────────────────────────────────────
-const shadowFace = square('shadow1203', 'Didymos and Dimorphos from about 29 km, 14 November 2026 · ESA', {
+const shadowFace = square('shadow1203', 'Didymos and Dimorphos, Hera framing camera, from about 29 km · ESA', {
   size: 1000,
   z: 1.05,
   rate: 0.03,
@@ -1845,55 +2002,102 @@ const shadowFace = square('shadow1203', 'Didymos and Dimorphos from about 29 km,
     label('each pixel ≈ 2.7 m', 106, 194, on(t, '27 meters', 0.8), 24, blush);
   },
 });
-const enlShadow = enlarged(
-  'enlShadow',
-  'Dimorphos, 14 November 2026, enlarged from Hera’s framing camera · ESA',
-  (t, _g, pt) => {
-    c.save();
-    c.globalAlpha = on(t, 'faced didymos', 0.8);
-    c.strokeStyle = coral;
-    c.lineWidth = 3;
-    c.setLineDash([10, 8]);
-    const [x, y] = pt(0.38, 0.5);
-    c.beginPath();
-    c.ellipse(x, y, 110, 170, 0.15, 0, tau);
-    c.stroke();
-    c.restore();
-    label('crater side (approximate)', ...pt(0.2, 0.2), on(t, 'the crater sits', 0.8), 20, coral, 'center');
-    arrow(250, 360, 150, 360, '#ffd9c9', 2.5);
-    label('toward Didymos', 104, 330, on(t, 'faced didymos', 0.8), 20, blush);
-  },
-  0.5,
-  0.5,
-);
-const cigar = enlarged(
-  'enlShadow',
-  'Dimorphos, enlarged · ESA; feature described by DLR',
-  (t, _g, pt) => {
-    ringAt(...pt(0.395, 0.43), 46, on(t, 'cigarshaped', 0.8) || ease(t, 1, 1.8));
-    label('“cigar-shaped”', 104, 150, on(t, 'cigarshaped', 0.8), 36, ink, 'left', 'title');
-    label('possibly a long boulder exposed by the blast', 104, 590, on(t, 'possibly', 0.8), 22, blush);
-  },
-  0.4,
-  0.45,
-  1.9,
-);
+const ES_C: [number, number] = [0.49, 0.51],
+  ES_CIGAR: [number, number] = [0.395, 0.43];
+const shZoom = (t: number) => mix(1.0, 1.6, ease(t, 0, 1.4));
+function enlShadow(t: number) {
+  fill();
+  const z = 1.0 + 0.012 * t;
+  framed(P.enlShadow, W / 2, H / 2, 720, 720, z, ...ES_C);
+  const pt = (px: number, py: number) => framedPoint(P.enlShadow, W / 2, H / 2, 720, 720, z, ES_C[0], ES_C[1], px, py);
+  scrim(140);
+  c.save();
+  c.globalAlpha = on(t, 'faced didymos', 0.8);
+  c.strokeStyle = coral;
+  c.lineWidth = 3;
+  c.setLineDash([10, 8]);
+  const [x, y] = pt(0.38, 0.5);
+  c.beginPath();
+  c.ellipse(x, y, 110, 170, 0.15, 0, tau);
+  c.stroke();
+  c.restore();
+  label('crater side (approximate)', ...pt(0.24, 0.24), on(t, 'the crater sits', 0.8), 20, coral, 'center');
+  label('the side that faced Didymos', 104, 590, on(t, 'faced didymos', 0.8), 26, ink, 'left', 'title');
+  tag('Hera frame enlarged; fine detail is softened', ease(t, 0.3, 1), 118);
+  label('Dimorphos, enlarged from Hera’s framing camera · ESA', 104, 636, ease(t, 0.4, 1.2), 18, muted);
+}
+// A smooth push from the whole face onto the elongated feature.
+function cigar(t: number) {
+  fill();
+  const z = shZoom(t),
+    fx = mix(ES_C[0], ES_CIGAR[0], ease(t, 0, 1.4)),
+    fy = mix(ES_C[1], ES_CIGAR[1], ease(t, 0, 1.4));
+  framed(P.enlShadow, W / 2, H / 2, 720 + 640 * ease(t, 0, 1.4), 720 + 80 * ease(t, 0, 1.4), z, fx, fy);
+  const [x, y] = framedPoint(P.enlShadow, W / 2, H / 2, 720 + 640 * ease(t, 0, 1.4), 720 + 80 * ease(t, 0, 1.4), z, fx, fy, ...ES_CIGAR);
+  scrim(140);
+  ringAt(x, y, 46 * z * 0.6, on(t, 'cigarshaped', 0.8) || ease(t, 1.2, 2));
+  label('“cigar-shaped”', 104, 150, on(t, 'cigarshaped', 0.8), 36, ink, 'left', 'title');
+  label('possibly a long boulder exposed by the blast', 104, 590, on(t, 'possibly', 0.8), 24, blush);
+  tag('Hera frame enlarged; fine detail is softened', 1, 118);
+  label('Dimorphos, enlarged · ESA; feature described by DLR', 104, 636, 1, 18, muted);
+}
 function compare(t: number, g: number) {
   bg(g, 0.15, 40, 56);
   tile('compare', 640, 340, 1100, 619, 1.0 + 0.012 * t, 0.5, 0.5, 1);
   label('DART, 2022', 330, 150, ease(t, 0.2, 1), 26, ink, 'center', 'title');
   label('Hera, 2026', 950, 150, ease(t, 0.5, 1.3), 26, ink, 'center', 'title');
-  label('away from the crater, the boulder fields look unchanged', 640, 600, on(t, 'boulder fields', 0.8), 24, blush, 'center');
-  label('ESA; DART frame NASA/Johns Hopkins APL', 640, 640, ease(t, 0.4, 1.2), 16, muted, 'center');
+  label('away from the crater, the boulder fields look unchanged', 640, 590, on(t, 'boulder fields', 0.8), 24, blush, 'center');
+  label('ESA; DART frame NASA/Johns Hopkins APL', 104, 636, ease(t, 0.4, 1.2), 18, muted);
 }
+// The verdict on the evidence itself: three crops, one per suspect.
 function allThree(t: number, g: number) {
-  bg(g, 0.3, 60, 57);
+  bg(g, 0.2, 40, 57);
   const phs = ['a crater', 'a reshaped', 'almost no change'];
-  suspectsRows.forEach((_r, i) => suspectCard(i, 260 + i * 380, 380, 1, g, on(t, phs[i], 0.6) * (1 - 0.0)));
+  const names = ['a crater', 'a new shape', 'little change elsewhere'];
+  phs.forEach((ph, i) => {
+    const cx = 260 + i * 380,
+      cy = 340,
+      a = Math.max(ease(t, 0.2 + i * 0.3, 0.8 + i * 0.3), 0),
+      hit = on(t, ph, 0.6);
+    if (i === 0) {
+      c.save();
+      c.globalAlpha *= a;
+      framed(P.enlCrater, cx, cy, 340, 340, 1.5, CR_BODY.cx, CR_BODY.cy);
+      const [x, y] = framedPoint(P.enlCrater, cx, cy, 340, 340, 1.5, CR_BODY.cx, CR_BODY.cy, CR_BODY.cx, CR_BODY.cy + 0.01);
+      c.strokeStyle = coral;
+      c.lineWidth = 2.5;
+      c.setLineDash([9, 7]);
+      c.beginPath();
+      c.ellipse(x, y, 0.2 * 340 * 1.5 * 0.94, 0.14 * 340 * 1.5 * 0.94, -0.08, 0, tau);
+      c.stroke();
+      c.restore();
+    } else if (i === 1) {
+      // outlines: before (round) and after (oblong), drawn from the two spacecraft views
+      c.save();
+      c.globalAlpha *= a;
+      c.strokeStyle = '#c9b9dd';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(cx, cy, 118, 104, 0, 0, tau);
+      c.stroke();
+      c.strokeStyle = coral;
+      c.setLineDash([10, 8]);
+      c.beginPath();
+      c.ellipse(cx, cy, 150, 92, -0.1, 0, tau);
+      c.stroke();
+      c.restore();
+      label('before', cx - 60, cy - 120, a, 18, '#c9b9dd', 'center');
+      label('after', cx + 80, cy + 120, a, 18, coral, 'center');
+    } else {
+      tile('dracoPenult', cx, cy, 340, 340, 1.6, 0.4, 0.62, a);
+    }
+    label(names[i], cx, 560, a, 28, ink, 'center', 'title');
+    if (hit > 0.01) ringAt(cx, cy, 160, hit, '#ffd9c9', 2);
+  });
   const k = on(t, 'all three', 0.8);
-  label('all three at once', 640, 140, k, 40, coral, 'center', 'title');
-  label('which suspect was it?', 640, 140, ease(t, 0.1, 0.8) * (1 - k), 30, ink, 'center', 'title');
-  label('Patrick Michel', 640, 660, k, 18, muted, 'center');
+  label('all three at once', 640, 130, k, 40, coral, 'center', 'title');
+  label('which suspect was it?', 640, 130, ease(t, 0.1, 0.8) * (1 - k), 30, ink, 'center', 'title');
+  label('Hera crop, enlarged · ESA · outline sketch, schematic · DART frame, DRACO · NASA/JHUAPL', 104, 636, ease(t, 0.5, 1.2), 18, muted);
 }
 
 // ── 23 Tumbling ───────────────────────────────────────────────────────────
@@ -1932,12 +2136,14 @@ function craterPointing(t: number, g: number) {
   label('Hera mission team', 104, 636, ease(t, 0.6, 1.3), 18, muted);
   schematic(1);
 }
-const bouldersHS = photo('boulders', 0.5, 0.45, 'Long exposure, HyperScout-H on Hera · ESA', {
+const bouldersHS = photo('boulders', 0.56, 0.5, 'Long exposure, HyperScout-H on Hera · ESA', {
   z: 1.04,
   rate: 0.03,
-  over: (t) => {
+  over: (t, _g, pt) => {
+    ringAt(...pt(0.56, 0.5), 150, ease(t, 0.8, 1.6), '#ffd9c9', 2);
+    label('dark centre: the bright pair, masked out', ...pt(0.56, 0.75), ease(t, 1, 1.8), 20, ink, 'center');
     label('hundreds of unknown boulders', 104, 150, on(t, 'hundreds', 0.8), 32, ink, 'left', 'title');
-    label('a few metres across, circling the pair · streaks are their motion', 106, 194, on(t, 'few meters', 0.8), 20, blush);
+    label('a few metres across, circling the pair · each dotted trail is one boulder moving', 106, 194, on(t, 'few meters', 0.8), 20, blush);
   },
 });
 
@@ -1948,11 +2154,11 @@ function closer17(t: number) {
   framed(P.open, W / 2, H / 2, W + 80, H + 80, z, OPEN_DIM[0], OPEN_DIM[1]);
   const [x, y] = framedPoint(P.open, W / 2, H / 2, W + 80, H + 80, z, OPEN_DIM[0], OPEN_DIM[1], OPEN_DIM[0], OPEN_DIM[1]);
   ringAt(x, y, 60 * z, ease(t, 0.3, 1.1));
-  scrim(180);
+  scrim(270);
   label('13 December · from about 17 km', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
   label('≈ 1.7 m per pixel', 106, 194, on(t, '17 meters', 0.8), 24, blush);
   label('crater on the left · top in shadow', 104, 590, on(t, 'the crater sits', 0.8), 24, ink);
-  label('Hera framing camera, 13 December 2026 · ESA', 104, 636, ease(t, 0.5, 1.3), 16, muted);
+  label('Hera framing camera, 13 December 2026 · ESA', 104, 636, ease(t, 0.5, 1.3), 18, muted);
 }
 const didymosRidge = square('didymosAfc', 'Didymos, Hera framing camera · ESA', {
   size: 1040,
@@ -2001,22 +2207,40 @@ function flybys(t: number, g: number) {
 }
 
 // ── 25 The missing number ─────────────────────────────────────────────────
+// Dated estimates of beta, over Hubble's view of the boulders the impact threw off.
 function betaRange(t: number, g: number) {
-  bg(g, 0.3, 70, 62);
-  const X = (b: number) => 200 + ((b - 1) / 5) * 880;
-  line([[X(1), 400], [X(6), 400]], '#c9b9dd88', 3);
-  for (let b = 1; b <= 6; b++) label(String(b), X(b), 446, 1, 20, muted, 'center');
-  const k = on(t, 'stays a range', 1);
+  fill();
+  c.save();
+  c.globalAlpha = 0.4;
+  framed(P.hubbleBoulders, W / 2, H / 2, W + 80, H + 80, 1.1 + 0.015 * t, 0.3, 0.6);
+  c.restore();
+  void g;
+  const X = (b: number) => 220 + ((b - 1) / 5) * 860;
+  const m = 1 - on(t, 'the first estimates', 0.8);
+  // first: the missing mass
+  label('the mass of Dimorphos', 640, 300, m, 30, ink, 'center', 'title');
+  label('?', 640, 420, m, 120, coral, 'center', 'title');
+  const k0 = on(t, 'the first estimates', 0.8);
+  line([[X(1), 420], [X(6), 420]], `rgba(201,185,221,${0.6 * k0})`, 3);
+  for (let b = 1; b <= 6; b++) label(String(b), X(b), 466, k0, 20, muted, 'center');
+  label('β', X(1) - 44, 432, k0, 30, ink, 'center', 'title');
+  const k = on(t, 'from about two', 1);
   c.save();
   c.globalAlpha = k;
-  c.fillStyle = 'rgba(240,135,143,0.35)';
-  c.fillRect(X(2.2), 380, (X(4.9) - X(2.2)) * k, 40);
+  c.fillStyle = 'rgba(240,135,143,0.4)';
+  c.fillRect(X(2), 400, (X(5) - X(2)) * k, 40);
   c.restore();
-  dot(X(3.6), 400, 9, '#ffd9c9');
-  label('β', X(1) - 40, 410, 1, 30, ink, 'center', 'title');
-  const s = on(t, 'two to about five', 0.6);
-  label('≈ 2 to 5', 640, 300, s, 64, t > cue('two to about five') - 0.2 && t < cue('two to about five') + 2.2 ? lime : ink, 'center', 'title');
-  label('without the mass of Dimorphos, beta stays a range', 640, 160, ease(t, 0.2, 1), 26, ink, 'center', 'title');
+  label('first estimates, 2023–24', X(3.5), 380, k, 20, blush, 'center');
+  const spoken = t > cue('from about two') - 0.2 && t < cue('from about two') + 2.4;
+  label('≈ 2 to 5', X(3.5), 330, k * (1 - on(t, 'in twenty twentysix', 0.6) * 0.6), 54, spoken ? lime : ink, 'center', 'title');
+  const k2 = on(t, 'in twenty twentysix', 0.8);
+  dot(X(2), 420, 11 * k2, '#ffd9c9');
+  line([[X(2), 420], [X(2), 520]], `rgba(255,217,201,${0.7 * k2})`, 2);
+  label('2026 · the pair around the Sun: ≈ 2', X(2) - 20, 550, k2, 22, ink, 'left', 'title');
+  label('measured for the pair as a whole, from far away', X(2) - 20, 584, on(t, 'but that was measured', 0.8), 20, blush);
+  label('3.6 assumed both bodies equally dense', 1176, 150, ease(t, 0.5, 1.2) * k0, 18, muted, 'right');
+  label('without the mass of Dimorphos, beta stays uncertain', 104, 150, ease(t, 0.2, 1) * (1 - k0), 26, ink, 'left', 'title');
+  label('backdrop: Hubble, December 2022 · NASA, ESA, D. Jewitt (UCLA)', 104, 636, ease(t, 0.5, 1.2), 18, muted);
   schematic(1);
 }
 function weighFlyby(t: number, g: number) {
@@ -2034,14 +2258,15 @@ function weighFlyby(t: number, g: number) {
   if (pts.length) craft(pts[pts.length - 1][0], pts[pts.length - 1][1], 0.45, 1);
   label('feel its tiny pull', 104, 560, on(t, 'tiny pull', 0.8), 30, ink, 'left', 'title');
   label('Hera’s path bends a little as it flies past (exaggerated)', 104, 604, on(t, 'flies past', 0.8), 20, blush);
+  label('Dimorphos alone, weighed directly → a firm beta', 104, 150, on(t, 'weigh dimorphos', 0.8), 28, ink, 'left', 'title');
   schematic(1);
 }
 const cubesatsArt = photo('cubesatsArt', 0.5, 0.45, 'Milani and Juventas · ESA', {
   z: 1.02,
   rate: 0.02,
   over: (t) => {
-    label('January: two small satellites', 104, 150, ease(t, 0.2, 1), 32, ink, 'left', 'title');
-    label('Milani · minerals and dust', 106, 194, on(t, 'milani', 0.8), 22, blush);
+    label('January: two small satellites', 104, 548, ease(t, 0.2, 1), 32, ink, 'left', 'title');
+    label('Milani · minerals and dust', 106, 590, on(t, 'milani', 0.8), 22, blush);
     artist(1);
   },
 });
@@ -2064,24 +2289,36 @@ function timeQ(t: number, g: number) {
   label('not about knocking it away', 640, 280, on(t, 'knocking it away', 0.8), 40, ink, 'center', 'title');
   label('it is about time', 640, 380, on(t, 'about time', 0.8), 64, coral, 'center', 'title');
 }
+// A 1 cm/s change, ten years ahead, shifts the arrival along the path by about
+// 3 × Δv × t ≈ 9,500 km: more than Earth's radius (6,371 km). Drawn to scale.
 function nudgeGrowth(t: number, g: number) {
   bg(g, 0.25, 120, 65);
-  const ex = 1040,
-    ey = 380;
-  globeEarth(ex, ey, 110);
+  const ex = 900,
+    ey = 400,
+    R = 110,
+    kmPx = R / 6371;
+  globeEarth(ex, ey, R);
   const k = ease(t, cue('10 years') - 0.3, cue('thousands') + 0.5);
   const yrs = Math.round(10 * k);
-  // two paths leaving the same point: the original and the nudged one
-  line([[120, 380], [ex - 10, 380]], '#f0878f88', 2.5);
-  const dev = 3156 * k,
-    devPx = (dev / 6371) * 110;
-  line([[120, 380], [mix(120, ex - 10, k), 380 - devPx]], '#ffd9c9', 3);
-  dot(mix(120, ex - 10, k), 380 - devPx, 7, '#ffd9c9');
+  const lag = 9500 * k;
+  line([[120, ey], [ex + R + 140, ey]], '#f0878f66', 2.5);
+  const u = ease(t, 0.3, cue('thousands') + 0.5);
+  const hx = mix(160, ex, u);
+  dot(hx, ey, 8, '#f0878f');
+  label('unchanged path: a hit', hx, ey - 30, ease(t, 0.3, 1) * (1 - ease(hx, ex - R - 140, ex - R - 30)), 18, coral, 'center');
+  label('the hit', ex, ey - R - 22, ease(hx, ex - R - 60, ex - R), 18, coral, 'center');
+  const nx = hx - lag * kmPx;
+  dot(nx, ey, 8, '#ffd9c9');
+  if (k > 0.05) {
+    line([[nx, ey + 40], [hx, ey + 40]], '#ffd9c9cc', 2);
+    label('≈ ' + counter(Math.round(lag / 100) * 100) + ' km behind', (nx + hx) / 2, ey + 76, on(t, 'thousands', 0.6), 24, ink, 'center', 'title');
+  }
+  label('nudged: arrives late, Earth has moved on', nx + 14, ey - 30, on(t, 'hit and a miss', 0.6), 18, blush, 'center');
   label('+1 cm/s', 104, 150, on(t, 'one centimeter', 0.8), 40, ink, 'left', 'title');
-  label(yrs + ' years', 104, 200, ease(t, cue('10 years') - 0.2, cue('10 years') + 0.4), 26, blush);
-  label('≈ ' + counter(Math.round(dev / 10) * 10) + ' km off course', 600, 600, on(t, 'thousands', 0.8), 30, ink, 'center', 'title');
-  label('Earth, to scale with the miss', ex, ey + 150, ease(t, 0.5, 1.2), 18, muted, 'center');
-  label('the difference between a hit and a miss', 640, 646, on(t, 'hit and a miss', 0.8), 20, blush, 'center');
+  label(yrs + ' years of warning', 104, 200, ease(t, cue('10 years') - 0.2, cue('10 years') + 0.4), 26, blush);
+  label('shift ≈ 3 × speed change × time', 104, 590, on(t, 'thousands', 0.8), 20, muted);
+  label('Earth and distances to scale', 1176, 590, ease(t, 0.5, 1.2), 18, muted, 'right');
+  label('the difference between a hit and a miss', 104, 636, on(t, 'hit and a miss', 0.8), 22, blush);
   schematic(1);
 }
 function globeEarth(x: number, y: number, r: number) {
@@ -2092,36 +2329,64 @@ function twoAnswers(t: number, g: number) {
   bg(g, 0.25, 60, 66);
   tile('dartLaunch', 340, 330, 420, 480, 1.1 + 0.02 * t, 0.5, 0.6, ease(t, 0, 0.6));
   tile('enlShadow', 940, 330, 480, 480, 1.0 + 0.02 * t, 0.5, 0.5, on(t, 'hera is showing', 0.7));
+  tag('Hera frame, enlarged', on(t, 'hera is showing', 0.7), 160);
   label('DART: the push works', 340, 612, ease(t, 0.3, 1), 24, ink, 'center', 'title');
   label('Hera: how a rubble pile takes the blow', 940, 612, on(t, 'hera is showing', 0.8), 22, ink, 'center', 'title');
   label('a real threat needs both answers — and years of warning', 640, 120, on(t, 'a real threat', 0.8), 24, coral, 'center', 'italic');
 }
 
 // ── 27 Two forms ──────────────────────────────────────────────────────────
-function recap(t: number, g: number) {
-  bg(g, 0.3, 70, 67);
-  const rows: [string, string][] = [
-    ['orbit 33 minutes shorter', '33 minutes'],
-    ['a tail and a swarm of boulders', 'swarm'],
-    ['both asteroids nudged around the Sun', 'nudged'],
-    ['one face flattened into a crater', 'flattened'],
-    ['left tumbling', 'tumbling'],
-  ];
-  rows.forEach(([s, ph], i) => {
-    const a = on(t, ph, 0.6);
-    panel(180, 170 + i * 84, 920, 64, a);
-    label(String(i + 1), 214, 214 + i * 84, a, 28, coral, 'left', 'title');
-    label(s, 260, 212 + i * 84, a, 26, ink);
-  });
-  label('what did DART do to Dimorphos?', 640, 120, ease(t, 0.1, 0.8), 30, ink, 'center', 'title');
+function miniSun(x: number, y: number, g: number) {
+  lensGlow(x, y, 50, '#ffe1cf', 0.5);
+  sphere(x, y, 16, ['#ffffff', '#fff4d8', '#ffd9a8', '#f0878f']);
+  orbit(x, y, 90, 40, 1, '#ffd9c9');
+  const p = g * 0.4;
+  dot(x + Math.cos(p) * 90, y + Math.sin(p) * 40, 5, '#ffd9c9');
 }
+// The recap as a montage of the evidence, each tile arriving as it is named.
+function recap(t: number, g: number) {
+  bg(g, 0.25, 50, 67);
+  const tiles: [string, string, string | null, number, number, number][] = [
+    ['orbit|33 min shorter', 'thirtythree minutes', 'eclipse1123', 1.1, 0.5, 0.5],
+    ['a tail|and boulders', 'swarm', 'soarTail', 1.6, 0.5, 0.5],
+    ['nudged|around the Sun', 'nudged', null, 1, 0.5, 0.5],
+    ['one face|flattened', 'flattened', 'compare', 2.0, 0.76, 0.5],
+    ['left|tumbling', 'tumbling', null, 1, 0.5, 0.5],
+  ];
+  tiles.forEach(([name, ph, key, z, fx, fy], i) => {
+    const a = on(t, ph, 0.5),
+      cx = 172 + i * 234,
+      cy = 350;
+    if (a <= 0.01) return;
+    if (key) tile(key, cx, cy, 222, 320, z + 0.02 * t, fx, fy, a);
+    else {
+      c.save();
+      c.globalAlpha *= a;
+      if (i === 2) miniSun(cx, cy, g);
+      else {
+        rock(cx, cy, 44, 32, 3, { rot: 1.9 * Math.sin(g * 1.3), crater: [0, 0.6, 0.18] });
+      }
+      c.restore();
+      label('schematic', cx, cy + 140, a, 18, muted, 'center', 'caps');
+    }
+    const [l1, l2] = name.split('|');
+    label(l1, cx, 540, a, 21, ink, 'center', 'title');
+    if (l2) label(l2, cx, 568, a, 21, ink, 'center', 'title');
+  });
+  label('what did DART do to Dimorphos?', 640, 130, ease(t, 0.1, 0.8), 30, ink, 'center', 'title');
+  label('Hera · ESA · SOAR · CTIO/NOIRLab/SOAR/NSF/AURA · DART frame NASA/JHUAPL', 104, 636, ease(t, 1, 1.6), 18, muted);
+}
+// Before and after, side by side and matched in size: the name came true.
 function twoForms(t: number, g: number) {
   bg(g, 0.15, 40, 68);
-  tile('compare', 640, 340, 1100, 619, 1.08 + 0.015 * t, 0.5, 0.5, 1);
-  label('before', 330, 150, ease(t, 0.2, 1), 30, ink, 'center', 'title');
-  label('after', 950, 150, ease(t, 0.4, 1.2), 30, coral, 'center', 'title');
-  label('the name came true', 640, 600, ease(t, 0.2, 1), 28, blush, 'center', 'italic');
-  label('ESA; DART frame NASA/Johns Hopkins APL', 640, 640, ease(t, 0.4, 1.2), 16, muted, 'center');
+  const z = 1.0 + 0.012 * t;
+  tile('dracoEarly', 350, 340, 440, 440, z * 1.45, DE_BODY.cx, DE_BODY.cy, ease(t, 0, 0.5));
+  tile('enlD17', 930, 340, 440, 440, z * 1.75, 0.5, 0.75, ease(t, 0.2, 0.8));
+  label('before · DART, 2022', 350, 104, ease(t, 0.2, 1), 26, ink, 'center', 'title');
+  label('after · Hera, 2026', 930, 104, ease(t, 0.4, 1.2), 26, coral, 'center', 'title');
+  label('the name came true: two forms', 640, 600, ease(t, 0.2, 1), 28, blush, 'center', 'italic');
+  tag('Hera frame, enlarged', ease(t, 0.5, 1.1), 104);
+  label('DRACO · NASA/JHUAPL · Hera framing camera · ESA', 104, 636, ease(t, 0.4, 1.2), 18, muted);
 }
 function unknowns(t: number, g: number) {
   fill();
@@ -2131,42 +2396,58 @@ function unknowns(t: number, g: number) {
   const qs: [string, string][] = [
     ['what lies inside it?', 'lies inside'],
     ['how much does it weigh?', 'how much it weighs'],
-    ['would the next asteroid take the blow the same way?', 'the next asteroid'],
+    ['would the next asteroid', 'the next asteroid'],
   ];
-  qs.forEach(([q, ph], i) => label(q, 104, 260 + i * 70, on(t, ph, 0.6), i === 2 ? 24 : 32, i === 2 ? blush : ink, 'left', i === 2 ? 'italic' : 'title'));
-  tag('Hera frame, enlarged', 1, 620);
-  label('Dimorphos, 10 December 2026, enlarged · ESA', 104, 636, ease(t, 0.4, 1.2), 16, muted);
+  qs.forEach(([q, ph], i) => label(q, 104, 260 + i * 70, on(t, ph, 0.6), i === 2 ? 26 : 32, i === 2 ? blush : ink, 'left', i === 2 ? 'italic' : 'title'));
+  label('take the blow the same way?', 104, 434, on(t, 'the next asteroid', 0.6), 26, blush, 'left', 'italic');
+  tag('Hera frame, enlarged', 1, 160);
+  label('Dimorphos, 10 December 2026, enlarged · ESA', 104, 636, ease(t, 0.4, 1.2), 18, muted);
   void g;
 }
-const endPlate = square('halfhidden', 'Hera framing camera, November 2026 · ESA', {
-  size: 1040,
-  z: 1.0,
-  rate: 0.02,
-  over: (t) => {
-    label('Hera is still there', 104, 150, ease(t, 0.2, 1), 36, ink, 'left', 'title');
-    label('still measuring', 106, 196, on(t, 'still measuring', 0.8), 24, blush);
-    label('the next mystery is waiting', 104, 590, on(t, 'the next mystery', 0.8), 28, coral, 'left', 'italic');
-  },
-});
+// The next mystery, concretely: radar waves through the moon. Solid rock, or rubble to the core?
+function endPlate(t: number, g: number) {
+  fill();
+  framed(P.juventasArt, W / 2, H / 2, W + 80, H + 80, 1.04 + 0.012 * t, 0.5, 0.5);
+  c.fillStyle = 'rgba(13,10,30,0.35)';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  const k = on(t, 'and soon juventas', 0.8);
+  for (let i = 0; i < 5; i++) {
+    const u = ((t * 0.35 + i / 5) % 1);
+    c.save();
+    c.globalAlpha = k * (1 - u) * 0.8;
+    c.strokeStyle = '#ffd9c9';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.arc(640, 360, 40 + u * 420, 0, tau);
+    c.stroke();
+    c.restore();
+  }
+  scrim(220);
+  titleShade(0.7);
+  label('Hera is still there', 104, 150, ease(t, 0.2, 1), 34, ink, 'left', 'title');
+  label('still measuring', 106, 194, on(t, 'still measuring', 0.8), 24, blush);
+  label('next: radar waves through Dimorphos', 104, 548, k, 28, ink, 'left', 'title');
+  label('solid inside, or rubble all the way to the core?', 104, 590, on(t, 'rubble', 0.6), 26, coral, 'left', 'italic');
+  label('Juventas radar, artist’s impression · ESA', 104, 636, ease(t, 0.5, 1.2), 18, muted);
+  void g;
+}
 
 function credits(t: number) {
   fill();
-  framed(P.enlD17, 1210, 380, 620, 620, 1.05 + 0.01 * t, 0.5, 0.5);
-  c.fillStyle = grad(0, 0, W, 0, ['#0d0a1efa', '#0d0a1ef4', '#0d0a1e99', '#0d0a1e22']);
-  c.fillRect(-40, -40, W + 80, H + 80);
   const rows = [
-    'Hera framing-camera, HyperScout and launch images · ESA (ESA – S. Corvaja) · Deimos via DLR',
+    'Hera framing-camera, HyperScout and launch images · ESA (ESA – S. Corvaja)',
+    'Hera Mars-flyby video · ESA, CC BY-SA 3.0 IGO',
     'DART DRACO images, DART illustration, LICIACube on DART · NASA/Johns Hopkins APL',
-    'LICIACube images · ASI/NASA · processed frames Farnham et al. 2025 (PSJ), CC BY 4.0',
-    'Hubble · NASA, ESA, J.-Y. Li (PSI), J. DePasquale (STScI), D. Jewitt (UCLA) · Webb · NASA, ESA, CSA, STScI',
-    'SOAR · CTIO/NOIRLab/SOAR/NSF/AURA/T. Kareta, M. Knight; T.A. Rector, M. Zamani, D. de Martin',
-    'Launch · NASA/Bill Ingalls · control room · NASA · CubeSats and Juventas: artist’s impressions, ESA',
-    'Facts: Daly, Thomas, Cheng (Nature 2023), Raducan 2024, Naidu 2024, Makadia 2026, ESA and DLR 2026',
+    'LICIACube · ASI/NASA; processed frames Farnham et al. 2025 (PSJ), CC BY 4.0',
+    'Hubble · NASA, ESA, J.-Y. Li (PSI), J. DePasquale (STScI), D. Jewitt (UCLA)',
+    'Webb · NASA, ESA, CSA, STScI · SOAR · CTIO/NOIRLab/SOAR/NSF/AURA/T. Kareta, M. Knight',
+    'Launch · NASA/Bill Ingalls · control room · NASA · CubeSats, Juventas: artist’s impressions, ESA',
+    'Facts: Daly, Thomas, Cheng (Nature 2023), Raducan 2024, Naidu 2024, Makadia 2026, ESA, DLR',
     'Enlargements are labelled; diagrams are schematic',
   ];
-  text('Dimorphos', 80, 190, 46, ink, 'left', 'title');
-  rows.forEach((r, i) => label(r, 82, 250 + i * 36, ease(t, 0.5 + i * 0.3, 1.2 + i * 0.3), 15));
-  text('Mysteries of the Sky', 82, 580, 20, lilac, 'left', 'caps');
+  label('Dimorphos', 104, 150, ease(t, 0.2, 0.8), 40, ink, 'left', 'title');
+  rows.forEach((r, i) => label(r, 104, 204 + i * 32, ease(t, 0.4 + i * 0.12, 1 + i * 0.12), 18, muted));
+  label('Mysteries of the Sky', 104, 520, ease(t, 1.4, 2), 20, lilac, 'left', 'caps');
 }
 
 /** Diagrams drawn about 8% larger so they fill the frame. */
@@ -2179,14 +2460,14 @@ const big = (f: (t: number, g: number) => void, k = 1.08) => (t: number, g: numb
   c.restore();
 };
 const scenes: Record<string, (t: number, g: number) => void> = {
-  openPlate: (t) => openPlate(t), dartBefore, liciaBlast, heraCrater, promise, title: (t) => title(t),
-  nameQ, greekName, formBefore, formAfter, casePlan,
-  didymosPhoto, pairScale: big(pairScale), orbitRing, safeOrbit, practice,
+  openPlate: (t) => openPlate(t), dartBefore, liciaBlast, heraCrater: (t) => heraCrater(t), promise: (t) => promise(t), title: (t) => title(t),
+  nameQ, greekName, formBefore, formAfter, formsPair, casePlan,
+  didymosPhoto, pairScale: (t) => pairScale(t), orbitRing, safeOrbit, practice,
   pointLight, edgeOn, eclipseClock, tickTiming,
   dartArt, dartBox: big(dartBox), onlySpeed, dartLaunch, dracoCam,
   liciaDart, release: big(release), twoRoutes, twoCams,
   countdown, oneDot, countdown2, dracoPair,
-  dracoFull, dracoPenult, partialFrame: (t) => partialFrame(t), impactClock, controlRoom,
+  dracoFull, boulderSeq: (t) => boulderSeq(t), dracoPenult, partialFrame: (t) => partialFrame(t), strike: (t) => strike(t), lossSignal: (t) => lossSignal(t), controlRoom,
   tntBeat, flyby58, aftermath, dustSeq: (t) => dustSeq(t), dustVeil,
   webbHubble, soarTail, hubbleBoulders, boulderSwarm, hubbleTail,
   successBar, earlyTicks, periodCounter, times25, orbitShrink,
@@ -2195,11 +2476,11 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   shapeMorph, occultation, sunOrbit, densitySand,
   rehook, suspects, backToScene,
   heraLaunch, heraBuilt, instruments, massQ,
-  marsRoute, deimosPhoto, rehearsal,
+  marsRoute,
   firstClose, slowLoops, halfHidden,
   clockCallback, eclipse1123, shadePhoto, dipToSpot,
-  craterReveal, enlCrater, widthGauge, michelQuote,
-  shadowFace, enlShadow, cigar, compare, allThree,
+  craterHero: (t) => craterHero(t), enlCrater, widthGauge, michelQuote: (t) => michelQuote(t),
+  shadowFace, enlShadow: (t) => enlShadow(t), cigar: (t) => cigar(t), compare, allThree,
   locked, tumbling, craterPointing, bouldersHS,
   closer17: (t) => closer17(t), didymosRidge, flybys,
   betaRange, weighFlyby, cubesatsArt, juventasArt,
@@ -2207,7 +2488,17 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   recap, twoForms, unknowns, endPlate,
   credits: (t) => credits(t),
 };
+const MOSAIC = ['title', 'formsPair', 'didymosPhoto', 'pointLight', 'dartArt', 'liciaDart', 'dracoFull', 'webbHubble', 'rehook', 'heraLaunch', 'firstClose', 'craterHero', 'shadowFace', 'closer17'];
 lockCamera(['openPlate']);
-arriveByMosaic(['title', 'nameQ', 'didymosPhoto', 'pointLight', 'dartArt', 'liciaDart', 'dracoFull', 'webbHubble', 'rehook', 'heraLaunch', 'firstClose', 'craterReveal', 'shadowFace', 'closer17', 'endPlate']);
-cutTo(['impactClock', 'controlRoom', 'partialFrame', 'dracoPenult']);
+arriveByMosaic(MOSAIC);
+cutTo(['controlRoom', 'partialFrame', 'dracoPenult', 'boulderSeq', 'strike', 'lossSignal']);
+continuous(['enlCrater', 'widthGauge']);
+continuous(['enlShadow', 'cigar']);
+for (const [key, f] of Object.entries(scenes))
+  scenes[key] = (t, g) => {
+    const outgoing = shotCue.prev !== undefined && shotCue.key === shotCue.prev;
+    gate = outgoing ? 1 - ease(shotCue.t - (shotCue.prevT ?? 0), 0, 0.25) : shotCue.prev && MOSAIC.includes(key) && t < 1.4 ? ease(t, 0.9, 1.4) : 1;
+    f(t, g);
+    gate = 1;
+  };
 Object.assign(window, { dimorphosFrame: episodeFrame(scenes) });

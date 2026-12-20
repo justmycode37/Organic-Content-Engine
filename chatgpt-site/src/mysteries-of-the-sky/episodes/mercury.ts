@@ -46,7 +46,6 @@ import prokIceUrl from './mercury/prok-ice.jpg';
 import stoddartUrl from './mercury/fb4-stoddart.jpg';
 import vivaldiUrl from './mercury/fb4-vivaldi.jpg';
 import peaksUrl from './mercury/fb4-peaks.jpg';
-import mcamsUrl from './mercury/mcams-diagram.jpg';
 import rachUrl from './mercury/rachmaninoff.jpg';
 
 setTimeline(words as [string, number][]);
@@ -90,13 +89,12 @@ const raw = {
   stoddart: load(stoddartUrl),
   vivaldi: load(vivaldiUrl),
   peaks: load(peaksUrl),
-  mcams: load(mcamsUrl),
 };
 const P: Record<string, HTMLCanvasElement> = {};
 // Lift faint subjects; ease the grade where the narration names ice or colour.
 const lifts: Record<string, number> = { hero: 1.15, truecolor: 1.2, limb: 1.25, firstOrbit: 1.2, poleMosaic: 1.1, prok: 1.3, crescent: 1.35, mcamPole: 1.25, mcam1: 1.2, simbio: 1.3, young: 1.1, venus: 1.0, stoddart: 1.2, vivaldi: 1.2, peaks: 1.2, prokIce: 1.0 };
 // Plates kept close to their own colours (the narration names colour or ice in them).
-const natural = new Set(['colorMap', 'radar', 'icePsr', 'pluto', 'transit', 'prokIce', 'mcams']);
+const natural = new Set(['colorMap', 'radar', 'icePsr', 'pluto', 'transit', 'prokIce']);
 function soft(img: HTMLImageElement, lift: number) {
   // A gentle grade: the dusk ramp mixed with the plate's own colour.
   const g = grade(img, false, lift),
@@ -111,7 +109,7 @@ function soft(img: HTMLImageElement, lift: number) {
 }
 Object.assign(window, {
   motionAssetsReady: Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'mercury', 'venus', 'earth', 'mars', 'moon', 'jupiter', 'saturn', 'uranus', 'neptune'])]).then(() => {
-    for (const [k, img] of Object.entries(raw)) P[k] = natural.has(k) ? soft(img, lifts[k] ?? 1.05) : grade(img, false, lifts[k] ?? 1.05);
+    for (const [k, img] of Object.entries(raw)) P[k] = k === 'icePsr' ? soft(img, 1.25) : natural.has(k) ? soft(img, lifts[k] ?? 1.05) : grade(img, false, lifts[k] ?? 1.05);
   }),
 });
 
@@ -152,9 +150,10 @@ function bg(g: number, warm = 0.35, n = 110, seed = 3) {
   stars(g, n, seed, 0.4);
 }
 /** Lime only while a measured value is being spoken, then back to ink. */
-function hot(t: number, phrase: string, hold = 2.6) {
-  const p = phraseAt(phrase);
-  return t >= p - 0.2 && t < p + hold ? lime : ink;
+function hot(t: number, phrase: string, hold = 2.6, until = '') {
+  const p = phraseAt(phrase),
+    end = until ? Math.min(p + hold, phraseAt(until) - 0.2) : p + hold;
+  return t >= p - 0.2 && t < end ? lime : ink;
 }
 function ringAt(x: number, y: number, r: number, a: number, col = '#fff4e8', w = 3) {
   if (a <= 0.01) return;
@@ -253,6 +252,7 @@ function orbitE(cx: number, cy: number, a: number, b: number, col = '#c9b9dd55',
   c.restore();
 }
 function panel(x: number, y: number, w: number, h: number, a = 1) {
+  a *= textGate();
   if (a <= 0.01) return;
   c.save();
   c.globalAlpha *= a * 0.82;
@@ -277,16 +277,71 @@ function photo(key: string, fx: number, fy: number, caption: string, o: { z?: nu
     label(caption, 104, 636, ease(t, 0.5, 1.5), 18, muted);
   };
 }
-/** A real image in a large window beside a column of words. */
-function side(key: string, o: { x?: number; w?: number; h?: number; fx?: number; fy?: number; z?: number; rate?: number }, words: (t: number, g: number) => void, caption = '') {
+/** Two beats in one shot: B dissolves in over A at a phrase, so long holds keep moving. */
+function beat2(a: (t: number, g: number) => void, b: (t: number, g: number) => void, phrase: string) {
   return (t: number, g: number) => {
-    bg(g, 0.4, 70, 23);
-    const w = o.w ?? 640,
-      h = o.h ?? 660,
-      x = o.x ?? 880;
-    framed(P[key], x, 360, w, h, (o.z ?? 1.02) + (o.rate ?? 0.012) * t, o.fx ?? 0.5, o.fy ?? 0.5);
+    const p = phraseAt(phrase) - 0.3,
+      k = ease(t, p, p + 0.6);
+    if (k < 1) a(t, g);
+    if (k > 0) {
+      c.save();
+      c.globalAlpha *= k;
+      b(t, g);
+      c.restore();
+    }
+  };
+}
+/** A cover-cropped image in a window whose edges fade out (no hard box). */
+const softCanvas = document.createElement('canvas');
+function softWindow(img: HTMLCanvasElement, x: number, y: number, w: number, h: number, z: number, fx = 0.5, fy = 0.5, f = 90) {
+  const cw = Math.ceil(w),
+    ch = Math.ceil(h);
+  if (softCanvas.width !== cw || softCanvas.height !== ch) {
+    softCanvas.width = cw;
+    softCanvas.height = ch;
+  }
+  const x2 = softCanvas.getContext('2d')!;
+  x2.globalCompositeOperation = 'source-over';
+  x2.clearRect(0, 0, cw, ch);
+  const sc = Math.max(w / img.width, h / img.height) * z,
+    sw = w / sc,
+    sh = h / sc;
+  const sx = lim(fx * img.width - sw / 2, 0, img.width - sw),
+    sy = lim(fy * img.height - sh / 2, 0, img.height - sh);
+  x2.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+  x2.globalCompositeOperation = 'destination-in';
+  for (const horiz of [true, false]) {
+    const L = horiz ? cw : ch,
+      gr = horiz ? x2.createLinearGradient(0, 0, cw, 0) : x2.createLinearGradient(0, 0, 0, ch);
+    gr.addColorStop(0, 'rgba(0,0,0,0)');
+    gr.addColorStop(f / L, 'rgba(0,0,0,1)');
+    gr.addColorStop(1 - f / L, 'rgba(0,0,0,1)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    x2.fillStyle = gr;
+    x2.fillRect(0, 0, cw, ch);
+  }
+  c.drawImage(softCanvas, x - w / 2, y - h / 2, w, h);
+}
+/** A real image beside a column of words: full-bleed, or (win) a soft-edged window for small sources. */
+function side(key: string, o: { x?: number; w?: number; h?: number; fx?: number; fy?: number; z?: number; rate?: number; win?: boolean }, words: (t: number, g: number) => void, caption = '') {
+  return (t: number, g: number) => {
+    const z = (o.z ?? 1.02) + (o.rate ?? 0.012) * t;
+    if (o.win) {
+      bg(g, 0.4, 70, 23);
+      const w = o.w ?? 640,
+        h = o.h ?? 660,
+        x = o.x ?? 880;
+      lensGlow(x, 360, Math.max(w, h) * 0.7, '#a99cf0', 0.12);
+      softWindow(P[key], x, 360, w, h, z, o.fx ?? 0.5, o.fy ?? 0.5);
+    } else {
+      fill();
+      framed(P[key], W / 2, H / 2, W + 80, H + 80, z, o.fx ?? 0.5, o.fy ?? 0.5);
+      c.fillStyle = grad(0, 0, W * 0.62, 0, ['rgba(13,10,30,0.88)', 'rgba(13,10,30,0.55)', 'rgba(13,10,30,0)']);
+      c.fillRect(-40, -40, W * 0.7, H + 80);
+      scrim(200);
+    }
     words(t, g);
-    if (caption) label(caption, x < 640 ? 720 : 104, 636, ease(t, 0.6, 1.6), 18, muted);
+    if (caption) label(caption, 104, 636, ease(t, 0.6, 1.6), 18, muted);
   };
 }
 function gauge(x: number, y: number, r: number, frac: number, col: string, a = 1) {
@@ -343,23 +398,30 @@ function burnFlash(t: number, g: number) {
     cx = 640,
     cy = 400;
   merc(cx, cy, 120, g);
-  // The planned braking arc, and how far the burn actually got.
-  const k = ease(t, 0.15, 1.1);
+  // The planned braking arc; BepiColombo rides in along it, then the burn fills 77 % and stops.
+  const p0 = phraseAt('its main burn');
+  const k = ease(t, p0 - 0.2, p0 + 1.2);
   c.save();
   c.lineCap = 'round';
-  c.strokeStyle = '#c9b9dd33';
+  c.strokeStyle = '#c9b9dd40';
   c.lineWidth = 14;
   c.beginPath();
   c.arc(cx, cy, R, Math.PI * 0.8, Math.PI * 2.2);
   c.stroke();
   c.strokeStyle = coral;
-  c.beginPath();
-  c.arc(cx, cy, R, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * 0.77 * k));
-  c.stroke();
+  c.shadowColor = coral;
+  c.shadowBlur = 18;
+  if (k > 0.001) {
+    c.beginPath();
+    c.arc(cx, cy, R, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * 0.77 * k));
+    c.stroke();
+  }
   c.restore();
-  label('21 Nov 2026 · the burn into orbit', 640, 110, ease(t, 0, 0.3), 30, ink, 'center', 'title');
-  label('77 %', 900, 400, ease(t, 0.9, 1.2), 64, coral, 'left', 'title');
-  label('of the planned burn', 904, 440, ease(t, 1, 1.3), 22, ink);
+  const ang = Math.PI * (0.8 + 1.4 * (k > 0 ? 0.77 * k : -0.25 + 0.25 * ease(t, 0, p0 - 0.2)));
+  bepi(cx + R * Math.cos(ang), cy + R * Math.sin(ang), 0.42, ang + Math.PI / 2, 1, 0.8);
+  label('Nov 2026 · arriving at Mercury', 640, 110, ease(t, 0, 0.3), 30, ink, 'center', 'title');
+  label('77 %', 900, 400, ease(t, p0 + 0.6, p0 + 0.9), 64, coral, 'left', 'title');
+  label('of the planned speed change', 904, 440, ease(t, p0 + 0.7, p0 + 1), 22, ink);
   label('then it stopped early', 904, 480, on(t, 'stopped early', 0.4), 24, coral, 'left', 'italic');
   schematic(ease(t, 0.2, 0.6));
 }
@@ -382,27 +444,30 @@ function title(t: number) {
   framed(P.hero, 900, 360, 820, 820, 1.08 + 0.02 * t, 0.5, 0.5);
   c.fillStyle = grad(0, 0, W * 0.7, 0, ['#0d0a1ef0', '#0d0a1e88', '#0d0a1e00']);
   c.fillRect(-40, -40, W * 0.8, H + 80);
-  label('Mysteries of the Sky', 80, 250, ease(t, 0.1, 0.8), 20, muted, 'left', 'caps');
-  label('Mercury', 76, 360, ease(t, 0.3, 1.1), 84, ink, 'left', 'title');
-  label('the Hardest Planet to Reach', 80, 430, ease(t, 0.5, 1.3), 40, ink, 'left', 'title');
+  label('Mysteries of the Sky', 106, 250, ease(t, 0.1, 0.8), 20, muted, 'left', 'caps');
+  label('Mercury', 104, 360, ease(t, 0.3, 1.1), 84, ink, 'left', 'title');
+  label('The Closest Planet', 106, 430, ease(t, 0.5, 1.3), 40, ink, 'left', 'title');
+  label('Is the Hardest to Reach', 106, 480, ease(t, 0.6, 1.4), 40, ink, 'left', 'title');
 }
 
 // ── 02 Falling is the easy part ───────────────────────────────────────────
 function transitPhoto(t: number, g: number) {
   void g;
   fill();
-  const z = 1.04 + 0.014 * t;
+  const z = 1.04 + 0.03 * t;
   framed(P.transit, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
-  const [dx, dy] = framedPoint(P.transit, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5, 0.497, 0.4986);
+  // a soft glow off the solar limb
+  lensGlow(W / 2, H * 0.55, 760, '#ffd9a8', 0.12);
+  const [dx, dy] = framedPoint(P.transit, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5, 0.4951, 0.6688);
   lensGlow(dx, dy, 60, '#fff4ea', 0.35 * ease(t, 1.3, 2.1));
   ringAt(dx, dy, 22, ease(t, 1.3, 2.1), '#2a1d3a', 3);
-  panel(84, 110, 520, 120, ease(t, 0.3, 1));
-  label('Mercury crossing the Sun', 104, 160, ease(t, 0.4, 1.3), 34, ink, 'left', 'title');
-  label('9 May 2016: each black dot is Mercury', 106, 200, ease(t, 0.8, 1.7), 20, ink);
-  panel(84, 520, 560, 110, on(t, 'fall toward', 1));
-  label('it only has to fall toward the Sun…', 104, 562, on(t, 'fall toward', 1), 24, ink);
-  label('so why is that hard?', 104, 602, on(t, 'why is that hard', 0.8), 28, coral, 'left', 'italic');
-  label('one picture of the whole 7½-hour transit · NASA/GSFC/SDO', 104, 660, ease(t, 1, 2), 18, '#2a1d3a');
+  panel(84, 92, 640, 150, ease(t, 0.3, 1));
+  label('Mercury crossing the Sun', 104, 146, ease(t, 0.4, 1.3), 34, ink, 'left', 'title');
+  label('9 May 2016: each black dot is Mercury', 106, 186, ease(t, 0.8, 1.7), 20, ink);
+  label('24 SDO frames over 7½ hours, combined · NASA/GSFC/SDO', 106, 220, ease(t, 1, 2), 18, muted);
+  panel(84, 520, 560, 118, on(t, 'fall toward', 1));
+  label('it only has to fall toward the Sun…', 104, 564, on(t, 'fall toward', 1), 24, ink);
+  label('so why is that hard?', 104, 606, on(t, 'why is that hard', 0.8), 28, coral, 'left', 'italic');
 }
 const SX = 160,
   SY = 640;
@@ -422,7 +487,7 @@ function sideways(t: number, g: number) {
     ex = SX + R * Math.cos(ang),
     ey = SY + R * Math.sin(ang);
   globe('earth', ex, ey, 46, { lon: g * 0.3 });
-  label('Earth', ex - 60, ey - 62, 1, 20, ink, 'center');
+  label('Earth', ex - 62, ey + 8, 1, 20, ink, 'right');
   // velocity: tangent, pointing "sideways"
   const tx = Math.sin(-ang),
     ty = Math.cos(ang);
@@ -543,11 +608,11 @@ function hohmann(t: number, g: number) {
   const arr = on(t, 'it arrives', 1);
   panel(820, 380, 380, 220, arr);
   label('at Mercury (circular-orbit model)', 840, 418, arr, 20, muted);
-  label('Mercury ≈ 47.9 km/s', 840, 462, arr, 22, ink);
-  label('spacecraft ≈ 57.5 km/s', 840, 500, arr, 22, ink);
+  label('Mercury ≈ 47 km/s', 840, 462, arr, 22, ink);
+  label('spacecraft ≈ 57 km/s', 840, 500, arr, 22, ink);
   label('nearly 10 km/s too fast', 840, 556, on(t, 'nearly ten', 0.8), 28, coral, 'left', 'title');
   label('race past', 840, 590, on(t, 'race past', 0.6), 20, muted, 'left', 'italic');
-  schematic(ease(t, 0.5, 1.5), 1176, 110, 'schematic · speeds: our calculation, circular orbits');
+  schematic(ease(t, 0.5, 1.5), 1176, 110, 'schematic · speeds rounded: our calculation, circular orbits');
 }
 function smallWorld(t: number, g: number) {
   photo('truecolor', 0.5, 0.42, 'Mercury in true colour · MESSENGER, NASA/JHUAPL/CIW', { z: 1.0, rate: 0.016, dark: 0.85 })(t, g);
@@ -663,14 +728,9 @@ function noHarder(t: number, g: number) {
   label('be captured by Mercury', 220, 228, m, 22, ink);
   const twelve = on(t, 'twelve kilometres', 0.6);
   label('≈ 12 km/s', 1080, 292, twelve, 34, hot(t, 'twelve kilometres'), 'right', 'title');
-  bar(430, 8.7, lilac, pl);
-  c.save();
-  c.globalAlpha *= pl * 0.5;
-  c.fillStyle = '#c9b6ff';
-  c.fillRect(200 + 70 * 8.4, 430, 70 * 0.5, 76);
-  c.restore();
+  bar(430, 8.4, lilac, pl);
   label('fly a probe past Pluto', 220, 418, pl, 22, ink);
-  label('≈ 8.4–8.9 km/s', 1080, 482, pl, 30, ink, 'right', 'title');
+  label('≈ 8.4 km/s', 1080, 482, pl, 30, ink, 'right', 'title');
   label('Mercury costs more', 640, 600, on(t, 'past pluto', 0.6), 30, coral, 'center', 'title');
   schematic(ease(t, 0.5, 1.5), 1176, 680, 'our calculation: circular coplanar orbits, chemical rocket, bare capture');
 }
@@ -771,9 +831,9 @@ function planetGain(t: number, g: number) {
   sphere(980, 280, 130, ['#fff4ea', '#c9b6ff', '#5a4fb0', '#120f2c']);
   label('planet gains exactly that momentum', 980, 456, on(t, 'gains exactly', 0.8), 24, ink, 'center');
   label('its own speed barely changes', 980, 494, on(t, 'barely changes', 0.8), 22, muted, 'center');
-  const nf = on(t, 'costs no fuel', 0.8);
+  const nf = on(t, 'costs no fuel', 0.8) || on(t, 'ideally', 0.8);
   panel(140, 520, 420, 90, nf);
-  label('fuel used: 0', 160, 574, nf, 34, ink, 'left', 'title');
+  label('ideally, fuel used: 0', 160, 574, nf, 30, ink, 'left', 'title');
   schematic(ease(t, 0.5, 1.5));
 }
 function yearsAhead(t: number, g: number) {
@@ -806,7 +866,7 @@ function yearsAhead(t: number, g: number) {
 }
 
 // ── 06 The first slingshot ────────────────────────────────────────────────
-const marinerCraft = side('m10craft', { x: 840, w: 700, h: 560, z: 1.02 }, (t) => {
+const marinerCraft = side('m10craft', { x: 840, w: 760, h: 600, z: 1.02, win: true }, (t) => {
   label('Mariner 10', 104, 300, ease(t, 0.3, 1.2), 56, ink, 'left', 'title');
   label('NASA · launched Nov 1973', 106, 350, ease(t, 0.8, 1.7), 24, ink);
   label('artist’s impression', 840, 110, 1, 18, muted, 'center');
@@ -845,7 +905,7 @@ function marinerRoute(t: number, g: number) {
   label('Mercury, 7 weeks later', M[0] + 30, M[1] + 60, ease(t, 3, 4), 20, ink);
   schematic(ease(t, 0.5, 1.5));
 }
-const marinerMercury = photo('m10in', 0.5, 0.5, 'Mercury from Mariner 10, 1974 (gaps: never imaged) · NASA/JPL', {
+const marinerMercuryA = photo('m10in', 0.5, 0.5, 'Mercury from Mariner 10, 1974 (gaps: never imaged) · NASA/JPL', {
   z: 1.0,
   rate: 0.012,
   dark: 0.6,
@@ -853,9 +913,18 @@ const marinerMercury = photo('m10in', 0.5, 0.5, 'Mercury from Mariner 10, 1974 (
     label('29 Mar 1974', 104, 280, ease(t, 0.3, 1.2), 48, ink, 'left', 'title');
     label('703 km', 106, 340, on(t, '700', 0.6), 36, hot(t, '700'), 'left', 'title');
     label('above Mercury', 108, 380, on(t, '700', 0.8), 22, ink);
-    label('grey, cratered… like the Moon?', 108, 430, on(t, 'like our moon', 0.6), 22, muted, 'left', 'italic');
   },
 });
+const marinerMercuryB = photo('m10in', 0.42, 0.36, 'Mariner 10’s first close-ups, 29 Mar 1974 · NASA/JPL', {
+  z: 1.55,
+  rate: 0.02,
+  dark: 0.6,
+  over: (t) => {
+    label('grey, cratered…', 104, 300, ease(t, phraseAt('a gray cratered') + 0.1, phraseAt('a gray cratered') + 0.8), 40, ink, 'left', 'title');
+    label('…like the Moon?', 106, 352, on(t, 'like our moon', 0.6), 30, coral, 'left', 'italic');
+  },
+});
+const marinerMercury = beat2(marinerMercuryA, marinerMercuryB, 'a gray cratered');
 
 // ── 07 Colombo's clockwork ────────────────────────────────────────────────
 const colombo = photo('m10in', 0.62, 0.4, 'Mercury from Mariner 10, 1974 · NASA/JPL', {
@@ -881,7 +950,11 @@ function clockwork(t: number, g: number) {
   orbitE(ox, oy, rM, rM * 0.9, '#f0878f77', 2);
   const cS = ox - rM + aS;
   orbitE(cS, oy, aS, aS * 0.72, '#a99cf077', 2);
-  const days = 176 * lim((t - 1) / 9, 0, 1.2);
+  // lap 1 lands on "176 days"; lap 2 runs with "every time the spacecraft came back around"
+  const pA = phraseAt('one hundred and');
+  const d1 = 176 * ease(t, 0.6, pA + 1.1),
+    d2 = 176 * ease(t, phraseAt('every time') - 0.2, phraseAt('same place') + 0.4);
+  const days = d1 + d2;
   const am = Math.PI + (days / 88) * tau,
     as = Math.PI + (days / 176) * tau;
   const mx = ox + rM * Math.cos(am),
@@ -895,7 +968,7 @@ function clockwork(t: number, g: number) {
   label('meeting point', meet[0] - 20, meet[1] - 40, 1, 20, ink, 'right');
   panel(860, 160, 330, 300, ease(t, 0.5, 1.5));
   label('day', 880, 200, ease(t, 0.5, 1.5), 20, muted);
-  label(`${Math.min(176, Math.floor(days))}`, 880, 260, ease(t, 0.5, 1.5), 56, ink, 'left', 'title');
+  label(`${Math.floor(days)}`, 880, 260, ease(t, 0.5, 1.5), 56, d2 > 0 && d2 < 176 ? ink : hot(t, 'one hundred and', 2.2), 'left', 'title');
   label('Mercury: 2 laps (88 days each)', 880, 320, ease(t, 1, 2), 20, ink);
   label('spacecraft: 1 lap (176 days)', 880, 354, ease(t, 1, 2), 20, ink);
   label('same place, again', 880, 410, on(t, 'same place', 0.8), 24, coral, 'left', 'italic');
@@ -911,8 +984,8 @@ function threePasses(t: number, g: number) {
   c.fillRect(-40, -40, W * 0.7, H + 80);
   const rows: [string, string, string][] = [
     ['29 Mar 1974', '703 km', ''],
-    ['21 Sep 1974', '48,069 km', 'september 1974'],
-    ['16 Mar 1975', '327 km', 'march 1975'],
+    ['21 Sep 1974', '48,069 km', 'september nineteen'],
+    ['16 Mar 1975', '327 km', 'march nineteen'],
   ];
   rows.forEach(([d, km, ph], i) => {
     const a = ph ? on(t, ph, 0.8) : ease(t, 0.3, 1.2);
@@ -1059,7 +1132,7 @@ const messengerLaunch = photo('msgLaunch', 0.5, 0.45, 'MESSENGER on its Delta II
     label('NASA · launched 3 Aug 2004', 106, 350, ease(t, 0.8, 1.7), 24, ink);
   },
 });
-const messengerShade = side('msgClean', { x: 820, w: 760, h: 520, fx: 0.5, fy: 0.45 }, (t) => {
+const messengerShade = side('msgClean', { fx: 0.6, fy: 0.45, rate: 0.016 }, (t) => {
   label('a sunshade', 104, 300, ease(t, 0.3, 1.2), 44, ink, 'left', 'title');
   label('of ceramic cloth', 106, 350, ease(t, 0.6, 1.5), 26, ink);
 }, 'MESSENGER in the clean room, 2004 · NASA/JHUAPL');
@@ -1087,8 +1160,8 @@ function stair(t: number, g: number, steps: [string, string, string][], cues: (s
     if (a > 0.01) {
       if (body === 'mercury') merc(x + sw / 2 - 3, y - 34, 24, g);
       else globe(body as 'earth', x + sw / 2 - 3, y - 34, 24, { lon: g * 0.2 });
-      label(name, x + sw / 2 - 3, y + 34, a, 18, ink, 'center');
-      label(date, x + sw / 2 - 3, y + 60, a, 18, muted, 'center');
+      label(name, x + sw / 2 - 3, y + 36, a, 20, ink, 'center');
+      label(date, x + sw / 2 - 3, y + 64, a, 20, muted, 'center');
     }
   });
 }
@@ -1100,7 +1173,7 @@ function messengerSteps(t: number, g: number) {
   sunAt(1220, 700, 40, 0.8);
   schematic(ease(t, 0.5, 1.5), 1176, 120);
 }
-const firstOrbit = side('firstOrbit', { x: 860, w: 600, h: 600, z: 1.04 }, (t) => {
+const firstOrbit = side('firstOrbit', { z: 1.04, rate: 0.02 }, (t) => {
   label('18 Mar 2011', 104, 280, ease(t, 0.3, 1.2), 52, ink, 'left', 'title');
   label('15-minute engine burn', 106, 336, on(t, '15 minutes', 0.8), 26, ink);
   label('first spacecraft', 106, 420, on(t, 'first spacecraft', 0.8), 30, ink, 'left', 'title');
@@ -1117,7 +1190,7 @@ function colorMap(t: number, g: number) {
   const x = -40 - (w - W - 80) * ease(t, 0, 10);
   c.drawImage(img, x, -40, w, H + 80);
   scrim(220);
-  label('4,105 orbits', 104, 540, on(t, '4000 times', 0.6) || ease(t, 2, 3), 36, hot(t, '4000 times'), 'left', 'title');
+  label('4,105 orbits', 104, 540, on(t, '4000 times', 0.6) || ease(t, 2, 3), 36, hot(t, '4000 times', 2.6, 'quarter of a million'), 'left', 'title');
   label('more than 250,000 pictures', 106, 586, on(t, 'quarter of a million', 0.6), 26, hot(t, 'quarter of a million'));
   label('the whole planet, mapped in enhanced colour · MESSENGER, NASA/JHUAPL/CIW', 104, 640, ease(t, 0.6, 1.6), 18, muted);
 }
@@ -1155,13 +1228,13 @@ const limbColor = photo('limbColor', 0.82, 0.5, 'Mercury in enhanced colour · M
   rate: 0.015,
   over: (t) => label('not a dead Moon look-alike', 104, 300, ease(t, 0.2, 1), 40, ink, 'left', 'title'),
 });
-const northMosaic = side('poleMosaic', { x: 860, w: 620, h: 620, z: 1.06 }, (t) => {
+const northMosaic = side('poleMosaic', { z: 1.02, rate: 0.02, fy: 0.45 }, (t) => {
   label('the poles', 104, 300, ease(t, 0.3, 1.2), 52, ink, 'left', 'title');
   label('something stranger', 106, 352, ease(t, 0.8, 1.7), 26, coral, 'left', 'italic');
 }, 'north polar mosaic · MESSENGER, NASA/JHUAPL/Carnegie');
 
 // ── 11 Ice beside the Sun ─────────────────────────────────────────────────
-const radarPole = side('radar', { x: 840, w: 720, h: 600, z: 1.1 }, (t) => {
+const radarPole = side('radar', { z: 1.08, rate: 0.02, fx: 0.62, fy: 0.42 }, (t) => {
   label('1991', 104, 260, ease(t, 0.3, 1.2), 64, ink, 'left', 'title');
   label('radar from Earth', 106, 312, ease(t, 0.8, 1.7), 26, ink);
   label('bright echoes at the poles', 106, 352, on(t, 'bright patches', 0.8), 24, ink);
@@ -1180,7 +1253,7 @@ function heat430(t: number, g: number) {
   c.globalAlpha = 1;
   merc(520, 420, 220, g, 0.1, [0.8, -0.4, 0.5]);
   thermo(160, 560, 300, ease(t, 0.3, 1.8), '#ffd9a8');
-  label('430 °C', 220, 330, on(t, '430', 0.6) || ease(t, 0.5, 1.2), 56, hot(t, '430'), 'left', 'title');
+  label('430 °C', 220, 330, on(t, 'four hundred and thirty', 0.6) || ease(t, 0.5, 1.2), 56, hot(t, 'four hundred and thirty'), 'left', 'title');
   schematic(ease(t, 0.5, 1.5), 1176, 660);
   label('daytime ground', 222, 372, ease(t, 0.8, 1.6), 22, ink);
   label('ice? absurd', 900, 600, on(t, 'seemed absurd', 0.8), 32, coral, 'left', 'italic');
@@ -1193,7 +1266,7 @@ function tiltAxis(t: number, g: number) {
   label('Earth: 23.4°', 330, 600, ease(t, 0.3, 1.2), 26, ink, 'center');
   merc(900, 380, 130, g);
   line([[900, 190], [900, 570]], '#fff4ea', 3);
-  label('Mercury: ≈ 1/30 of a degree', 900, 600, on(t, 'a 30th of a degree', 0.6) || ease(t, 2.5, 3.5), 26, hot(t, 'a 30th of a degree'), 'center');
+  label('Mercury: ≈ 1/30 of a degree', 900, 600, on(t, 'a thirtieth of a degree', 0.6) || ease(t, 2.5, 3.5), 26, hot(t, 'a thirtieth of a degree'), 'center');
   label('almost perfectly upright', 640, 120, on(t, 'perfectly upright', 0.6) || ease(t, 1.5, 2.5), 34, ink, 'center', 'title');
   label('Sun', 1176, 380, 1, 20, muted, 'right');
   arrow(1176, 410, 1060, 410, '#ffd9a8', 3);
@@ -1236,7 +1309,7 @@ function craterShadow(t: number, g: number) {
   line([[0, hz - 30], [1280, rimY - 14]], '#ffd9a8aa', 3);
   label('the Sun skims the horizon', 104, 200, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
   label('crater floor: never in direct sunlight', 700, 630, on(t, 'never see direct', 0.8), 22, ink, 'center');
-  label('coldest floors: below −170 °C', 700, 560, on(t, 'minus 170', 0.6), 36, hot(t, 'minus 170'), 'center', 'title');
+  label('coldest floors: below −170 °C', 700, 560, on(t, 'minus one hundred', 0.6), 36, hot(t, 'minus one hundred'), 'center', 'title');
   schematic(ease(t, 0.5, 1.5), 1176, 120, 'schematic, heights exaggerated');
 }
 
@@ -1288,18 +1361,44 @@ const iceMap = photo('icePsr', 0.42, 0.42, 'water ice (yellow) at Mercury’s no
     }
   },
 });
-const prokofiev = photo('prokIce', 0.5, 0.63, 'inside Prokofiev’s shadow, lit by the crater walls; yellow: radar ice · NASA/JHUAPL/CIW, PIA18748', {
+const prokLocator = photo('prok', 0.5, 0.42, 'Prokofiev crater, north polar region · MESSENGER, NASA/JHUAPL/CIW, PIA16857', {
   z: 1.0,
+  rate: 0.03,
+  dark: 0.7,
+  over: (t, _g, pt) => {
+    label('2014', 104, 250, ease(t, 0.3, 1.2), 56, ink, 'left', 'title');
+    label('Prokofiev crater, near the north pole', 106, 300, ease(t, 0.6, 1.5), 24, ink);
+    label('its floor: in permanent shadow', 106, 340, ease(t, 1.2, 2.1), 22, muted);
+    // trace the edge of the shadowed floor
+    const SH: [number, number][] = [[0.06, 0.4], [0.2, 0.47], [0.36, 0.5], [0.52, 0.52], [0.66, 0.58], [0.78, 0.6], [0.92, 0.56]];
+    const k = ease(t, 0.8, 2.6);
+    const pts = SH.map(([x, y]) => pt(x, y));
+    c.save();
+    c.setLineDash([12, 10]);
+    c.shadowColor = '#fff4e8';
+    c.shadowBlur = 8;
+    line(path((u) => {
+      const f = u * (pts.length - 1) * k,
+        i = Math.min(pts.length - 2, Math.floor(f)),
+        r = f - i;
+      return [mix(pts[i][0], pts[i + 1][0], r), mix(pts[i][1], pts[i + 1][1], r)];
+    }, 80), '#fff4e8', 3);
+    c.restore();
+  },
+});
+const prokIceShot = photo('prokIce', 0.4, 0.64, 'inside Prokofiev’s shadow, lit by the crater walls; yellow: radar ice · NASA/JHUAPL/CIW, PIA18748', {
+  z: 1.32,
   rate: 0.018,
   dark: 0.85,
   over: (t) => {
-    label('2014', 104, 250, ease(t, 0.3, 1.2), 56, ink, 'left', 'title');
+    label('inside the shadow', 104, 250, ease(t, phraseAt('inside prokofiev') - 0.1, phraseAt('inside prokofiev') + 0.6), 44, ink, 'left', 'title');
     label('published: the ice itself', 106, 300, on(t, 'photograph of the ice', 0.8) || ease(t, 1, 2), 26, ink);
     label('inside Prokofiev crater', 106, 340, on(t, 'prokofiev', 0.8), 24, ink);
     label('lit only by light from the crater walls', 106, 380, on(t, 'bouncing off', 0.8), 22, muted);
     label('the radar ice (yellow outline) looks brighter here too', 106, 440, on(t, 'bouncing off', 1.4), 20, muted, 'left', 'italic');
   },
 });
+const prokofiev = beat2(prokLocator, prokIceShot, 'inside prokofiev');
 
 // ── 13 The shrinking planet ──────────────────────────────────────────────
 const scarpPhoto = photo('beagle', 0.5, 0.5, 'long cliffs (lobate scarps) · MESSENGER, NASA/JHUAPL/Carnegie', {
@@ -1329,7 +1428,7 @@ const enterprise = photo('enterprise', 0.42, 0.42, 'Enterprise Rupes · MESSENGE
   dark: 0.6,
   over: (t, _g, pt) => {
     label('Enterprise Rupes', 104, 280, ease(t, 0.2, 1), 48, ink, 'left', 'title');
-    label('≈ 1,000 km long', 106, 334, on(t, 'a thousand', 0.6), 30, hot(t, 'a thousand'));
+    label('≈ 1,000 km long', 106, 334, on(t, 'a thousand', 0.6), 30, hot(t, 'a thousand', 2.6, 'three kilometers high'));
     label('> 3 km high', 106, 376, on(t, 'three kilometers high', 0.6), 30, hot(t, 'three kilometers high'));
     traceScarp(pt, ENT, ease(t, 1.2, 3.4), 'the cliff');
   },
@@ -1500,17 +1599,26 @@ function stillMoving(t: number, g: number) {
   label('like Earth', 640, 250, on(t, 'like earth', 0.6), 26, muted, 'center', 'italic');
   schematic(ease(t, 0.5, 1.5), 1176, 120, 'schematic timeline, last stretch zoomed');
 }
-const impact = photo('impact', 0.5, 0.5, 'MESSENGER’s final target region · NASA/JHUAPL/Carnegie', {
+const impactA = photo('impact', 0.5, 0.5, 'MESSENGER’s final target region · NASA/JHUAPL/Carnegie', {
   z: 1.05,
   rate: 0.015,
   dark: 0.55,
   over: (t) => {
     label('30 Apr 2015', 104, 260, ease(t, 0.3, 1.2), 52, ink, 'left', 'title');
     label('out of fuel', 106, 310, on(t, 'out of fuel', 0.8), 26, ink);
-    label('≈ 14,000 km/h', 106, 380, on(t, '14000', 0.6), 40, hot(t, '14000'), 'left', 'title');
-    label('a crater of its own', 106, 430, on(t, 'crater of its own', 0.8), 24, coral, 'left', 'italic');
   },
 });
+const impactB = photo('impact', 0.62, 0.45, 'MESSENGER’s final target region, closer · NASA/JHUAPL/Carnegie', {
+  z: 1.7,
+  rate: 0.025,
+  dark: 0.6,
+  over: (t) => {
+    label('crashed', 104, 280, ease(t, phraseAt('crashed into') - 0.1, phraseAt('crashed into') + 0.5), 48, ink, 'left', 'title');
+    label('≈ 14,000 km/h', 106, 350, on(t, '14000', 0.6), 40, hot(t, '14000'), 'left', 'title');
+    label('a crater of its own', 106, 400, on(t, 'crater of its own', 0.8), 24, coral, 'left', 'italic');
+  },
+});
+const impact = beat2(impactA, impactB, 'crashed into');
 
 // ── 15 Three questions left behind (mid-point re-hook) ─────────────────────
 const QS: [string, string][] = [
@@ -1555,7 +1663,15 @@ const iceShadows = photo('icePsr', 0.62, 0.4, 'polar shadows holding ice (yellow
   z: 1.35,
   rate: 0.02,
   dark: 0.6,
-  over: (t) => {
+  over: (t, g, pt) => {
+    void g;
+    void pt;
+    // lift the faint yellow radar overlay: redraw the plate's warm pixels on top in 'screen'
+    c.save();
+    c.globalCompositeOperation = 'screen';
+    c.globalAlpha = 0.45;
+    framed(P.icePsr, W / 2, H / 2, W + 80, H + 80, 1.35 + 0.02 * t, 0.62, 0.4);
+    c.restore();
     label('three questions', 104, 200, 1, 44, ink, 'left', 'title');
     questions(t, 1);
   },
@@ -1761,8 +1877,8 @@ function efficiency(t: number, g: number) {
     label(s, 360, y + 52, 1, 26, ink, 'right');
   });
   label('15 ×', 1100, 400, on(t, '15 times', 0.6), 56, hot(t, '15 times'), 'right', 'title');
-  label('propellant efficiency (ion vs chemical)', 1176, 120, ease(t, 0.5, 1.5), 18, muted, 'right');
-  label('more efficient, per kilogram of propellant', 640, 200, ease(t, 0.3, 1.2), 30, ink, 'center', 'title');
+  schematic(ease(t, 0.5, 1.5), 1176, 120, 'schematic: impulse per kilogram of propellant, ion vs chemical');
+  label('impulse per kilogram of propellant', 640, 200, ease(t, 0.3, 1.2), 30, ink, 'center', 'title');
   label('they did the braking the flybys could not', 640, 650, on(t, 'did the braking', 0.8), 24, ink, 'center');
 }
 
@@ -1820,35 +1936,121 @@ function orbitsMerge(t: number, g: number) {
 }
 
 // ── 20 Eyes on the way past ──────────────────────────────────────────────
-function mcamCams(t: number, g: number) {
-  fill();
-  // ESA's own diagram of the three monitoring cameras, pushing in on the spacecraft
-  const k = ease(t, 2.5, 7);
-  const z = mix(1.0, 1.75, k) + 0.01 * t,
-    fx = mix(0.5, 0.47, k),
-    fy = mix(0.5, 0.66, k);
-  framed(P.mcams, W / 2, H / 2, W, H, z, fx, fy);
-  c.fillStyle = 'rgba(40,18,48,0.28)';
-  c.fillRect(0, 0, W, H);
-  const pt = (px: number, py: number) => framedPoint(P.mcams, W / 2, H / 2, W, H, z, fx, fy, px, py);
-  const cams: [number, number, string][] = [
-    [0.438, 0.714, '1'],
-    [0.437, 0.678, '2'],
-    [0.49, 0.742, '3'],
+/** Native drawing of the stack seen from the side: wings, transfer module (with its three cameras), MPO, sunshield, Mio. */
+function mtmDrawing(t: number, g: number, cx: number, cy: number, s: number, camA: number[]) {
+  c.save();
+  c.translate(cx, cy);
+  c.scale(s, s);
+  lensGlow(0, 0, 520, '#a99cf0', 0.16);
+  // solar wings, slightly foreshortened, with cell grid and a sheen that drifts
+  for (const sd of [-1, 1]) {
+    const x0 = sd * 92,
+      x1 = sd * 470;
+    c.fillStyle = grad(Math.min(x0, x1), -40, Math.abs(x1 - x0), 0, sd < 0 ? ['#1d1b55', '#4b46b0', '#2a2470'] : ['#2a2470', '#4b46b0', '#1d1b55']);
+    c.beginPath();
+    c.moveTo(x0, -30);
+    c.lineTo(x1, -40);
+    c.lineTo(x1, 32);
+    c.lineTo(x0, 30);
+    c.closePath();
+    c.fill();
+    for (let k = 1; k < 9; k++) {
+      const x = mix(x0, x1, k / 9);
+      line([[x, -30 - 10 * (k / 9)], [x, 30 + 2 * (k / 9)]], '#c9b9dd40', 1.4);
+    }
+    line([[x0, 0], [x1, -4]], '#c9b9dd30', 1.2);
+    const sh = (g * 0.12 + (sd > 0 ? 0.5 : 0)) % 1;
+    lensGlow(mix(x0, x1, sh), -4, 90, '#c9b6ff', 0.18);
+    line([[sd * 74, 0], [x0, 0]], '#c9b9dd', 4);
+  }
+  // ion engine plume (below)
+  const plume = 0.6 + 0.1 * Math.sin(g * 3);
+  lensGlow(0, 150, 120, '#8fb4ff', 0.35 * plume);
+  c.fillStyle = grad(0, 120, 0, 120, ['#a9c6ffcc', '#8fb4ff00']);
+  c.beginPath();
+  c.moveTo(-22, 118);
+  c.lineTo(22, 118);
+  c.lineTo(40, 240);
+  c.lineTo(-40, 240);
+  c.closePath();
+  c.fill();
+  c.fillStyle = '#3a3150';
+  c.fillRect(-26, 100, 52, 20);
+  // transfer module: front face + top face
+  c.fillStyle = grad(-74, -70, 148, 170, ['#e9d9c8', '#b08a7a', '#5a3f52']);
+  c.fillRect(-74, -70, 148, 170);
+  c.fillStyle = '#f6e8dd';
+  c.beginPath();
+  c.moveTo(-74, -70);
+  c.lineTo(-56, -86);
+  c.lineTo(92, -86);
+  c.lineTo(74, -70);
+  c.closePath();
+  c.fill();
+  c.fillStyle = '#6d5363';
+  c.beginPath();
+  c.moveTo(74, -70);
+  c.lineTo(92, -86);
+  c.lineTo(92, 84);
+  c.lineTo(74, 100);
+  c.closePath();
+  c.fill();
+  // planetary orbiter (white radiator) above
+  c.fillStyle = grad(-60, -200, 120, 114, ['#ffffff', '#d9d2e6', '#8f86a8']);
+  c.fillRect(-60, -200, 120, 114);
+  for (let k = 1; k < 6; k++) line([[-60, -200 + k * 19], [60, -200 + k * 19]], '#8f86a855', 1.2);
+  // sunshield cone and Mio on top
+  c.fillStyle = grad(-56, -270, 112, 70, ['#f6e8dd', '#c9b9dd', '#6d5fc4']);
+  c.beginPath();
+  c.moveTo(-56, -200);
+  c.lineTo(56, -200);
+  c.lineTo(34, -262);
+  c.lineTo(-34, -262);
+  c.closePath();
+  c.fill();
+  c.fillStyle = grad(-34, -320, 68, 58, ['#c9b6ff', '#6d5fc4', '#3b3c9a']);
+  c.fillRect(-34, -320, 68, 58);
+  // the three monitoring cameras on the transfer module, each with its view cone
+  const cams: [number, number, number][] = [
+    [-58, -78, -2.0],
+    [36, -82, -1.25],
+    [86, -36, -0.45],
   ];
-  cams.forEach(([px, py], i) => {
-    const [x, y] = pt(px, py);
-    ringAt(x, y, 14 * z, on(t, 'three small', 0.6 + i * 0.3), lime, 3);
+  cams.forEach(([x, y, dir], i) => {
+    const a = camA[i] ?? 0;
+    if (a > 0.01) {
+      c.save();
+      c.globalAlpha *= 0.22 * a;
+      c.fillStyle = '#fff4e8';
+      c.beginPath();
+      c.moveTo(x, y);
+      c.arc(x, y, 260, dir - 0.2, dir + 0.2);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+    c.fillStyle = '#16132e';
+    c.fillRect(x - 7, y - 7, 14, 14);
+    dot(x, y, 3.5, '#a9c6ff');
+    ringAt(x, y, 22, a, i === 2 ? coral : '#fff4e8', 3.5 / s);
+    label(`${i + 1}`, x + (i === 0 ? -34 : 34), y + (i === 2 ? 30 : -24), a, 28, i === 2 ? coral : ink, 'center', 'title');
   });
-  scrim(200);
-  panel(84, 100, 560, 116, on(t, 'monitoring cameras', 0.8) || ease(t, 5, 6));
-  panel(84, 516, 440, 64, on(t, 'became its eyes', 0.8));
+  c.restore();
+}
+function mcamCams(t: number, g: number) {
+  bg(g, 0.35, 120, 85);
+  const s = mix(0.92, 1.12, ease(t, 0, 10)),
+    bob = 6 * Math.sin(g * 0.8);
+  const p = phraseAt('three small');
+  const camA = [0, 1, 2].map((i) => ease(t, p + i * 0.35, p + 0.5 + i * 0.35));
+  mtmDrawing(t, g, 790, 410 + bob, s, camA);
   label('three monitoring cameras', 104, 150, on(t, 'monitoring cameras', 0.8) || ease(t, 5, 6), 34, ink, 'left', 'title');
   label('built to check antennas and booms', 106, 190, on(t, 'antennas and booms', 0.8), 22, ink);
-  label('they became its eyes', 104, 560, on(t, 'became its eyes', 0.8), 34, coral, 'left', 'italic');
-  label('ESA diagram of the transfer module’s monitoring cameras (M-CAM 1–3) · ESA, CC BY-SA 3.0 IGO', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('they became its eyes', 104, 590, on(t, 'became its eyes', 0.8), 34, coral, 'left', 'italic');
+  label('the real science cameras: hidden inside the stack', 106, 228, on(t, 'hidden inside', 0.8) || ease(t, 0.5, 1.5), 20, muted);
+  schematic(ease(t, 0.5, 1.5), 1176, 660, 'drawing: BepiColombo stack, camera positions schematic');
 }
-const mcam1 = side('mcam1', { x: 860, w: 620, h: 620, z: 1.0, rate: 0.008 }, (t) => {
+const mcam1 = side('mcam1', { x: 860, w: 640, h: 640, z: 1.0, rate: 0.006, win: true }, (t) => {
   label('1 Oct 2021', 104, 260, ease(t, 0.3, 1.2), 52, ink, 'left', 'title');
   label('first Mercury flyby', 106, 310, ease(t, 0.6, 1.5), 26, ink);
   label('seen from a few thousand km', 106, 352, ease(t, 0.9, 1.8), 22, muted);
@@ -1866,7 +2068,8 @@ const mcamPole = photo('mcamPole', 0.42, 0.53, 'north pole, sixth flyby, 8 Jan 2
   rate: 0.004,
   over: (t, g, pt) => {
     label('8 Jan 2025', 1176, 140, ease(t, 0.3, 1.2), 44, ink, 'right', 'title');
-    label('crater floors in permanent shadow', 1176, 184, on(t, 'never see the sun', 0.8), 24, ink, 'right');
+    label('parts of crater floors', 1176, 184, on(t, 'never see the sun', 0.8), 22, ink, 'right');
+    label('in permanent shadow', 1176, 214, on(t, 'never see the sun', 1), 22, ink, 'right');
     POLE_CRATERS.forEach(([n, px, py, pr]) => {
       const [x, y] = pt(px, py);
       const r = pt(px + pr, py)[0] - x;
@@ -1878,42 +2081,93 @@ const mcamPole = photo('mcamPole', 0.42, 0.53, 'north pole, sixth flyby, 8 Jan 2
 });
 
 // ── 21 The engine that faltered ──────────────────────────────────────────
-function powerDrop(t: number, g: number) {
-  bg(g, 0.4, 70, 87);
-  const fr = 1 - 0.65 * ease(t, phraseAt('suddenly lost') - 0.2, phraseAt('suddenly lost') + 0.8);
-  lensGlow(400, 410, 260, coral, 0.25 * fr);
-  gauge(400, 410, 220, fr, coral);
-  gauge(400, 410, 190, fr, '#ffd9c9', 0.5);
-  label('thrust', 400, 430, 1, 30, ink, 'center', 'title');
-  schematic(ease(t, 0.5, 1.5), 1176, 660);
-  label('26 Apr 2024', 104, 140, ease(t, 0.3, 1.2), 44, ink, 'left', 'title');
-  label('power lost as a manoeuvre began', 106, 186, on(t, 'lost power', 0.8), 22, ink);
-  label('unexpected currents between', 760, 320, on(t, 'unexpected electrical', 0.8), 24, ink);
-  label('a solar wing and the power unit', 760, 356, on(t, 'unexpected electrical', 1), 24, ink);
-  // a flicker of sparks along a wire
-  const sp = on(t, 'unexpected electrical', 1);
-  line([[760, 420], [1160, 420]], '#c9b9dd66', 3);
-  for (let i = 0; i < 6; i++) {
-    const x = 760 + ((g * 160 + i * 70) % 400);
-    c.globalAlpha = sp * (0.5 + 0.5 * Math.sin(g * 20 + i));
-    dot(x, 420, 4, '#ffd9a8');
+/** Wing → power unit → engine: where the 2024 power problem sat. */
+function powerChain(t: number, g: number, thrust: number, spark: number) {
+  // solar wing
+  c.fillStyle = grad(110, 300, 280, 0, ['#1d1b55', '#4b46b0', '#2a2470']);
+  c.beginPath();
+  c.moveTo(110, 330);
+  c.lineTo(390, 316);
+  c.lineTo(390, 404);
+  c.lineTo(110, 418);
+  c.closePath();
+  c.fill();
+  for (let k = 1; k < 7; k++) line([[110 + k * 40, 330 - k * 2], [110 + k * 40, 418 - k * 2]], '#c9b9dd40', 1.4);
+  lensGlow(250 + 120 * Math.sin(g * 0.3), 366, 90, '#c9b6ff', 0.18);
+  // cable and power unit
+  line([[390, 360], [560, 360]], '#c9b9dd', 5);
+  c.fillStyle = grad(560, 300, 180, 120, ['#e9d9c8', '#b08a7a', '#5a3f52']);
+  c.beginPath();
+  c.roundRect(560, 300, 180, 120, 14);
+  c.fill();
+  line([[740, 360], [880, 360]], '#c9b9dd', 5);
+  // engine and its blue plume
+  c.fillStyle = '#3a3150';
+  c.beginPath();
+  c.moveTo(880, 320);
+  c.lineTo(950, 330);
+  c.lineTo(950, 390);
+  c.lineTo(880, 400);
+  c.closePath();
+  c.fill();
+  lensGlow(1010, 360, 80 + 140 * thrust, '#8fb4ff', 0.5 * thrust);
+  c.fillStyle = grad(950, 0, 260, 0, [`rgba(169,198,255,${0.9 * thrust})`, 'rgba(143,180,255,0)']);
+  c.beginPath();
+  c.moveTo(950, 334);
+  c.lineTo(950 + 250 * thrust, 300);
+  c.lineTo(950 + 250 * thrust, 420);
+  c.lineTo(950, 386);
+  c.closePath();
+  c.fill();
+  // stray currents between wing and power unit
+  for (let i = 0; i < 7; i++) {
+    const x = 400 + ((g * 140 + i * 24) % 150);
+    c.globalAlpha = spark * (0.5 + 0.5 * Math.sin(g * 22 + i * 1.7));
+    dot(x, 360 + 10 * Math.sin(g * 9 + i), 5, '#ffd9a8');
+    lensGlow(x, 360, 26, '#ffd9a8', 0.5 * spark);
   }
   c.globalAlpha = 1;
+  label('solar wing', 250, 456, 1, 20, muted, 'center');
+  label('power unit', 650, 456, 1, 20, muted, 'center');
+  label('ion engine', 915, 456, 1, 20, muted, 'center');
+}
+function powerDrop(t: number, g: number) {
+  bg(g, 0.4, 70, 87);
+  const lost = ease(t, phraseAt('suddenly lost') - 0.2, phraseAt('suddenly lost') + 0.8);
+  const flick = lost > 0 && lost < 1 ? 0.15 * Math.sin(g * 40) : 0;
+  powerChain(t, g, Math.max(0.12, 1 - 0.8 * lost + flick), on(t, 'unexpected electrical', 1));
+  label('26 Apr 2024', 104, 140, ease(t, 0.3, 1.2), 44, ink, 'left', 'title');
+  label('power lost as a manoeuvre began', 106, 186, on(t, 'lost power', 0.8) || on(t, 'suddenly lost', 0.8), 22, ink);
+  label('unexpected currents between a solar wing and the power unit', 640, 560, on(t, 'unexpected electrical', 0.8), 24, ink, 'center');
+  schematic(ease(t, 0.5, 1.5), 1176, 660, 'schematic drawing');
 }
 function thrust90(t: number, g: number) {
   bg(g, 0.4, 70, 89);
-  const fr = mix(0.35, 0.9, ease(t, 0.2, 1.6));
-  lensGlow(400, 410, 260, coral, 0.25 * fr);
-  gauge(400, 410, 220, fr, coral);
-  gauge(400, 410, 190, fr, '#ffd9c9', 0.5);
-  label('≈ 90 %', 400, 430, ease(t, 0.3, 1.2), 48, hot(t, '90'), 'center', 'title');
-  // minimum needed line
-  const minA = Math.PI * (0.75 + 1.5 * 0.95);
-  line([[400 + 170 * Math.cos(minA), 410 + 170 * Math.sin(minA)], [400 + 260 * Math.cos(minA), 410 + 260 * Math.sin(minA)]], ink, 5);
-  label('minimum', 400 + 270 * Math.cos(minA), 410 + 270 * Math.sin(minA) - 10, on(t, 'below the minimum', 0.8), 20, ink);
-  schematic(ease(t, 0.5, 1.5), 1176, 660);
-  label('minimum to arrive Dec 2025', 760, 320, on(t, 'below the minimum', 0.8), 26, ink);
-  label('not enough', 760, 370, on(t, 'below the minimum', 1), 30, coral, 'left', 'italic');
+  const back = ease(t, 0.2, 1.6);
+  powerChain(t, g, mix(0.2, 0.9, back), 0);
+  // a plain thrust bar: about 90 % of full, and the minimum needed sits just above it
+  const x0 = 360,
+    x1 = 920,
+    y = 560;
+  c.fillStyle = '#c9b9dd22';
+  c.beginPath();
+  c.roundRect(x0, y, x1 - x0, 30, 12);
+  c.fill();
+  c.save();
+  c.shadowColor = '#8fb4ff';
+  c.shadowBlur = 18;
+  c.fillStyle = grad(x0, 0, x1 - x0, 0, ['#3b3c9a', '#a9c6ff']);
+  c.beginPath();
+  c.roundRect(x0, y, (x1 - x0) * 0.9 * back, 30, 12);
+  c.fill();
+  c.restore();
+  const xm = mix(x0, x1, 0.95);
+  line([[xm, y - 14], [xm, y + 44]], ink, 4);
+  label('minimum needed', xm, y - 24, on(t, 'below the minimum', 0.8), 20, ink, 'center');
+  label('≈ 90 % of full thrust', x0, y + 72, ease(t, 0.3, 1.2), 26, hot(t, '90'), 'left', 'title');
+  label('thrust back to about 90 %', 104, 140, ease(t, 0.3, 1.2), 40, ink, 'left', 'title');
+  label('not enough to arrive Dec 2025', 106, 190, on(t, 'below the minimum', 0.8), 26, coral, 'left', 'italic');
+  schematic(ease(t, 0.5, 1.5), 1176, 660, 'schematic; minimum position illustrative');
 }
 const flyby4 = photo('mcam4c', 0.3, 0.4, 'closest view, fourth Mercury flyby, 4 Sep 2024 · ESA/BepiColombo/MTM, CC BY-SA 3.0 IGO', {
   z: 1.15,
@@ -1924,13 +2178,13 @@ const flyby4 = photo('mcam4c', 0.3, 0.4, 'closest view, fourth Mercury flyby, 4 
     label('flyby 4: 35 km closer', 106, 310, on(t, '35 kilometers', 0.6), 28, ink);
   },
 });
-const stoddartShot = photo('stoddart', 0.52, 0.5, 'Stoddart crater (centre), flyby 4, 4 Sep 2024, M-CAM 3 · ESA/BepiColombo/MTM, CC BY-SA 3.0 IGO', {
+const stoddartShot = photo('stoddart', 0.52, 0.5, 'Stoddart crater (centre), seen from about 555 km, flyby 4, 4 Sep 2024, M-CAM 3 · ESA/BepiColombo/MTM, CC BY-SA 3.0 IGO', {
   z: 1.1,
   rate: 0.03,
   dark: 0.6,
   over: (t) => {
-    label('165 km up', 104, 300, on(t, '165', 0.6) || ease(t, 0.2, 1), 52, hot(t, '165'), 'left', 'title');
-    label('the closest pass of all', 106, 346, ease(t, 0.6, 1.5), 24, ink);
+    label('165 km', 104, 300, on(t, '165', 0.6) || ease(t, 0.2, 1), 52, hot(t, '165'), 'left', 'title');
+    label('closest approach, the lowest pass of all', 106, 346, ease(t, 0.6, 1.5), 24, ink);
     label('saving work for the engines', 106, 390, on(t, 'saving work', 0.8), 22, muted);
   },
 });
@@ -1987,32 +2241,61 @@ function blueGlow(t: number, g: number) {
   label('3 Sep 2026: transfer module cast away', 862, 420, on(t, 'transfer module', 0.8), 22, ink);
   schematic(ease(t, 0.5, 1.5), 1176, 660);
 }
-function capture(t: number, g: number) {
-  bg(g, 0.35, 100, 95);
-  const mx = 760,
-    my = 380;
-  // Mercury's region of influence
-  orbitE(mx, my, 330, 170, '#a99cf044', 2, [8, 10]);
-  merc(mx, my, 62, g);
-  const k = lim((t - 0.3) / 12, 0, 1);
-  // a slow drift that curls smoothly into loose loops
-  const pts = path((s) => {
+const AM = { x: 520, y: 400 };
+/** BepiColombo's drift into Mercury's grip: loose loops that tighten (schematic). */
+function arrivalPts() {
+  return path((s) => {
     const a = 0.2 + s * 9,
-      r = mix(400, 170, 1 - (1 - s) ** 2) * (1 + 0.1 * Math.sin(s * 7) * (1 - s));
-    return [mx + r * Math.cos(a), my + r * 0.48 * Math.sin(a)];
+      r = mix(460, 200, 1 - (1 - s) ** 2) * (1 + 0.1 * Math.sin(s * 7) * (1 - s));
+    return [AM.x + r * Math.cos(a), AM.y + r * 0.5 * Math.sin(a)];
   }, 300);
+}
+const A_END = 0.2 + 9;
+/** The same path, then the insertion burn along it (fr of the arc), as one continuous line. */
+function arrivalScene(g: number, upTo: number, burnFr: number, firing: boolean, dim = 1) {
+  merc(AM.x, AM.y, 62, g);
+  orbitE(AM.x, AM.y, 520, 260, '#a99cf030', 2, [8, 10]);
+  const pts = arrivalPts();
   c.save();
+  c.globalAlpha *= dim;
   c.shadowColor = '#ffd9c9';
   c.shadowBlur = 10;
-  line(pts.slice(0, Math.floor(300 * k) + 1), '#ffd9c9dd', 3);
+  line(pts.slice(0, Math.floor(300 * upTo) + 1), '#ffd9c9dd', 3);
   c.restore();
-  const p = pts[Math.floor(300 * k)];
-  bepi(p[0], p[1], 0.34, 0);
+  let p = pts[Math.floor(300 * upTo)],
+    ang = 0;
+  if (upTo >= 1) {
+    // planned burn arc (faint) and the part actually flown (coral)
+    c.save();
+    c.lineCap = 'round';
+    c.lineWidth = 9;
+    c.strokeStyle = '#c9b9dd33';
+    c.beginPath();
+    c.ellipse(AM.x, AM.y, 200, 100, 0, A_END, A_END + Math.PI * 0.8);
+    c.stroke();
+    if (burnFr > 0.001) {
+      c.strokeStyle = coral;
+      c.shadowColor = coral;
+      c.shadowBlur = 16;
+      c.beginPath();
+      c.ellipse(AM.x, AM.y, 200, 100, 0, A_END, A_END + Math.PI * 0.8 * burnFr);
+      c.stroke();
+    }
+    c.restore();
+    ang = A_END + Math.PI * 0.8 * burnFr;
+    p = [AM.x + 200 * Math.cos(ang), AM.y + 100 * Math.sin(ang)];
+  }
+  bepi(p[0], p[1], 0.34, ang);
+  if (firing) lensGlow(p[0], p[1], 50, '#a6b8ff', 0.6 + 0.2 * Math.sin(g * 9));
+}
+function capture(t: number, g: number) {
+  bg(g, 0.35, 100, 95);
+  arrivalScene(g, lim((t - 0.3) / 12, 0, 1), 0, false);
   panel(96, 190, 340, 112);
   label('speed relative to Mercury:', 116, 228, 1, 20, muted);
   label('almost Mercury’s own pace', 116, 272, on(t, 'own pace', 0.8), 24, ink);
-  label('no desperate braking burn', 640, 610, on(t, 'desperate braking', 0.8), 26, ink, 'center');
-  label('captured, for several orbits', 640, 648, on(t, 'captured it', 0.8), 24, coral, 'center', 'italic');
+  label('no desperate braking burn', 640, 590, on(t, 'desperate braking', 0.8), 26, ink, 'center');
+  label('captured, for several orbits', 640, 630, on(t, 'captured it', 0.8), 24, coral, 'center', 'italic');
   label('never done at another planet', 104, 140, ease(t, 0.3, 1.2), 32, ink, 'left', 'title');
   schematic(ease(t, 0.5, 1.5), 1176, 120, 'schematic path');
 }
@@ -2036,33 +2319,10 @@ function moonCompare(t: number, g: number) {
 }
 
 // ── 23 The burn that stopped early ───────────────────────────────────────
-/** The orbit-insertion burn: an arc of thrust along the path past Mercury. */
-function burnArc(g: number, fr: number, firing: boolean) {
-  const mx = 480,
-    my = 400;
-  merc(mx, my, 100, g);
-  orbitE(mx + 150, my, 430, 270, '#a99cf044', 1.5, [8, 10]);
-  c.save();
-  c.lineWidth = 10;
-  c.lineCap = 'round';
-  c.strokeStyle = '#c9b9dd33';
-  c.beginPath();
-  c.arc(mx, my, 170, Math.PI * 0.75, Math.PI * 1.55);
-  c.stroke();
-  c.strokeStyle = coral;
-  c.beginPath();
-  c.arc(mx, my, 170, Math.PI * 0.75, Math.PI * (0.75 + 0.8 * fr));
-  c.stroke();
-  c.restore();
-  const a = Math.PI * (0.75 + 0.8 * fr),
-    x = mx + 170 * Math.cos(a),
-    y = my + 170 * Math.sin(a);
-  bepi(x, y, 0.32, a + Math.PI / 2);
-  if (firing) lensGlow(x, y, 50, '#a6b8ff', 0.6 + 0.2 * Math.sin(g * 9));
-}
 function insertionBurn(t: number, g: number) {
   bg(g, 0.35, 100, 97);
-  burnArc(g, 0.77 * ease(t, phraseAt('fired its own'), phraseAt('fired its own') + 10), t > phraseAt('fired its own'));
+  const f0 = phraseAt('fired its own');
+  arrivalScene(g, 1, 0.77 * ease(t, f0, phraseAt('partway through') + 0.3), t > f0, 0.45);
   label('to make the capture permanent', 104, 140, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
   label('21 Nov 2026, from 18:24 UTC', 820, 300, on(t, 'on the 21st', 0.8), 26, ink);
   label('≈ 635 km above the surface', 820, 344, on(t, '635', 0.6), 28, hot(t, '635'));
@@ -2071,7 +2331,7 @@ function insertionBurn(t: number, g: number) {
 }
 function burnStop(t: number, g: number) {
   bg(g, 0.35, 100, 98);
-  burnArc(g, 0.77, false);
+  arrivalScene(g, 1, 0.77, false, 0.45);
   panel(800, 120, 400, 160, ease(t, 0.2, 1));
   label('planned change in speed', 820, 156, ease(t, 0.2, 1), 18, muted);
   c.save();
@@ -2092,11 +2352,33 @@ const inOrbit = photo('vivaldi', 0.55, 0.5, 'Vivaldi crater, seen on the fourth 
   z: 1.08,
   rate: 0.025,
   dark: 0.65,
-  over: (t) => {
+  over: (t, g) => {
     label('in orbit', 104, 250, ease(t, 0.3, 1.2), 56, ink, 'left', 'title');
     label('75 h per loop', 104, 330, on(t, '75 hours', 0.6) || ease(t, 2, 3), 40, hot(t, '75 hours'), 'left', 'title');
     label('instead of 58 h', 106, 372, on(t, 'instead of 58', 0.6), 26, ink);
     label('the later burns: reworked', 106, 414, on(t, 'reworked', 0.6), 22, muted);
+    // the same path, now closed: the longer loop it got, against the planned one
+    const ox = 930,
+      oy = 380,
+      k = ease(t, 0.4, 1.6);
+    c.save();
+    c.globalAlpha *= k;
+    const dk = c.createRadialGradient(ox + 60, oy, 40, ox + 60, oy, 330);
+    dk.addColorStop(0, 'rgba(13,10,30,0.82)');
+    dk.addColorStop(1, 'rgba(13,10,30,0)');
+    c.fillStyle = dk;
+    c.fillRect(ox - 300, oy - 330, 720, 660);
+    merc(ox, oy, 30, g);
+    orbitE(ox + 40, oy, 150, 76, '#c9b9dd88', 2, [6, 8]);
+    c.shadowColor = coral;
+    c.shadowBlur = 14;
+    orbitE(ox + 70, oy, 200, 100, coral, 3);
+    c.restore();
+    const a = g * 0.35;
+    bepi(ox + 70 + 200 * Math.cos(a), oy + 100 * Math.sin(a), 0.26, a, k);
+    label('planned: 58 h', ox + 40, oy - 92, on(t, 'instead of 58', 0.6), 20, muted, 'center');
+    label('flown: 75 h', ox + 70, oy + 136, k, 22, coral, 'center');
+    label('schematic', 1176, 120, k, 18, muted, 'right');
   },
 });
 
@@ -2141,22 +2423,29 @@ const twoAtOnce = photo('stoddart', 0.45, 0.42, 'Mercury from BepiColombo’s fo
   },
 });
 function simbio(t: number, g: number) {
+  void g;
   fill();
-  // blurred, darkened full-frame backdrop of the same picture, then the picture itself at native size
+  // graded surround: the same picture blurred and darkened, a warm glow behind the frame
   c.save();
-  c.filter = 'blur(18px) brightness(0.45)';
-  cover(P.simbio, 1.1 + 0.01 * t, 0.5, 0.5);
+  c.filter = 'blur(22px) brightness(0.42) saturate(1.2)';
+  cover(P.simbio, 1.12 + 0.012 * t, 0.5, 0.5);
   c.restore();
-  const z = 1 + 0.004 * t,
+  const z = 1 + 0.006 * t,
     w = 683 * z,
-    h = 384 * z,
-    x = 640 - w / 2,
-    y = 352 - h / 2;
-  lensGlow(640, 352, 420, '#ffd9c9', 0.18);
-  c.drawImage(P.simbio, x, y, w, h);
-  label('as BepiColombo sees it', 640, 120, on(t, 'this is mercury', 0.8), 34, ink, 'center', 'title');
-  label('first SIMBIO-SYS image, 18 Oct 2026, from about 200,000 km, shown at full resolution', 640, 600, ease(t, 0.5, 1.5), 18, muted, 'center');
-  label('ESA & JAXA/BepiColombo/SIMBIO-SYS, processing E. Simioni & A. Tullo · CC BY-SA 3.0 IGO', 640, 630, ease(t, 0.5, 1.5), 18, muted, 'center');
+    h = 384 * z;
+  const rev = ease(t, 0.2, 1.6);
+  lensGlow(640, 352 + h * 0.3, 420, '#ffd9c9', 0.2 * rev);
+  // 'lighten': the frame's black sky melts into the surround, only the lit crescent shows
+  c.save();
+  c.globalAlpha = rev;
+  c.globalCompositeOperation = 'lighten';
+  softWindow(P.simbio, 640, 352, w, h, 1, 0.5, 0.5, 46);
+  c.restore();
+  // the last seconds belong to the picture alone (music-only hold)
+  const out = 1 - ease(t, phraseAt('sees it') + 0.9, phraseAt('sees it') + 1.6);
+  label('as BepiColombo sees it', 640, 120, on(t, 'this is mercury', 0.8) * out, 34, ink, 'center', 'title');
+  label('first SIMBIO-SYS image, 18 Oct 2026, from about 200,000 km (≈ 21 km per pixel); lit from below, north to the right', 640, 600, ease(t, 0.5, 1.5) * out, 18, muted, 'center');
+  label('ESA & JAXA/BepiColombo/SIMBIO-SYS, processing E. Simioni & A. Tullo · CC BY-SA 3.0 IGO', 640, 630, ease(t, 0.5, 1.5) * out, 18, muted, 'center');
 }
 
 // ── 25 What Bepi will test ───────────────────────────────────────────────
@@ -2196,7 +2485,7 @@ function workOrbits(t: number, g: number) {
   dot(m.cx + m.a * Math.cos(am), my + m.b * Math.sin(am), 8, '#e9e2d6');
   label('Mio', m.cx + m.a * Math.cos(am) + 14, my + m.b * Math.sin(am) - 10, 1, 20, '#e9cbf0');
   // the planetary orbiter on its polar orbit (drawn rotated by 90°)
-  const ap = g * 0.9;
+  const ap = g * 0.15 * (9.3 / 2.3);
   const ox = mx - p.b * Math.sin(ap),
     oy = my + (p.cx - mx) + p.a * Math.cos(ap);
   dot(ox, oy, 8, coral);
@@ -2206,7 +2495,7 @@ function workOrbits(t: number, g: number) {
   label('Planetary Orbiter: 480 × 1,500 km', 760, 520, on(t, '480', 0.6), 24, coral);
   label('one loop every 2.3 hours', 762, 556, on(t, 'once every', 0.6), 22, hot(t, 'once every'));
   label('science from April 2027', 760, 640, on(t, 'science begins', 0.6), 24, ink);
-  schematic(ease(t, 0.5, 1.5), 1176, 120, 'planned orbits, to scale');
+  schematic(ease(t, 0.5, 1.5), 1176, 120, 'planned orbits: sizes to scale; MPO laps ≈ 4× per Mio lap');
 }
 function twoPoints(t: number, g: number) {
   bg(g, 0.3, 80, 105);
@@ -2297,44 +2586,26 @@ function solarWind(t: number, g: number) {
   label('possibly part of the ice', 104, 184, ease(t, 0.8, 1.6), 22, muted);
   schematic(ease(t, 0.5, 1.5), 1176, 120, 'schematic');
 }
-function mixQ(t: number, g: number) {
-  bg(g, 0.35, 90, 113);
-  label('where Mercury’s ice came from', 104, 150, ease(t, 0.2, 1), 40, ink, 'left', 'title');
-  const rows: [string, string, number, string][] = [
-    ['comets and water-rich asteroids', 'most likely: the main supply', 1, lilac],
-    ['solar-wind hydrogen + hot ground', 'possibly some: up to ≈ 10 % in one 2020 estimate', 0.1, coral],
-  ];
-  rows.forEach(([name, note, share, col], i) => {
-    const y = 250 + i * 150,
-      k = ease(t, 0.3 + i * 0.5, 1.3 + i * 0.5);
-    label(`${i + 1}`, 104, y + 40, k, 48, col, 'left', 'title');
-    label(name, 170, y + 20, k, 30, ink, 'left', 'title');
-    label(note, 172, y + 56, k, 22, muted);
-    c.save();
-    c.globalAlpha = k;
-    c.fillStyle = '#c9b9dd22';
-    c.beginPath();
-    c.roundRect(172, y + 76, 900, 26, 10);
-    c.fill();
-    c.shadowColor = col;
-    c.shadowBlur = 16;
-    c.fillStyle = col;
-    c.beginPath();
-    c.roundRect(172, y + 76, Math.max(18, 900 * share * k * (i === 0 ? 0.88 : 1)), 26, 10);
-    c.fill();
-    c.restore();
-  });
-  label('the exact mix: unknown', 104, 600, ease(t, 0.6, 1.4), 34, coral, 'left', 'italic');
-  schematic(ease(t, 0.5, 1.5), 1176, 120, 'schematic: bar lengths indicative');
-}
+const mixQ = photo('icePsr', 0.5, 0.45, 'north polar shadows holding ice (yellow) · NASA/JHUAPL/Carnegie/NAIC Arecibo', {
+  z: 1.05,
+  rate: 0.025,
+  dark: 0.75,
+  over: (t) => {
+    label('the exact mix: unknown', 104, 260, ease(t, 0.2, 1), 40, ink, 'left', 'title');
+    label('comets? the solar wind? both?', 106, 308, ease(t, 0.6, 1.4), 24, muted, 'left', 'italic');
+    label('closest to the Sun,', 104, 420, on(t, 'the closest planet', 0.8), 36, ink, 'left', 'title');
+    label('hardest to reach', 104, 468, on(t, 'hardest to reach', 0.8), 36, coral, 'left', 'title');
+  },
+});
 function heroEnd(t: number) {
   fill();
-  framed(P.hero, W / 2, H / 2, W + 80, H + 80, mix(1.25, 0.95, ease(t, 0, 12)), 0.5, 0.5);
+  framed(P.hero, W / 2, H / 2, W + 80, H + 80, mix(1.25, 0.95, ease(t, 0, 9)), 0.5, 0.5);
   c.fillStyle = grad(0, 0, W * 0.6, 0, ['#0d0a1ecc', '#0d0a1e00']);
   c.fillRect(-40, -40, W * 0.7, H + 80);
-  label('closest to the Sun', 104, 300, ease(t, 0.3, 1.2), 40, ink, 'left', 'title');
-  label('hardest to reach', 104, 352, ease(t, 1, 2), 40, coral, 'left', 'title');
-  label('and finally, reached', 104, 404, on(t, 'finally there', 0.8), 28, ink, 'left', 'italic');
+  label('and finally, reached', 104, 300, ease(t, 0.3, 1.2), 40, ink, 'left', 'title');
+  label('how does water reach', 104, 380, on(t, 'how water reaches', 0.8), 28, ink);
+  label('the worlds nearest the Sun?', 104, 418, on(t, 'how water reaches', 1), 28, ink);
+  label('including ours', 104, 470, on(t, 'including our own', 0.8), 28, coral, 'left', 'italic');
   label('MESSENGER global mosaic · NASA/JHUAPL/CIW', 104, 636, ease(t, 0.6, 1.6), 18, muted);
 }
 function nextUranus(t: number, g: number) {
@@ -2352,24 +2623,31 @@ function nextUranus(t: number, g: number) {
 function credits(t: number) {
   fill();
   cover(P.limbColor, 1.3 + 0.01 * t, 0.5, 0.5);
+  // text holds about 8 s, then the last seconds stay clear for the end screen
+  const out = 1 - ease(t, 7.6, 8.4);
   c.fillStyle = grad(0, 0, W * 0.8, 0, ['#0d0a1ef6', '#0d0a1ec4', '#0d0a1e55']);
+  c.globalAlpha = 0.35 + 0.65 * out;
   c.fillRect(-40, -40, W + 80, H + 80);
+  c.globalAlpha = 1;
   const rows = [
-    'MESSENGER images · NASA/Johns Hopkins APL/Carnegie Institution of Washington (incl. PIA18748)',
+    'MESSENGER images · NASA/Johns Hopkins APL/Carnegie Institution of Washington (incl. PIA16857, PIA18748)',
     'BepiColombo monitoring cameras (stills and footage) · ESA/BepiColombo/MTM, processing G. Jones',
     'SIMBIO-SYS · ESA & JAXA/BepiColombo/SIMBIO-SYS, processing E. Simioni & A. Tullo',
-    'BepiColombo test photos · ESA–C. Carreau · M-CAM diagram · ESA',
-    'ESA and ESA/JAXA images: CC BY-SA 3.0 IGO (creativecommons.org/licenses/by-sa/3.0/igo);',
+    'BepiColombo test photos · ESA–C. Carreau',
+    'ESA and ESA/JAXA images: CC BY-SA 3.0 IGO, creativecommons.org/licenses/by-sa/3.0/igo',
     'cropped, colour-graded, resized or sped up for this film',
-    'MESSENGER flyby animation · Andrea Luck, CC BY 2.0, from NASA/JHUAPL/CIW images',
-    'Mariner 10 and Venus (reprocessed) · NASA/JPL-Caltech · Mercury transit · NASA/GSFC/SDO',
-    'Pluto · NASA/JHUAPL/SwRI · polar radar · NAIC Arecibo',
+    'MESSENGER flyby animation · Andrea Luck, CC BY 2.0 (creativecommons.org/licenses/by/2.0), sped up 3×, graded',
+    'Mariner 10 and Venus (reprocessed) · NASA/JPL-Caltech · transit: 24 SDO/HMI frames combined, NASA/GSFC/SDO',
+    'Pluto · NASA/JHUAPL/SwRI · polar radar · NAIC Arecibo · narrated with a synthetic voice',
     'Facts: ESA BepiColombo updates (to 10 Dec 2026), NASA, JHUAPL, Science, Nature Geoscience,',
     'ApJ Letters, AGU Advances · diagrams marked “schematic” are simplified',
   ];
-  text('Mercury, the Hardest Planet to Reach', 80, 150, 44, ink, 'left', 'title');
-  rows.forEach((r, i) => label(r, 82, 206 + i * 33, ease(t, 0.5 + i * 0.25, 1.2 + i * 0.25), 18));
-  text('Mysteries of the Sky', 82, 636, 20, lilac, 'left', 'caps');
+  c.save();
+  c.globalAlpha = out;
+  text('Mercury: The Closest Planet Is the Hardest to Reach', 104, 150, 40, ink, 'left', 'title');
+  rows.forEach((r, i) => label(r, 104, 206 + i * 33, ease(t, 0.3 + i * 0.12, 0.9 + i * 0.12) * out, 18));
+  text('Mysteries of the Sky', 104, 636, 20, lilac, 'left', 'caps');
+  c.restore();
 }
 
 const scenes: Record<string, (t: number, g: number) => void> = {

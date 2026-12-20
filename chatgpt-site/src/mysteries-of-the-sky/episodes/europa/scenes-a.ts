@@ -3,7 +3,7 @@
 import { c, W, H } from '../stage.ts';
 import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush } from '../aurora-core.ts';
 import { dot } from '../aurora-scenes.ts';
-import { on, cue, framed, framedPoint, globe, sphere, chartStrip, arrow, hash } from '../sky-kit.ts';
+import { on, cue, framed, framedPoint, globe, sphere, chartStrip, arrow, hash, scrim } from '../sky-kit.ts';
 import { P, lab, caption, tag, night, eGlobe, ePoint, lonFacing, wedge, chain, photo, ringAt, capA, iceLab, grad, line, lensGlow, type Link } from './kit.ts';
 import { craft } from './craft.ts';
 
@@ -60,7 +60,7 @@ function title(t: number) {
 function sizeCompare(t: number, g: number) {
   night(g, 0.35);
   tag('schematic (to scale)');
-  lab('So why expect water here?', 640, 140, ease(t, 0.2, 1.1), 34, ink, 'center', 'title');
+  lab('So why expect water here?', 104, 128, ease(t, 0.2, 1.1), 34, ink, 'left', 'title');
   eGlobe(400, 380, 205, { lon: lonFacing(180) + g * 0.05 });
   globe('moon', 880, 380, 228, { lon: g * 0.03, light: [-0.75, 0.3, 0.6] });
   const k = on(t, 'europa is slightly', 1.2);
@@ -127,7 +127,7 @@ function sunlight27(t: number, g: number) {
     c.restore();
   };
   const e = ease(t, 0.6, 1.6),
-    j = on(t, 'about twentyseven times', 1.2);
+    j = on(t, 'about 27 times', 1.2);
   if (e > 0) {
     c.globalAlpha = e;
     sq(400, 360, 92, 1, 0.95);
@@ -251,7 +251,7 @@ function voyagerPath(t: number, g: number) {
 const voyagerPhoto = photo('voyager', 0.62, 0.5, 'July 1979: Voyager 2 flies past', 'Europa from Voyager 2 · 9 July 1979 · NASA/JPL', 1.02, 0.02);
 const linesTrace = photo('voyager', 0.75, 0.62, 'Bright, smooth — and wrapped in dark lines', 'Voyager 2 · NASA/JPL', 1.28, 0.03, (t, _g, pt) => {
   void pt;
-  lab('thousands of km long', 104, 150, on(t, 'thousands of kilometers', 1), 26, ink, 'left', 'title');
+  lab('thousands of km long', 104, 150, on(t, 'thousands of kilometres', 1), 26, ink, 'left', 'title');
 });
 const egg = Array.from({ length: 16 }, (_, i) => {
   let x = (hash(i * 3) - 0.5) * 300,
@@ -587,19 +587,37 @@ function tiltedField(t: number, g: number) {
   lab('Jupiter’s magnetic field is enormous', 104, 150, ease(t, 0.2, 1), 22, muted);
 }
 function disturbance(t: number, g: number) {
+  // r4: no invented magnetometer trace. Galileo leaves a trail of field-direction readings along its path;
+  // near Europa they bend. Clearly schematic (direction only, not data).
   night(g, 0.3, 80, 41);
-  tag();
+  tag('schematic: field direction, not data');
   const ex = 640,
-    ey = 190;
-  eGlobe(ex, ey, 92, { lon: lonFacing(100) + g * 0.03 });
-  const u = ease(t, 0.1, 4.2);
-  const cx = mix(300, 980, u),
-    cy = ey - 120 + 30 * Math.sin(u * Math.PI);
-  craft('galileo', cx, cy, 0.45, 0.2);
+    ey = 250;
+  eGlobe(ex, ey, 120, { lon: lonFacing(100) + g * 0.03 });
+  const pathY = (x: number) => 450 - 50 * Math.exp(-(((x - ex) / 260) ** 2));
+  const u = ease(t, 0.1, 4.6);
+  const cx = mix(150, 1130, u);
+  c.setLineDash([6, 10]);
+  const pts: [number, number][] = [];
+  for (let x = 150; x <= 1130; x += 20) pts.push([x, pathY(x)]);
+  line(pts, `rgba(255,244,234,${0.3 * ease(t, 0, 0.8)})`, 2);
+  c.setLineDash([]);
   const blip = on(t, 'picked up a disturbance', 1.5);
-  chartStrip(150, 340, 980, 220, (v) => 0.38 * Math.sin(v * tau * 1.4 + g * 0.6) + 0.85 * blip * Math.exp(-(((v - 0.6) / 0.05) ** 2)) * Math.sin((v - 0.6) * 40 + 1.2), g * 30);
-  lab('magnetometer reading · schematic, not data', 150, 330, ease(t, 0.3, 1.1), 18, muted, 'left', 'caps');
-  lab('a disturbance', 150 + 980 * 0.6, 600, blip, 26, coral, 'center', 'title');
+  for (let x = 170; x < cx - 30; x += 58) {
+    const w = Math.exp(-(((x - ex) / 130) ** 2)),
+      bend = blip * w * (0.95 + 0.08 * Math.sin(g * 2 + x * 0.05)),
+      y = pathY(x) + 52,
+      ang = -bend * 1.1,
+      L = 22;
+    const col = w * blip > 0.3 ? coral : '#fff4ea';
+    c.save();
+    c.globalAlpha = Math.min(1, (cx - 30 - x) / 60) * capA();
+    arrow(x - L * Math.cos(ang), y - L * Math.sin(ang), x + L * Math.cos(ang), y + L * Math.sin(ang), col, 3.5);
+    c.restore();
+  }
+  craft('galileo', cx, pathY(cx), 0.45, 0.2);
+  lab('field direction along Galileo’s path', 104, 572, ease(t, 0.3, 1.1), 18, muted, 'left', 'caps');
+  lab('a disturbance', ex, 526, blip, 26, coral, 'center', 'title');
   lab('as if Europa had a field of its own', 104, 636, on(t, 'as if europa had', 1), 22, ink);
 }
 
@@ -690,7 +708,7 @@ function flyby2000(t: number, g: number) {
     n = Math.max(2, Math.round(100 * k));
   line(pts.slice(0, n), '#fff4eae0', 3);
   craft('galileo', pts[n - 1][0], pts[n - 1][1], 0.42, 0.6);
-  const ca = on(t, '351 kilometers', 1);
+  const ca = on(t, '351 kilometres', 1);
   const cxp = x + Math.cos(-1.15) * R,
     cyp = y + Math.sin(-1.15) * R;
   line([[cxp, cyp], [x + Math.cos(-1.15) * (R + alt), y + Math.sin(-1.15) * (R + alt)]], `rgba(240,135,143,${ca})`, 3);
@@ -760,6 +778,34 @@ function compassFlip(t: number, g: number) {
   lab('Europa’s field flipped too', 920, 630, f, 26, ink, 'center', 'title');
   lab('just as an induced field should', 104, 636, on(t, 'just as an induced', 1), 20, muted);
 }
+// r4: a 3.5 s flash-forward inside the cold open — the 2000 compass flip, under "a magnetic field that flipped".
+function flashFlip(t: number, g: number) {
+  night(g, 0.3, 100, 58);
+  tag('flash-forward · schematic');
+  const f = on(t, 'field that flipped', 0.8),
+    m = 1 - 2 * f;
+  europaField(450, 330, 140, g, 'induced', m, ease(t, 0, 0.5));
+  compass(1050, 330, 130, Math.PI / 2 + Math.PI * f + 0.03 * Math.sin(g * 2), ease(t, 0, 0.5));
+  lab('Galileo · 3 January 2000', 104, 150, ease(t, 0.1, 0.7), 18, muted, 'left', 'caps');
+  lab('Europa’s field flipped with Jupiter’s', 1050, 510, f, 22, ink, 'center');
+  const row: [string, number, number][] = [
+    ['magnetic flip', 104, ease(t, 0, 0.4)],
+    ['cracks', 300, on(t, 'cracks', 0.4)],
+  ];
+  for (const [w, x, a] of row) {
+    if (a <= 0.01) continue;
+    c.save();
+    c.globalAlpha = a * capA();
+    c.beginPath();
+    c.arc(x + 13, 582, 13, 0, tau);
+    c.strokeStyle = ink;
+    c.lineWidth = 3;
+    c.stroke();
+    c.restore();
+    lab(w, x + 36, 590, a, 21, ink);
+  }
+  lab('the 2000 magnetometer result, told later in this film · schematic', 104, 636, ease(t, 0.3, 1), 18, muted);
+}
 function conductors(t: number, g: number) {
   night(g, 0.25, 80, 59);
   tag();
@@ -771,6 +817,23 @@ function conductors(t: number, g: number) {
   items.forEach(([name, p, x], i) => {
     const a = i === 0 ? ease(t, 0, 0.8) : on(t, p, 0.8),
       lit = i === 2 ? on(t, p, 1) : 0;
+    const ghost = ease(t, 0, 0.8) * (1 - a);
+    if (ghost > 0.01) {
+      c.save();
+      c.globalAlpha = 0.45 * ghost * capA();
+      c.setLineDash([8, 8]);
+      c.strokeStyle = '#c9b6ff';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.roundRect(x - 140, 310, 280, 210, 24);
+      c.stroke();
+      c.beginPath();
+      c.arc(x, 200, 34, 0, tau);
+      c.stroke();
+      c.setLineDash([]);
+      c.restore();
+      lab(name, x, 580, 0.4 * ghost, 26, muted, 'center', 'title');
+    }
     if (a <= 0.01) return;
     c.save();
     c.globalAlpha = a;
@@ -992,8 +1055,13 @@ function layersCut(t: number, g: number) {
   terrainCredit(t, 'backdrop: Conamara Chaos · Galileo · NASA/JPL/Univ. of Arizona');
 }
 function waterBalls(t: number, g: number) {
-  terrain('junoClose', t, 0.5, 0.5, 1.05, 0.55, '');
-  tag('schematic (to scale)');
+  dark();
+  framed(P.surface, W / 2, H / 2, W + 80, H + 80, 1.04 + 0.006 * t, 0.5, 0.45);
+  // r4: one continuous real-image shot from "gather all of" to the chapter's hold; the moon brightens for the payoff
+  c.fillStyle = `rgba(13,10,30,${0.55 - 0.2 * on(t, 'by nasas estimate', 1.5)})`;
+  c.fillRect(-40, -40, W + 80, H + 80);
+  scrim(240);
+  tag('balls to scale');
   const z = on(t, 'do the same for', 1.6);
   // Phase A: worlds to scale with their water gathered into balls
   const R = 250,
@@ -1018,7 +1086,7 @@ function waterBalls(t: number, g: number) {
   sphere(bx, by, br, water);
   c.globalAlpha = 1;
   lab('all of Earth’s ocean water', bx, by + br + 40, a * (z > 0.5 ? 1 : 0.9), 20, ink, 'center');
-  lab('≈ 1,370 km across', bx, by + br + 68, on(t, '1370 kilometers', 1), 18, muted, 'center');
+  lab('≈ 1,370 km across', bx, by + br + 68, on(t, '1370 kilometres', 1), 18, muted, 'center');
   const b = on(t, 'and the ball comes', 1);
   if (b > 0) {
     c.globalAlpha = b;
@@ -1039,8 +1107,7 @@ function waterBalls(t: number, g: number) {
   }
   lab('≈ twice the water', 640, 150, on(t, 'roughly twice as', 1), 40, ink, 'center', 'title');
   const ca = ease(t, 0.3, 1.2);
-  lab('backdrop: JunoCam, P. Schenk (CC BY 3.0)', 104, 588, ca, 18, muted);
-  lab('NASA/JPL-Caltech/SwRI/MSSS', 104, 612, ca, 18, muted);
+  lab('Europa · Galileo · NASA/JPL-Caltech/SETI Institute', 104, 612, ca, 18, muted);
   lab('Earth: Solar System Scope (CC BY 4.0)', 104, 636, ca, 18, muted);
 }
 
@@ -1052,11 +1119,12 @@ const twiceReal = photo('surface', 0.5, 0.45, '≈ twice the water of all Earth�
     r1 = r0 * Math.cbrt(2);
   c.save();
   c.globalAlpha = a;
-  sphere(980, 170, r0, water);
-  sphere(1110, 170, r1, water);
+  sphere(920, 170, r0, water);
+  sphere(1090, 170, r1, water);
   c.restore();
-  lab('Earth’s oceans', 980, 170 + r1 + 30, a, 18, ink, 'center');
-  lab('Europa’s (NASA estimate)', 1110, 170 + r1 + 56, a, 18, ink, 'center');
+  lab('Earth’s oceans', 920, 170 + r1 + 30, a, 18, ink, 'center');
+  lab('Europa’s ocean', 1090, 170 + r1 + 30, a, 18, ink, 'center');
+  lab('(NASA estimate)', 1090, 170 + r1 + 52, a, 18, muted, 'center');
 });
 const galileoYears = photo('galileoBay', 0.45, 0.3, 'Almost eight years orbiting Jupiter', 'Galileo before release from Atlantis · 1989 · NASA', 1.2, -0.015);
 function contamination(t: number, g: number) {
@@ -1172,7 +1240,14 @@ function lensSection(t: number, g: number) {
 const greenlandPhoto = photo('greenland', 0.5, 0.5, '2022: a double ridge in Greenland', 'Greenland ice sheet (not the studied ridge) · NASA Operation IceBridge', 1.06, 0.02, (t) => {
   lab('Riley Culberg’s team', 104, 150, on(t, 'riley culbergs team', 1), 24, ink, 'left', 'title');
 });
-const ridgesEcho = photo('ridgesSru', 0.25, 0.7, 'A small copy of Europa’s paired ridges', 'double ridges on Europa · Juno star-tracker camera · NASA/JPL-Caltech/SwRI', 1.25, 0.02);
+function ridgesEcho(t: number, g: number) {
+  // Galileo's double ridges (PIA01641), windowed inside the mosaic's clean centre so no black margins show.
+  // r4: PIA01641 at 1.5 source px per screen px (sharp), inside the mosaic's clean centre. The only larger
+  // double-ridge frames on hand are PIA26332 crops, already on screen twice.
+  night(g, 0.25, 60, 37);
+  framed(P.ridges, 640, 320, 600, 367, 1.545 + 0.008 * t, 0.5, 0.488);
+  caption(t, 'A small copy of Europa’s paired ridges', 'double ridges on Europa · Galileo · NASA/JPL/DLR');
+}
 function sillSection(t: number, g: number) {
   night(g, 0.25, 60, 103);
   tag();
@@ -1198,17 +1273,17 @@ function sillSection(t: number, g: number) {
   c.fill();
   c.globalAlpha = 1;
   // radar plane and pulses
-  craft('plane', 300 + 60 * t, 150, 0.6, 0);
+  craft('plane', 430 + 50 * t, 150, 0.6, 0);
   const ra = ease(t, 0, 0.8);
   for (let i = 0; i < 4; i++) {
     const u = (g * 0.6 + i / 4) % 1;
     c.beginPath();
-    c.arc(300 + 60 * t, 150, 40 + 300 * u, 0.6, Math.PI - 0.6);
+    c.arc(430 + 50 * t, 150, 40 + 300 * u, 0.6, Math.PI - 0.6);
     c.strokeStyle = `rgba(201,182,255,${(1 - u) * 0.6 * ra})`;
     c.lineWidth = 2;
     c.stroke();
   }
-  lab('radar from the air', 104, 112 + 30, ra, 20, muted);
+  lab('radar from the air', 104, 130, ra, 20, muted);
   iceLab('a pocket of water inside the ice', 640, 500, sill, 22);
   lab('refreezing → twin crests (inferred)', 640, 230, push, 26, ink, 'center', 'title');
 }
@@ -1233,6 +1308,7 @@ function pocketsGlobe(t: number, g: number) {
 
 export const scenesA: Record<string, Scene> = {
   twiceReal,
+  flashFlip,
   openPlate: (t) => openPlate(t),
   chainIntro,
   launchFlash,

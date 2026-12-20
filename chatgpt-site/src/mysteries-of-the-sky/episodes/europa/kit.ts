@@ -42,6 +42,7 @@ import mapUrl from './map.jpg';
 import geysersUrl from '../cassini/geysers.jpg';
 import hubbleUrl from '../hubble-sts125.jpg';
 import webbSpaceUrl from '../hubble-tension/webbspace.jpg';
+import jupiterCasUrl from './jupiterCas.jpg';
 
 const raw = {
   surface: load(surfaceUrl),
@@ -80,6 +81,7 @@ const raw = {
   webbSpace: load(webbSpaceUrl),
   agenor: load(agenorUrl),
   taraGal: load(taraGalUrl),
+  jupiterCas: load(jupiterCasUrl),
 };
 export const P: Record<string, HTMLCanvasElement> = {};
 const mapImg = load(mapUrl);
@@ -89,7 +91,7 @@ let mapPix = new Uint8Array(1),
 // Lifts per image: dark spacecraft photos and the faint telescope frames need more.
 const lifts: Record<string, number> = {
   surface: 1.05, deploy: 1.25, webbEuropa: 1.2, crescent: 0.72, marsIR: 1.1, plumeGfx: 1.05, junoNight: 0.74,
-  seaIce: 0.72, launchV: 1.05, launchH: 1.05, clipperRoom: 1.12, saltLab: 1.12, hubble: 1.1, webbSpace: 1.1, ganymede: 1.1,
+  seaIce: 0.72, launchV: 1.05, launchH: 1.05, clipperRoom: 1.12, saltLab: 1.12, hubble: 1.1, webbSpace: 1.1, ganymede: 1.1, agenor: 1.18, sru: 1.08,
 };
 export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), mapImg.decode(), preparePlanets(['jupiter', 'moon', 'earth', 'sun', 'mars'])]).then(() => {
   for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.05);

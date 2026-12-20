@@ -8,14 +8,14 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'dA@0|for the first=lk@0|we can see=hs@0|in 2022=dB@0|to see whether=hb@0|it worked=liciaBlast|now a european=sh@0|and what it found=heraCrater|by the end of this film=promise|this is mysteries=title',
-  2: 'nameQ|kleomenis=greekName|one form would=formBefore|the other would=formAfter|this film follows=casePlan',
+  1: 'dA@0|four years later=hs@0|in twenty twentytwo=lk@0|crashed=hb@0|the push worked=liciaBlast|now a european=sh@0|and found a=heraCrater|by the end of this film=promise|this is mysteries=title',
+  2: 'formsPair|this film follows=casePlan',
   3: 'didymosPhoto|dimorphos itself=pairScale|the two are about=orbitRing|neither of them=safeOrbit|that made the pair=practice',
   4: 'pointLight|we happen to view=edgeOn|every time dimorphos=eclipseClock|by timing them=tickTiming',
   5: 'dartArt|its body was=dartBox|it carried no=onlySpeed|dart launched=dartLaunch|its single instrument=dracoCam',
   6: 'liciaDart|on the 11th=release|liciacube dropped=twoRoutes|it had two cameras=twoCams',
   7: 'countdown|for hours its camera=oneDot|only 73 minutes=countdown2|two and a half=dracoPair',
-  8: 'dC@0|a squat rounded=dracoFull|then the boulders=dracoPenult|the next picture=partialFrame|at 14 minutes=impactClock|the signal stopped=controlRoom',
+  8: 'dC@0|a squat rounded=dracoFull|then the boulders=boulderSeq|the last complete=dracoPenult|the next picture=partialFrame|at 14 minutes=strike|the signal stopped=lossSignal|and the control=controlRoom',
   9: 'tntBeat|about three minutes=flyby58|its pictures show=aftermath|but the cloud also=dustSeq|the witness had seen=dustVeil',
   10: 'webbHubble|two days later=soarTail|months later hubble=hubbleBoulders|the biggest about=boulderSwarm|all of it had been=hubbleTail',
   11: 'successBar|as the eclipses=earlyTicks|the orbit had shrunk=periodCounter|later analysis=times25|dimorphos had also=orbitShrink',
@@ -24,10 +24,10 @@ const plan = {
   14: 'shapeMorph|then in 2026=occultation|they found that=sunOrbit|and dimorphos turned=densitySand',
   15: 'rehook|so the case had=suspects|telescopes could=backToScene',
   17: 'heraLaunch|hera carries=heraBuilt|a thermal camera=instruments|its brief is=massQ',
-  18: 'marsRoute|it turned its cameras=deimosPhoto|for the team=rehearsal',
+  18: 'mA@0|using its gravity=marsRoute|it turned its cameras=mB@0|for the team=mC@0',
   19: 'firstClose|their gravity is=slowLoops|and then one of=halfHidden',
-  20: 'clockCallback|on the 23rd=eclipse1123|in december=shadePhoto|the tiny dips=dipToSpot',
-  21: 'hs@1|it is not a neat=enlCrater|it stretches across=widthGauge|heras principal=michelQuote',
+  20: 'clockCallback|on the 23rd=eclipse1123|in december=shS@0|the tiny dips=dipToSpot',
+  21: 'craterHero|it is not a neat=enlCrater|it stretches across=widthGauge|heras principal=michelQuote',
   22: 'shadowFace|the crater sits=enlShadow|inside it lies=cigar|and away from=compare|so which suspect=allThree',
   23: 'locked|now it is tumbling=tumbling|the mission team=craterPointing|a long exposure=bouldersHS',
   24: 'closer17|didymos which spins=didymosRidge|heras flybys=flybys',
@@ -37,7 +37,7 @@ const plan = {
   16: 'credits',
 };
 // Real footage, prepared by scripts/sky-dimorphos-footage.sh into the work folder.
-const archives = { dA: 'clip-dracoA', lk: 'clip-luke', hs: 'clip-heraSpin', dB: 'clip-dracoB', hb: 'clip-hubble', sh: 'clip-shadow', dC: 'clip-dracoC' };
+const archives = { dA: 'clip-dracoA', lk: 'clip-luke', hs: 'clip-heraSpin', hb: 'clip-hubble', sh: 'clip-shadow', shS: 'clip-shadowSlow', dC: 'clip-dracoC', mA: 'clip-marsA', mB: 'clip-marsB', mC: 'clip-marsC' };
 // music-only holds after the big reveals (impact, the wound, the crater face, the eclipse)
 const pads = { 1: 0.6, 8: 2.3, 15: 1.2, 20: 1.8, 21: 2.4, 22: 2.0, 27: 1.6 };
 const webcam =

@@ -8,7 +8,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'oc@0|getting into orbit=ofb4@0|than sending=om2@0|to pluto=plutoFlash|on the twentyfirst=ocr@0|its main burn=burnFlash|by the end of this film=heatIce|this is mysteries=title',
+  1: 'oc@0|getting into orbit=ofb4@0|than sending=om2@0|past pluto=plutoFlash|in november=ocr@0|the european=burnFlash|by the end of this film=heatIce|this is mysteries=title',
   2: 'transitPhoto|the earth carries=sideways|to drop inward=dropIn|like a marble=bowl',
   3: 'hohmann|and mercury cannot help=smallWorld|it has no thick atmosphere=airless|whatever speed=racePast',
   4: 'fuelBar|for that nearly=fuelTank|add the push=noHarder|the european space agency=plutoPhoto|so engineers stopped=assistTease',
@@ -26,17 +26,17 @@ const plan = {
   17: 'bepiLaunch|it was really a stack=stackExplode|at launch the whole=stackPhoto',
   18: 'ionThruster|at full power=coins|that sounds useless=pushAdds|per kilogram=efficiency',
   19: 'earthFlyby|venus in october=flybyStair|each pass used=orbitsMerge',
-  20: 'mcamCams|on the first mercury=mcam1|and on the 6th=mcamPole',
+  20: 'mcamCams|on the first mercury=mcam1|and on the sixth=mcamPole',
   21: 'powerDrop|they brought thrust back=thrust90|the answer was=flyby4|just 165=stoddartShot|the price was=delayBar',
   22: 'c22@0|what happened next=capture|this is called=moonCompare',
   23: 'insertionBurn|partway through=burnStop|bepicolombo was in orbit=inOrbit',
   24: 'separation|and a radio dish=twoAtOnce|and there was a new=simbio',
   25: 'payoffWide|mio swings out=workOrbits|measuring from two=twoPoints|and a laser=laserMap',
-  26: 'prokofiev2|most likely from=delivery|yet some of it=solarWind|nobody knows=mixQ|the closest planet=heroEnd|next a planet=nextUranus',
+  26: 'prokofiev2|most likely from=delivery|yet some of it=solarWind|nobody knows=mixQ|now that we are=heroEnd|next a planet=nextUranus',
   16: 'credits',
 };
 const archives = { oc: 'op-colors', ofb4: 'op-fb4', om2: 'op-m2', ocr: 'op-cruise', c22: 'p22-last' };
-const pads = { 12: 2.2, 14: 2.2, 21: 1.2, 23: 2.0, 24: 2.5 };
+const pads = { 1: 1.6, 12: 2.2, 14: 2.2, 21: 1.2, 23: 2.0, 24: 2.5 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -111,7 +111,7 @@ let clock = 0,
   previous;
 for (const n of order) {
   offsets[n] = clock;
-  const length = n === 16 ? 11 : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
+  const length = n === 16 ? 17 : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
   const first = edits[n].split(',')[0].split(' ')[1];
   if (previous && !first.includes('@')) leads[n] = previous;
   const last = edits[n].split(',').at(-1).split(' ');
@@ -137,5 +137,6 @@ await renderSkyChapters({
   offsets,
   leads,
   pads,
+  creditsSeconds: 17,
   encode: { crf: '17', maxrate: '9000k', bufsize: '18000k' },
 });

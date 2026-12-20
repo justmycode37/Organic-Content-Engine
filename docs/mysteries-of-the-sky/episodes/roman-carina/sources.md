@@ -166,35 +166,53 @@ schematic drawings and carry a "schematic" label on screen.
 ## Not verified / softened
 
 - Positions of the Background Galaxy and Embedded Stars close-ups in the mosaic are uncertain
-  (template-match scores 0.52 and 0.64). The galaxy marker in chapter 18 is labelled "approx.";
-  the Embedded Stars close-up gets no position marker.
+  (template-match scores 0.52 and 0.64), so neither is marked on the map: since r3 the galaxy
+  appears only as Roman's own close-up in a panel, and the Embedded Stars close-up gets no
+  position marker.
 - The census dots (chapter 15) and age dots (chapters 19 and 25) are schematic, not real catalogue
   positions; they are labelled so on screen.
 
-## Image credits used on screen
+## Image credits and licences
 
-| Image | Credit |
-|---|---|
-| Roman mosaic and close-ups | NASA, STScI, Caltech/IPAC (processing J. DePasquale, A. Pagan, R. Hurt, D. Fadda, M. Rizzo) |
-| Webb Cosmic Cliffs (weic2205a, crops) | NASA, ESA, CSA, STScI, CC BY 4.0 |
-| Hubble NGC 3324 (opo0834a, crop) | NASA, ESA, Hubble Heritage Team (STScI/AURA) |
-| Hubble Carina (heic0707a) | NASA, ESA, N. Smith (UC Berkeley), Hubble Heritage Team (STScI/AURA) |
-| ESO Carina (eso0905a) | ESO, CC BY 4.0 |
-| Eta Carinae 1996 | J. Morse (U. Colorado) and NASA |
-| Eta Carinae UV (heic1912a) | NASA, ESA, N. Smith, J. Morse, CC BY 4.0 |
+Licence wording follows each agency's own terms. NASA material (including STScI and NASA
+centre releases) is used under [NASA's Images and Media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/):
+it is generally not subject to US copyright, it is credited, and no NASA endorsement is
+implied. ESA/Webb and ESA/Hubble versions are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+under the [ESA/Webb](https://esawebb.org/copyright/) and [ESA/Hubble](https://esahubble.org/copyright/)
+terms, which cover images and video but exclude music. ESO images are CC BY 4.0. Every
+still is cropped and colour-graded into the channel's dusk palette (a disclosed change under
+CC BY 4.0); the credits roll says "images cropped and palette-graded".
 
-## Real footage (cold open; openings of chapters 10 and 13)
-
-These are picture only. The source soundtracks are licensed music and are not used. Each clip
-carries its credit on screen while it plays.
-
-| Clip | Used at | Source | Credit | Licence |
+| Image (file) | Source | Credit | Licence | Changes |
 |---|---|---|---|---|
-| Roman Carina Nebula Complex, short (4K) | 0:00–0:03, opening of ch 10 | [NASA: Narrated tour of the Carina Nebula Complex](https://science.nasa.gov/asset/roman/narrated-tour-of-carina-nebula-complex/) (7 Dec 2026) | NASA, STScI, Caltech/IPAC; producer Scott Wiessinger (NASA Goddard) | NASA media, public domain |
-| Pan of the Carina Nebula (NIRCam image), weic2205b | 0:03–0:05, opening of ch 13 | [ESA/Webb weic2205b](https://esawebb.org/videos/weic2205b/) (12 Jul 2022) | NASA, ESA, CSA, and STScI | CC BY 4.0 |
-| Roman Space Telescope launch, high-speed footage (KSC-20260830-MH-CSH01-0001) | 0:07–0:10 | [images.nasa.gov](https://images.nasa.gov/details/KSC-20260830-MH-CSH01-0001-Roman_Space_Telescope_Launch_High_Speed_Footage) | NASA/Cory S. Huston | NASA, public domain |
+| Roman mosaic and close-ups (`full`, `bubble`, `cliffzone`, `rcliffs`, `rmid`, `rrim`, `rjet`, `rembedded`, `rgalaxy`, `rpn`, `rjewel`, `rstar`, `east`) | [NASA Roman first images](https://science.nasa.gov/mission/roman-space-telescope/first-images) | NASA, STScI, Caltech/IPAC (processing J. DePasquale, A. Pagan, R. Hurt, D. Fadda, M. Rizzo) | NASA media guidelines | crops at native resolution, graded |
+| Webb Cosmic Cliffs (`webb`, weic2205a) | [ESA/Webb weic2205](https://esawebb.org/news/weic2205/) | NASA, ESA, CSA, STScI | CC BY 4.0 | downsized, graded; placed on the mosaic by star matching |
+| Webb Cosmic Cliffs, NIRCam + MIRI (`webbmiri`, a frame of weic2205c) | [ESA/Webb weic2205c](https://esawebb.org/videos/weic2205c/) | NASA, ESA, CSA, STScI | CC BY 4.0 | one frame at 20 s, downsized, graded |
+| Webb outflows image (`webbjets`) | [NASA: Webb unveils young stars in early stages of formation](https://science.nasa.gov/missions/webb/nasas-webb-unveils-young-stars-in-early-stages-of-formation/) (15 Dec 2022) | NASA, ESA, CSA, STScI; science M. Reiter (Rice University); processing J. DePasquale, A. Koekemoer (STScI) | NASA media guidelines | unannotated version, crop x 1400–3800, y 1100–2450 of the 4800 px file, graded; our own rings on three outflows |
+| Hubble NGC 3324 (`hubble`, `hubbleridge`, opo0834a) | [ESA/Hubble opo0834a](https://esahubble.org/images/opo0834a/) | NASA, ESA, Hubble Heritage Team (STScI/AURA) | NASA media guidelines / CC BY 4.0 (ESA/Hubble copy) | r4: `hubble` is a centred 16:9 crop (5406 × 3041 → 2400 × 1350); graded |
+| Hubble Carina (`hcarina`, heic0707a) | [ESA/Hubble heic0707](https://esahubble.org/images/heic0707/) | NASA, ESA, N. Smith (UC Berkeley), Hubble Heritage Team (STScI/AURA) | NASA media guidelines / CC BY 4.0 | r4: centred 16:9 crop at 3200 × 1800; graded |
+| ESO Carina (`esocarina`, eso0905a) | [ESO eso0905a](https://www.eso.org/public/images/eso0905a/) | ESO | CC BY 4.0 | crop, graded |
+| ESO wide field (`esomain`, etamosaicnm2) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ESO_-_The_Carina_Nebula_(by).jpg) | ESO/IDA/Danish 1.5 m/R. Gendler, J-E. Ovaldsen, C. Thöne, C. Feron | CC BY 4.0 | downsized, feathered at the edges, graded |
+| Eta Carinae 1996 (`etacar`) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eta_Carinae.jpg) | J. Morse (U. Colorado) and NASA | NASA media guidelines | crop, graded |
+| Eta Carinae UV (`etauv`, heic1912a) | [ESA/Hubble heic1912a](https://esahubble.org/images/heic1912a/) | NASA, ESA, N. Smith (U. Arizona), J. Morse (BoldlyGo Institute) | CC BY 4.0 | r4: shown as a square plate at native sharpness; graded |
 
-Thumbnail A and B are graded from the first frame of the Roman clip, the film's frame 0:00.
+Full credit lines appear on screen where each image is used (the ESO wide field at 2:45 and
+heic1912a in the relay header) and in the end credits.
+
+## Real footage (cold open; opening of chapter 10)
+
+Picture only. Every source soundtrack is left out; the film's music is our own synthesized
+score (`scripts/mysteries-s2-score.swift`, palette "choir"), so no NASA, ESA/Webb or ESA/Hubble
+music is in the mix. Each clip carries its credit on screen while it plays.
+
+| Clip | Used at | Source | Credit | Licence | Changes |
+|---|---|---|---|---|---|
+| Roman Carina Nebula Complex, short (4K) | 0:00–0:03, opening of ch 10 | [NASA: Narrated tour of the Carina Nebula Complex](https://science.nasa.gov/asset/roman/narrated-tour-of-carina-nebula-complex/) (7 Dec 2026) | NASA, STScI, Caltech/IPAC; producer Scott Wiessinger (NASA Goddard) | NASA media guidelines | r4: every 29.97 fps frame kept and played at 24 fps (0.8× speed, no dropped or repeated frames); graded with the thumbnail's own grade |
+| Roman Space Telescope launch, high-speed footage (KSC-20260830-MH-CSH01-0001) | 0:07–0:10 | [images.nasa.gov](https://images.nasa.gov/details/KSC-20260830-MH-CSH01-0001-Roman_Space_Telescope_Launch_High_Speed_Footage) | NASA/Cory S. Huston | NASA media guidelines | scaled, graded |
+| Pan of the Carina Nebula (NIRCam), weic2205b | not used since r4 (it repeated Webb's still) | [ESA/Webb weic2205b](https://esawebb.org/videos/weic2205b/) | NASA, ESA, CSA, STScI | CC BY 4.0 | — |
+
+Thumbnail A and B are graded from the first frame of the Roman clip. Since r4 the clip itself
+carries exactly the same grade, so the film's frame 0:00 and the thumbnail match.
 
 ## r3 additions
 
@@ -213,3 +231,21 @@ Thumbnail A and B are graded from the first frame of the Roman clip, the film's 
 - **Cold-open footage grade.** fRoman (from 13.0 s of the 4K short, where the motion is
   strongest) and fWebb are graded with a fixed 3D LUT that reproduces the thumbnail grade
   (palette on luminance blended with 1.4× saturated colour, contrast 1.12, vignette).
+
+## r4 changes
+
+- **Opening.** The jump cut inside the Roman clip at 0:01.2 is gone (one continuous shot from
+  source frame 390), and the 30 → 24 fps judder is removed by retiming rather than dropping
+  frames. `thumbgrade.py` applies the thumbnail script's grade to every frame (statistics
+  fixed from frame 0), checked to zero difference against the textless thumbnail.
+- **Webb reuse.** weic2205a now appears in the cold-open shrink and the 4:30 beat only; the
+  Reiter beat uses NASA's separate outflows image, and the 5:05 and relay panels use the
+  NIRCam + MIRI composite (weic2205c).
+- **Reiter outflows.** Three outflows are ringed where NASA's annotated release marks
+  molecular-hydrogen outflows (its insets 1, 2 and 3); the pink colour is F470N, which includes
+  the 4.69 µm H₂ line.
+- **Galactic Plane Survey.** 691 deg², about 3,500 full Moons, 22.5 days: these figures are for
+  the survey's main component, so the screen says "the main part of a 29-day survey".
+- **Arm map (chapter 22).** Top-down schematic: Sun to Carina 7,500 ly toward galactic
+  longitude 287.6°, the arm drawn along the Carina-arm tangent near l ≈ 283°; labelled
+  "arm position approximate".

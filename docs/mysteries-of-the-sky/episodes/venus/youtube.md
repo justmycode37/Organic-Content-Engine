@@ -16,10 +16,10 @@ On 1 March 1982 the Soviet lander Venera 13 touched down on Venus, survived for 
 2:31 The sounds of Venus
 2:57 Minute thirty-two
 3:22 A planet that hides
-3:53 The first picture
+3:54 The first picture
 4:29 It was still working
 4:58 An oven at the bottom of the sea
-5:27 Hotter than Mercury
+5:28 Hotter than Mercury
 5:57 A thermos falling into a furnace
 6:31 Falling through the clouds
 7:00 The lens cap
@@ -48,4 +48,14 @@ On 1 March 1982 the Soviet lander Venera 13 touched down on Venus, survived for 
 - NASA engineering report (2007) p. 59 and NPO Lavochkin mission record (Venera 13's flyby relay and the end of reception)
 - Full list: docs/mysteries-of-the-sky/episodes/venus/sources.md
 
-Narrated with a synthetic voice. Imagery: USSR Academy of Sciences via NASA NSSDCA, NASA/JPL, NASA SDO and Goddard SVS, NASA/APL/NRL, ESA (credits in the film).
+## Credits and licences
+
+- Venera 9, 10, 13 and 14 surface frames: USSR Academy of Sciences (IPPI/IKI), distributed by NASA NSSDCA (https://nssdc.gsfc.nasa.gov/imgcat/). Soviet automatic-camera images, used as released; reprocessed versions by third parties are not used.
+- Magellan radar images and 3-D views: NASA/JPL (https://photojournal.jpl.nasa.gov/); Nyx Mons region mosaic: USGS Astrogeology / NASA / JPL Magellan Mission (https://planetarymaps.usgs.gov/). NASA image use policy: https://www.jpl.nasa.gov/jpl-image-use-policy/
+- 2012 transit of Venus (SDO HMI and AIA) and the Magellan globe visualisation: NASA Goddard Space Flight Center Scientific Visualization Studio (https://svs.gsfc.nasa.gov/).
+- Venus night side: Parker Solar Probe WISPR, NASA/APL/NRL (https://parkersolarprobe.jhuapl.edu/).
+- Venus cloud tops: Mariner 10, NASA/JPL-Caltech, processed by Kevin M. Gill.
+- Titan's surface: Huygens, ESA/NASA/JPL/University of Arizona (PIA07232). ESA terms: https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos
+- Landers, gauges, diagrams, the vent change, the lava-tube cross-section and the probe descent are schematic and labelled as such on screen.
+
+Narrated with a synthetic voice.

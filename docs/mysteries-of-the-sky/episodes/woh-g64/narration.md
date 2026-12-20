@@ -20,7 +20,7 @@ In December twenty twenty, a team led by Keiichi Ohnaka pointed GRAVITY at W O H
 
 ## 05 · Not the star's face
 
-But look closely, because this picture is not what it seems. The bright blob is not the surface of the star. It is hot, freshly made dust, packed close around the star in an egg-shaped cocoon. The star itself does not clearly appear at all. It may be too faint, or completely buried. Ohnaka's team suggested two ways to stretch a cocoon into an egg. Either the star is blowing material out in two opposite directions, or an unseen companion star is pulling the dust out of shape. Keep that second idea in mind.
+But look closely, because this picture is not what it seems. The bright blob is not the surface of the star. It is most likely hot, freshly made dust, packed close around the star in an egg-shaped cocoon. The star itself does not clearly appear at all. It may be too faint, or completely buried. Ohnaka's team suggested two ways to stretch a cocoon into an egg. Either the star is blowing material out in two opposite directions, or an unseen companion star is pulling the dust out of shape. Keep that second idea in mind.
 
 ## 06 · The first rung
 
@@ -80,11 +80,11 @@ Why would a yellow star be such a big deal? Between the red supergiants and the 
 
 ## 21 · The phoenix
 
-Then, in January twenty twenty-six, a month before that paper appeared in print, came a reply. Jacco van Loon, of Keele University in England, published a paper with Keiichi Ohnaka, the astronomer who made the close-up. Its title reads like a verdict. A phoenix rises from the ashes: W O H G sixty-four is still a red supergiant, for now. They had observed the star again and again with the Southern African Large Telescope, between November twenty twenty-four and December twenty twenty-five.
+Then, in January twenty twenty-six, weeks before that paper was published, came a reply. Jacco van Loon, of Keele University in England, published a paper with Keiichi Ohnaka, the astronomer who made the close-up. Its title reads like a verdict. A phoenix rises from the ashes: W O H G sixty-four is still a red supergiant, for now. They had observed the star again and again with the Southern African Large Telescope, between November twenty twenty-four and December twenty twenty-five.
 
 ## 22 · The teeth come back
 
-In every one of those spectra, the titanium oxide bands were there. The star, they argue, is currently a red supergiant, and may never have stopped being one. Their picture is a pair of stars. A red supergiant, buried behind more dust than its partner, and a hot companion, bright in ultraviolet light, which lights up the glowing gas and can dominate the spectrum. And the system's total light has stayed steady, at about three hundred thousand Suns. So the two stars have not merged.
+In every one of those spectra, the titanium oxide bands were there. The star, they argue, is currently a red supergiant, and may never have stopped being one. Their picture is a pair of stars. A red supergiant, buried behind more dust than its partner, and a hot companion, bright in ultraviolet light, which lights up the glowing gas and can dominate the spectrum. And the system's total light has stayed steady, at about three hundred thousand Suns. That argues against a recent merger.
 
 ## 23 · A partner on a long orbit
 

@@ -21,9 +21,12 @@ cutTo(['oddTilt', 'textbook', 'probeDrop']);
 const frame = episodeFrame(scenes);
 Object.assign(window, {
   uranusFrame: (k: string, t: number, current?: { key: string; t: number; prev?: string; g: number; left: number }) => {
-    frameNow.key = current?.key ?? k;
-    frameNow.t = current?.t ?? t;
+    // A drawn shot that follows real footage cuts in hard: with no previous drawn shot the
+    // core would fade it up from black, which reads as a black flash after the footage.
+    const cur = current && !current.prev ? { ...current, prev: current.key } : current;
+    frameNow.key = cur?.key ?? k;
+    frameNow.t = cur?.t ?? t;
     frameNow.prev = current?.prev;
-    return frame(k, t, current);
+    return frame(k, t, cur);
   },
 });

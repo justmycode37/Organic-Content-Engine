@@ -54,7 +54,7 @@ Apollo sixteen was the only mission to land in the central highlands, near the c
 
 Apollo seventeen landed on the eleventh of December, nineteen seventy-two, in the valley of Taurus Littrow. Gene Cernan and Harrison Schmitt, a geologist, stayed three days and drove the rover almost thirty-six kilometres. Schmitt found soil that was orange, made of tiny beads of volcanic glass. On the fourteenth of December, Cernan climbed the ladder last. Before climbing in, he parked the rover about a hundred and sixty metres east of the lander, so its camera could film the liftoff. No one has walked on the Moon since. That was fifty-four years ago.
 
-## 14 · Taurus Littrow from twenty-one kilometres
+## 14 · Taurus Littrow from twenty-two kilometres
 
 In August two thousand eleven, the orbiter dipped to about twenty-one kilometres above the surface, and took some of its sharpest views of the Apollo sites. This is Taurus Littrow from one of those passes, about twenty-two kilometres up. The descent stage of Challenger sits in the centre. Its shadow stretches across the soil. To the east, the rover sits where Cernan parked it. Rover tracks fan out in every direction, to the experiment station, to the craters they sampled. Dark specks mark the footpaths around the lander. Almost forty years after the last crew left, the trails are still there.
 

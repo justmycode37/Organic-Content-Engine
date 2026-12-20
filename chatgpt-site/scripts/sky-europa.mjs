@@ -9,7 +9,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'J@2.0|as in all=E@0.6|nobody has ever=K@20|no probe has=J2@4.4|every piece of evidence=K2@27|a magnetic field that=J3@3.2|cracks=K3@34|and jets of=J4@4.8|by the end=R@3|that chain of=L@2.15|which link broke=B@0.6|and what is on=FA@4|this is mysteries=title',
+  1: 'J@2.0|as in all=E@0.6|nobody has ever=K@20|no probe has=J2@4.4|every piece of evidence=K2@27|@9.5=flashFlip|salt=K3@34|and jets of=J4@44|by the end=R@3|that chain of=L@2.15|which link broke=B@0.6|and what is on=FA@4|this is mysteries=title',
   2: 'sizeCompare|it circles jupiter=jupiterPhoto|where sunlight is=sunlight27|even at noon=coldSurface|by every simple rule=solidIce|the first clue=voyagerPath',
   3: 'voyagerPhoto|a bright=linesTrace|as if a giant=crackedEgg|just as strange=craterCompare|and on the scale=craterCompare~1.1:640:360',
   4: 'resonance|their regular tugs=tidalFlex|io closest to=ioPhoto|europa gets a gentler=gentler',
@@ -18,24 +18,24 @@ const plan = {
   7: 'twoWays|the two ideas make=flipPredict|margaret kivelsons team=galColorPhoto',
   8: 'flyby2000|jupiters field now pointed=compassFlip|ice does not conduct=conductors|the best explanation=oceanShell',
   28: 'chainNow|cracks and chaos could=fossilOcean|an induced field cannot=realTime|at the time=chainStrong',
-  9: 'layersCut|gather all of=waterBalls|by nasas estimate=twiceReal',
+  9: 'layersCut|gather all of=waterBalls',
   10: 'galileoYears|that raised a strange=contamination|so in september 2003=plunge',
   11: 'theraPhoto|they argued that=lensSection|if they are right=lensSection~1.1:640:360',
   27: 'greenlandPhoto|a small copy=ridgesEcho|radar found=sillSection|if europas double=pocketsGlobe',
   12: 'hubblePhoto|lorenz roth=plumeGfxPhoto|the kind of signal=splitWater|they estimated plumes=plumeHeight',
   13: 'transit|in ten passes=tenPasses|two years later=plumesPhoto|a reanalysis of=magBlip|and with the keck=nights17',
-  14: 'Y@3.0|when webb looked=webbPhoto|juno flew past=junoNightPhoto|then in may=detectorJitter|small errors in=detectorJitter~1.05:640:420|their own confidence=confidence',
+  14: 'Y@38|when webb looked=webbPhoto|juno flew past=junoNightPhoto|then in may=detectorJitter|small errors in=detectorJitter~1.05:640:420|their own confidence=confidence',
   15: 'brokenLink|either way=chainHolds',
   17: 'taraReal|in a laboratory=saltLabPhoto|in 2019=saltSpectrum|tara regio holds=saltCrystal',
-  18: 'webbSpacePhoto|it was not spread=webbCO2|the teams concluded=co2Rise|later webb observations=co2Rise~1.1:640:360|one patch of ice=clueStack',
-  19: 'threeNeeds|tides supply heat=threeNeeds~1.1:640:360|radiation at the surface=oxidants|juno measured the=junoOxygen|salt may even=seafloor',
+  18: 'webbSpacePhoto|it was not spread=webbCO2|the teams concluded=co2Rise|one patch of ice=clueStack',
+  19: 'threeNeeds|tides supply heat=threeNeeds~1.1:640:360|radiation at the surface=oxidants|juno measured the=junoOxygen|was about 1000=junoOxygen~1.08:760:300|salt may even=seafloor',
   20: 'junoStripPhoto|the closest anyone=junoGillPhoto|its camera filled=junoClosePhoto|and together they have=sruPhoto|on the scale of=junoCresPhoto',
   21: 'mwr|the cold=shell29|if the deeper ice=convect|even then=stillMore|the radiometer also=pores|reaching down=pores~1.06:640:360',
-  22: 'caseChain|somewhere beneath this=junoBjornPayoff',
+  22: 'caseChain|somewhere beneath this=junoBjornPayoff|sealed under ice=junoBjornPayoff~1.08:700:300',
   23: 'clipperRoomPhoto|europa clipper launched=launchHPhoto|with its solar arrays=clipperSpan|it swung past mars=cruise|taking our planets=earthViews',
   24: 'arrival|instead=petals|its radar will=radarCut|its magnetometer will=flipAgain|and if a plume=flyThrough',
   25: 'juicePhoto|it reaches jupiter=juiceTimeline|another moon that=ganymedeAurora|two spacecraft from=twoCraft',
-  26: 'chainFinal|clipper and juice will=junoCresFinal|as both spacecraft=bookend|and next door=ganymedeBridge',
+  26: 'chainFinal|clipper and juice will=junoCresFinal|how deep it runs=junoCresFinal~1.07:820:420|as both spacecraft=bookend|and next door=ganymedeBridge|under about 150=ganymedeBridge~1.08:900:360',
   16: 'credits',
 };
 // Cold open: real NASA footage, already moving at frame 0 (owner rule 2026-12-19).
@@ -43,15 +43,20 @@ const plan = {
 // r2: frame 0 is real JunoCam imagery of Europa (Eichstädt's reconstruction of the 2022 flyby); the
 // launch cuts come from NASA's 4K launch coverage, cropped clear of the broadcast graphics.
 const archives = {
-  J: 'fx-j30', J2: 'fx-j30', J3: 'fx-j30', J4: 'fx-j30',
+  J: 'fx-j30', J2: 'fx-j30', J3: 'fx-j30', J4: 'fx-jrt',
   K: 'fx-jrt', K2: 'fx-jrt', K3: 'fx-jrt',
-  E: 'fx-lc-earth', R: 'fx-lc-lift', L: 'fx-lift', B: 'fx-lc-boost', FA: 'fx-lc-fair', Y: 'fx-plume',
+  E: 'fx-lc-earth', R: 'fx-lc-lift', L: 'fx-lift', B: 'fx-lc-boost', FA: 'fx-lc-fair',
+  // r4: ch14 opens on real JunoCam footage (moving, frame 0 of the chapter and of its Short), not the CGI plume pass
+  Y: 'fx-jrt',
 };
 const footageGrade = 'eq=contrast=1.04:saturation=0.86:gamma=0.97,noise=alls=2:allf=t';
 // JunoCam footage gets the same grade as Thumbnail A (a 3D LUT fitted to mysteries-thumbnail.py's
 // palette grade on the thumbnail frame), so frame 0 and the thumbnail match.
 const junoGrade = 'lut3d=file=' + join(homedir(), '.cache/mots-tools/europa/junothumb.cube') + ',noise=alls=2:allf=t';
-const archiveFilters = Object.fromEntries(Object.keys(archives).map((k) => [k, /^[JK]/.test(k) ? junoGrade : footageGrade]));
+// r4: the NASA plume-pass animation (Y) is graded into the plum dusk palette, so it does not jolt between shots.
+const plumeGrade = 'curves=r=0/0.03 0.5/0.52 1/0.98:g=0/0.02 0.5/0.34 1/0.82:b=0/0.08 0.5/0.5 1/0.96,eq=saturation=0.9,noise=alls=2:allf=t';
+const archiveFilters = Object.fromEntries(Object.keys(archives).map((k) => [k, /^[JKY]/.test(k) ? junoGrade : footageGrade]));
+void plumeGrade;
 const overlay = (name) => join(work, 'ov-' + name + '.png');
 const archiveOverlays = {
   J: overlay('j0'), E: overlay('earth'), K: overlay('k1'), J2: overlay('j2'), K2: overlay('k2'), J3: overlay('j3'), K3: overlay('k3'), J4: overlay('j4'),

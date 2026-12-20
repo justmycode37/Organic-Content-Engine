@@ -10,8 +10,8 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 const work = resolve(process.argv[2]);
 const plan = {
   // Cold open: real, already-moving footage cuts (owner rule), then Webb's picture shrinks into the mosaic.
-  1: 'fRoman@13.0|@1.2=fRoman@15.6|and webbs=fWebb@3.4|@4.6=webbShrink|it comes from=fLaunch@9.5|which needed=nineHours|tonight we go=levelsDive|is this cloud=questionRim|this is mysteries=title',
-  2: 'mirrorCompare|the difference is=focalPlane|it sees about=fovCompare|roman launched=l2Diagram',
+  1: 'fRoman@16.25|and webbs=webbShrink|@7.1=fLaunch@9.5|which needed=nineHours|tonight we go=levelsDive|is this cloud=questionRim|this is mysteries=title',
+  2: 'mirrorCompare|the difference is=focalPlane|it sees about=fovCompare|and now works=l2Diagram',
   3: 'releasePlate|pointed at just=threeFields|the mosaic combines=filters|stitched together=pixelCount',
   4: 'screens|almost all of=yourScreen|so we will=levelMap',
   5: 'level1|nicknamed the=jewelPhoto|the colors are=trueColor|and infrared=dustSlip|that is why=eastPhoto|and look at=spikeStar',
@@ -19,11 +19,11 @@ const plan = {
   7: 'level2|a few of=clusterRing|that has pushed=bubbleSection|where the starlight=rimPhoto',
   8: 'collect|if that is=chainReaction',
   9: 'reveal|telling these=twoStories|in 2015=daleCard',
-  10: 'fRoman@20.2|follow the=level3|in july=webbPhoto|and here is=webbInRoman',
+  10: 'fRoman@25.21|follow the=level3|in july=webbPhoto|and here is=webbInRoman',
   11: 'triptych|in 2008=hubblePhoto|in 2022 webb=webbDeep|and now roman=romanCliffs',
   26: 'ridgeGlow|ultraviolet light from=ionFront|which is why=ridgeSteam|but the same=squeeze',
   12: 'diffraction|hubbles secondary=spikeDiagram|every 12pointed=spikeReal',
-  13: 'fWebb@7.4|inside the=level4|in 2022 a=reiterJets|before webb only=jetCount|by comparing=properMotion',
+  13: 'level4|in 2022 a=reiterJets|before webb only=jetCount|by comparing=properMotion',
   14: 'level5|one pixel spans=pixelSolar|and there are=pullOut|no closeup can=rehook',
   15: 'closeupProblem|to ask whether=needMap|in twenty thirteen=census',
   17: 'sharpCompare|is one of romans=jetPhoto|elsewhere in=embeddedPhoto',
@@ -31,7 +31,7 @@ const plan = {
   19: 'pointsToAnswer|the youngest stars=cocoon|so astronomers=ageMap',
   20: 'predictions|if the clumps=noPattern|that is why=manyBubbles',
   21: 'etaContext|in the 1840s=brightRank|it threw off=etacarPhoto|astronomers expect=etauvPhoto',
-  22: 'missionStart|then its galactic=surveyStrip|that survey will=wholeNebula',
+  22: 'missionStart|then its galactic=surveyStrip|that survey will=wholeNebula|and a ten=armTrace',
   23: 'notObsolete|the way forward=relay|the survey tells=relayEnd',
   24: 'climb',
   25: 'finalQuestion|the honest answer=both|the real question=counting|the next mystery=bridge',
@@ -40,12 +40,13 @@ const plan = {
 const archives = { fRoman: 'fRoman', fWebb: 'fWebb', fLaunch: 'fLaunch' };
 // Picture only (the source music is licensed), credited on screen.
 const archiveOverlays = {
-  fRoman: join(work, 'credit-roman.png'),
+  // The Roman credit fades in after 1.5 s, so frame 0 of the cold open is clean picture.
+  fRoman: join(work, 'credit-roman-fade.mov'),
   fWebb: join(work, 'credit-webb.png'),
   fLaunch: join(work, 'credit-launch.png'),
 };
 // A breath after the big reveals.
-const pads = { 10: 1.2, 14: 2.4, 24: 2.0, 25: 1.4 };
+const pads = { 10: 1.2, 14: 2.0, 24: 2.0, 25: 1.4 };
 const clean = (s) =>
   s
     .toLowerCase()
@@ -101,7 +102,6 @@ const framings = {
   predictions: ['1.05:640:360'],
   manyBubbles: ['1.05:640:360'],
   surveyStrip: ['1.05:640:360'],
-  relay: ['1.05:640:360'],
   counting: ['1.05:640:360'],
 };
 for (const [key, spec] of Object.entries(edits)) {

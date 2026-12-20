@@ -35,11 +35,19 @@ import arielrow from './arielrow.jpg';
 import kao from './kao.jpg';
 import v2approachfc from './v2approachfc.jpg';
 import neptune from './neptune.jpg';
+import webbclose from './webbclose.jpg';
+import v2crescent2 from './v2crescent2.jpg';
+import titaniaclose from './titaniaclose.jpg';
+import rings10 from './rings10.jpg';
+import neptune2 from './neptune2.jpg';
+import arieltransit from './arieltransit.jpg';
+import mirandarow from './mirandarow.jpg';
 
 const urls: Record<string, string> = {
   webb2023, webbwide, webbaurora, newmoon, v2disc, v2pair, v2crescent, v2rings, miranda, mirandaclose, verona, ariel, arielcolor,
   hstaurora, hstaurora0, hstaurora1, hstaurora2, hst2021, hst2007, neptune,
   hst2014, hst2022, v2approach, webbfield, oberon, titania, umbriel, arielrow, kao, v2approachfc,
+  webbclose, v2crescent2, titaniaclose, rings10, neptune2, arieltransit, mirandarow,
 };
 const raw = Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, load(u)]));
 /** Palette-graded images. */
@@ -50,6 +58,7 @@ const lifts: Record<string, number> = {
   webb2023: 1.05, webbwide: 1.25, webbclose: 1.1, webbaurora: 1.05, newmoon: 1.15, v2disc: 0.85, v2pair: 1.0, v2crescent: 1.35, v2rings: 1.1,
   miranda: 1.05, mirandaclose: 1.0, verona: 1.0, ariel: 1.05, arielcolor: 1.1, hstaurora: 1.0, hst2021: 0.85, hst2007: 1.05, neptune: 1.0,
   hst2014: 1.0, hst2022: 1.0, v2approach: 1.0, webbfield: 1.2, oberon: 1.0, titania: 1.0, umbriel: 1.25, arielrow: 1.05, kao: 1.0, v2approachfc: 1.0,
+  v2crescent2: 1.35, titaniaclose: 1.05, rings10: 1.2, neptune2: 1.0, arieltransit: 1.0, mirandarow: 1.05,
 };
 export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune', 'moon'])]).then(() => {
   for (const [k, img] of Object.entries(raw)) {
@@ -153,6 +162,36 @@ export function photo(key: string, zoom: number, fx = 0.5, fy = 0.5, natural = 0
     framed(O[key], W / 2, H / 2, W + 80, H + 80, zoom, fx, fy);
     c.restore();
   }
+}
+/** A round subject (moon, planet disc) cut out with a soft circular alpha edge, so it
+ * never shows a square of dark sky over a coloured backdrop. */
+const discCanvas = document.createElement('canvas');
+export function discImage(key: string, cx: number, cy: number, d: number, zoom = 1, natural = 0, inner = 0.4, fx = 0.5, fy = 0.5) {
+  const img = P[key],
+    k = 1.5,
+    n = Math.ceil(d * k);
+  if (discCanvas.width !== n) discCanvas.width = discCanvas.height = n;
+  const x = discCanvas.getContext('2d')!;
+  x.globalCompositeOperation = 'source-over';
+  x.globalAlpha = 1;
+  x.clearRect(0, 0, n, n);
+  const s = Math.max(n / img.width, n / img.height) * zoom,
+    iw = img.width * s,
+    ih = img.height * s;
+  x.drawImage(img, n / 2 - fx * iw, n / 2 - fy * ih, iw, ih);
+  if (natural > 0.01) {
+    x.globalAlpha = natural;
+    x.drawImage(O[key], n / 2 - fx * iw, n / 2 - fy * ih, iw, ih);
+    x.globalAlpha = 1;
+  }
+  x.globalCompositeOperation = 'destination-in';
+  const e = x.createRadialGradient(n / 2, n / 2, n * inner, n / 2, n / 2, n * 0.5);
+  e.addColorStop(0, '#000');
+  e.addColorStop(1, '#0000');
+  x.fillStyle = e;
+  x.fillRect(0, 0, n, n);
+  x.globalCompositeOperation = 'source-over';
+  c.drawImage(discCanvas, cx - d / 2, cy - d / 2, d, d);
 }
 /** A dark-sky image shown whole, at or below its native size, so it stays sharp. */
 const ROUND: Record<string, number> = { v2disc: 0.425 };

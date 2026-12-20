@@ -28,7 +28,7 @@ Checked 2026-12-19; r2 corrections 2026-12-20. Primary papers first, then the ag
 - Blandness, methane colour, south polar haze at southern summer: PIA00032 and PIA18182 captions (NASA Photojournal).
 - Magnetic field tilted about 59–60°, offset about 0.3 R_U, corkscrew tail: Ness et al. 1986, Science 233, 85; NSSDC fact sheet (58.6°, 0.352 R_U); NASA Uranus facts ("nearly 60 degrees", offset by one-third of the radius). Surface field about 0.1 G on one side to 1.1 G on the other (ratio about 10): Ness et al. 1986.
 - Electron belts second only to Jupiter's, nearly empty of plasma: JPL 2024 release (below); Stone et al. 1986, Science 233, 93.
-- Miranda about 500 km (471.6 km mean diameter), Verona Rupes estimated up to about 20 km: NASA Miranda page, https://science.nasa.gov/uranus/moons/miranda/ ; APOD 2016 Nov 27. NASA sources conflict (5 km to 20 km); script says "estimated to be up to about twenty kilometres".
+- Miranda about 500 km (471.6 km mean diameter), Verona Rupes estimated up to about 20 km: NASA Miranda page, https://science.nasa.gov/uranus/moons/miranda/ ; APOD 2016 Nov 27. NASA sources conflict (5 km to 20 km); script says "estimated to be up to about twenty kilometres". The ~20 km figure refers to Verona Rupes in general. The PIA00044 frame (ch11) is captioned only as a fault scarp that "may be 5 km high"; APOD 2020 Nov 29 identifies the same frame as Verona Rupes. From r3 the frame is labelled "faulted terrain on Miranda" with no arrow, no feature ID and no height ranking; the 20 km figure appears only as a text line about Verona Rupes.
 
 ## Rings (ch09, ch10, ch22)
 
@@ -40,7 +40,7 @@ Checked 2026-12-19; r2 corrections 2026-12-20. Primary papers first, then the ag
 ## The 2024 reanalysis (ch15, ch17, ch18, ch19)
 
 - Jasinski, Cochrane, Jia, Dunn, Roussos, Nordheim, Regoli, Achilleos, Krupp & Murphy, "The anomalous state of Uranus's magnetosphere during the Voyager 2 flyby", Nature Astronomy 9, 66–74 (11 Nov 2024), DOI 10.1038/s41550-024-02389-3, https://pmc.ncbi.nlm.nih.gov/articles/PMC11757144/
-  - solar-wind dynamic pressure at the flyby 0.018 nPa. It rose steadily for 2 days before the flyby, from about 0.005 nPa ("an almost fourfold increase from day 22"). Eight days earlier it was about 0.001 nPa (minimum 0.00078 nPa on day 13), "~18 to ~23 times lower" than at the flyby; the abstract rounds this to "~20 times lower". A data gap runs from day 16 to day 21. Script: "almost fourfold" over two days, "about twenty times harder than it had a week or so earlier";
+  - solar-wind dynamic pressure at the flyby 0.018 nPa. It rose steadily for 2 days before the flyby, from about 0.005 nPa ("an almost fourfold increase from day 22"). Eight days earlier it was about 0.001 nPa (minimum 0.00078 nPa on day 13), "~18 to ~23 times lower" than at the flyby; the abstract rounds this to "~20 times lower". A data gap runs from day 16 to day 21. Script: "almost fourfold" over two days, "about twenty times harder than at its lows, ten or eleven days earlier" (lows on days 13–14 vs. flyby on day 24; on screen "about 20× the earlier lows");
   - magnetopause standoff about 28 R_U (day 16) and 22 R_U (day 21) are model estimates from the pressure-balance law fitted to Voyager's single crossing; about 17 R_U (17.3) at the flyby is the observed crossing, extrapolated to the subsolar point. Script: "by the team's estimate";
   - dayside volume reduced by about 78% "assuming a simple hemispherical dayside magnetosphere" ("roughly four fifths", labelled as an estimate on screen);
   - a standoff of 17.3 R_U or less "is expected to occur only 4% of the time" (model distribution from solar-wind conditions over Uranus' orbital distance range; abstract: "less than 5%");
@@ -57,7 +57,7 @@ Checked 2026-12-19; r2 corrections 2026-12-20. Primary papers first, then the ag
 
 - Feb 2023 NIRCam image (observed 6 Feb 2023, about 12 minutes, 11 of 13 rings, polar cap): ESA/Webb weic2310 (6 Apr 2023), https://esawebb.org/news/weic2310/
 - Feb 2023 image already includes the diffuse zeta ring among its 11 rings (weic2310 caption). Sept 2023 image in four filters (F140M, F210M, F300M, F460M) brings out the zeta ring and 14 of 27 moons: ESA/Webb weic2332 (18 Dec 2023), https://esawebb.org/news/weic2332/ . Inner moons in weic2332a named clockwise from 2 o'clock: Rosalind, Puck, Belinda, Desdemona, Cressida, Bianca, Portia, Juliet, Perdita (ESA caption); on screen these positions are marked on the matching crop of weic2332b.
-- Ring and small-moon composition: Belyakov, Davis, Milby, Wong & Brown, "JWST Reveals the Kuiper Belt–like Compositions of the Uranian Rings and Small Moons", ApJL 1010, L18 (published 9 Oct 2026), DOI 10.3847/2041-8213/aeacc0, https://iopscience.iop.org/article/10.3847/2041-8213/aeacc0 ; preprint arXiv 2609.31923 (25 Sep 2026). JWST GO 4645, NIRSpec IFU prism; two visits targeting Puck and Portia (the Portia visit on 5 Jan 2025), with the rings and, serendipitously, Perdita and Juliet in the field. Water ice (3.0 µm) and CO₂ ice (4.27 µm); Puck, Portia and Juliet statistically indistinguishable from water-type KBOs; no significant 3.4 µm organics band (not shown in the film). Band depth increases with distance from Uranus (r = 0.97 for the 3 µm band). The Kuiper-belt-like composition is a finding; the origin (the tilting impactor's debris, or a tidally disrupted water-type KBO of several hundred km) is a suggestion. On screen: spectra traced from Fig. 2 (normalised at 2.5 µm, approximate) and 3 µm band depths read from Fig. 3 (inner rings 0.58 at 1.76 R_U, ε ring 0.62 at 2.0, Juliet 0.79 at 2.52, Portia 0.80 at 2.59, Perdita 0.81 at 2.99, Puck 0.84 at 3.37). Reported by Phys.org, 30 Nov 2026, https://phys.org/news/2026-11-uranus-small-moons-early-collision.html
+- Ring and small-moon composition: Belyakov, Davis, Milby, Wong & Brown, "JWST Reveals the Kuiper Belt–like Compositions of the Uranian Rings and Small Moons", ApJL 1010, L18 (published 9 Oct 2026), DOI 10.3847/2041-8213/aeacc0, https://iopscience.iop.org/article/10.3847/2041-8213/aeacc0 ; preprint arXiv 2609.31923 (25 Sep 2026). JWST GO 4645, NIRSpec IFU prism; two visits targeting Puck and Portia (the Portia visit on 5 Jan 2025), with the rings and, serendipitously, Perdita and Juliet in the field. Water ice (3.0 µm) and a CO₂ feature (4.27 µm), whose physical state (ice, or CO₂ held in another material) the paper leaves inconclusive; the film says "a carbon dioxide signature". Perdita's signal-to-noise is too low for a definite detection, so it is labelled "Perdita (faint)" and its point carries the paper's uncertainty; Puck, Portia and Juliet statistically indistinguishable from water-type KBOs; no significant 3.4 µm organics band (not shown in the film). Band depth increases with distance from Uranus (r = 0.97 for the 3 µm band). The Kuiper-belt-like composition is a finding; the origin (the tilting impactor's debris, or a tidally disrupted water-type KBO of several hundred km) is a suggestion. On screen: spectra traced from Fig. 2 (normalised at 2.5 µm, approximate) and 3 µm band depths with error bars read from Fig. 3 (inner rings 0.58 ± 0.02 at 1.76 R_U, ε ring 0.62 at 2.0, Juliet 0.79 at 2.52, Portia 0.80 at 2.59, Perdita 0.81 ± 0.02 at 2.99, Puck 0.835 at 3.37; most others about ± 0.015). The script says the targets were Puck and Portia and that the rings and two more moons (Perdita, Juliet) were caught in the same observations. The moons, not the rings, are the bodies statistically matched to water-type KBOs. Reported by Phys.org, 30 Nov 2026, https://phys.org/news/2026-11-uranus-small-moons-early-collision.html
 - S/2025 U1: found in Webb NIRCam data of 2 Feb 2025, ten 40-minute exposures; about 10 km; about 56,000 km from the centre, between Ophelia and Bianca; 29th moon; too small and faint for Voyager 2, which at closest approach was about 107,100 km from the centre (about twice the moon's orbital distance): NASA Webb blog, 19 Aug 2025, https://science.nasa.gov/blogs/webb/2025/08/19/new-moon-discovered-orbiting-uranus-using-nasas-webb-telescope/ ; https://esawebb.org/images/uranus-moon-S2025U1/
 - Upper atmosphere: Tiranti et al., GRL 53 (Feb 2026); ESA/Webb weic2602 (19 Feb 2026), https://esawebb.org/news/weic2602/ : observed 19 Jan 2025 for about 15 h with NIRSpec; two auroral bands near the magnetic poles; temperature peak at 3,000–4,000 km; cooling continuing since the early 1990s.
 
@@ -71,35 +71,46 @@ Checked 2026-12-19; r2 corrections 2026-12-20. Primary papers first, then the ag
 
 ESA/Webb and ESA/Hubble images are CC BY 4.0 and are shown cropped and colour-graded through the episode palette (original colours where the narration names a colour). NASA/JPL Voyager images are public domain.
 
-| Use | Image | Credit | Licence |
+| Use (r3) | Image | Credit | Licence |
 |---|---|---|---|
-| ch01, ch22, ch28 | weic2310a, Webb NIRCam, 6 Feb 2023 | NASA, ESA, CSA, STScI, J. DePasquale (STScI) | CC BY 4.0, cropped/graded |
+| ch01 (tipped), ch22 | weic2310a still, Webb NIRCam, 6 Feb 2023 | NASA, ESA, CSA, STScI, J. DePasquale (STScI) | CC BY 4.0, cropped/graded |
 | Title, ch02 | weic2310c (wide field, crop), Webb NIRCam, 6 Feb 2023 | NASA, ESA, CSA, STScI, J. DePasquale (STScI) | CC BY 4.0, cropped/graded |
-| ch22, ch23 | weic2332b (wide field, crop), Webb NIRCam, Sept 2023 | NASA, ESA, CSA, STScI | CC BY 4.0, cropped/graded |
-| ch25 | uranus-moon-S2025U1 (labels removed) | NASA, ESA, CSA, STScI, M. El Moutamid (SwRI), M. Hedman (University of Idaho); image processing J. DePasquale (STScI), N. Bartmann (ESA/Webb) | CC BY 4.0, cropped/graded |
-| ch01, ch26 | weic2602a, NIRSpec | ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb) | CC BY 4.0, cropped/graded |
-| ch06, ch08 | PIA18182 (full disc, 1986; no capture date given) | NASA/JPL-Caltech | Public domain |
-| ch01, ch07, ch12, ch28 | PIA01360 (true- and false-colour pair, 10 Jan 1986) | NASA/JPL | Public domain |
+| ch22, ch23 | weic2332b (wide field, native resolution), Webb NIRCam, Sept 2023 | NASA, ESA, CSA, STScI | CC BY 4.0, cropped/graded |
+| ch28 (verdict panel) | weic2332a, Webb NIRCam, Sept 2023 | NASA, ESA, CSA, STScI | CC BY 4.0, cropped/graded |
+| ch02, ch25 | uranus-moon-S2025U1 still (labels removed) | NASA, ESA, CSA, STScI, M. El Moutamid (SwRI), M. Hedman (University of Idaho); image processing J. DePasquale (STScI), N. Bartmann (ESA/Webb) | CC BY 4.0, cropped/graded |
+| ch01 (promise), ch26 | weic2602a, NIRSpec | ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb) | CC BY 4.0, cropped/graded |
+| ch06, ch08 | PIA18182 (full disc, 1986) | NASA/JPL-Caltech | Public domain |
+| ch01, ch07, ch12, ch18 | PIA01360 (true- and false-colour pair, 10 Jan 1986), full-resolution master | NASA/JPL | Public domain |
 | ch08 | PIA00032 (true/false colour, 17 Jan 1986) | NASA/JPL | Public domain |
 | ch10 | PIA00142 (backlit rings, dust lanes) | NASA/JPL | Public domain |
-| ch11 | PIA01490 (Miranda south polar mosaic), PIA00043 (Miranda high-resolution mosaic), PIA00044 (great fault scarp; caption does not name Verona Rupes) | NASA/JPL, USGS | Public domain |
-| ch11, ch14, ch19 (moon row) | PIA01490 (Miranda), PIA01534 (Ariel), PIA00040 (Umbriel), PIA00036 (Titania colour), PIA00034 (Oberon), 24 Jan 1986; backgrounds cleaned to black | NASA/JPL, USGS | Public domain |
-| ch01, ch15, ch28 | PIA00143 (departing crescent, 25 Jan 1986) | NASA/JPL | Public domain |
+| ch17 (wind chart, bubble volume) | PIA00035 (rings, Voyager 2) | NASA/JPL | Public domain |
+| ch01 (promise), ch11 | PIA00043 (Miranda high-resolution mosaic) | NASA/JPL, USGS | Public domain |
+| ch11, ch19 | PIA01490 (Miranda south polar mosaic) | NASA/JPL, USGS | Public domain |
+| ch11 | PIA00044 (fault scarp on Miranda; labelled "faulted terrain", no feature ID) | NASA/JPL | Public domain |
+| ch11, ch14 (moon row) | PIA18185 (Miranda), PIA01534 (Ariel), PIA00040 (Umbriel), PIA00036 (Titania colour), PIA00034 (Oberon), 24 Jan 1986; backgrounds cleaned to black, no gain | NASA/JPL, USGS | Public domain |
+| ch19 | PIA01979 (Titania close-up) | NASA/JPL | Public domain |
 | ch19 | PIA01534, PIA00041 (Ariel) | NASA/JPL | Public domain |
-| ch01, ch05, ch28 | Neptune, Voyager 2 (PIA01492 colour) | NASA/JPL | Public domain |
+| ch15, ch17 | PIA00143 (departing crescent, 25 Jan 1986) | NASA/JPL | Public domain |
+| ch28 | PIA00346 (colour crescent) | NASA/JPL | Public domain |
+| ch01, ch05 | Neptune, Voyager 2 (PIA01492 colour) | NASA/JPL | Public domain |
+| ch28 | Neptune, Voyager 2 (PIA00046) | NASA/JPL | Public domain |
 | ch09 | KAO in flight at sunrise, NASA Ames photo AC74-4014-39 (1974) | NASA Ames Research Center | Public domain |
-| ch13, ch18, ch20, ch28 | heic2503a/b (aurora, Oct 2022) | ESA/Hubble, NASA, L. Lamy, L. Sromovsky | CC BY 4.0, cropped/graded |
+| ch13, ch14, ch20, ch28 | heic2503a/b (aurora, Oct 2022) | ESA/Hubble, NASA, L. Lamy, L. Sromovsky | CC BY 4.0, cropped/graded |
 | ch01, ch03 | heic2209a (Uranus 2021) | NASA, ESA, STScI, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley), OPAL team | CC BY 4.0, cropped/graded |
 | ch01, ch21, ch27 | heic2303h (9 Nov 2014), heic2303i (10 Nov 2022) | NASA, ESA, STScI, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley), J. DePasquale (STScI) | CC BY 4.0, cropped/graded |
 | ch03, ch21 | opo0732a (rings 2003–2007, crop, no labels) | NASA, ESA, M. Showalter (SETI Institute) | CC BY 4.0 (ESA/Hubble terms), cropped/graded |
-| globes in diagrams | planet texture maps | Solar System Scope | CC BY 4.0 |
+| ch26, ch27 | opo0642b (Uranus with Ariel's shadow, Hubble 2006) | NASA, ESA, L. Sromovsky, P. Fry (U. Wisconsin), H. Hammel (Space Science Institute), K. Rages (SETI Institute) | Public domain (STScI/NASA) |
+| globes in diagrams | planet texture maps, https://www.solarsystemscope.com/textures/ | Solar System Scope | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
+
+Resolution: images are shown at or below their native size, except where the master itself is small: Verona/PIA00044 (1016 px), the moon row (Umbriel 256 px, Oberon 324 px), S/2025 U1 still (735 px), PIA01360 (560 px disc). Zoom on those is capped near 1×.
 
 ### Video footage
 
-| Use | Video | Credit | Licence |
+| Use (r3) | Video | Credit | Licence |
 |---|---|---|---|
-| Cold open 0:00 (frame 0, Thumbnail A), ~0:07, ch18 reveal | ESA/Webb video weic2602c, "Uranus time-lapse rotation (January 2025, clean video)", sped up 6× / 3× / 1.5×, https://esawebb.org/videos/weic2602c/ | ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb) | CC BY 4.0 |
-| Cold open ~0:03 and ~0:10, ch22 opening | ESA/Webb video weic2310a, "Webb shares new image of Uranus" (zoom, then close-up with a push-in), https://esawebb.org/videos/weic2310a/ | NASA, ESA, CSA, STScI, J. DePasquale (STScI), N. Bartmann (ESA/Webb) | CC BY 4.0 (music not used) |
+| Cold open 0:00 (frame 0, Thumbnail A, brightest two-band phase) and ~0:07 (the 4% line) | ESA/Webb video weic2602c, "Uranus time-lapse rotation (January 2025, clean video)", from 1.5 s, sped up 1.25× / 1.4×, https://esawebb.org/videos/weic2602c/ | ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb) | CC BY 4.0 |
+| Cold open ~0:03, ch18 ("one of the strangest…") | NASA Webb S/2025 U1 discovery time-lapse (moons orbiting Uranus), 1080p, https://assets.science.nasa.gov/content/dam/science/missions/webb/outreach/migrated/2025/STScI-01K22RGZYW7MH1CYJQWPBAFMSN.mp4 | NASA, ESA, CSA, STScI, M. El Moutamid (SwRI), M. Hedman (U. Idaho), J. DePasquale (STScI) | NASA/STScI release, credit given |
+| Cold open ~0:09 (moving part only, from 18.6 s), ch22 opening | ESA/Webb video weic2310a, "Webb shares new image of Uranus", https://esawebb.org/videos/weic2310a/ | NASA, ESA, CSA, STScI, J. DePasquale (STScI), N. Bartmann (ESA/Webb) | CC BY 4.0 (music not used) |
 
 All footage is graded through the episode palette, shown without sound, and credited on screen (on a dark scrim) while it plays. weic2332a footage is no longer used.
 

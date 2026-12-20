@@ -9,13 +9,13 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'wSpin@0|and we now think=wZoom@13|the kind that comes=wSpin4@8|this is the planet=wClose@21|it is tipped=oddTilt|neptune which is=oddCold|its magnetic field=oddField|and almost everything=oddVisit|by the end of this film=promise|this is mysteries=title',
+  1: 'wSpin@1.5|and it may have=wMoons@6|the kind that comes=wSpin4@9.5|so how much=wClose@18.6|uranus lies on=oddTilt|neptune though much=oddCold|its magnetic field=oddField|and almost all=oddVisit|this film sorts=promise|this is mysteries=title',
   2: 'rollTops|earth leans=tiltCompare|lies almost flat=rollOrbit|its rings and its main=bullseye',
   3: 'seasonWheel|one pole points=poleSun|half an orbit later=seasonNight|the poles that means=polarClock|someone born=lifeline|only near the equinoxes=equinoxDay',
   4: 'impact|the rings and moons would=debrisDisk|another idea=lostMoon|nobody knows=twoIdeas',
   5: 'thermo|the surprise is neptune=neptunePhoto|receives less than=sunlight|planets glow=twinGlow|neptune makes up=ledgerNeptune',
   6: 'ledgerUranus|jupiter saturn=fourGiants|interior had gone cold=interiorCut|either way a single=textbook',
-  7: 'grandTour|on the 24th of january=flybyPhoto|four days later=newsDays',
+  7: 'grandTour|on the twentyfourth of january=flybyPhoto|four days later=newsDays',
   8: 'v2True|the color comes=methane|only by stretching=v2False|it was the height=summer1986',
   9: 'kao|were waiting for=occTrack|something narrow and dark=ringsAppear',
   10: 'ringCount|and as dark as charcoal=charcoal|the brightest=epsilon|found two more rings=v2Rings|in 2005 hubble=outerRings',
@@ -25,12 +25,12 @@ const plan = {
   14: 'belts|yet the magnetosphere=emptyPlasma|at uranus there was=deadMoons|for nearly 40 years=brokeRules',
   15: 'crescent|in 2024 a team=reanalysis|the days before it arrived=daysBefore',
   17: 'windGauge|it had squashed=squeeze|on the side facing=volumeLoss',
-  18: 'calendar100|a squeeze like that=plasmaOut|it could also drive=electronsIn|if voyager two had=twoBubbles|one of the strangest=wTiming@9',
+  18: 'calendar100|a squeeze like that=plasmaOut|it could also drive=electronsIn|if voyager two had=twoBubbles|one of the strangest=wTiming@3',
   19: 'moonsAgain|webb has found carbon=arielPhoto|a study of mirandas=mirandaOcean',
   20: 'ledgerRevised|the other also found=fluxCard|that same year hubble=hstAurora|more than a decade=auroraPanels|17 hours 14 minutes=dayClock',
   21: 'seasonsSince|uranus reached equinox=equinox2007|hubble images taken=opalStrip|northern summer is=northSummer',
   22: 'wRings@24|in infrared light=webbRings|later that year=webbWide',
-  23: 'webbClose|reflected sunlight carries=fingerprint|in a pattern that=kbMatch|and the ice signatures=depthGradient|to the team these=visitorHint',
+  23: 'webbClose|reflected sunlight carries=fingerprint|and the small moons=kbMatch|and the ice signatures=depthGradient|to the team these=visitorHint',
   24: 'twoOrigins|perhaps it was the body=impactDebris|or perhaps later on=tidalBreak|either way the dark=beyondNeptune|the question from=openQuestion',
   25: 'exposures|it was a new moon=newMoonPhoto|it circles about=moonOrbits|even at its closest=tooFaint|it is the twentyninth=count29',
   26: 'webbAurora|the upper atmosphere=hotLayer|cooling a trend=coolingTrend',
@@ -38,23 +38,26 @@ const plan = {
   28: 'verdict|but the empty=verdictTiming|one spacecraft=farewell|what uranus is like=stillUnknown|uranus has a twin=twin',
   16: 'credits',
 };
-// Real Webb footage (ESA/Webb videos weic2310a, weic2332a, weic2602c) for the moving cold open and
-// the openings of ch15 and ch22, graded through the episode palette (the same ramp as grade()).
-const archives = { wZoom: 'footage-weic2310a', wRings: 'footage-weic2310a', wSpin: 'footage-weic2602c', wSpin4: 'footage-weic2602c', wTiming: 'footage-weic2602c', wClose: 'footage-weic2310a' };
+// Real moving footage for the cold open and two later beats, graded through the episode palette:
+// ESA/Webb weic2602c (rotation time-lapse) twice in ch01; NASA/Webb's S/2025 U1 discovery
+// time-lapse (moons orbiting) in ch01 and ch18; ESA/Webb weic2310a only where it really moves
+// (its zoom from 18.6 s) in ch01 and ch22.
+const archives = { wMoons: 'footage-s2025u1', wTiming: 'footage-s2025u1', wSpin: 'footage-weic2602c', wSpin4: 'footage-weic2602c', wClose: 'footage-weic2310a', wRings: 'footage-weic2310a' };
 const lut = (name) => 'lut3d=file=' + join(homedir(), '.cache/mots-tools/uranus', name + '.cube');
 const push = (rate) => `zoompan=z='1+${rate}*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1280x720:fps=24`;
+const spin = 'colorlevels=rimin=0.09:gimin=0.09:bimin=0.09,scale=1472:828,crop=1280:720,' + lut('glass-lut-lo');
 const archiveFilters = {
-  wZoom: 'setpts=PTS/3,fps=24,' + lut('glass-lut'),
-  wSpin: 'setpts=PTS/6,fps=24,colorlevels=rimin=0.09:gimin=0.09:bimin=0.09,scale=1472:828,crop=1280:720,' + lut('glass-lut-lo'),
-  wSpin4: 'setpts=PTS/3,fps=24,colorlevels=rimin=0.09:gimin=0.09:bimin=0.09,scale=1472:828,crop=1280:720,' + lut('glass-lut-lo'),
-  wTiming: 'setpts=PTS/1.5,fps=24,colorlevels=rimin=0.09:gimin=0.09:bimin=0.09,scale=1472:828,crop=1280:720,' + lut('glass-lut-lo'),
-  wClose: push(0.004) + ',' + lut('glass-lut'),
+  wSpin: 'setpts=PTS/1.25,fps=24,' + spin,
+  wSpin4: 'setpts=PTS/1.4,fps=24,' + spin,
+  wMoons: 'setpts=PTS/1.6,fps=24,scale=1600:900,crop=1280:720,' + lut('glass-lut'),
+  wTiming: 'fps=24,scale=1600:900,crop=1280:720,' + lut('glass-lut'),
+  wClose: 'setpts=PTS/2,fps=24,' + lut('glass-lut'),
   wRings: push(0.004) + ',' + lut('glass-lut'),
 };
 const credit = (k) => join(work, 'credit-' + k + '.png');
-const archiveOverlays = { wZoom: credit('zoom'), wRings: credit('zoom'), wSpin: credit('spin'), wSpin4: credit('spin4'), wTiming: credit('timing'), wClose: credit('zoom') };
+const archiveOverlays = { wMoons: credit('moons'), wTiming: credit('moonstiming'), wSpin: credit('spin'), wSpin4: credit('spin4'), wClose: credit('close'), wRings: credit('zoom') };
 // music-only holds after the big reveals (broken rules, the squeeze verdict, Webb's rings, the visitor, the new moon)
-const pads = { 14: 1.6, 18: 2.4, 22: 2.0, 24: 2.3, 25: 1.8 };
+const pads = { 14: 1.6, 18: 2.4, 20: 2.2, 22: 2.0, 24: 2.3, 25: 1.8, 26: 2.0 };
 const clean = (s) =>
   s
     .toLowerCase()
@@ -128,7 +131,7 @@ for (const [key, spec] of Object.entries(edits)) {
 // Chapter order follows the narration; each chapter dissolves from the last shot
 // of the one before and the backdrop clock runs through the whole episode.
 const story = readFileSync(fileURLToPath(new URL('../../docs/mysteries-of-the-sky/episodes/uranus/narration.md', import.meta.url)), 'utf8');
-const order = [...story.matchAll(/^## (\d+) · /gm)].map((m) => Number(m[1])).concat(16);
+const order = [...story.matchAll(/^## (\d+) · /gm)].map((m) => Number(m[1])).filter((n) => n !== 16).concat(16);
 const wordsIn = Object.fromEntries([...story.matchAll(/^## (\d+) · [^\n]+\n\n([^\n]+)/gm)].map((m) => [Number(m[1]), m[2].split(/\s+/).length]));
 const chapterLength = (n) => (n === 16 ? 11 : voiced(n) ? probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32) : wordsIn[n] / 3.1 + 0.32);
 const offsets = {},

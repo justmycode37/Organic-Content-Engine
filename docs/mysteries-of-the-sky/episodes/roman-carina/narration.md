@@ -80,7 +80,7 @@ So how do you turn millions of points of light into an answer? Each star's brigh
 
 ## 20 · The test, and its trap
 
-If the bubble really triggered star formation, the youngest stars should crowd into the shell and the clumps just beyond it, while stars nearer the central cluster should be older: a sequence of ages rippling outward. If the clumps formed on their own, you might expect no clear pattern. But remember the trap. The simulations showed that clues like these can mislead. That is why one bubble will never settle it. You need many bubbles, all measured the same way.
+If the bubble really triggered star formation, the youngest stars should crowd into the shell and the clumps just beyond it, while stars nearer the central cluster should be older: a sequence of ages rippling outward. If the clumps formed on their own, you might expect no clear pattern. But remember the trap. Even stars forming independently can line up in age, and the simulations showed that clues like these can mislead. That is why one bubble will never settle it. To estimate how many births a bubble caused, you need many bubbles, all measured the same way, and similar clouds beyond their reach to compare.
 
 ## 21 · Eta Carinae, just out of frame
 

@@ -108,7 +108,6 @@ const framings = {
   ventChange: ['1.08:640:360'],
   ppbChart: ['1.08:640:420'],
   missions: ['1.06:640:360'],
-  budget: ['1.06:640:330'],
   tempProfile: ['1.08:700:380'],
 };
 for (const [key, spec] of Object.entries(edits)) {

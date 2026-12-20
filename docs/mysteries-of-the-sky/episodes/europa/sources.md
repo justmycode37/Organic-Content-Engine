@@ -20,7 +20,7 @@ taken from memory of the paper rather than re-read this round.
 | JIA-18 | Jia et al. 2018, *Nature Astronomy* 2, 459: plume signature in Galileo magnetometer data from the 1997 flyby (not fetched) |
 | PAGANINI-19 | Paganini et al. 2019, *Nature Astronomy* 4, 266: Keck, water vapour on 1 of 17 nights (2016–17) |
 | WEBB-23 | [ESA/Webb weic2323](https://esawebb.org/news/weic2323/) · [NASA: Webb finds carbon source on Europa](https://science.nasa.gov/missions/webb/nasas-webb-finds-carbon-source-on-surface-of-jupiters-moon-europa) (CO2 concentrated in Tara Regio, likely from the ocean, recent; no plume seen in the Nov 2022 observation; Villanueva et al. and Trumbo & Brown 2023, *Science*) |
-| ROTH-26 | [SwRI: "SwRI findings reconsider the existence of Europa's vapor plumes" (May 2026)](https://www.swri.org/newsroom/press-releases/swri-findings-reconsider-the-existence-of-europa-s-vapor-plumes) · [EurekAlert release](https://www.eurekalert.org/news-releases/1128508) · [phys.org](https://phys.org/news/2026-05-reconsider-europa-vapor-plumes.html) · [Science News](https://www.sciencenews.org/article/europa-moon-no-water-plumes-space): Hubble STIS 1999 and 2012–2020; pointing/geometry errors can mimic plumes; confidence from 99.9% to below 90% |
+| ROTH-26 | [SwRI: "SwRI findings reconsider the existence of Europa's vapor plumes" (May 2026)](https://www.swri.org/newsroom/press-releases/swri-findings-reconsider-the-existence-of-europa-s-vapor-plumes) · [EurekAlert release](https://www.eurekalert.org/news-releases/1128508) · [phys.org](https://phys.org/news/2026-05-reconsider-europa-vapor-plumes.html) · [Science News](https://www.sciencenews.org/article/europa-moon-no-water-plumes-space) · [EPSC2026-780 abstract](https://meetingorganizer.copernicus.org/EPSC2026/EPSC2026-780.html) (r4: years verified there — STIS data "acquired in 1999 and between 2012 and 2020"; the A&A paper, doi 10.1051/0004-6361/202659406, returns 403 to automated fetches; the SwRI page says only "the last 14 years"): Hubble STIS 1999 and 2012–2020; pointing/geometry errors can mimic plumes; confidence from 99.9% to below 90% |
 | AGU-26 | r2: claim **cut**. The AGU26 abstract P42A-06 (Brown, Trumbo, Nimmo, 10 Dec 2026; [abstract](https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2092244)) reports plume vapour varying much less than the particle jets and says models "require serious reevaluation"; it does not claim sublimation. The sublimation wording appeared only in news coverage, so the film no longer mentions Enceladus. |
 | TEMP | r2: [NASA Europa FAQ/facts](https://science.nasa.gov/jupiter/jupiter-moons/europa/) — surface "as high as approximately 140 Kelvin" in dark equatorial material; 140 K ≈ −133 °C, spoken "about minus one hundred and thirty degrees" |
 | LEVIN-25 | r2: Levin et al., "Europa's ice thickness and subsurface structure characterized by the Juno microwave radiometer", *Nature Astronomy*, online 17 Dec 2025 (Jan 2026 issue, pp. 84–91), [doi:10.1038/s41550-025-02718-0](https://doi.org/10.1038/s41550-025-02718-0): conductive shell 29 ± 10 km; "cracks, pores or other scatterers extending to depths of hundreds of metres … smaller than a few centimetres in radius" |
@@ -46,14 +46,14 @@ taken from memory of the paper rather than re-read this round.
 | 03 | Voyager 2 flew past in July 1979; long dark lines; almost no craters | PIA00459 (9 Jul 1979). |
 | 04 | 1:2:4 resonance; orbit kept slightly eccentric; tidal flexing heats; Io most volcanic | NASA-FACTS. |
 | 05 | Galileo arrived 1995; double ridges; chaos; Conamara rafts several km, rotated | PIA01127, PIA01403, PIA01641 captions. |
-| 06–08 | Magnetometer on a long boom; Jupiter's field tilted, seen by Europa reversing about every 11 h; 3 Jan 2000 flyby at 351 km with Jupiter's field opposite; induced field flipped; salty water within ~200 km | JPL-2000, Kivelson 2000. Jupiter's dipole tilt ≈ 10°; synodic period at Europa ≈ 11.1 h. |
+| 06–08 | Magnetometer on a long boom; Jupiter's field tilted, seen by Europa reversing about every 11 h; 3 Jan 2000 flyby at 351 km with Jupiter's field opposite; induced field flipped; salty water within ~200 km | JPL-2000, Kivelson 2000. Jupiter's dipole tilt ≈ 10°; synodic period at Europa ≈ 11.1 h. r4: the ch06 "disturbance" beat no longer draws a magnetometer-like curve (Kivelson 2000 E4/E26 traces were not obtained); it shows field-direction arrows along Galileo's path, bending near Europa, tagged "schematic: field direction, not data". The cold open adds a 3.5 s flash-forward of the 3 Jan 2000 flip (schematic). |
 | 28 | at the time, the magnetometer was the only sign the ocean exists now | JPL-2000 (Torrence Johnson's remark). |
 | 10 | Galileo ~8 years at Jupiter; steered into Jupiter Sept 2003 to protect Europa | NASA Galileo mission pages (impact 21 Sep 2003). |
 | 11 | 2011, Britney Schmidt et al., Thera Macula, lens of water a few km down, Great Lakes volume | SCHMIDT-11 (lens ~3 km down; spoken as "a few kilometres"). |
 | 27 | 2022, Riley Culberg's team, Greenland double ridge over a refreezing water pocket | CULBERG-22 (not fetched; matches the published abstract as remembered). The Greenland photo is a generic IceBridge view, labelled "not the studied ridge". |
 | 12 | Dec 2012 Hubble UV, Lorenz Roth, H and O over the south pole, plumes ~200 km | ROTH-14. |
 | 13 | Sparks: 3 of 10 transits showed possible plumes; a 2016 candidate in the same place as one of them; Galileo reanalysis found a field bend plus radio (plasma-wave) noise; Keck 1 night of 17 | SPARKS (2016 paper = the 10 transits of 2014–15; the 2016 observation is Sparks 2017), JIA-18 (magnetometer + plasma-wave data). r2 wording separates the two. The magnetometer curves at ch06 and ch13 are drawn shapes, labelled "schematic, not data". |
-| 14 | Webb late 2022 saw none; Juno 2022 searched, detected none; May 2026 Roth reanalysis of 1999 and 2012–2020; confidence 99.9% → below 90% | WEBB-23, PIA25694, ROTH-26. r2: the bar animates from 99.9% to just under the 90% mark and the label reads "below 90%" (no invented endpoint; the region below 90% is drawn as a fading range). r3: the number belongs to Roth's own 2012 south-pole emission signal (SwRI release), so the re-hook now shows PIA17660 (the 2012 composite) under two threshold labels — "2014 paper: 99.9%" struck through, "2026 re-check: below 90%". Sparks' separate 2014/2016 transit candidates (PIA21443) stay in ch13 only. |
+| 14 | Webb late 2022 saw none; Juno 2022 searched, detected none; May 2026 Roth reanalysis of 1999 and 2012–2020; confidence 99.9% → below 90% | WEBB-23, PIA25694, ROTH-26. r2: the bar animates from 99.9% to just under the 90% mark and the label reads "below 90%" (no invented endpoint; the region below 90% is drawn as a fading range). r3: the number belongs to Roth's own 2012 south-pole emission signal (SwRI release), so the re-hook now shows PIA17660 (the 2012 composite) under two threshold labels — "2014 paper: 99.9%" struck through, "2026 re-check: below 90%". r4: no source ties the 99.9% to one paper (Roth: "our original 99.9% confidence in the plumes' existence"), so the struck label now reads "Original claim: 99.9% confident"; PIA17660 runs large into the frame, its pixel blocks ringed. Sparks' separate 2014/2016 transit candidates (PIA21443) stay in ch13 only. |
 | 15 | Not proof of no plumes; small or rare plumes could go unnoticed | ROTH-26 (authors' own caveat). r2: Enceladus/AGU sentences cut (see AGU-26). |
 | 17 | Tara Regio yellowish; JPL lab salt turned yellow; 2019 Hubble 450 nm; NaCl | SALT-19. |
 | 18 | 2023 Webb: CO2 concentrated in Tara Regio, likely from inside (probably the ocean), recent; transport to the surface uncertain; later Webb: ice still changing | WEBB-23; Cartwright et al. 2025 (crystalline ice in Tara Regio). r2 adds the "likely" and the transport caveat. |
@@ -77,21 +77,22 @@ taken from memory of the paper rather than re-read this round.
 | rafts.jpg | PIA01127 | NASA/JPL/University of Arizona |
 | chaos.jpg | PIA01403 | NASA/JPL |
 | thera.jpg | PIA02099 | NASA/JPL/University of Arizona |
-| ridges.jpg | PIA01641 | NASA/JPL/DLR (r2: shown in a smaller window, ≥ 1.7 source pixels per screen pixel) |
+| ridges.jpg | PIA01641 (1,950 × 850, the largest release; mosaic with notched margins) | NASA/JPL/DLR · r4: ch27 only, a 600 × 367 window into the mosaic's clean centre at 1.5 source px per screen px (r3's 0.76× crop fixed). The only larger double-ridge frames on hand are PIA26332 crops, already on screen twice. |
 | ridgesSru.jpg | PIA26332 (cropped clear of the white corner wedges, 3,320 × 2,180 → 2,600 px) | NASA/JPL-Caltech/SwRI |
 | seaIce.jpg | GSFC_20171208_Archive_e001613, "Refrozen lead", Bellingshausen Sea, 19 Oct 2012 | NASA/George Hale |
 | galileoBay.jpg | s34-71-000ak, STS-34: Galileo/IUS tilted up in Atlantis's payload bay, Oct 1989 | NASA |
-| deploy.jpg | NASA s34-72-070 (r2: no longer on screen; replaced by galileoBay.jpg) | NASA |
+| deploy.jpg | NASA s34-72-070 (Galileo deployed from Atlantis) | NASA · on screen once: a ch22 caseChain backdrop (r3/r4). galileoBay.jpg (s34-71-000ak) is a different photo, used twice (ch05, ch10). |
 | plumes.jpg | PIA21443 | NASA/ESA/W. Sparks (STScI)/USGS Astrogeology; in-image "Plume" labels, arrows and years removed and redrawn in the film's style |
 | plumeGfx.jpg | PIA17660 | NASA/ESA/L. Roth (SwRI/University of Cologne) · r3: ch12 and the ch14 re-hook (2 uses); the blocks are Hubble's own pixels |
-| taraGal.jpg | PIA01295 (1200×675 release version, Galileo natural + enhanced colour, Tara Regio yellowish left of centre) | NASA/JPL/University of Arizona · r3: ch17 (Tara Regio ringed) and the ch18 clue stack backdrop |
-| agenor.jpg | PIA23873 "Chaos Near Agenor Linea" | NASA/JPL-Caltech/SETI Institute · r3: ch26 verdict backdrop |
+| taraGal.jpg | PIA01295, 520 × 260 (corrected: r3's "1200×675" was wrong; NASA Image Library ~orig and the Photojournal TIFF are both 520 × 260, no larger version exists) | NASA/JPL/University of Arizona · r4: ch17 in a 910 × 455 window (≈ 1.75×, was 3.1× full-bleed) and ch18 clue stack in a 380 × 340 window (≈ 1.3×, was 4.1× crushed backdrop), Tara Regio ringed in both |
+| agenor.jpg | PIA23873 "Chaos Near Agenor Linea" | NASA/JPL-Caltech/SETI Institute · r3: ch22 first backdrop and ch26 verdict backdrop |
 | junoStrip.jpg | PIA25330 | NASA/JPL-Caltech/SwRI/MSSS |
 | junoNight.jpg | PIA25694 | NASA/JPL-Caltech/SwRI/MSSS, processing Brian Swift, CC BY 3.0 |
 | junoGill.jpg | PIA25695 | NASA/JPL-Caltech/SwRI/MSSS, processing Kevin M. Gill, CC BY 3.0 |
-| junoClose.jpg | PIA25696 | NASA/JPL-Caltech/SwRI/MSSS, processing Paul Schenk, CC BY 3.0 |
+| junoClose.jpg | PIA25696 | NASA/JPL-Caltech/SwRI/MSSS, processing Paul Schenk, CC BY 3.0 · r4: ch20 and the ch21 volume balls (2 uses; ch09 no longer uses it) |
 | junoBjorn.jpg | PIA26331 | "Image data: NASA/JPL-Caltech/SwRI/MSSS, Image processing: Björn Jónsson (CC BY 3.0)" (confirmed on the Photojournal page). Credited on screen at the ch19 and ch22 uses. |
-| sru.jpg | PIA26332 | NASA/JPL-Caltech/SwRI |
+| sru.jpg | PIA26332 | NASA/JPL-Caltech/SwRI · same release as ridgesSru.jpg: PIA26332 is on screen twice (ch05 ridges, ch20 age bar) |
+| jupiterCas.jpg | PIA04866, Cassini's true-colour Jupiter portrait (1,920 × 2,400) | NASA/JPL/Space Science Institute (public domain) · r4: ch25 Juice timeline backdrop (1 use) |
 | saltLab.jpg | PIA23273 | NASA/JPL-Caltech |
 | webbEuropa.jpg | weic2323a | NASA, ESA, CSA, G. Villanueva (NASA/GSFC), S. Trumbo (Cornell), A. Pagan (STScI), CC BY 4.0 |
 | clipperRoom.jpg | PIA26061 | NASA/JPL-Caltech |
@@ -125,7 +126,7 @@ Each cut carries a credit line on a PNG overlay with a dark scrim.
 | fx-jrt | Eichstädt, "Juno PJ 45 Europa real-time flyby" ([id 14076](https://www.missionjuno.swri.edu/junocam/processing?id=14076), [YouTube Xv7PghiF2CY](https://www.youtube.com/watch?v=Xv7PghiF2CY)), source 24–74 s | 3 cuts | NASA/JPL/SwRI/MSSS/Gerald Eichstädt, CC BY 3.0 |
 | fx-lc-earth, fx-lc-lift, fx-lc-boost, fx-lc-fair | KSC-20241014-VP-CDC01-0001 "NASA's SpaceX Europa Clipper Live Launch Coverage – 4K" (images.nasa.gov), file times ≈ 3983–3997, 4176–4184, 4260–4278, 4280–4292 s, cropped clear of the burned-in broadcast graphics | 4 cuts, 0:03 and 0:16–0:24 | NASA; onboard rocket views are SpaceX camera feeds inside NASA's broadcast, credited "NASA/SpaceX" |
 | fx-lift (tower camera) | JPL-20241014-CLIPPRf-0002 "NASA's Europa Clipper Mission Launches From Kennedy Space Center (Highlights)", ≈ 0:13 | 1 cut | NASA/JPL-Caltech (r3: per launch metadata) |
-| fx-plume | JPL-20220310-CLIPPRf-0001 "NASA's Europa Clipper Mission Animations", ≈ 9:43–9:58 of the source | ch14 opening ("But nobody saw a plume clearly") | NASA/JPL-Caltech; tagged ANIMATION in frame |
+| fx-plume | JPL-20220310-CLIPPRf-0001 "NASA's Europa Clipper Mission Animations", ≈ 9:43–9:58 of the source | ch14 opening ("But nobody saw a plume clearly") | NASA/JPL-Caltech; tagged ANIMATION in frame · r4: no longer used; ch14 now opens on fx-jrt (Eichstädt real-time JunoCam reconstruction, 38–41 s) so the chapter and its Short start on real footage |
 
 fx-anim, fx-pad and fx-stage2 (r1 cold open) are no longer used. Jónsson's own PJ45 flyby animations are CC BY-NC-SA and were not used.
 
@@ -142,4 +143,11 @@ trajectories, flyby petals and spacecraft are labelled "schematic" in frame; plu
 
 ## r3 asset reuse (no image more than twice)
 
-caseChain (ch22) backdrops changed from rafts/jupiterVoy/galColor/saltLab/plumes to ridges (PIA01641), junoNight (PIA25694), deploy (Galileo in Atlantis, s34), webbSpace (Webb launch) and hubble (STS-125). ridgesEcho (ch27) now uses PIA01641 instead of a third PIA26332 crop. Opening JunoCam movies are labelled "reconstructed from real JunoCam images" on screen and in the credits.
+caseChain (ch22) backdrops changed from rafts/jupiterVoy/galColor/saltLab/plumes to agenor (PIA23873), junoNight (PIA25694), deploy (Galileo in Atlantis, s34), webbSpace (Webb launch) and hubble (STS-125). ridgesEcho (ch27) now uses PIA01641 (windowed in the mosaic's clean centre) instead of a third PIA26332 use. ch09 adds a real-image payoff (PIA19048, its second use). Opening JunoCam movies are labelled "reconstructed from real JunoCam images" on screen and in the credits.
+
+## r4 asset changes
+
+- ch09: the water balls now sit over PIA19048 (Galileo's Europa) as one continuous shot from "gather all of" to the hold (twiceReal merged into it); PIA19048 shots: ch09 and ch20 (2).
+- ch21 volume balls over PIA25696 (junoClose, 2nd use). ch25 Juice timeline over PIA04866 (new). ch23 crescent paired with the E-THEMIS approach frame (earthIR's 2nd scene, same shot as its full-bleed use).
+- Webb (weic2323a) and Juice (JMC Earth) frames run full-bleed; the Hubble/Galileo composite PIA17660 fills the right of the frame with no window.
+- Caption spelling: subtitles follow the narration's British spelling; years and measured numbers are digits (e.g. "800 million kilometres", "99.9 per cent", "29 kilometres").

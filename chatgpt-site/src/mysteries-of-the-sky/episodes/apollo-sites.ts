@@ -72,6 +72,11 @@ import surveyorUrl from './apollo-sites/surveyor.jpg';
 import surveyorBeanUrl from './apollo-sites/surveyorBean.jpg';
 import surveyorCraterUrl from './apollo-sites/surveyorCrater.jpg';
 import t11Url from './apollo-sites/t11.jpg';
+import a17PassUrl from './apollo-sites/a17Pass.jpg';
+import a17HaloSUrl from './apollo-sites/a17HaloS.jpg';
+import a15HaloSUrl from './apollo-sites/a15HaloS.jpg';
+import flag16Url from './apollo-sites/flag16.jpg';
+import flag17Url from './apollo-sites/flag17.jpg';
 import t12Url from './apollo-sites/t12.jpg';
 import t14Url from './apollo-sites/t14.jpg';
 import t15Url from './apollo-sites/t15.jpg';
@@ -100,7 +105,7 @@ import haloSUrl from './apollo-sites/haloS.jpg';
 import survCloseUrl from './apollo-sites/survClose.jpg';
 
 setTimeline(words as [string, number][]);
-const raw = {a11Close: load(a11CloseUrl), a11High: load(a11HighUrl), a11Low: load(a11LowUrl), a11Mid: load(a11MidUrl), a11Mod: load(a11ModUrl), a11Wide: load(a11WideUrl), a12Close: load(a12CloseUrl), a12Low: load(a12LowUrl), a12Mid: load(a12MidUrl), a12Surv: load(a12SurvUrl), a14Close: load(a14CloseUrl), a14Cone: load(a14ConeUrl), a14Lm: load(a14LmUrl), a14Mid: load(a14MidUrl), a14Rim: load(a14RimUrl), a15Close: load(a15CloseUrl), a15Halo: load(a15HaloUrl), a15Low: load(a15LowUrl), a15Mid: load(a15MidUrl), a16Close: load(a16CloseUrl), a16Lm: load(a16LmUrl), a16Low: load(a16LowUrl), a16LowClose: load(a16LowCloseUrl), a16Mid: load(a16MidUrl), a17Close: load(a17CloseUrl), a17Flag: load(a17FlagUrl), a17High: load(a17HighUrl), a17Low: load(a17LowUrl), a17Mid: load(a17MidUrl), a17Wide: load(a17WideUrl), aldrin: load(aldrinUrl), aldrinFlag: load(aldrinFlagUrl), aldrinLeg: load(aldrinLegUrl), artemisView: load(artemisViewUrl), artemisWindow: load(artemisWindowUrl), bootprint: load(bootprintUrl), cernanLrv: load(cernanLrvUrl), coneBoulder: load(coneBoulderUrl), coneFlank: load(coneFlankUrl), earthset: load(earthsetUrl), easep: load(easepUrl), flagWindow: load(flagWindowUrl), flip0: load(flip0Url), flip1: load(flip1Url), flip2: load(flip2Url), flip3: load(flip3Url), flip4: load(flip4Url), flip5: load(flip5Url), hadley: load(hadleyUrl), irwin: load(irwinUrl), liftoff: load(liftoffUrl), lrrr: load(lrrrUrl), orange: load(orangeUrl), orientale: load(orientaleUrl), rille: load(rilleUrl), schmitt: load(schmittUrl), sivb13: load(sivb13Url), sivb14: load(sivb14Url), sivb15: load(sivb15Url), sivb17: load(sivb17Url), surveyor: load(surveyorUrl), surveyorBean: load(surveyorBeanUrl), surveyorCrater: load(surveyorCraterUrl), t11: load(t11Url), t12: load(t12Url), t14: load(t14Url), t15: load(t15Url), t16: load(t16Url), t17: load(t17Url), tracy: load(tracyUrl), young: load(youngUrl), a11Nac: load(a11NacUrl), fs16_0: load(fs160Url), fs16_1: load(fs161Url), fs16_2: load(fs162Url), fs16_3: load(fs163Url), fs16_4: load(fs164Url), fs11_0: load(fs110Url), fs11_1: load(fs111Url), fs11_2: load(fs112Url), fs11_3: load(fs113Url), laser: load(laserUrl), lrrr14: load(lrrr14Url), family: load(familyUrl), rover15: load(rover15Url), haloS: load(haloSUrl), survClose: load(survCloseUrl), imp0: load(imp0Url), sivb16: load(sivb16Url), imp1: load(imp1Url)};
+const raw = {a11Close: load(a11CloseUrl), a11High: load(a11HighUrl), a11Low: load(a11LowUrl), a11Mid: load(a11MidUrl), a11Mod: load(a11ModUrl), a11Wide: load(a11WideUrl), a12Close: load(a12CloseUrl), a12Low: load(a12LowUrl), a12Mid: load(a12MidUrl), a12Surv: load(a12SurvUrl), a14Close: load(a14CloseUrl), a14Cone: load(a14ConeUrl), a14Lm: load(a14LmUrl), a14Mid: load(a14MidUrl), a14Rim: load(a14RimUrl), a15Close: load(a15CloseUrl), a15Halo: load(a15HaloUrl), a15Low: load(a15LowUrl), a15Mid: load(a15MidUrl), a16Close: load(a16CloseUrl), a16Lm: load(a16LmUrl), a16Low: load(a16LowUrl), a16LowClose: load(a16LowCloseUrl), a16Mid: load(a16MidUrl), a17Close: load(a17CloseUrl), a17Flag: load(a17FlagUrl), a17High: load(a17HighUrl), a17Low: load(a17LowUrl), a17Mid: load(a17MidUrl), a17Wide: load(a17WideUrl), aldrin: load(aldrinUrl), aldrinFlag: load(aldrinFlagUrl), aldrinLeg: load(aldrinLegUrl), artemisView: load(artemisViewUrl), artemisWindow: load(artemisWindowUrl), bootprint: load(bootprintUrl), cernanLrv: load(cernanLrvUrl), coneBoulder: load(coneBoulderUrl), coneFlank: load(coneFlankUrl), earthset: load(earthsetUrl), easep: load(easepUrl), flagWindow: load(flagWindowUrl), flip0: load(flip0Url), flip1: load(flip1Url), flip2: load(flip2Url), flip3: load(flip3Url), flip4: load(flip4Url), flip5: load(flip5Url), hadley: load(hadleyUrl), irwin: load(irwinUrl), liftoff: load(liftoffUrl), lrrr: load(lrrrUrl), orange: load(orangeUrl), orientale: load(orientaleUrl), rille: load(rilleUrl), schmitt: load(schmittUrl), sivb13: load(sivb13Url), sivb14: load(sivb14Url), sivb15: load(sivb15Url), sivb17: load(sivb17Url), surveyor: load(surveyorUrl), surveyorBean: load(surveyorBeanUrl), surveyorCrater: load(surveyorCraterUrl), t11: load(t11Url), t12: load(t12Url), t14: load(t14Url), t15: load(t15Url), t16: load(t16Url), t17: load(t17Url), tracy: load(tracyUrl), young: load(youngUrl), a11Nac: load(a11NacUrl), fs16_0: load(fs160Url), fs16_1: load(fs161Url), fs16_2: load(fs162Url), fs16_3: load(fs163Url), fs16_4: load(fs164Url), fs11_0: load(fs110Url), fs11_1: load(fs111Url), fs11_2: load(fs112Url), fs11_3: load(fs113Url), laser: load(laserUrl), lrrr14: load(lrrr14Url), family: load(familyUrl), rover15: load(rover15Url), haloS: load(haloSUrl), survClose: load(survCloseUrl), imp0: load(imp0Url), sivb16: load(sivb16Url), imp1: load(imp1Url), a17Pass: load(a17PassUrl), a17HaloS: load(a17HaloSUrl), a15HaloS: load(a15HaloSUrl), flag16: load(flag16Url), flag17: load(flag17Url)};
 
 const P: Record<string, HTMLCanvasElement> = {};
 // Lunar greys map onto a dusk ramp with plum, wine and brick in the shadows.
@@ -198,7 +203,11 @@ function tagAt(x: number, y: number, s: string, a: number, dx = 70, dy = -50, si
   c.globalAlpha *= a;
   line([[x + Math.sign(dx) * 10, y + Math.sign(dy) * 8], [x + dx, y + dy]], '#fff4e8cc', 2);
   c.restore();
-  label(s, x + dx + (dx >= 0 ? 8 : -8), y + dy + (dy < 0 ? -4 : size), a, size, col, dx >= 0 ? 'left' : 'right');
+  const tx = x + dx + (dx >= 0 ? 8 : -8),
+    ty = y + dy + (dy < 0 ? -4 : size),
+    tw = s.length * size * 0.5 + 16;
+  panel(dx >= 0 ? tx - 8 : tx - tw + 8, ty - size - 4, tw, size + 14, a * 0.8);
+  label(s, tx, ty, a, size, col, dx >= 0 ? 'left' : 'right');
 }
 /** A measured number, in the one accent colour, only while it is spoken. */
 function num(s: string, x: number, y: number, a: number, size = 30, align: CanvasTextAlign = 'left', said = '') {
@@ -219,6 +228,16 @@ function panel(x: number, y: number, w: number, h: number, a = 1) {
 }
 function schematic(a = 1, s = 'schematic', x = 1176, y = 116) {
   label(s, x, y, a, 18, muted, 'right');
+}
+/** A hard cut to a full-frame photo for a few seconds inside a long hold; returns true while it is on screen. */
+function cutaway(t: number, t0: number, t1: number, key: string, fx: number, fy: number, caption: string, z0 = 1.04) {
+  if (!(t >= t0 && t < t1)) return false;
+  fill();
+  framed(P[key], W / 2, H / 2, W + 80, H + 80, z0 + 0.012 * (t - t0), fx, fy);
+  c.fillStyle = grad(0, H - 160, 0, 160, ['rgba(13,10,30,0)', 'rgba(13,10,30,0.7)']);
+  c.fillRect(-40, H - 160, W + 80, 200);
+  label(caption, 104, 636, 1, 18, muted);
+  return true;
 }
 function counter(v: number, digits = 0) {
   return v.toLocaleString('en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -404,14 +423,46 @@ const NAC11 = 'LROC NAC frame M175124932R, 5 Nov 2011, from 24 km · NASA/GSFC/A
 // A single dated frame, flipped east-right; Eagle at (0.5, 0.543), Armstrong's track runs east to Little West.
 const A11_LM: [number, number] = [0.5, 0.543];
 const A11_TRACK: [number, number][] = [[0.515, 0.575], [0.56, 0.585], [0.61, 0.59], [0.655, 0.592]];
+// The proof under the claim: a raw LROC frame of the Apollo 16 site (no third-party marks), the flag ringed,
+// with our own enlargement of the few pixels around it. Source 1000 px wide, shown at <= 1.5x.
+const A16_FLAG: [number, number] = [481 / 1000, 214 / 562];
+function flagProof(t: number, g: number) {
+  fill();
+  const im = P.flag16,
+    z = 1.0 + 0.05 * ease(t, 0, 2.2);
+  framed(im, W / 2, H / 2, W + 80, H + 80, z, A16_FLAG[0], A16_FLAG[1]);
+  const [x, y] = framedPoint(im, W / 2, H / 2, W + 80, H + 80, z, A16_FLAG[0], A16_FLAG[1], ...A16_FLAG);
+  scrim(220);
+  ringAt(x, y, 18, ease(t, 0.1, 0.4), coral, 3);
+  // enlargement inset: 44 x 30 source pixels around the flag, drawn 6x
+  const ia = ease(t, 0.3, 0.6);
+  if (ia > 0) {
+    c.save();
+    c.globalAlpha *= ia;
+    panel(864, 96, 312, 236, 1);
+    c.imageSmoothingEnabled = true;
+    c.drawImage(im, 481 - 22, 214 - 13, 44, 30, 880, 110, 280, 190);
+    c.strokeStyle = '#efc9ae88';
+    c.lineWidth = 2;
+    c.strokeRect(880, 110, 280, 190);
+    c.restore();
+    ringAt(880 + 22 * (280 / 44), 110 + 13 * (190 / 30), 26, ia, coral, 3);
+    label('6× enlargement: flag and shadow', 1160, 324, ia, 18, ink, 'right');
+  }
+  label('Three Apollo flags cast clear shadows.', 104, 590, ease(t, 0.05, 0.3), 30, ink, 'left', 'title');
+  label('Apollo 16 site · LROC NAC M175179080L · NASA/GSFC/Arizona State University', 104, 636, 1, 18, muted);
+  void g;
+}
 function a11Open(t: number, g: number) {
   photo('a11Nac', 0.5, 0.54, NAC11, {
     z: 1.08,
     rate: 0.022,
     title: 'Tranquility Base',
     sub: 'photographed from orbit on 5 November 2011',
+    dark: 0.55,
     over: (tt, _g, pt) => {
       const [x, y] = pt(...A11_LM);
+      tagAt(x, y, 'no flag shadow here', ease(tt, cue('decades later') + 0.1, cue('decades later') + 0.6) * (1 - on(tt, 'the lander is still', 0.4)), 90, -70, 20, coral);
       ringAt(x, y, 30, on(tt, 'the lander is still', 0.8));
       tagAt(x, y, 'Eagle’s descent stage', on(tt, 'the lander is still', 0.8), -90, -80);
       const k = on(tt, 'so are the paths', 1.6);
@@ -427,32 +478,42 @@ function a11Open(t: number, g: number) {
     },
   })(t, g);
 }
-const siteRows: [string, string, string][] = [
-  ['a11Mid', 'Apollo 11', 'July 1969'],
-  ['a12Mid', 'Apollo 12', 'Nov 1969'],
-  ['a14Mid', 'Apollo 14', 'Feb 1971'],
-  ['a15Mid', 'Apollo 15', 'July 1971'],
-  ['a16Mid', 'Apollo 16', 'April 1972'],
-  ['a17Mid', 'Apollo 17', 'Dec 1972'],
+const siteRows: [string, string, string, number, number][] = [
+  ['a11Mid', 'Apollo 11', 'July 1969', 0.5, 0.5],
+  ['a12Mid', 'Apollo 12', 'November 1969', 0.5, 0.5],
+  ['a14Mid', 'Apollo 14', 'February 1971', 0.5, 0.5],
+  ['a15Mid', 'Apollo 15', 'July 1971', 0.5, 0.5],
+  ['a16Mid', 'Apollo 16', 'April 1972', 0.5, 0.5],
+  ['a17Pass', 'Apollo 17', 'December 1972', 0.7071, 0.503],
 ];
+/** Six fast full-frame cuts, one landing site each, the lander ringed. */
 function sixSites(t: number, g: number) {
-  bg(g, 0.3, 60, 7);
-  label('Six landing sites, seen from orbit', 104, 118, ease(t, 0.1, 0.8), 30, ink, 'left', 'title');
-  siteRows.forEach(([key, name, when], i) => {
-    const cx = 280 + (i % 3) * 360,
-      cy = 266 + Math.floor(i / 3) * 236,
-      a = ease(t, 0.25 + i * 0.35, 0.9 + i * 0.35);
-    tile(key, cx, cy, 344, 214, 1.05 + 0.02 * t, 0.5, 0.5, a);
-    ringAt(cx, cy, 16, a * ease(t, 1.2 + i * 0.35, 1.8 + i * 0.35), '#ffd9c9', 2);
-    label(name, cx - 160, cy + 96, a, 20, ink);
-    label(when, cx + 160, cy + 96, a, 18, blush, 'right');
+  fill();
+  const step = Math.max(0.45, (cue('half a century') - 0.05) / 6),
+    i = Math.min(5, Math.floor(t / step)),
+    [key, name, when, u, v] = siteRows[i],
+    tt = t - i * step;
+  const z = (key === 'a17Pass' ? 1.9 : 1.2) + 0.05 * tt;
+  framed(P[key], W / 2, H / 2, W + 80, H + 80, z, u, v);
+  const [x, y] = framedPoint(P[key], W / 2, H / 2, W + 80, H + 80, z, u, v, u, v);
+  scrim(200);
+  c.fillStyle = grad(0, 0, 0, 230, ['rgba(13,10,30,0.75)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W + 80, 270);
+  ringAt(x, y, 22, ease(tt, 0.05, 0.3), '#ffd9c9', 2.5);
+  text('six landing sites, seen from orbit', 104, 118, 28, ink, 'left', 'title');
+  text(name, 104, 170, 34, ink, 'left', 'title');
+  text(when, 104, 206, 22, blush);
+  siteRows.forEach((_, k) => {
+    c.fillStyle = k === i ? '#efc9ae' : '#3d162e';
+    c.fillRect(1176 - (6 - k) * 50, 112, 42, 8);
   });
-  label('the lander sits at the centre of every frame', 104, 636, ease(t, 2.6, 3.4), 18, muted);
+  text('lander ringed · ' + LROC, 104, 636, 18, muted);
+  void g;
 }
-/** Then and now, full frame: the 1969 surface photograph wipes into the view from orbit. */
+/** Then and now, full frame: the 1969 surface photograph wipes into the view from orbit, then the first flag. */
 function thenNow(t: number, g: number) {
   fill();
-  const w = ease(t, cue('half a century') + 0.4, cue('half a century') + 1.8);
+  const w = ease(t, 0.15, 1.25);
   framed(P.aldrinLeg, W / 2, H / 2, W + 80, H + 80, 1.06 + 0.012 * t, 0.42, 0.42);
   const xw = W + 40 - (W + 80) * w,
     zo = 1.22 + 0.014 * t;
@@ -466,35 +527,18 @@ function thenNow(t: number, g: number) {
     lensGlow(xw, H / 2, 260, '#ffd9c9', 0.25);
     line([[xw, -40], [xw, H + 40]], '#fff4e8', 3);
   }
-  // each question gets its own picture: the first flag, then the bootprints
-  const f1 = ease(t, cue('what happened to') - 0.3, cue('what happened to') + 0.4),
-    f2 = ease(t, cue('and how long') - 0.3, cue('and how long') + 0.4);
-  if (f1 > 0) {
-    c.save();
-    c.globalAlpha = f1;
-    framed(P.flagWindow, W / 2, H / 2, W + 80, H + 80, 1.1 + 0.02 * t, 0.43, 0.4);
-    c.restore();
-  }
-  if (f2 > 0) {
-    c.save();
-    c.globalAlpha = f2;
-    framed(P.a11Close, W / 2, H / 2, W + 80, H + 80, 1.05 + 0.02 * t, 0.5, 0.5);
-    c.restore();
-  }
+  // a hard cut to the first flag, so the two lines never overlap
+  const f1 = t >= cue('what happened to') - 0.1 ? 1 : 0;
+  if (f1) framed(P.flagWindow, W / 2, H / 2, W + 80, H + 80, 1.1 + 0.02 * t, 0.43, 0.4);
   scrim(210);
   const [lx, ly] = framedPoint(P.a11Mod, W / 2, H / 2, W + 80, H + 80, zo, 0.5, 0.5, 0.495, 0.5);
-  ringAt(lx, ly, 24, ease(t, cue('half a century') + 1.2, cue('half a century') + 1.9) * (1 - f1));
-  label('1969 · on the surface', 104, 150, ease(t, 0.2, 0.8) * (1 - w), 30, ink, 'left', 'title');
+  ringAt(lx, ly, 24, ease(t, 1.0, 1.5) * (1 - f1));
+  label('1969 · on the surface', 104, 150, ease(t, 0.0, 0.3) * (1 - w), 30, ink, 'left', 'title');
   label('decades later · from orbit', 1176, 150, w * (1 - f1), 30, ink, 'right', 'title');
-  const out = 1 - ease(t, cue('and how long') + 1.5, cue('and how long') + 1.9);
-  const qs: [string, string, string][] = [
-    ['what has changed', 'what half', 'why no telescope'],
-    ['why no telescope on Earth can show it', 'why no telescope', 'what happened to'],
-    ['what happened to that first flag', 'what happened to', 'and how long'],
-    ['and how long these traces can last', 'and how long', ''],
-  ];
-  for (const [q, ph, next] of qs) label(q, 104, 590, on(t, ph, 0.5) * (next ? 1 - on(t, next, 0.3) : out), 28, ink, 'left', 'title');
-  label(f2 > 0.5 ? 'Apollo 11 site, the crew’s paths · ' + LROC : f1 > 0.5 ? 'The Apollo 11 flag from Eagle’s window · AS11-37-5545 · NASA/JSC' : w < 0.5 ? 'AS11-40-5902 · NASA/JSC' : 'Apollo 11 site · ' + LROC, 104, 636, ease(t, 0.4, 1) * out, 18, muted);
+  label('what has changed', 104, 590, ease(t, 0.2, 0.7) * (1 - f1), 28, ink, 'left', 'title');
+  label('and what happened to that first flag', 104, 590, f1, 28, ink, 'left', 'title');
+  label(f1 > 0.5 ? 'The Apollo 11 flag from Eagle’s window · AS11-37-5545 · NASA/JSC' : w < 0.5 ? 'AS11-40-5902 · NASA/JSC' : 'Apollo 11 site · ' + LROC, 104, 636, 1, 18, muted);
+  void g;
 }
 function title(t: number) {
   fill();
@@ -592,30 +636,36 @@ function lineSensor(t: number, g: number) {
   schematic(ease(t, 0.5, 1));
 }
 function scan(t: number, g: number) {
-  bg(g, 0.3, 50, 15);
-  const x0 = 180,
-    y0 = 120,
-    w = 920,
-    h = 518;
-  const r = lim(t / 8.4, 0, 1),
-    yLine = y0 + h * r;
+  // The real Apollo 11 site builds up full frame, one line at a time, under a moving scan line.
+  fill();
+  const z = 1.04 + 0.008 * t;
+  c.save();
+  c.filter = 'blur(14px) brightness(0.35)';
+  framed(P.a11Mid, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+  c.restore();
+  const r = ease(t, 0.2, cue('like a document') + 1.6),
+    yLine = -40 + (H + 80) * r;
   c.save();
   c.beginPath();
-  c.rect(x0, y0, w, yLine - y0);
+  c.rect(-40, -40, W + 80, yLine + 40);
   c.clip();
-  framed(P.a11Mid, x0 + w / 2, y0 + h / 2, w, h, 1.02, 0.5, 0.5);
+  framed(P.a11Mid, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
   c.restore();
-  c.strokeStyle = '#efc9ae44';
-  c.lineWidth = 2;
-  c.strokeRect(x0, y0, w, h);
-  line([[x0 - 20, yLine], [x0 + w + 20, yLine]], '#ffd9c9', 3);
-  lensGlow(x0 + w / 2, yLine, 200, '#ffd9c9', 0.35);
-  drawLRO(x0 + w + 70, yLine - 20, 0.42, 1, 0, Math.PI / 2);
-  arrow(x0 + w + 70, yLine + 50, x0 + w + 70, yLine + 110, '#efc9ae', 3);
-  label('the ground slides past', x0 + w - 4, y0 - 14, on(t, 'the ground slides', 0.8), 20, ink, 'right');
-  label('one line at a time', 104, 548, on(t, 'one line at a', 0.8), 24, ink);
-  label('like a document passing through a scanner', 104, 590, on(t, 'like a document', 0.8), 20, blush, 'left', 'italic');
-  label('Apollo 11 site · ' + LROC, x0, y0 - 14, ease(t, 0.3, 1), 18, muted);
+  if (r < 1) {
+    lensGlow(W / 2, yLine, 380, '#ffd9c9', 0.35);
+    line([[-40, yLine], [W + 40, yLine]], '#ffd9c9', 3);
+  }
+  scrim(230);
+  c.fillStyle = grad(0, 0, 0, 230, ['rgba(13,10,30,0.7)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W + 80, 270);
+  label('Lunar Reconnaissance Orbiter, launched June 2009', 104, 150, ease(t, 0.1, 0.6) * (1 - on(t, 'as the spacecraft', 0.5)), 30, ink, 'left', 'title');
+  label('its cameras have no shutter in the usual sense', 104, 196, on(t, 'no shutter', 0.6) * (1 - on(t, 'each one is a single', 0.4)), 22, blush);
+  num(counter(Math.round(5000 * ease(t, cue('5000') - 0.4, cue('5000') + 0.6))) + ' pixels in one line', 104, 196, on(t, '5000', 0.6) * (1 - on(t, 'as the spacecraft', 0.5)), 28, 'left', '5000');
+  label('the ground slides past underneath', 104, 150, on(t, 'the ground slides', 0.8), 30, ink, 'left', 'title');
+  label('one line at a time', 104, 548, on(t, 'one line at a', 0.8), 26, ink, 'left', 'title');
+  label('like a document passing through a scanner', 104, 590, on(t, 'like a document', 0.8), 22, blush, 'left', 'italic');
+  label('Apollo 11 site, built line by line · ' + LROC, 104, 636, ease(t, 0.3, 1), 18, muted);
+  void g;
 }
 function pixelGrid(t: number, g: number) {
   fill();
@@ -663,7 +713,12 @@ const sunLow = photo('a11Low', 0.5, 0.5, 'Apollo 11 site, low Sun · ' + LROC, {
   over: (t) => label('the Sun is the trick', 104, 590, on(t, 'the trick is the sun', 0.8), 24, blush, 'left', 'italic'),
 });
 function shadowTrig(t: number, g: number) {
-  bg(g, 0.5, 60, 16);
+  // a real Taurus-Littrow surface photograph behind the to-scale diagram, dimmed
+  fill();
+  framed(P.tracy, W / 2, H / 2, W + 80, H + 80, 1.08 + 0.01 * t, 0.5, 0.62);
+  c.fillStyle = 'rgba(13,10,30,0.62)';
+  c.fillRect(0, 0, W, H);
+  void g;
   const gy = 560;
   groundBand(gy, 1, 4);
   const lm = ease(t, cue('the descent stage') - 0.3, cue('the descent stage') + 0.9);
@@ -686,8 +741,8 @@ function shadowTrig(t: number, g: number) {
   c.beginPath();
   c.moveTo(bx - 6, gy);
   c.lineTo(bx + shadowLen, gy + 2);
-  c.lineTo(bx + shadowLen, gy + 10);
-  c.lineTo(bx - 6, gy + 14);
+  c.lineTo(bx + shadowLen, gy + 16);
+  c.lineTo(bx - 6, gy + 20);
   c.closePath();
   c.fill();
   c.restore();
@@ -701,8 +756,8 @@ function shadowTrig(t: number, g: number) {
   if (lm < 1) {
     c.save();
     c.globalAlpha = 1 - lm;
-    line([[bx, gy], [bx, gy - hgt]], '#fff4e8', 6);
-    dot(bx, gy - hgt, 6, '#fff4e8');
+    line([[bx, gy], [bx, gy - hgt]], '#fff4e8', 10);
+    dot(bx, gy - hgt, 9, '#fff4e8');
     c.restore();
   }
   // only the descent stage, legs to top 3.23 m (66 drawing units)
@@ -719,12 +774,13 @@ function shadowTrig(t: number, g: number) {
   label(Math.round((elev * 180) / Math.PI) + '°', bx + shadowLen - 110, gy - 14, sa, 22, ink, 'right');
   label('Sun', lim(sx, 60, 1200) + 40, lim(sy, 120, gy - 30) - 30, sa, 20, ink);
   label('pole 1 m high', bx + 18, gy - hgt - 10, on(t, 'raise a pole', 0.8) * (1 - lm), 22, ink);
-  num('shadow ≈ 2.75 m', bx + 40, gy + 70, on(t, 'almost three meters', 0.8) * (1 - lm), 30, 'left', 'almost three meters');
-  num('≈ 3.2 m tall', bx + 80, gy - hgt - 6, on(t, 'about three meters tall', 0.8) * (1 - on(t, 'nearly 20 meters', 0.4)), 28, 'left', 'about three meters tall');
+  num('shadow almost 3 m', bx + 40, gy + 70, on(t, 'almost three meters', 0.8) * (1 - lm), 30, 'left', 'almost three meters');
+  num('about 3 m tall', bx + 80, gy - hgt - 6, on(t, 'about three meters tall', 0.8) * (1 - on(t, 'nearly 20 meters', 0.4)), 28, 'left', 'about three meters tall');
   num('shadow ≈ 20 m', Math.min(bx + shadowLen - 260, 860), gy + 70, on(t, 'nearly 20 meters', 0.8), 30, 'left', 'nearly 20 meters');
   label('descent stage of a lunar module', 104, 118, Math.max(0, lm * 2 - 1), 28, ink, 'left', 'title');
   label('a long shadow from a low Sun', 104, 118, ease(t, 0.3, 1) * (1 - Math.min(1, lm * 2)), 28, ink, 'left', 'title');
   schematic(ease(t, 0.5, 1), 'schematic · to scale within each step');
+  label('behind: Taurus–Littrow, AS17-140-21496 · NASA/JSC', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 const shadowFind = photo('a16LowClose', 0.5, 0.5, 'Apollo 16 site, low Sun · ' + LROC, {
   z: 1.4,
@@ -744,7 +800,12 @@ const eagleLeg = photo('aldrinLeg', 0.4, 0.16, 'Buzz Aldrin beside Eagle’s foo
   sub: '20 July 1969 · lunar module Eagle',
 });
 function evaClock(t: number, g: number) {
-  bg(g, 0.4, 70, 18);
+  fill();
+  framed(P.a11Close, W / 2, H / 2, W + 80, H + 80, 1.1 + 0.015 * t, 0.5, 0.5);
+  c.fillStyle = 'rgba(13,10,30,0.6)';
+  c.fillRect(0, 0, W, H);
+  label('Apollo 11 site behind · ' + LROC, 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  void g;
   const cx = 640,
     cy = 390,
     r = 250;
@@ -755,7 +816,7 @@ function evaClock(t: number, g: number) {
   c.beginPath();
   c.arc(cx, cy, r, 0, tau);
   c.stroke();
-  const total = ease(t, cue('21 and a half') - 0.3, cue('21 and a half') + 1.6) * (21.5 / 24),
+  const total = ease(t, cue('twentyone and a half') - 0.3, cue('twentyone and a half') + 1.6) * (21.5 / 24),
     out = ease(t, cue('two and a half') - 0.2, cue('two and a half') + 1.0) * (2.5 / 24);
   c.strokeStyle = grad(cx - r, cy - r, 2 * r, 2 * r, ['#86373b', '#ad5d4f']);
   c.beginPath();
@@ -771,7 +832,7 @@ function evaClock(t: number, g: number) {
     const a = -Math.PI / 2 + (tau * h) / 24;
     line([[cx + Math.cos(a) * (r - 36), cy + Math.sin(a) * (r - 36)], [cx + Math.cos(a) * (r - 24), cy + Math.sin(a) * (r - 24)]], '#c9b9dd88', 2);
   }
-  num('21½ hours on the surface', cx, cy - 10, on(t, '21 and a half', 0.8) * (1 - on(t, 'two and a half', 0.4)), 32, 'center', '21 and a half');
+  num('21½ hours on the surface', cx, cy - 10, on(t, 'twentyone and a half', 0.8) * (1 - on(t, 'two and a half', 0.4)), 32, 'center', 'twentyone and a half');
   label('21½ hours on the surface', cx, cy - 10, on(t, 'two and a half', 0.6), 24, muted, 'center');
   num('2½ hours outside', cx, cy + 34, on(t, 'two and a half', 0.8), 30, 'center', 'two and a half');
   label('Apollo 11 on the Moon', 104, 96 + 22, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
@@ -793,20 +854,20 @@ const easepPhoto = photo('easep', 0.45, 0.45, 'Aldrin with the experiments, Eagl
 function flagBoot(t: number, g: number) {
   bg(g, 0.3, 40, 19);
   tile('aldrinFlag', 350, 340, 520, 500, 1.06 + 0.012 * t, 0.5, 0.4, ease(t, 0, 0.5));
-  tile('bootprint', 930, 340, 520, 500, 1.1 + 0.015 * t, 0.5, 0.5, on(t, 'a single boot', 0.6));
+  tile('bootprint', 930, 340, 520, 500, 1.1 + 0.015 * t, 0.5, 0.5, on(t, 'a single bootprint', 0.6));
   label('the flag', 104, 632, ease(t, 0.3, 1), 22, ink);
-  label('a single bootprint', 684, 632, on(t, 'a single boot', 0.8), 22, ink);
+  label('a single bootprint', 684, 632, on(t, 'a single bootprint', 0.8), 22, ink);
   label('AS11-40-5875 · AS11-40-5877 · NASA/JSC', 1176, 100, ease(t, 0.5, 1.2), 16, muted, 'right');
 }
-const visor = photo('aldrin', 0.5, 0.12, 'Aldrin, with Armstrong and the lander reflected in his visor · AS11-40-5903 · NASA/JSC', {
-  z: 1.06,
+const visor = photo('aldrin', 0.5, 0.0, 'Aldrin, with Armstrong and the lander reflected in his visor · AS11-40-5903 · NASA/JSC', {
+  z: 1.5,
   dark: 0.6,
-  rate: 0.03,
+  rate: 0.02,
   over: (t, _g, pt) => {
     const [x, y] = pt(0.5, 0.085);
-    ringAt(x, y, 40, on(t, 'armstrong carried the camera', 0.8));
-    tagAt(x, y, 'Armstrong, in the visor', on(t, 'armstrong carried the camera', 0.8), 150, 40, 22);
-    label('almost every picture shows Aldrin', 104, 590, on(t, 'almost every picture', 0.8), 24, ink);
+    ringAt(x, y, 40, on(t, 'so he appears', 0.8));
+    tagAt(x, y, 'Armstrong, in the visor', on(t, 'so he appears', 0.8), 150, 60, 22);
+    label('Armstrong took most of the surface photographs', 104, 590, on(t, 'armstrong took most', 0.8), 24, ink);
   },
 });
 
@@ -885,24 +946,44 @@ const a11Gone = photo('a11Close', 0.505, 0.5, 'Apollo 11 site · ' + LROC, {
 });
 function threeFlags(t: number, g: number) {
   bg(g, 0.3, 40, 21);
-  const keys: [string, string, boolean][] = [
-    ['t12', 'Apollo 12', true],
-    ['t16', 'Apollo 16', true],
-    ['t17', 'Apollo 17', true],
-    ['t11', 'Apollo 11', false],
-  ];
-  const none = ease(t, cue('at tranquility base') - 0.2, cue('at tranquility base') + 0.8);
-  keys.forEach(([k, name, ok], i) => {
-    const cx = 352 + (i % 2) * 576,
-      cy = 214 + Math.floor(i / 2) * 290,
-      a = ok ? ease(t, 0.1 + i * 0.3, 0.7 + i * 0.3) * (1 - 0.6 * none) : none;
-    tile(k, cx, cy, 540, 270, 2.0 + 0.03 * t, 0.5, 0.5, a);
-    ringAt(cx, cy, 34, a, ok ? '#ffd9c9' : coral, 2.5);
-    label(name, cx - 256, cy + 122, a, 20, ink);
-    label(ok ? 'flag shadow found' : 'no flag shadow', cx + 256, cy + 122, a, 20, ok ? blush : coral, 'right');
-  });
-  label('the flags show themselves by their shadows', 104, 96 + 6, ease(t, 0.2, 0.9) * (1 - none), 26, ink, 'left', 'title');
-  label(LROC, 1176, 102, ease(t, 0.5, 1.2), 16, muted, 'right');
+  // Left: raw LROC NAC frame of the Apollo 16 site at native pixels (1:1), flag ringed, with our 4x inset.
+  // Right: the Apollo 11 site at native pixels (1:1), Eagle ringed, no flag shadow beside it.
+  const la = ease(t, 0.1, 0.6),
+    ra = 0.35 + 0.65 * ease(t, cue('at tranquility base') - 0.2, cue('at tranquility base') + 0.6);
+  const im = P.flag16,
+    sx0 = 270,
+    sy0 = 12;
+  c.save();
+  c.globalAlpha *= la;
+  c.drawImage(im, sx0, sy0, 440, 440, 104, 150, 440, 440);
+  c.strokeStyle = '#efc9ae55';
+  c.lineWidth = 2;
+  c.strokeRect(104, 150, 440, 440);
+  // inset: 30 x 30 source pixels around the flag, 4x
+  c.imageSmoothingEnabled = true;
+  c.drawImage(im, 481 - 15, 214 - 15, 30, 30, 112, 462, 120, 120);
+  c.strokeStyle = '#efc9ae99';
+  c.strokeRect(112, 462, 120, 120);
+  c.restore();
+  ringAt(104 + 481 - sx0, 150 + 214 - sy0, 14, la, coral, 2.5);
+  ringAt(112 + 60, 462 + 60, 18, la, coral, 2.5);
+  label('4×', 226, 578, la, 18, ink, 'right');
+  label('Apollo 16 · the flag and its shadow', 104, 136, la, 20, ink);
+  const t11 = P.t11;
+  c.save();
+  c.globalAlpha *= ra;
+  c.drawImage(t11, 285, 61, 440, 440, 736, 150, 440, 440);
+  c.strokeStyle = '#efc9ae55';
+  c.lineWidth = 2;
+  c.strokeRect(736, 150, 440, 440);
+  c.restore();
+  const rk = ease(t, cue('at tranquility base') - 0.2, cue('at tranquility base') + 0.6);
+  ringAt(736 + 220, 150 + 220, 20, rk, coral, 2.5);
+  label('Apollo 11 · Eagle, and no flag shadow', 736, 136, rk, 20, coral);
+  label('Apollo 11', 736, 136, ra * (1 - rk), 20, ink);
+  label('the flags show themselves by their shadows', 104, 100, ease(t, 0.2, 0.9), 26, ink, 'left', 'title');
+  label('Apollo 16: LROC NAC M175179080L · Apollo 11 site · ' + LROC + ' · both at native pixels', 104, 636, ease(t, 0.5, 1.2), 18, muted);
+  void g;
 }
 const flagWindow = photo('flagWindow', 0.44, 0.34, 'The Apollo 11 flag seen from Eagle’s window · AS11-37-5545 · NASA/JSC', {
   z: 1.04,
@@ -910,7 +991,8 @@ const flagWindow = photo('flagWindow', 0.44, 0.34, 'The Apollo 11 flag seen from
   dark: 0.6,
   over: (t, _g, pt) => {
     const [x, y] = pt(0.43, 0.3);
-    ringAt(x, y, 60, on(t, 'see the flag fall', 0.8), coral);
+    ringAt(x, y, 60, Math.max(ease(t, 0.3, 0.9) * 0.6, on(t, 'see the flag fall', 0.8)), coral);
+    label('Buzz Aldrin, looking out of Eagle’s window', 104, 150, ease(t, 0.2, 0.8) * (1 - on(t, 'as he later wrote', 0.4)), 28, ink, 'left', 'title');
     label('“…long enough to see the flag fall over”', 104, 548, on(t, 'as he later wrote', 0.8), 26, ink, 'left', 'italic');
     label('Buzz Aldrin, Return to Earth (1973)', 106, 590, on(t, 'as he later wrote', 1.2), 18, blush);
   },
@@ -968,8 +1050,8 @@ const surveyorCrater = photo('surveyorCrater', 0.6, 0.48, 'Surveyor 3 in its cra
   over: (t, _g, pt) => ringAt(...pt(0.5, 0.56), 130, ease(t, 0.6, 1.4)),
 });
 const landingGap = photo('a12Surv', 0.5, 0.5, 'Intrepid and Surveyor 3 from orbit · ' + LROC, {
-  z: 1.06,
-  rate: 0.015,
+  z: 1.0,
+  rate: 0.004,
   over: (t, _g, pt) => {
     label('19 November 1969', 1176, 118, ease(t, 0.3, 1.1), 30, ink, 'right', 'title');
     const [lx, ly] = pt(0.32, 0.22),
@@ -999,31 +1081,39 @@ const surveyorBean = photo('surveyorBean', 0.42, 0.47, 'An Apollo 12 astronaut a
   },
 });
 const bothCraft = photo('surveyor', 0.48, 0.55, 'Conrad at Surveyor 3, Intrepid behind · AS12-48-7133 · NASA/JSC', {
-  z: 1.05,
-  rate: 0.02,
+  z: 1.02,
+  rate: 0.006,
   over: (t, _g, pt) => {
-    ringAt(...pt(0.62, 0.36), 26, ease(t, 0.3, 1));
-    tagAt(...pt(0.62, 0.36), 'Intrepid', ease(t, 0.3, 1), 70, -40);
+    ringAt(...pt(0.62, 0.36), 22, ease(t, 0.3, 1));
+    tagAt(...pt(0.62, 0.36), 'Intrepid', ease(t, 0.3, 1), 80, 70);
     tagAt(...pt(0.35, 0.62), 'Surveyor 3', ease(t, 0.6, 1.3), -60, 80);
   },
 });
 
 // ── 08 The same scene from above ─────────────────────────────────────────
 function a12Orbit(t: number, g: number) {
+  // break the long orbital hold: Surveyor 3 from the ground while it is named
+  if (cutaway(t, cue('the small bright') - 0.1, cue('and between them') - 0.1, 'surveyorCrater', 0.55, 0.52, 'Surveyor 3, photographed by the Apollo 12 crew · AS12-48-7121 · NASA/JSC', 1.12)) return;
   fill();
   const pk = on(t, 'and between them', 2.2);
-  const z = 1.06 + 0.012 * t + 0.25 * ease(t, cue('below it inside') - 0.3, cue('below it inside') + 2) * (1 - pk),
+  // z near 1 keeps Intrepid (top) and Surveyor 3 (bottom) both inside the frame and clear of the caption
+  const z = 1.0 + 0.003 * t + 0.3 * ease(t, cue('below it inside') - 0.3, cue('below it inside') + 2) * (1 - pk),
     fx = mix(0.5, 0.62, ease(t, cue('below it inside') - 0.3, cue('below it inside') + 2) * (1 - pk)),
-    fy = mix(0.6, 0.7, ease(t, cue('below it inside') - 0.3, cue('below it inside') + 2) * (1 - pk));
+    fy = mix(0.45, 0.7, ease(t, cue('below it inside') - 0.3, cue('below it inside') + 2) * (1 - pk));
   framed(P.a12Surv, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
   const pt = (u: number, v: number) => framedPoint(P.a12Surv, W / 2, H / 2, W + 80, H + 80, z, fx, fy, u, v);
+  // tame the sunlit crater wall so labels never sit on a washed-out patch
+  c.fillStyle = 'rgba(13,10,30,0.22)';
+  c.fillRect(0, 0, W, H);
   scrim(200);
   const [lx, ly] = pt(0.32, 0.22),
     [sx, sy] = pt(0.68, 0.8);
-  const away = ease(t, cue('below it inside') - 0.3, cue('below it inside') + 1) * (1 - pk);
+  // Intrepid's ring and label are gone before the push carries them off the top edge
+  const away = ease(t, cue('below it inside') - 0.7, cue('below it inside') + 0.1) * (1 - pk);
   ringAt(lx, ly, 26, on(t, 'the descent stage', 0.8) * (1 - away));
-  tagAt(lx, ly, 'Intrepid, on the rim', on(t, 'the descent stage', 0.8) * (1 - ease(t, cue('below it inside') - 0.3, cue('below it inside') + 1) * (1 - pk)), 90, 70, 22);
+  tagAt(lx, ly, 'Intrepid, on the rim', on(t, 'the descent stage', 0.8) * (1 - away), 90, 70, 22);
   ringAt(sx, sy, 22, on(t, 'the small bright', 0.8), '#ffd9c9');
+  panel(sx - 100 - 150, sy - 50 - 32, 156, 42, on(t, 'the small bright', 0.8));
   tagAt(sx, sy, 'Surveyor 3', on(t, 'the small bright', 0.8), -100, -50);
   if (pk > 0) {
     const pts = [[0.32, 0.22], [0.45, 0.17], [0.6, 0.14], [0.67, 0.24], [0.71, 0.42], [0.71, 0.6], [0.68, 0.78]].map(([u, v]) => pt(u, v));
@@ -1035,7 +1125,7 @@ function a12Orbit(t: number, g: number) {
     label('their footpaths, still there', 104, 548, pk, 26, ink);
     label('dark lines looping down into the crater and back', 104, 590, on(t, 'dark lines in the soil', 0.8), 20, blush, 'left', 'italic');
   }
-  label('Apollo 12 site · ' + LROC, 1176, 636, ease(t, 0.5, 1.2), 16, muted, 'right');
+  label('Apollo 12 site · ' + LROC, 104, 636, ease(t, 0.5, 1.2), 18, muted);
   void g;
 }
 function soilFlip(t: number, g: number) {
@@ -1116,6 +1206,9 @@ function chip(x: number, y: number, w: number, h: number, col: string, dust: num
 }
 function paint(t: number, g: number) {
   photo('survClose', 0.5, 0.5, SURV, { z: 1.08, rate: 0.02, dark: 0.7 })(t, g);
+  c.fillStyle = grad(0, 0, 0, 230, ['rgba(13,10,30,0.8)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W + 80, 270);
+  panel(540, 456, 380, 128, ease(t, cue('turned tan') - 0.3, cue('turned tan') + 1.0));
   label('what 31 months did to the paint', 104, 118, ease(t, 0.2, 0.9), 30, ink, 'left', 'title');
   chip(104, 200, 250, 250, '#f4f0e8', 0, ease(t, 0.1, 0.7));
   label('1967: white, as launched', 104, 490, ease(t, 0.2, 0.9), 22, ink);
@@ -1154,12 +1247,16 @@ function pits(t: number, g: number) {
 }
 function sandblast(t: number, g: number) {
   fill();
-  const z = 1.06 + 0.015 * t;
-  framed(P.a12Surv, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.6);
-  const pt = (u: number, v: number) => framedPoint(P.a12Surv, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.6, u, v);
+  const z = 2.2 + 0.03 * t;
+  framed(P.a12Low, W / 2, H / 2, W + 80, H + 80, z, 0.58, 0.64);
+  const pt = (u: number, v: number) => framedPoint(P.a12Low, W / 2, H / 2, W + 80, H + 80, z, 0.58, 0.64, u, v);
+  c.fillStyle = grad(0, 0, W * 0.6, 0, ['rgba(13,10,30,0.55)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W * 0.65, H + 80);
+  c.fillStyle = grad(0, H - 220, 0, 220, ['rgba(13,10,30,0)', 'rgba(13,10,30,0.6)']);
+  c.fillRect(-40, H - 220, W + 80, 260);
   scrim(210);
-  const [lx, ly] = pt(0.32, 0.22),
-    [sx, sy] = pt(0.68, 0.8);
+  const [lx, ly] = pt(0.497, 0.496),
+    [sx, sy] = pt(0.668, 0.765);
   ringAt(lx, ly, 24, ease(t, 0.3, 1));
   tagAt(lx, ly, 'Intrepid', ease(t, 0.3, 1), -80, 50);
   ringAt(sx, sy, 22, ease(t, 0.5, 1.2), '#ffd9c9');
@@ -1287,10 +1384,11 @@ function coneOrbit(t: number, g: number) {
 // ── 11 The first car on the Moon ──────────────────────────────────────────
 const hadley = photo('hadley', 0.5, 0.42, 'Hadley Rille from the Apollo 15 site · AS15-85-11425 · NASA/JSC', {
   z: 1.05,
+  dark: 0.55,
   rate: 0.02,
   title: 'Apollo 15 · Hadley Rille',
   sub: '30 July 1971, between the Apennines and a winding valley',
-  over: (t, _g, pt) => tagAt(...pt(0.66, 0.3), 'Hadley Rille', on(t, 'a winding valley', 0.8), 60, 90, 22),
+  over: (t, _g, pt) => tagAt(...pt(0.66, 0.3), 'Hadley Rille: the dark valley', on(t, 'a winding valley', 0.8), 60, 90, 22),
 });
 function odometer(x: number, y: number, v: number, a: number, said = '') {
   if (a <= 0.01) return;
@@ -1304,7 +1402,7 @@ const roverOdo = photo('rover15', 0.5, 0.42, 'Apollo 15’s rover at Hadley · A
   dark: 0.5,
   over: (t) => {
     label('the first crewed lunar rover', 104, 150, ease(t, 0.2, 0.9), 34, ink, 'left', 'title');
-    odometer(104, 470, 27.9 * ease(t, cue('almost twentyeight') - 1.4, cue('almost twentyeight') + 0.4), on(t, 'drove it for', 0.6) * (1 - ease(t, cue('almost twentyeight') + 2.4, cue('almost twentyeight') + 2.9)), 'almost twentyeight');
+    odometer(104, 400, 27.9 * ease(t, cue('almost twentyeight') - 1.4, cue('almost twentyeight') + 0.4), on(t, 'drove it for', 0.6) * (1 - ease(t, cue('almost twentyeight') + 2.4, cue('almost twentyeight') + 2.9)), 'almost twentyeight');
   },
 });
 const irwin = photo('irwin', 0.48, 0.48, 'Jim Irwin salutes the flag, Falcon and the rover beside him · AS15-88-11866 · NASA/JSC', {
@@ -1338,10 +1436,10 @@ const a16Wide = photo('a16Mid', 0.5, 0.5, 'Apollo 16 site, about 700 m across ·
   title: 'Apollo 16 · Descartes highlands',
   sub: 'April 1972, the only landing in the central highlands',
 });
-const a16Odo = photo('a16Lm', 0.5, 0.5, 'Orion and the rover in the highlands · AS16-116-18607 · NASA/JSC', {
+const a16Odo = photo('a16Lm', 0.5, 0.15, 'Apollo 16’s rover at a geology stop · AS16-116-18607 · NASA/JSC', {
   z: 1.06,
   rate: 0.025,
-  over: (t) => odometer(104, 470, 26.7 * ease(t, cue('more than twentysix') - 1.6, cue('more than twentysix') + 0.4), ease(t, 0.2, 0.8), 'more than twentysix'),
+  over: (t) => odometer(104, 400, 26.7 * ease(t, cue('more than twentysix') - 1.6, cue('more than twentysix') + 0.4), ease(t, 0.2, 0.8), 'more than twentysix'),
 });
 const youngJump = photo('young', 0.55, 0.5, 'John Young’s jump salute · AS16-113-18339 · NASA/JSC', {
   z: 1.0,
@@ -1395,6 +1493,7 @@ function a16Orbit(t: number, g: number) {
 // ── 13 The last footprints ────────────────────────────────────────────────
 const a17FlagPhoto = photo('a17Flag', 0.5, 0.5, 'Taurus–Littrow: flag, Challenger and the rover · AS17-134-20382 · NASA/JSC', {
   z: 1.04,
+  dark: 0.55,
   rate: 0.015,
   title: 'Apollo 17 · Taurus–Littrow',
   sub: '11 December 1972',
@@ -1404,8 +1503,8 @@ const cernanRover = photo('cernanLrv', 0.42, 0.5, 'Gene Cernan on the rover · A
   rate: 0.02,
   dark: 0.5,
   over: (t) => {
-    label('Gene Cernan and Harrison Schmitt, a geologist', 104, 596, ease(t, 0.2, 0.9), 26, ink, 'left', 'title');
-    num('3 days on the surface', 104, 548, on(t, 'stayed three days', 0.8) * (1 - ease(t, cue('almost thirtysix') - 0.6, cue('almost thirtysix') - 0.2)), 28, 'left', 'stayed three days');
+    label('Gene Cernan and Harrison Schmitt, a geologist', 104, 150, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
+    num('3 days on the surface', 104, 196, on(t, 'stayed three days', 0.8), 26, 'left', 'stayed three days');
     odometer(104, 470, 35.9 * ease(t, cue('almost thirtysix') - 1.6, cue('almost thirtysix') + 0.4), on(t, 'drove the rover', 0.6), 'almost thirtysix');
   },
 });
@@ -1487,29 +1586,41 @@ function lowPass(t: number, g: number) {
   schematic(ease(t, 0.5, 1), 'schematic · heights exaggerated', 1176, 170);
 }
 function a17Orbit(t: number, g: number) {
+  // break the long orbital hold: the rover on the ground while it is named
+  if (cutaway(t, cue('the rover sits') - 0.15, cue('rover tracks fan') - 0.1, 'cernanLrv', 0.42, 0.5, 'Gene Cernan and the rover, December 1972 · AS17-147-22526 · NASA/JSC', 1.1)) return;
   fill();
+  // One frame from the August 2011 low pass: M168000580R, 22.4 km up, 0.45 m pixels (map-projected).
   const east = ease(t, cue('to the east') - 0.3, cue('to the east') + 2.2),
+    back = ease(t, cue('to the experiment station') - 0.4, cue('to the experiment station') + 2.4),
     specks = ease(t, cue('dark specks') - 0.3, cue('dark specks') + 2.2);
-  const z = 1.06 + 0.012 * t + 0.25 * specks,
-    fx = mix(mix(0.5, 0.68, east), 0.475, specks),
-    fy = mix(mix(0.5, 0.6, east), 0.48, specks);
-  framed(P.a17Close, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
-  const pt = (u: number, v: number) => framedPoint(P.a17Close, W / 2, H / 2, W + 80, H + 80, z, fx, fy, u, v);
+  const z = mix(mix(mix(2.15, 2.0, east), 1.12, back), 2.5, specks) + 0.01 * t,
+    fx = mix(mix(mix(0.707, 0.77, east), 0.66, back), 0.707, specks),
+    fy = mix(mix(mix(0.503, 0.54, east), 0.5, back), 0.503, specks);
+  framed(P.a17Pass, W / 2, H / 2, W + 80, H + 80, z, fx, fy);
+  const pt = (u: number, v: number) => framedPoint(P.a17Pass, W / 2, H / 2, W + 80, H + 80, z, fx, fy, u, v);
   scrim(200);
-  const [lx, ly] = pt(0.475, 0.48),
-    [rx, ry] = pt(0.905, 0.73);
-  ringAt(lx, ly, 30, on(t, 'the descent stage', 0.8) * (1 - east * 0.5));
+  c.fillStyle = grad(0, 0, 0, 230, ['rgba(13,10,30,0.75)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W + 80, 270);
+  c.fillStyle = grad(0, 0, W * 0.5, 0, ['rgba(13,10,30,0.5)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W * 0.55, H + 80);
+  const [lx, ly] = pt(0.7071, 0.503),
+    [rx, ry] = pt(0.83, 0.575),
+    [sx, sy] = pt(0.526, 0.431);
+  label('one of those passes: 14 August 2011', 104, 150, ease(t, 0.2, 0.9) * (1 - back), 28, ink, 'left', 'title');
+  num('about 22 km up', 104, 196, on(t, 'twentytwo kilometres', 0.6) * (1 - back), 26, 'left', 'twentytwo kilometres');
+  ringAt(lx, ly, 26, on(t, 'the descent stage', 0.8) * (1 - east * 0.5));
   tagAt(lx, ly, 'Challenger’s descent stage', on(t, 'the descent stage', 0.8) * (1 - east), -100, -90);
-  tagAt(lx + 18, ly + 6, 'its shadow', on(t, 'its shadow stretches', 0.8) * (1 - east), 90, 70, 18, blush);
-  ringAt(rx, ry, 24, on(t, 'the rover sits', 0.8) * (1 - specks), '#ffd9c9');
-  tagAt(rx, ry, 'the rover, where Cernan parked it', on(t, 'the rover sits', 0.8) * (1 - specks), -80, -90);
-  label('rover tracks fan out in every direction', 104, 590, on(t, 'rover tracks fan', 0.8) * (1 - Math.min(1, specks * 2)), 24, ink);
-  const [ax, ay] = pt(0.02, 0.4);
-  const ea = on(t, 'to the experiment station', 0.8) * (1 - specks);
-  if (ea > 0) arrow(ax + 200, ay, Math.max(110, ax + 40), ay, '#efc9ae', 3);
-  label('to the experiment station', Math.max(120, ax + 60), ay - 22, ea, 20, ink);
+  tagAt(lx + 14, ly + 4, 'its shadow', on(t, 'its shadow stretches', 0.8) * (1 - east), 90, 70, 18, blush);
+  const ra = on(t, 'the rover sits', 0.8) * (1 - specks);
+  ringAt(rx, ry, 20, ra, '#ffd9c9');
+  tagAt(rx, ry, 'the rover, where Cernan parked it', ra * (1 - back), -60, 90);
+  label('rover tracks fan out in every direction', 104, 590, on(t, 'rover tracks fan', 0.8) * (1 - back), 24, ink);
+  const ea = back * (1 - specks);
+  ringAt(sx, sy, 24, ea, '#ffd9c9');
+  tagAt(sx, sy, 'the experiment station', ea, -90, -80);
+  tagAt(lx, ly, 'lander', ea, 70, -80, 20);
   label('dark specks: the footpaths around the lander', 104, 590, Math.max(0, specks * 2 - 1), 24, ink);
-  label('Apollo 17 site from about 21 km · ' + LROC, 1176, 636, ease(t, 0.5, 1.2), 16, muted, 'right');
+  label('LROC NAC M168000580R, 14 Aug 2011, from 22 km · NASA/GSFC/Arizona State University', 104, 636, ease(t, 0.5, 1.2), 18, muted);
   void g;
 }
 const a17Wider = photo('a17Low', 0.5, 0.5, 'Taurus–Littrow, low Sun · ' + LROC, {
@@ -1529,11 +1640,46 @@ const rehook = photo('aldrinFlag', 0.46, 0.4, 'Buzz Aldrin and the first flag on
   over: (t, _g, pt) => {
     ringAt(...pt(0.37, 0.33), 80, ease(t, 0.6, 1.4));
     label('back to the opening claim', 104, 150, ease(t, 0.1, 0.8), 30, ink, 'left', 'title');
-    label('a flag is too thin to see from orbit…', 104, 548, on(t, 'a flag is too thin', 0.8), 28, ink, 'left', 'title');
-    label('…but the orbiter passes over many times', 104, 590, on(t, 'the orbiter passes', 0.8), 26, blush, 'left', 'italic');
+    label('a flag is thin…', 104, 548, on(t, 'a flag is thin', 0.8), 28, ink, 'left', 'title');
+    label('…its shadow is usually easier to find', 104, 590, on(t, 'its shadow is usually', 0.8), 26, blush, 'left', 'italic');
   },
 });
-// Five LROC frames of the Apollo 16 site, registered by hand on the lander (sequence after J. Fincannon, ALSJ).
+/** The LROC team's own Apollo 17 frame (M113751661L), flag and shadow marked, shown at about 1:1. */
+const A17_FLAG: [number, number] = [526 / 1000, 228 / 562];
+function flag17(t: number, g: number) {
+  fill();
+  const im = P.flag17,
+    z = 1.02 + 0.06 * ease(t, 0, 4);
+  framed(im, W / 2, H / 2, W + 80, H + 80, z, A17_FLAG[0], A17_FLAG[1]);
+  const [x, y] = framedPoint(im, W / 2, H / 2, W + 80, H + 80, z, A17_FLAG[0], A17_FLAG[1], ...A17_FLAG);
+  c.fillStyle = grad(0, 0, W * 0.62, 0, ['rgba(13,10,30,0.72)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W * 0.7, H + 80);
+  scrim(220);
+  ringAt(x, y, 16, on(t, 'the flag and', 0.6), coral, 2.5);
+  const ia = on(t, 'the flag and', 0.6);
+  if (ia > 0) {
+    c.save();
+    c.globalAlpha *= ia;
+    panel(864, 96, 312, 236, 1);
+    c.imageSmoothingEnabled = true;
+    c.drawImage(im, 526 - 22, 228 - 15, 44, 30, 880, 110, 280, 190);
+    c.strokeStyle = '#efc9ae88';
+    c.lineWidth = 2;
+    c.strokeRect(880, 110, 280, 190);
+    c.restore();
+    ringAt(880 + 22 * (280 / 44), 110 + 15 * (190 / 30), 24, on(t, 'and its shadow', 0.6), coral, 3);
+    label('6× enlargement', 1160, 324, ia, 18, ink, 'right');
+  }
+  label('At Apollo 17', 104, 150, ease(t, 0.1, 0.7), 36, ink, 'left', 'title');
+  label('the camera team found both', 104, 196, on(t, 'the camera team', 0.6), 22, blush);
+  label('the lit flag', 104, 300, on(t, 'the flag and', 0.6), 28, '#ffd9c9', 'left', 'title');
+  label('and its shadow', 104, 344, on(t, 'and its shadow', 0.6), 28, coral, 'left', 'title');
+  label('but the orbiter passes over', 104, 548, on(t, 'but the orbiter', 0.8), 26, ink, 'left', 'title');
+  label('each site many times', 104, 590, on(t, 'many times', 0.8), 26, blush, 'left', 'italic');
+  label('LROC NAC M113751661L, LRO slewed toward the lit side · NASA/GSFC/Arizona State University', 104, 636, ease(t, 0.5, 1.2), 18, muted);
+  void g;
+}
+// Five raw LROC NAC frames of the Apollo 16 site, 480 x 200 native pixels around the lander (frame list after J. Fincannon, ALSJ).
 const flips16: [string, string, string][] = [
   ['fs16_0', 'Sun 8° up, in the east', 'M116215545R'],
   ['fs16_1', 'Sun 43° up, in the east', 'M144524996L'],
@@ -1549,78 +1695,93 @@ function flipFrame(key: string, t: number, fx: number, fy: number) {
   return (u: number, v: number) => framedPoint(P[key], W / 2, H / 2, W + 80, H + 80, z, fx, fy, u, v);
 }
 function flipbook(t: number, g: number) {
-  fill();
-  const step = 1.15,
-    i = Math.floor(t / step) % flips16.length,
-    [key, sun, id] = flips16[i];
-  const pt = flipFrame(key, t, 0.5, 0.5);
-  scrim(200);
-  c.fillStyle = grad(0, 0, 0, 230, ['rgba(13,10,30,0.8)', 'rgba(13,10,30,0)']);
-  c.fillRect(-40, -40, W + 80, 270);
-  const [fx, fy] = pt(...FLAG16),
-    [lx, ly] = pt(...LM16);
-  const fa = on(t, 'a small dark line', 0.8);
-  ringAt(fx, fy, 46, fa, '#ffd9c9', 3);
-  tagAt(fx, fy, 'the flag’s shadow swings around this point', fa * (1 - on(t, 'something is standing', 0.5)), -60, -90, 22);
-  tagAt(lx, ly, 'Orion’s descent stage', ease(t, 0.4, 1.1) * (1 - fa), 90, 80, 22);
-  // which frame, and where the Sun is
-  panel(860, 92, 316, 92, 1);
-  label(sun, 1160, 132, 1, 24, ink, 'right', 'title');
-  flips16.forEach((_, k) => {
-    c.fillStyle = k === i ? '#efc9ae' : '#3d162e';
-    c.fillRect(880 + k * 56, 160, 46, 8);
+  bg(g, 0.3, 40, 9);
+  // Raw LROC NAC frames (the five listed by J. Fincannon), 480 x 200 native pixels each, registered on the lander,
+  // drawn at 1.5x. The ring marks the flag; its shadow swings around it as the Sun crosses the sky.
+  const step = Math.max(1.6, (cue('these moving shadows') - 0.2) / flips16.length),
+    i = Math.min(flips16.length - 1, Math.floor(t / step)),
+    [key, sun] = flips16[i];
+  const x0 = 280,
+    y0 = 214,
+    k = 1.5;
+  c.drawImage(P[key], x0, y0, 480 * k, 200 * k);
+  c.strokeStyle = '#efc9ae66';
+  c.lineWidth = 2;
+  c.strokeRect(x0, y0, 480 * k, 200 * k);
+  const tt = t - i * step;
+  ringAt(x0 + 241 * k, y0 + 97 * k, 22, ease(tt, 0.05, 0.3) * ease(t, 0.3, 0.8), coral, 2.5);
+  tagAt(x0 + 241 * k, y0 + 97 * k, 'the flag', ease(t, 0.4, 0.9) * (1 - ease(t, step - 0.2, step)), -70, -60, 20);
+  flips16.forEach((_, j) => {
+    c.fillStyle = j === i ? '#efc9ae' : j < i ? '#8a5a6e' : '#3d162e';
+    c.fillRect(x0 + j * 146, y0 + 318, 130, 8);
   });
-  label('Apollo 16 · five LRO frames, sunrise to sunset', 104, 118, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
-  label('something upright, about as tall as a flag', 104, 590, on(t, 'something is standing', 0.8), 28, ink, 'left', 'title');
-  label('LROC NAC ' + id + ' · NASA/GSFC/Arizona State University · registered on the lander', 104, 636, 1, 18, muted);
+  label(sun, x0 + i * 146, y0 + 352, ease(tt, 0.05, 0.3), 18, ink);
+  label('sunrise', x0, y0 + 384, 1, 18, muted);
+  label('sunset', x0 + 720, y0 + 384, 1, 18, muted, 'right');
+  label('Apollo 16 · the same spot, sunrise to sunset', 104, 150, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
+  label('a small dark line swings around a fixed point', 104, 196, on(t, 'a small dark line', 0.8) * (1 - on(t, 'something is standing', 0.5)), 22, blush);
+  label('something upright, about as tall as a flag', 104, 196, on(t, 'something is standing', 0.8), 22, ink);
+  label('LROC NAC ' + flips16[i][2] + ' · NASA/GSFC/Arizona State University · frame list after J. Fincannon, ALSJ', 104, 636, 1, 18, muted);
   void g;
 }
+// Site by site, full frame, lander ringed where it really is.
+const sites15: [string, string, string, number, number, string][] = [
+  ['t12', 'Apollo 12', 'shadow clear', 0.566, 0.409, ''],
+  ['t16', 'Apollo 16', 'shadow clear', 0.496, 0.434, 'sixteen and'],
+  ['t17', 'Apollo 17', 'shadow clear', 0.54, 0.463, 'seventeen'],
+  ['t14', 'Apollo 14', 'hard to make out', 0.49, 0.48, 'at fourteen'],
+  ['t15', 'Apollo 15', 'hard to make out', 0.5, 0.441, 'the rovers camera'],
+];
 function scoreboard(t: number, g: number) {
-  bg(g, 0.3, 40, 32);
-  const rows: [string, string, string, string][] = [
-    ['t11', 'Apollo 11', 'none', 'these moving shadows'],
-    ['t12', 'Apollo 12', 'yes', 'at apollo twelve'],
-    ['t14', 'Apollo 14', 'unclear', 'at fourteen and fifteen'],
-    ['t15', 'Apollo 15', 'unclear', 'at fourteen and fifteen'],
-    ['t16', 'Apollo 16', 'yes', 'sixteen and seventeen'],
-    ['t17', 'Apollo 17', 'yes', 'sixteen and seventeen'],
-  ];
-  label('flag shadows, site by site', 104, 104, ease(t, 0.1, 0.8), 28, ink, 'left', 'title');
-  const team = on(t, 'the camera team', 0.8),
-    rover = on(t, 'the rovers camera', 0.8);
-  rows.forEach(([key, name, verdict, ph], i) => {
-    const cx = 282 + (i % 3) * 358,
-      cy = 248 + Math.floor(i / 3) * 236,
-      a = ease(t, 0.1 + i * 0.15, 0.6 + i * 0.15),
-      v = on(t, ph, 0.6);
-    tile(key, cx, cy, 340, 196, 1.6 + 0.02 * t, 0.5, 0.5, a);
-    label(name, cx - 156, cy + 88, a, 20, ink);
-    const col = verdict === 'yes' ? '#ffd9c9' : verdict === 'none' ? coral : muted;
-    panel(cx + 6, cy + 58, 160, 40, v);
-    label(verdict === 'yes' ? 'shadow clear' : verdict === 'none' ? 'no shadow' : 'hard to see', cx + 156, cy + 86, v, 20, col, 'right');
-    if (verdict === 'unclear') label(name === 'Apollo 15' ? 'seen standing after liftoff' : 'camera team: standing', cx - 156, cy + 122, name === 'Apollo 15' ? rover : team, 18, blush);
+  fill();
+  let i = 0;
+  sites15.forEach((r, k) => {
+    if (k && t >= cue(r[5]) - 0.1) i = k;
   });
-  label(LROC, 1176, 636, ease(t, 0.5, 1.2), 18, muted, 'right');
+  const [key, name, verdict, u, v] = sites15[i],
+    t0 = i ? cue(sites15[i][5]) - 0.1 : 0,
+    tt = t - t0;
+  const z = 1.0 + 0.02 * tt;
+  framed(P[key], W / 2, H / 2, W + 80, H + 80, z, u, v);
+  const [x, y] = framedPoint(P[key], W / 2, H / 2, W + 80, H + 80, z, u, v, u, v);
+  scrim(210);
+  c.fillStyle = grad(0, 0, 0, 230, ['rgba(13,10,30,0.75)', 'rgba(13,10,30,0)']);
+  c.fillRect(-40, -40, W + 80, 270);
+  const clear = verdict === 'shadow clear';
+  ringAt(x, y, 24, ease(tt, 0.05, 0.35), clear ? '#ffd9c9' : '#c9b9dd', 2.5);
+  label('flag shadows, site by site', 104, 118, 1, 26, muted, 'left', 'title');
+  text(name, 104, 170, 36, ink, 'left', 'title');
+  text(verdict, 104, 208, 24, clear ? '#ffd9c9' : blush);
+  if (name === 'Apollo 14') label('camera team: those flags stand too', 104, 590, on(t, 'the camera team', 0.8), 24, ink);
+  if (name === 'Apollo 15') label('the rover’s TV saw its flag standing after liftoff', 104, 590, ease(tt, 0.2, 0.8), 24, ink);
+  sites15.forEach((_, k) => {
+    c.fillStyle = k === i ? '#efc9ae' : '#3d162e';
+    c.fillRect(1176 - (5 - k) * 50, 112, 42, 8);
+  });
+  label(name + ' site, lander ringed · ' + LROC, 104, 636, 1, 18, muted);
   void g;
 }
 const flips11 = ['fs11_0', 'fs11_1', 'fs11_2', 'fs11_3'];
 function flip11(t: number, g: number) {
-  fill();
-  const i = Math.floor(t / 1.0) % flips11.length;
-  const pt = flipFrame(flips11[i], t, 0.5, 0.5);
-  scrim(200);
-  c.fillStyle = grad(0, 0, 0, 230, ['rgba(13,10,30,0.8)', 'rgba(13,10,30,0)']);
-  c.fillRect(-40, -40, W + 80, 270);
-  const [lx, ly] = pt(0.5, 0.5);
-  ringAt(lx, ly, 120, ease(t, 0.3, 1), coral, 3);
+  bg(g, 0.3, 40, 11);
+  const i = Math.floor(t / 1.6) % flips11.length;
+  // native LROC pixels at 1.5x, registered on Eagle
+  const x0 = 265,
+    y0 = 196,
+    k = 1.5;
+  c.drawImage(P[flips11[i]], x0, y0, 500 * k, 281 * k);
+  c.strokeStyle = '#efc9ae66';
+  c.lineWidth = 2;
+  c.strokeRect(x0, y0, 500 * k, 281 * k);
+  ringAt(x0 + 250 * k, y0 + 140 * k, 26, ease(t, 0.3, 1), coral, 2.5);
   label('Apollo 11 · four LRO frames, different Sun angles', 104, 118, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
-  label('beside Eagle, nothing swings', 104, 548, ease(t, 0.6, 1.3), 28, coral, 'left', 'title');
-  label('a shadow cannot tell us what is left of the cloth', 104, 590, on(t, 'it cannot tell us', 0.8), 24, ink, 'left', 'italic');
-  flips11.forEach((_, k) => {
-    c.fillStyle = k === i ? '#efc9ae' : '#3d162e';
-    c.fillRect(1176 - (4 - k) * 56, 160, 46, 8);
+  label('beside Eagle, nothing swings', 104, 166, ease(t, 0.6, 1.3) * (1 - on(t, 'it cannot tell us', 0.4)), 26, coral, 'left', 'title');
+  label('a shadow cannot tell us what is left of the cloth', 104, 166, on(t, 'it cannot tell us', 0.8), 24, ink, 'left', 'italic');
+  flips11.forEach((_, j) => {
+    c.fillStyle = j === i ? '#efc9ae' : '#3d162e';
+    c.fillRect(1176 - (4 - j) * 56, 150, 46, 8);
   });
-  label('LROC NAC M117338434R, M119699983R, M109080308R, M113799518R · NASA/GSFC/Arizona State University', 104, 636, 1, 18, muted);
+  label('LROC NAC M117338434R, M119699983R, M109080308R, M113799518R · NASA/GSFC/ASU', 104, 636, 1, 18, muted);
   void g;
 }
 
@@ -1657,27 +1818,21 @@ function earthMoon(t: number, g: number) {
   label('why can’t a telescope on Earth show it?', 104, 600, on(t, 'why cant a telescope', 0.8), 26, blush, 'left', 'italic');
   schematic(ease(t, 0.5, 1), 'schematic · not to scale');
 }
-const tinyBlur = document.createElement('canvas');
-tinyBlur.width = 22;
-tinyBlur.height = 12;
 function magnify(t: number, g: number) {
-  bg(g, 0.3, 30, 34);
-  const tc = tinyBlur.getContext('2d')!;
-  tc.drawImage(P.a15Low, 0, 0, 22, 12);
-  const z = 1 + 1.4 * ease(t, 0.4, 4.4);
+  fill();
+  // the real site, blurred the way a telescope's limit blurs it: more magnification only enlarges the blur
+  const z = 1 + 1.4 * ease(t, 0.4, 4.4),
+    b = 9 * z * ease(t, 0, 0.7);
   c.save();
-  c.beginPath();
-  c.rect(140, 110, 1000, 520);
-  c.clip();
-  c.imageSmoothingEnabled = true;
-  c.drawImage(tinyBlur, 640 - 500 * z, 370 - 281 * z, 1000 * z, 562 * z);
+  c.filter = `blur(${b.toFixed(1)}px)`;
+  framed(P.a15Low, W / 2, H / 2, W + 160, H + 160, 1.1 * z, 0.5, 0.5);
   c.restore();
-  c.strokeStyle = '#efc9ae55';
-  c.lineWidth = 2;
-  c.strokeRect(140, 110, 1000, 520);
+  scrim(210);
   label('more magnification only enlarges the blur', 104, 596, ease(t, 0.6, 1.3), 24, ink);
-  label('×' + z.toFixed(1), 1120, 160, ease(t, 0.4, 1), 30, blush, 'right', 'title');
-  label('simulated view', 160, 150, ease(t, 0.4, 1), 18, muted);
+  label('×' + z.toFixed(1), 1176, 160, ease(t, 0.4, 1), 30, blush, 'right', 'title');
+  label('schematic: the Apollo 15 site as a telescope’s limit blurs it', 104, 150, ease(t, 0.4, 1), 20, ink);
+  label('Apollo 15 site · ' + LROC + ' · blur: schematic', 104, 636, ease(t, 0.5, 1.2), 18, muted);
+  void g;
 }
 function aperture(t: number, g: number) {
   bg(g, 0.3, 40, 35);
@@ -1718,24 +1873,27 @@ function aperture(t: number, g: number) {
   label('that sets the finest detail a telescope can see', 104, 590, on(t, 'that sets the finest', 0.8), 24, blush);
   schematic(ease(t, 0.5, 1));
 }
-function formula(t: number, g: number) {
-  bg(g, 0.35, 60, 36);
-  const a1 = ease(t, 0.2, 1),
-    a2 = on(t, 'divide the wavelength', 0.8),
-    a3 = on(t, 'the answer is an angle', 0.8),
-    a4 = on(t, 'multiply that angle', 0.8),
-    a5 = on(t, 'smallest thing', 0.8);
-  panel(140, 150, 1000, 400, a1);
-  label('smallest detail', 200, 230, a1, 26, muted, 'left', 'caps');
-  label('angle  =  wavelength ÷ mirror width', 200, 310, a2, 40, ink, 'left', 'title');
-  label('an angle', 200, 352, a3, 22, blush, 'left', 'italic');
-  label('size on the Moon  =  angle × distance', 200, 440, a4, 40, ink, 'left', 'title');
-  num('384,000 km', 760, 500, on(t, '384000 kilometers', 0.8), 32, 'left', '384000 kilometers');
-  label('the smallest thing the telescope can show there', 104, 590, a5, 22, ink);
-  // a small Earth–Moon line as a reminder of the distance
-  earthGlobe(1060, 230, 34, g);
-  label('the rule is simple', 104, 118, ease(t, 0.1, 0.8), 30, ink, 'left', 'title');
-}
+// The rule, written over the real Moon it is about.
+const formula = photo('a16Low', 0.5, 0.5, 'Apollo 16 site · ' + LROC, {
+  z: 1.08,
+  rate: 0.015,
+  over: (t, g) => {
+    const a1 = ease(t, 0.2, 1),
+      a2 = on(t, 'divide the wavelength', 0.8),
+      a3 = on(t, 'the answer is an angle', 0.8),
+      a4 = on(t, 'multiply that angle', 0.8),
+      a5 = on(t, 'smallest thing', 0.8);
+    panel(140, 190, 1000, 340, a1 * 0.9);
+    label('smallest detail', 200, 250, a1, 26, muted, 'left', 'caps');
+    label('angle  =  wavelength ÷ mirror width', 200, 320, a2, 40, ink, 'left', 'title');
+    label('an angle', 200, 362, a3, 22, blush, 'left', 'italic');
+    label('size on the Moon  =  angle × distance', 200, 440, a4, 40, ink, 'left', 'title');
+    num('384,000 km', 760, 496, on(t, '384000 kilometers', 0.8), 32, 'left', '384000 kilometers');
+    label('the smallest thing the telescope can show there', 104, 590, a5, 22, ink);
+    earthGlobe(1060, 250, 30, g);
+    label('the rule is simple', 104, 150, ease(t, 0.1, 0.8), 30, ink, 'left', 'title');
+  },
+});
 
 // ── 18 Circles on the Moon ────────────────────────────────────────────────
 function blurDisc(x: number, y: number, r: number, a: number, smudge = 0) {
@@ -1780,8 +1938,8 @@ const circlesHubble = photo('a17Mid', 0.5, 0.5, 'Taurus–Littrow, about 700 m a
     const [x, y] = pt(0.495, 0.495),
       [rx, ry] = pt(0.692, 0.609);
     // the blur circle shrinks from the backyard 2 km down to Hubble's 80 m
-    const k = ease(t, cue('eighty metres wide') - 2.2, cue('eighty metres wide') + 0.4),
-      r = ((iw * mix(2000, 80, k)) / 700) * 0.5;
+    const k = ease(t, 0.3, cue('eighty metres wide') + 0.4),
+      r = ((iw * mix(600, 80, k)) / 700) * 0.5;
     blurDisc(x, y, r, ease(t, 0.4, 1.2), 0.5 + 0.2 * k);
     num('mirror 2.4 m', 104, 548, on(t, 'a mirror two point four', 0.8) * (1 - on(t, 'eighty metres wide', 0.4)), 30, 'left', 'a mirror two point four');
     num('blur circle ≈ 80 m', 104, 548, on(t, 'eighty metres wide', 0.8), 30, 'left', 'eighty metres wide');
@@ -1795,22 +1953,22 @@ const circlesHubble = photo('a17Mid', 0.5, 0.5, 'Taurus–Littrow, about 700 m a
     label('each would be a blur of its own, 80 m wide', 104, 590, la, 24, blush, 'left', 'italic');
   },
 });
-/** Detecting is not resolving: a star still shows; a lander melts into the soil (simulated Hubble view). */
+/** Detecting is not resolving: a star still shows; a lander melts into the soil (schematic Hubble view). */
 function detect(t: number, g: number) {
   fill();
   const z = 1.05 + 0.01 * t,
     melt = ease(t, cue('a lander is not') - 0.2, cue('a lander is not') + 1.6);
-  framed(P.a17Mid, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+  framed(P.a17Close, W / 2, H / 2, W + 80, H + 80, z, 0.475, 0.48);
   if (melt > 0) {
-    const iw = Math.max((W + 80) / P.a17Mid.width, (H + 80) / P.a17Mid.height) * z * P.a17Mid.width;
+    const iw = Math.max((W + 80) / P.a17Close.width, (H + 80) / P.a17Close.height) * z * P.a17Close.width;
     c.save();
-    c.globalAlpha = melt;
-    c.filter = `blur(${((iw * 80) / 700 / 2.4).toFixed(1)}px)`;
-    framed(P.a17Mid, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5);
+    c.globalAlpha = 0.92 * melt;
+    c.filter = `blur(${(3 + Math.min(34, (iw * 80) / 320 / 2.4) * melt).toFixed(1)}px)`;
+    framed(P.a17Close, W / 2, H / 2, W + 80, H + 80, z, 0.475, 0.48);
     c.restore();
   }
   scrim(210);
-  const [x, y] = framedPoint(P.a17Mid, W / 2, H / 2, W + 80, H + 80, z, 0.5, 0.5, 0.495, 0.495);
+  const [x, y] = framedPoint(P.a17Close, W / 2, H / 2, W + 80, H + 80, z, 0.475, 0.48, 0.475, 0.48);
   ringAt(x, y, 40, on(t, 'its light blends', 0.8), coral, 2.5);
   // inset: a star is a point far brighter than its surroundings, so even blurred it shows
   const sa = on(t, 'something that small', 0.8) * (1 - melt);
@@ -1828,7 +1986,7 @@ function detect(t: number, g: number) {
   label('small, but bright enough to notice?', 104, 150, ease(t, 0.2, 0.9) * (1 - melt), 28, ink, 'left', 'title');
   label('a lander is not: it melts into the soil', 104, 150, melt, 28, ink, 'left', 'title');
   label('and its tracks vanish completely', 104, 590, on(t, 'its tracks vanish', 0.8), 26, coral, 'left', 'italic');
-  label(melt > 0.5 ? 'simulated: the site blurred to Hubble’s 80 m · ' + LROC : 'Taurus–Littrow · ' + LROC, 104, 636, 1, 18, muted);
+  label(melt > 0.5 ? 'schematic: the site blurred toward Hubble’s 80 m · ' + LROC : 'Challenger’s site, about 320 m across · ' + LROC, 104, 636, 1, 18, muted);
   void g;
 }
 const circles45 = photo('a17Close', 0.475, 0.48, 'Challenger’s descent stage · ' + LROC, {
@@ -1843,7 +2001,12 @@ const circles45 = photo('a17Close', 0.475, 0.48, 'Challenger’s descent stage �
   },
 });
 function mirrorBars(t: number, g: number) {
-  bg(g, 0.35, 40, 37);
+  // over the real Apollo 15 site, dimmed, so the cut never lands on an empty frame
+  fill();
+  framed(P.a15Low, W / 2, H / 2, W + 80, H + 80, 1.06 + 0.012 * t, 0.5, 0.5);
+  c.fillStyle = 'rgba(13,10,30,0.6)';
+  c.fillRect(0, 0, W, H);
+  void g;
   const base = 170,
     scale = 900 / 45;
   const bars: [string, number, string, string][] = [
@@ -1853,8 +2016,8 @@ function mirrorBars(t: number, g: number) {
   ];
   bars.forEach(([name, d, col, ph], i) => {
     const y = 250 + i * 120,
-      a = ease(t, 0.2 + i * 0.4, 0.8 + i * 0.4) * (ph ? on(t, ph, 0.6) : 1),
-      w = d * scale * ease(t, 0.3 + i * 0.4, 1.4 + i * 0.4);
+      a = ease(t, i * 0.3, 0.4 + i * 0.3) * (ph ? on(t, ph, 0.6) : 1),
+      w = d * scale * ease(t, 0.05 + i * 0.3, 1.0 + i * 0.3);
     c.save();
     c.globalAlpha = a;
     c.fillStyle = grad(base, y, w, 0, ['#5f2234', col]);
@@ -1868,6 +2031,7 @@ function mirrorBars(t: number, g: number) {
   num('39 m', base + 39 * scale + 16, 380, on(t, 'thirtynine metres', 0.8), 28, 'left', 'thirtynine metres');
   label('mirror width', 104, 118, ease(t, 0.1, 0.8), 28, ink, 'left', 'title');
   label('even the largest would fall short', 104, 590, on(t, 'would fall short', 0.8), 26, coral, 'left', 'italic');
+  label('Apollo 15 site behind · ' + LROC, 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 
 // ── 19 A light that comes back ────────────────────────────────────────────
@@ -1933,7 +2097,7 @@ function laserFan(t: number, g: number) {
   earthGlobe(170, 380, 150, g);
   dot(290, 380, 7, '#ffd9c9');
   lensGlow(290, 380, 30, '#ffd9c9', 0.7);
-  label('one observatory', 290, 420, ease(t, 0.3, 0.9), 20, ink, 'center');
+  label('one observatory', 170, 212, ease(t, 0.3, 0.9), 20, ink, 'center');
   // the beam widening all the way to the Moon
   const mx = 1110,
     my = 380,
@@ -2001,7 +2165,11 @@ function photons(t: number, g: number) {
 
 // ── 20 The mirrors are fading ─────────────────────────────────────────────
 function ranging(t: number, g: number) {
-  bg(g, 0.3, 100, 42);
+  fill();
+  framed(P.laser, W / 2, H / 2, W + 80, H + 80, 1.12 + 0.008 * t, 0.6, 0.45);
+  c.fillStyle = 'rgba(13,10,30,0.7)';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  void g;
   // returns pile up along a distance axis; their average pins it down
   const x0 = 140,
     x1 = 1140,
@@ -2041,8 +2209,8 @@ function ranging(t: number, g: number) {
     line([[mid, 202], [mid, base]], '#fff4e866', 2);
     c.restore();
   }
-  num('one photon: within a few centimetres', 104, 150, on(t, 'a few centimetres', 0.8) * (1 - on(t, 'thousands of them', 0.4)), 28, 'left', 'a few centimetres');
-  num('thousands averaged: within a few millimetres', 104, 150, on(t, 'a few millimetres', 0.8), 28, 'left', 'a few millimetres');
+  label('one photon: within a few centimetres', 104, 150, on(t, 'a few centimetres', 0.8) * (1 - on(t, 'thousands of them', 0.4)), 28, ink, 'left', 'title');
+  label('thousands averaged: within a few millimetres', 104, 150, on(t, 'a few millimetres', 0.8), 28, ink, 'left', 'title');
   label('returns: ' + n.toLocaleString('en-US'), 1176, 150, ease(t, 0.5, 1.1), 22, blush, 'right');
   label('schematic · spread not to scale', 1176, 636, ease(t, 0.5, 1), 16, muted, 'right');
 }
@@ -2118,12 +2286,13 @@ function dustFilm(t: number, g: number) {
   c.fillStyle = `rgba(96,78,64,${0.42 * k})`;
   c.fillRect(0, 0, W, H);
   label('the most likely culprit: a thin film of dust', 104, 150, ease(t, 0.2, 0.9), 30, ink, 'left', 'title');
-  label('Apollo 14 corner mirrors · AS14-67-09386 · NASA/JSC · dust drawn as an illustration', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('Apollo 14 corner mirrors · AS14-67-09386 · NASA/JSC · dust: artist’s impression', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 
 // ── 21 Sunlight without a sky ─────────────────────────────────────────────
-const flagsQ = photo('a17Flag', 0.68, 0.42, 'The Apollo 17 flag · AS17-134-20382 · NASA/JSC', {
-  z: 1.6,
+const flagsQ = photo('irwin', 0.35, 0.45, 'The Apollo 15 flag, with Jim Irwin · AS15-88-11866 · NASA/JSC', {
+  z: 1.35,
+  dark: 0.6,
   rate: 0.03,
   over: (t) => {
     label('what about the flags themselves?', 104, 548, ease(t, 0.2, 0.9), 30, ink, 'left', 'title');
@@ -2173,7 +2342,11 @@ function thermo(t: number, g: number) {
   if (w > 0.02) line([[split, 0], [split, H]], '#fff4e8aa', 2);
   scrim(210);
   sunAt(160, 250, 22, ease(t, 0.3, 1) * (1 - w * 0.6));
-  num('about +120 °C by day', 104, 548, on(t, 'above zero', 0.8), 32, 'left', 'above zero');
+  // one lime value at a time: the day value settles to ink as the night value is said
+  const hot = on(t, 'above zero', 0.8),
+    hk = 1 - ease(t, cue('than 170 below') - 0.4, cue('than 170 below'));
+  label('about +120 °C by day', 104, 548, hot * hk, 32, lime, 'left', 'title');
+  label('about +120 °C by day', 104, 548, hot * (1 - hk), 32, ink, 'left', 'title');
   num('below −170 °C at night', 1176, 548, w, 32, 'right', 'than 170 below');
   label('the ground swings between', 104, 150, ease(t, 0.2, 0.9), 30, ink, 'left', 'title');
   label('Apollo 17 site at high Sun and at low Sun · ' + LROC + ' · night tinted', 104, 636, ease(t, 0.5, 1.5), 18, muted);
@@ -2182,7 +2355,7 @@ function fadeGuess(t: number, g: number) {
   fill();
   const z = 1.35 + 0.012 * t;
   framed(P.a17Flag, W / 2, H / 2, W + 80, H + 80, z, 0.68, 0.42);
-  // the guess, simulated: the colours wiped away to white
+  // the guess, as an artist's impression: the colours wiped away to white
   const k = ease(t, 0.8, 3.2) * (1 - on(t, 'no camera that can see', 1.4) * 0.5);
   if (k > 0.01) {
     c.save();
@@ -2196,7 +2369,7 @@ function fadeGuess(t: number, g: number) {
   label('a reasonable guess from nylon on Earth', 106, 196, on(t, 'that is a reasonable', 0.8), 22, blush);
   label('no colour camera has looked', 104, 548, on(t, 'no camera that can see', 0.8), 26, ink);
   label('Nobody knows.', 104, 596, on(t, 'nobody knows', 0.6), 40, coral, 'left', 'italic');
-  label('The Apollo 17 flag in 1972 · AS17-134-20382 · NASA/JSC · fading simulated', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('The Apollo 17 flag in 1972 · AS17-134-20382 · NASA/JSC · fading: artist’s impression', 104, 636, ease(t, 0.5, 1.5), 18, muted);
   void g;
 }
 
@@ -2270,7 +2443,11 @@ function garden(t: number, g: number) {
   schematic(ease(t, 0.5, 1), 'schematic · cross-section, depth exaggerated');
 }
 function faster(t: number, g: number) {
-  bg(g, 0.35, 40, 52);
+  fill();
+  framed(P.imp1, W / 2, H / 2, W + 80, H + 80, 1.08 + 0.01 * t, 0.5, 0.5);
+  c.fillStyle = 'rgba(13,10,30,0.62)';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  panel(176, 236, 928, 268, ease(t, 0.1, 0.7));
   const a = ease(t, 0.2, 1),
     k = ease(t, 0.4, 1.8);
   c.fillStyle = grad(200, 300, 880, 0, ['#5f2234', '#ad5d4f']);
@@ -2281,11 +2458,14 @@ function faster(t: number, g: number) {
   label('the new estimate', 200, 408, a, 20, ink);
   num('about 100 × faster', 200, 560, on(t, '100 times faster', 0.8), 34, 'left', '100 times faster');
   schematic(ease(t, 0.5, 1), 'schematic · bar lengths 100 : 1');
+  label('behind: a fresh impact crater found by comparing LROC images · ' + LROC, 104, 636, ease(t, 0.5, 1.2), 18, muted);
+  void g;
 }
 
 // ── 23 A halo around every lander ────────────────────────────────────────
 const haloPhoto = photo('haloS', 0.45, 0.45, 'Apollo 11 site, LROC NAC M109080308R, contrast stretched · NASA/GSFC/Arizona State University', {
   z: 1.05,
+  dark: 0.5,
   rate: 0.02,
   over: (t, _g, pt) => {
     const [x, y] = pt(0.394, 0.408);
@@ -2322,8 +2502,9 @@ function plume(t: number, g: number) {
   label('smoothing the soil, blowing the finest dust outward', 104, 156, on(t, 'smoothing the soil', 0.8), 22, blush);
   schematic(ease(t, 0.5, 1), 'schematic · not to scale');
 }
-const haloMap = photo('a17High', 0.5, 0.52, 'Apollo 17 site, high Sun · LROC NAC · NASA/GSFC/ASU · blast zones: Clegg et al. 2014', {
+const haloMap = photo('a17HaloS', 0.5, 0.52, 'Apollo 17 site, high Sun, contrast stretched · LROC NAC · NASA/GSFC/ASU · Clegg et al. 2014', {
   z: 1.05,
+  dark: 0.5,
   rate: 0.025,
   over: (t, _g, pt, iw) => {
     const [x, y] = pt(0.495, 0.5);
@@ -2343,9 +2524,10 @@ const haloMap = photo('a17High', 0.5, 0.52, 'Apollo 17 site, high Sun · LROC NA
   },
 });
 function kaguyaScene(t: number, g: number, again = false) {
-  photo(again ? 'a15Mid' : 'a15Halo', 0.5, 0.52, (again ? 'Apollo 15 site' : 'Apollo 15 site, high Sun') + ' · LROC NAC · NASA/GSFC/ASU · not Kaguya’s image', {
+  photo(again ? 'a15Mid' : 'a15HaloS', 0.5, 0.52, (again ? 'Apollo 15 site' : 'Apollo 15 site, contrast stretched') + ' · LROC NAC · NASA/GSFC/ASU · not Kaguya’s image', {
     z: again ? 1.1 : 1.05,
     rate: 0.02,
+    dark: 0.6,
     over: (tt, _g, pt, iw) => {
       const [x, y] = pt(0.5, 0.52);
       ringAt(x, y, 14, ease(tt, 0.3, 1), '#ffd9c9', 2);
@@ -2356,7 +2538,7 @@ function kaguyaScene(t: number, g: number, again = false) {
       c.lineWidth = 3;
       c.setLineDash([12, 10]);
       c.beginPath();
-      c.ellipse(x, y + 0.02 * iw, 0.14 * iw, 0.1 * iw, 0, 0, tau);
+      c.ellipse(x + 0.03 * iw, y + 0.03 * iw, 0.1 * iw, 0.08 * iw, 0, 0, tau);
       c.stroke();
       c.restore();
       label('Kaguya (JAXA), 2008', 104, 150, ease(tt, 0.2, 0.9), 34, ink, 'left', 'title');
@@ -2419,7 +2601,7 @@ function sivbArc(t: number, g: number) {
     c.globalAlpha = tr;
     line(pts, '#ffd9c9', 1.6);
     c.restore();
-    label('seismometer trace (illustrative)', x1, y0 + 66, tr, 18, muted, 'right');
+    label('seismometer trace: schematic', x1, y0 + 66, tr, 18, muted, 'right');
   }
   label('seismometers left by earlier crews listened', 104, 164, on(t, 'so the seismometers', 0.8), 24, blush);
   label('to the ringing of the impact', 104, 198, on(t, 'ringing of the impact', 0.8), 24, blush);
@@ -2459,30 +2641,31 @@ const sivb17Win = photo('sivb16', 0.5, 0.5, 'Apollo 16 S-IVB impact crater · LR
     label('Apollo 16’s third stage: about 40 × 30 m', 106, 196, ease(t, 0.8, 1.5), 24, blush);
   },
 });
-function ascent(t: number, g: number) {
-  bg(g, 0.3, 120, 58);
-  moonGlobe(640, 1100, 700, g, [0.2, -0.6, 0.8]);
-  const k = ease(t, 0.3, 3.4);
-  const x = mix(200, 820, k),
-    y = mix(160, 430, k * k);
-  c.save();
-  c.translate(x, y);
-  c.rotate(0.6 * k);
-  drawAscent(0, 0, 0.9);
-  c.restore();
-  lensGlow(820, 430, 120 * ease(t, 3.3, 3.8), '#ffd9a8', 1 - ease(t, 4, 4.6));
-  label('most ascent stages were crashed too', 104, 118, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
-  label('once their crews had transferred back', 104, 156, on(t, 'once their crews', 0.8), 22, blush);
-  schematic(ease(t, 0.5, 1), 'schematic · ascent stage, not to scale');
-}
-const sivb15Win = photo('sivb15', 0.5, 0.5, 'Apollo 15 S-IVB impact crater · ' + LROC, {
+const ascentPhoto = photo('liftoff', 0.5, 0.5, 'Challenger’s ascent stage leaving, on the rover’s TV · S72-55421 · NASA', {
   z: 1.04,
-  rate: 0.03,
+  rate: 0.01,
+  dark: 0.55,
   over: (t) => {
-    label('among the clearest signs of Apollo from orbit', 104, 548, ease(t, 0.3, 1), 28, ink, 'left', 'title');
-    label('wounds we made deliberately, to learn what lies beneath', 104, 590, on(t, 'wounds we made', 0.8), 24, blush, 'left', 'italic');
+    panel(84, 104, 640, 116, ease(t, 0.2, 0.9));
+    label('most ascent stages were crashed too', 104, 150, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
+    label('once their crews had transferred back', 104, 196, on(t, 'once their crews', 0.8), 22, blush);
   },
 });
+function ascent(t: number, g: number) {
+  ascentPhoto(t, g);
+}
+// Full frame at about 1.42× its native 1000 × 562 pixels (within the 1.5× limit).
+function sivb15Win(t: number, g: number) {
+  fill();
+  framed(P.sivb15, W / 2, H / 2, W + 80, H + 80, 1.0 + 0.003 * t, 0.5, 0.5);
+  c.fillStyle = grad(0, H - 240, 0, 240, ['rgba(13,10,30,0)', 'rgba(13,10,30,0.7)']);
+  c.fillRect(-40, H - 240, W + 80, 280);
+  scrim(150);
+  label('among the clearest signs of Apollo from orbit', 104, 548, ease(t, 0.3, 1), 28, ink, 'left', 'title');
+  label('wounds we made deliberately, to learn what lies beneath', 104, 590, on(t, 'wounds we made', 0.8), 24, blush, 'left', 'italic');
+  label('Apollo 15 S-IVB impact crater · ' + LROC, 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  void g;
+}
 
 // ── 25 Seen by other eyes ─────────────────────────────────────────────────
 const askCalm = photo('a12Close', 0.5, 0.5, 'Apollo 12 site · ' + LROC, {
@@ -2504,6 +2687,7 @@ const publicImg = photo('a14Close', 0.5, 0.5, 'Apollo 14 site · ' + LROC, {
 });
 const easepAgain = photo('easep', 0.55, 0.45, 'The Apollo 11 experiments, Eagle behind · AS11-40-5948 · NASA/JSC', {
   z: 1.3,
+  dark: 0.55,
   rate: 0.02,
   over: (t) => {
     label('lasers from France, Italy and Germany', 104, 548, ease(t, 0.2, 0.9), 28, ink, 'left', 'title');
@@ -2513,6 +2697,7 @@ const easepAgain = photo('easep', 0.55, 0.45, 'The Apollo 11 experiments, Eagle 
 const rocks = photo('orange', 0.5, 0.6, 'Sampling at Shorty crater · AS17-137-20990 · NASA/JSC', {
   z: 1.25,
   rate: 0.02,
+  dark: 0.6,
   over: (t) => {
     num('382 kg of rock brought home', 104, 548, on(t, 'eightytwo kilograms', 0.8), 30, 'left', 'eightytwo kilograms');
     label('still studied in laboratories around the world', 104, 590, on(t, 'still being studied', 0.8), 24, ink);
@@ -2562,6 +2747,7 @@ const artemisCrew = photo('artemisWindow', 0.55, 0.45, 'Artemis II crew view of 
   rate: 0.02,
   title: 'Artemis II · April 2026',
   sub: 'four astronauts around the Moon',
+  over: (t) => panel(84, 104, 470, 108, ease(t, 0.2, 0.9)),
 });
 const earthsetA = photo('earthset', 0.5, 0.45, 'Earthset seen by the Artemis II crew · art002e021278 · NASA', {
   z: 1.05,
@@ -2569,43 +2755,46 @@ const earthsetA = photo('earthset', 0.5, 0.45, 'Earthset seen by the Artemis II 
   rate: 0.02,
   over: (t) => label('the first people to see it up close since 1972', 104, 590, ease(t, 0.3, 1), 26, ink, 'left', 'title'),
 });
-function closest(t: number, g: number) {
-  bg(g, 0.3, 140, 61);
-  // to scale: Moon radius 1,737 km; Apollo orbits ~110 km up; Artemis II's closest pass ~6,500 km up
-  const cx = 900,
-    cy = 370,
-    R = 55,
-    rr = R * (1 + 6545 / 1737);
-  moonGlobe(cx, cy, R, g);
-  c.save();
-  c.strokeStyle = '#c9b9ddcc';
-  c.lineWidth = 2;
-  c.beginPath();
-  c.arc(cx, cy, R * (1 + 110 / 1737), 0, tau);
-  c.stroke();
-  c.restore();
-  const k = ease(t, 0.3, 3.8),
-    a0 = 2.2,
-    a1 = a0 - 2.6 * k;
-  c.save();
-  c.strokeStyle = '#efc9ae';
-  c.lineWidth = 3;
-  c.setLineDash([10, 8]);
-  c.beginPath();
-  c.arc(cx, cy, rr, a0, a1, true);
-  c.stroke();
-  c.restore();
-  const ox = cx + rr * Math.cos(a1),
-    oy = cy + rr * Math.sin(a1);
-  dot(ox, oy, 7, '#fff4e8');
-  lensGlow(ox, oy, 40, '#ffd9c9', 0.6 * ease(t, 0.3, 1));
-  label('Orion', ox + 16, oy - 12, ease(t, 0.4, 1), 20, ink);
-  label('Apollo orbit, ~110 km up', cx, cy + R + 34, ease(t, 0.3, 1), 18, ink, 'center');
-  label('they did not land', 104, 150, on(t, 'they did not land', 0.6), 34, ink, 'left', 'title');
-  num('closest pass ≈ 6,500 km', 104, 548, on(t, 'six and a half thousand', 0.8), 30, 'left', 'six and a half thousand');
-  label('above the surface', 104, 590, on(t, 'six and a half thousand', 0.8), 24, blush);
-  label('schematic · distances to scale', 104, 636, ease(t, 0.5, 1), 16, muted);
-}
+// The closest pass, written over the crew's own view, with a small to-scale inset.
+const closest = photo('artemisView', 0.32, 0.42, 'The Moon from Artemis II · art002e024311 · NASA · inset schematic, to scale', {
+  z: 1.45,
+  dark: 0.6,
+  rate: 0.02,
+  over: (t, g) => {
+    const pa = ease(t, 0.2, 0.9);
+    panel(856, 300, 320, 300, pa);
+    const cx = 1016,
+      cy = 440,
+      R = 22,
+      rr = R * (1 + 6545 / 1737);
+    c.save();
+    c.globalAlpha *= pa;
+    moonGlobe(cx, cy, R, g);
+    c.strokeStyle = '#c9b9ddcc';
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.arc(cx, cy, R * (1 + 110 / 1737), 0, tau);
+    c.stroke();
+    const k = ease(t, 0.3, 3.8),
+      a0 = 2.2,
+      a1 = a0 - 2.6 * k;
+    c.strokeStyle = '#efc9ae';
+    c.lineWidth = 2.5;
+    c.setLineDash([8, 6]);
+    c.beginPath();
+    c.arc(cx, cy, rr, a0, a1, true);
+    c.stroke();
+    c.restore();
+    const ox = cx + rr * Math.cos(a1),
+      oy = cy + rr * Math.sin(a1);
+    dot(ox, oy, 5, '#fff4e8');
+    label('Orion', ox - 12, oy - 10, pa, 18, ink, 'right');
+    label('Apollo orbits: ~110 km', cx, 586, pa, 16, muted, 'center');
+    label('they did not land', 104, 150, on(t, 'they did not land', 0.6), 34, ink, 'left', 'title');
+    num('closest pass ≈ 6,500 km up', 104, 548, on(t, 'six and a half thousand', 0.8), 30, 'left', 'six and a half thousand');
+    label('far too high to make out a flag', 104, 590, on(t, 'far too high', 0.8), 24, blush);
+  },
+});
 const farSide = photo('artemisView', 0.5, 0.5, 'The Moon’s far side from Artemis II · art002e024311 · NASA', {
   z: 1.15,
   dark: 0.6,
@@ -2644,9 +2833,9 @@ const blurAway = photo('a14Mid', 0.5, 0.5, 'Apollo 14 site, the crew’s paths s
   rate: 0.02,
   dark: 0.55,
   over: (t) => {
-    num('top 2 cm churned in ≈ 81,000 years', 104, 150, on(t, 'eightyone thousand years', 0.8), 30, 'left', 'eightyone thousand years');
-    label('the paths should fade within ~100,000 years', 106, 196, on(t, 'a hundred thousand years', 0.8), 24, blush);
-    label('not the millions often quoted', 104, 590, on(t, 'the millions often', 0.8), 28, coral, 'left', 'italic');
+    num('top 2 cm turned over in ≈ 81,000 years', 104, 150, on(t, 'eightyone thousand years', 0.8), 30, 'left', 'eightyone thousand years');
+    label('we know how fast the surface changes…', 104, 548, on(t, 'so we know', 0.8), 26, ink, 'left', 'title');
+    label('…not when the last trail will disappear', 104, 590, on(t, 'but not when', 0.8), 26, coral, 'left', 'italic');
   },
 });
 const hardware = photo('a15Close', 0.5, 0.5, 'Apollo 15 site · ' + LROC, {
@@ -2668,7 +2857,8 @@ const a11End = photo('a11Nac', 0.5, 0.52, NAC11, {
     ringAt(x, y, 22, ease(t, 0.4, 1.1), '#fff4e8', 2.5);
     tagAt(x, y, 'Eagle’s descent stage', ease(t, 0.6, 1.3), -90, -70, 22);
     label('the first flag stood a few metres from here', 104, 548, ease(t, 0.8, 1.6), 28, ink, 'left', 'title');
-    label('someone has to go and look', 104, 590, on(t, 'go and look', 0.8), 26, blush, 'left', 'italic');
+    label('someone has to go and look', 104, 590, on(t, 'go and look', 0.8) * (1 - on(t, 'until then', 0.5)), 26, blush, 'left', 'italic');
+    label('until then, the orbiter keeps passing overhead', 104, 590, on(t, 'until then', 0.8), 26, blush, 'left', 'italic');
   },
 });
 
@@ -2677,23 +2867,43 @@ function credits(t: number) {
   cover(P.a17Wide, 1.3 + 0.01 * t, 0.5, 0.5);
   c.fillStyle = grad(0, 0, W, 0, ['#0d0a1ef4', '#0d0a1ee6', '#0d0a1e99']);
   c.fillRect(-40, -40, W + 80, H + 80);
+  // series bridge (on screen only, no voice)
+  const br = ease(t, 0.2, 0.9) * (1 - ease(t, 3.0, 3.5));
+  if (br > 0.01) {
+    c.save();
+    c.globalAlpha *= br;
+    text('Also on Mysteries of the Sky', 104, 300, 22, lilac, 'left', 'caps');
+    text('The Only Photos Ever Taken on Titan’s Surface', 104, 360, 40, ink, 'left', 'title');
+    text('another world, seen from the ground', 106, 404, 22, blush, 'left');
+    c.restore();
+  }
   const rows = [
     'LROC images and mosaics · NASA/GSFC/Arizona State University',
     'Apollo Hasselblad photographs · NASA/JSC (Apollo Lunar Surface Journal)',
     'Apollo 11 16 mm film and television, Apollo 17 television · NASA',
     'Artemis II photographs · NASA · Goddard laser station · NASA/GSFC',
-    'Facts: LROC team posts, NASA NSSDC, ALSJ (incl. R. Fincannon on the flags), NASA SP-284,',
+    'Apollo 17 liftoff: NASA TV (Smithsonian NASM upload) · flipbook frame list: J. Fincannon, ALSJ',
+    'Facts: LROC team posts, NASA NSSDC, ALSJ (incl. J. Fincannon on the flags), NASA SP-284,',
     'Clegg et al. 2014 Icarus, Speyerer et al. 2016 Nature, Murphy et al. 2010 Icarus,',
     'JAXA 2008, NASA Artemis II mission blog (April 2026)',
-    'Diagrams are schematic; flag fading, dust and seismometer trace are illustrations',
+    'Diagrams are schematic; flag fading and dust are artist’s impressions',
   ];
-  text('What the Apollo Landing Sites Look Like Today', 104, 200, 40, ink, 'left', 'title');
-  rows.forEach((r, i) => label(r, 104, 258 + i * 36, ease(t, 0.5 + i * 0.4, 1.2 + i * 0.4), 18));
-  text('Mysteries of the Sky', 104, 590, 20, lilac, 'left', 'caps');
+  const t2 = t - 3.4;
+  if (t2 <= 0) return;
+  c.save();
+  c.translate(0, -0.9 * t2);
+  c.globalAlpha *= ease(t2, 0, 0.6);
+  text('What the Apollo Landing Sites Look Like Today', 104, 190, 40, ink, 'left', 'title');
+  c.restore();
+  c.save();
+  c.translate(0, -0.9 * t2);
+  rows.forEach((r, i) => label(r, 104, 252 + i * 36, ease(t2, 0.3 + i * 0.3, 0.9 + i * 0.3), 21));
+  c.restore();
+  text('Mysteries of the Sky', 104, 600, 20, lilac, 'left', 'caps');
 }
 
 const scenes: Record<string, (t: number, g: number) => void> = {
-  a11Open, sixSites, thenNow, title: (t) => title(t),
+  flagProof, a11Open, sixSites, thenNow, title: (t) => title(t),
   footprintQ, lroLaunch, lineSensor, scan, pixelGrid,
   sunLow, shadowTrig, shadowFind,
   eagleLeg, evaClock, easepPhoto, flagBoot, visor,
@@ -2707,7 +2917,7 @@ const scenes: Record<string, (t: number, g: number) => void> = {
   a16Wide, a16Odo, youngJump, familyPhoto, a16Orbit,
   a17FlagPhoto, cernanRover, orangeSoil, schmittFlag, liftoffTv, since72,
   lowPass, a17Orbit, a17Wider,
-  rehook, flipbook, scoreboard, flip11,
+  rehook, flag17, flipbook, scoreboard, flip11,
   earthMoon, magnify, aperture, formula,
   circles2km, circlesHubble, detect, circles45, mirrorBars,
   laserPhoto, lrrrPhoto, cornerCube, laserFan, photons,
@@ -2724,7 +2934,8 @@ const scenes: Record<string, (t: number, g: number) => void> = {
 void mix;
 void sphere;
 void continuous;
-void lockCamera;
+// Shots that follow an archive clip open on a hard cut, without the navy dip.
+lockCamera(['flagProof', 'a11Open', 'a11Today', 'since72', 'lrrrPhoto', 'haloMap', 'a11End', 'landingGap', 'a12Orbit']);
 arriveByMosaic(MOSAIC);
 cutTo(['flagDown', 'photons', 'visor']);
 Object.assign(window, { apolloSitesFrame: episodeFrame(scenes) });

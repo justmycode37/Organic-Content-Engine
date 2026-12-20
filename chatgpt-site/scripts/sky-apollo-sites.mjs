@@ -8,11 +8,11 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  // Cold open on moving NASA film (owner rule 2026-12-19): TV flag planting, orbit, descent, then the dated LROC frame by ~7 s.
-  1: 'flagtv@0|can still be found=orbit16@0|the first flag ever=desc16@0|this is where it stood=a11Open|in this film=sixSites|we will see what=thenNow|this is mysteries=title',
-  2: 'footprintQ|in june 2009=lroLaunch|each one is a single=lineSensor|as the spacecraft=scan|from about 50=pixelGrid',
+  // Cold open on moving NASA film (owner rule 2026-12-19): TV flag planting, the Apollo 16 flag and its shadow from orbit while that line is said, descent, then the dated LROC frame.
+  1: 'flagtv@0|easy to find=flagProof|the first flag ever=desc16@0|this is where it stood=a11Open|in this film=sixSites|half a century=thenNow|this is mysteries=title',
+  2: 'footprintQ|in june 2009=scan|from about 50=pixelGrid',
   3: 'sunLow|when the sun sits low=shadowTrig|objects too small=shadowFind',
-  4: 'eagleLeg|neil armstrong and buzz=evaClock|in that time=easepPhoto|aldrin standing=flagBoot|almost every picture=visor',
+  4: 'eagleLeg|neil armstrong and buzz=evaClock|in that time=easepPhoto|aldrin standing=flagBoot|armstrong took most=visor',
   5: 'walktv@0|fits inside=a11Today|the descent stage of eagle=a11Map',
   6: 'a11Gone|at three of the later=threeFlags|buzz aldrin gave=flagWindow|it had been planted=blast|so the first flag=flagDown',
   7: 'a12Wide|surveyor 3 a robotic=surveyorCrater|on the 19th of november=landingGap|on their second moonwalk=surveyorBean|their photograph shows=bothCraft',
@@ -23,24 +23,24 @@ const plan = {
   12: 'a16Wide|john young and charlie=a16Odo|in one famous frame=youngJump|charlie duke left=familyPhoto|from orbit the lander=a16Orbit',
   13: 'a17FlagPhoto|gene cernan and harrison=cernanRover|schmitt found soil=orangeSoil|on the fourteenth of december=schmittFlag|before climbing in=liftoffTv|so its camera=lift17@0|that was fiftyfour=since72',
   14: 'lowPass|this is taurus littrow=a17Orbit|almost forty years=a17Wider',
-  15: 'rehook|line those images up=flipbook|these moving shadows=scoreboard|at tranquility base=flip11',
+  15: 'rehook|at apollo seventeen=flag17|line those images up=flipbook|these moving shadows=scoreboard|at tranquility base=flip11',
   17: 'earthMoon|it is not a question=magnify|light passing through=aperture|the rule is simple=formula',
   18: 'circles2km|the hubble space=circlesHubble|something that small=detect|to see the descent=circles45|even the largest=mirrorBars',
   19: 'easep16@0|apollo eleven fourteen and fifteen=lrrrPhoto|retroreflectors that send=cornerCube|observatories in france=laserPhoto|by the time a=laserFan|one pulse carries=photons',
   20: 'ranging|they show that the moon=recession|the mirrors are the last=easepMirror|a study in two thousand ten=fading|the most likely culprit=dustFilm',
   21: 'flagsQ|on the moon there is no air=uvSky|and the ground swings=thermo|many people expect=fadeGuess',
   22: 'grains|by comparing images=blink|their estimate=garden|that is roughly 100=faster',
-  23: 'haloPhoto|as each lander came=plume|the disturbed ground=haloMap|a japanese orbiter=kaguya',
+  23: 'haloPhoto|as each lander came=desc23@0|the disturbed ground=haloMap|a japanese orbiter=kaguya',
   24: 'sivbArc|the orbiter has found=sivb4|irregular scars=sivb17Win|most of the ascent=ascent|five decades later=sivb15Win',
   25: 'askCalm|these orbital images=publicImg|japans kaguya orbiter=kaguyaAgain|observatories in france italy and germany=easepAgain|and the three hundred and eighty-two=rocks|each line of evidence=sixPoints',
   26: 'artemisCrew|the first people to see=earthsetA|at their closest=closest|but they photographed=farSide|including the great rings=orientale|and watched a crescent=earthsetB|for a few hours=artemisEnd',
-  27: 'footprintEnd|if the top two=blurAway|the descent stages=hardware|one question is still open=flagend@0|the only way=a11End',
+  27: 'footprintEnd|the top two=blurAway|the descent stages=hardware|one question is still open=flagend@0|the only way=a11End',
   16: 'credits',
 };
 // Footage clips cut by ~/.cache/mots-tools/apollo-sites/footage-prep.py into the work folder.
-const archives = { flag16: 'ft-flag16', orbit16: 'ft-orbit16', flagtv: 'ft-flagtv', desc16: 'ft-desc16', walktv: 'ft-walktv', easep16: 'ft-easep16', lift17: 'ft-lift17', flagend: 'ft-flagend' };
+const archives = { flag16: 'ft-flag16', orbit16: 'ft-orbit16', flagtv: 'ft-flagtv', desc16: 'ft-desc16', walktv: 'ft-walktv', easep16: 'ft-easep16', desc23: 'ft-desc23', lift17: 'ft-lift17', flagend: 'ft-flagend' };
 const archiveOverlays = Object.fromEntries(Object.entries(archives).map(([id, f]) => [id, join(work, f + '.png')]));
-const pads = { 5: 2.0, 8: 1.8, 10: 1.8, 14: 2.6, 15: 2.0, 18: 1.6, 22: 1.0, 26: 1.8, 27: 3.2 };
+const pads = { 5: 2.0, 6: 2.0, 8: 1.8, 10: 1.8, 14: 2.6, 15: 2.0, 18: 1.6, 19: 2.0, 22: 1.0, 26: 1.8, 27: 3.2 };
 const webcam =
   'scale=864:486:flags=area,gblur=sigma=0.35,eq=saturation=0.72:contrast=0.97:brightness=0.025,noise=alls=2:allf=t,scale=1280:720:flags=bilinear';
 const clean = (s) =>
@@ -116,7 +116,7 @@ let clock = 0,
   previous;
 for (const n of order) {
   offsets[n] = clock;
-  const length = n === 16 ? 11 : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
+  const length = n === 16 ? 14 : probe(join(work, String(n).padStart(2, '0') + '.mp3')) + (pads[n] ?? 0.32);
   const first = edits[n].split(',')[0].split(' ')[1];
   if (previous && !first.includes('@')) leads[n] = previous;
   const last = edits[n].split(',').at(-1).split(' ');
