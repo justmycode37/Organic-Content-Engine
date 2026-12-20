@@ -106,6 +106,9 @@ def lower(beat,credit):
     bottom=anchor.startswith('lower')
     right=anchor.endswith('right')
     gradient=np.maximum(0,1-np.arange(H)/350)**1.55
+    if beat.get('titleScrim'):
+        # Opt-in: a full-strength band behind both title rows for bright footage, fading out below them.
+        gradient=np.maximum(gradient,np.clip((340-np.arange(H))/120,0,1)**1.2)
     if beat.get('closing'):
         gradient=.75+.25*gradient
     if bottom:gradient=gradient[::-1]
