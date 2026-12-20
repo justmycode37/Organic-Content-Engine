@@ -16,11 +16,12 @@ cleanup() { rm -f $T; [ -n "$MY" ] && [ "$(cat $L/$MY/pid 2>/dev/null)" = "$$" ]
 trap cleanup EXIT; trap 'exit 143' INT TERM HUP
 while [ -z "$MY" ]; do
   for i in $(seq 1 $N); do                                                     # clear stale holders
+    [ "$(cat $L/slot$i/pid 2>/dev/null)" = "$$" ] && { MY=slot$i; break; }      # slot handed to me (older script versions hand over)
     if [ -d $L/slot$i ]; then p=$(cat $L/slot$i/pid 2>/dev/null)
       [ -n "$p" ] && ! kill -0 $p 2>/dev/null && rm -rf $L/slot$i
     fi
   done
-  if [ "$(nexthead)" = "$$" ]; then
+  if [ -z "$MY" ] && [ "$(nexthead)" = "$$" ]; then
     for i in $(seq 1 $N); do
       if mkdir $L/slot$i 2>/dev/null; then print $$ > $L/slot$i/pid; MY=slot$i; break; fi
     done

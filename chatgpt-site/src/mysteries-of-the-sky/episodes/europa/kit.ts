@@ -2,7 +2,7 @@
 // a Europa globe projected from the USGS Voyager–Galileo map, the evidence-chain
 // motif, and labels that fade out before every cut.
 import { c, W, H } from '../stage.ts';
-import { tau, ease, mix, clamp, ink, muted, coral, grade, load, cue as shotCue } from '../aurora-core.ts';
+import { tau, ease, mix, clamp, ink, muted, coral, grade, load, text, cue as shotCue } from '../aurora-core.ts';
 import { label, grad, line, lensGlow, framed, framedPoint, scrim, hash, stars, dusk } from '../sky-kit.ts';
 import { preparePlanets } from '../../index.ts';
 import surfaceUrl from './surface.jpg';
@@ -85,7 +85,7 @@ let mapPix = new Uint8Array(1),
 // Lifts per image: dark spacecraft photos and the faint telescope frames need more.
 const lifts: Record<string, number> = {
   surface: 1.05, deploy: 1.25, webbEuropa: 1.2, crescent: 0.72, marsIR: 1.1, plumeGfx: 1.05, junoNight: 0.74,
-  launchV: 1.05, launchH: 1.05, clipperRoom: 1.12, saltLab: 1.12, hubble: 1.1, webbSpace: 1.1, ganymede: 1.1,
+  seaIce: 0.72, launchV: 1.05, launchH: 1.05, clipperRoom: 1.12, saltLab: 1.12, hubble: 1.1, webbSpace: 1.1, ganymede: 1.1,
 };
 export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), mapImg.decode(), preparePlanets(['jupiter', 'moon', 'earth', 'sun', 'mars'])]).then(() => {
   for (const [k, img] of Object.entries(raw)) P[k] = grade(img, false, lifts[k] ?? 1.05);
@@ -119,8 +119,8 @@ export function warmShadows() {
       g = p[i + 1],
       b = p[i + 2];
     const lum = (0.3 * r + 0.55 * g + 0.15 * b) / 255;
-    if (lum >= 0.55 || b <= r) continue;
-    const w = Math.min(1, (0.55 - lum) / 0.3) * Math.min(1, (b - r) / 30);
+    if (lum >= 0.78 || b <= r) continue;
+    const w = Math.min(1, (0.78 - lum) / 0.4) * Math.min(1, (b - r) / 30);
     p[i] = r + (0.4 * r + 0.5 * b - r) * w;
     p[i + 1] = g + (0.92 * g - g) * w;
     p[i + 2] = b + (0.35 * r + 0.35 * b - b) * w;
@@ -131,9 +131,31 @@ export function warmShadows() {
 // ── Labels that leave before the cut ──────────────────────────────────────
 /** 0 on the outgoing side of a transition, and fading over a shot's last half second. */
 export function capA() {
-  const q = shotCue as typeof shotCue & { duration?: number };
+  const q = shotCue as typeof shotCue & { duration?: number; local?: number };
   if (q.prev && q.prev === q.key) return 0;
-  return q.duration ? 1 - ease(q.t, q.duration - 0.55, q.duration - 0.15) : 1;
+  // In a push-in sub-shot ("key~zoom") q.t is the chained scene clock; the fade needs the sub-shot's own time.
+  const lt = q.local ?? q.t;
+  return q.duration ? 1 - ease(lt, q.duration - 0.55, q.duration - 0.15) : 1;
+}
+/** Draw a label in screen space: the anchor follows the camera and any push-in,
+ * but the text keeps its size (capped at 1.08×) and stays inside fixed screen
+ * margins, so reframed sub-shots never crop it. */
+function screenLabel(s: string, x: number, y: number, k: number, size: number, color: string, align: CanvasTextAlign, style: 'sans' | 'title' | 'italic' | 'caps') {
+  // Captions in the left margin and the corner tag are pinned to the screen, like the
+  // footage overlays; everything else follows its anchor through camera and push-ins.
+  const pin = (align === 'left' && x <= 110) || (align === 'right' && x >= W - 110 && y <= 120);
+  const m = c.getTransform(),
+    z = Math.min(1.08, Math.hypot(m.a, m.b)),
+    p = pin ? { x, y } : m.transformPoint(new DOMPoint(x, y)),
+    sz = size * z,
+    w = s.length * sz * (style === 'caps' ? 0.75 : 0.52),
+    left = align === 'left' ? p.x : align === 'center' ? p.x - w / 2 : p.x - w,
+    fixed = Math.min(Math.max(left, 80), W - 80 - w);
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalAlpha *= Math.min(1, k);
+  text(s, p.x + fixed - left, Math.min(Math.max(p.y, 60 + sz), H - 54), sz, color, align, style);
+  c.restore();
 }
 export function lab(s: string, x: number, y: number, a: number, size = 22, color = muted, align: CanvasTextAlign = 'left', style: 'sans' | 'title' | 'italic' | 'caps' = 'sans') {
   const k = a * capA();
@@ -141,13 +163,13 @@ export function lab(s: string, x: number, y: number, a: number, size = 22, color
   c.save();
   c.shadowColor = '#0d0a1ee0';
   c.shadowBlur = 16;
-  label(s, x, y, k, size, color, align, style);
+  screenLabel(s, x, y, k, size, color, align, style);
   c.restore();
 }
 /** Dark label for text drawn over bright ice; no glow, so it stays crisp. */
 export function iceLab(s: string, x: number, y: number, a: number, size = 22, align: CanvasTextAlign = 'center') {
   const k = a * capA();
-  if (k > 0.01) label(s, x, y, k, size, '#2a1440', align, 'sans');
+  if (k > 0.01) screenLabel(s, x, y, k, size, '#2a1440', align, 'sans');
 }
 /** Headline at ~590 and credit at ~636, bottom left. */
 export function caption(t: number, head: string, credit = '', d = 0.4) {

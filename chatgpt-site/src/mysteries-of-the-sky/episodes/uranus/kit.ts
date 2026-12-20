@@ -7,7 +7,6 @@ import { cue as shotCue, hud } from '../aurora-core.ts';
 import { preparePlanets } from '../../index.ts';
 import webb2023 from './webb2023.jpg';
 import webbwide from './webbwide.jpg';
-import webbclose from './webbclose.jpg';
 import webbaurora from './webbaurora.jpg';
 import newmoon from './newmoon.jpg';
 import v2disc from './v2disc.jpg';
@@ -32,14 +31,15 @@ import webbfield from './webbfield.jpg';
 import oberon from './oberon.jpg';
 import titania from './titania.jpg';
 import umbriel from './umbriel.jpg';
-import mirandacolor from './mirandacolor.jpg';
+import arielrow from './arielrow.jpg';
 import kao from './kao.jpg';
+import v2approachfc from './v2approachfc.jpg';
 import neptune from './neptune.jpg';
 
 const urls: Record<string, string> = {
-  webb2023, webbwide, webbclose, webbaurora, newmoon, v2disc, v2pair, v2crescent, v2rings, miranda, mirandaclose, verona, ariel, arielcolor,
+  webb2023, webbwide, webbaurora, newmoon, v2disc, v2pair, v2crescent, v2rings, miranda, mirandaclose, verona, ariel, arielcolor,
   hstaurora, hstaurora0, hstaurora1, hstaurora2, hst2021, hst2007, neptune,
-  hst2014, hst2022, v2approach, webbfield, oberon, titania, umbriel, mirandacolor, kao,
+  hst2014, hst2022, v2approach, webbfield, oberon, titania, umbriel, arielrow, kao, v2approachfc,
 };
 const raw = Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, load(u)]));
 /** Palette-graded images. */
@@ -49,7 +49,7 @@ export const O: Record<string, HTMLCanvasElement> = {};
 const lifts: Record<string, number> = {
   webb2023: 1.05, webbwide: 1.25, webbclose: 1.1, webbaurora: 1.05, newmoon: 1.15, v2disc: 0.85, v2pair: 1.0, v2crescent: 1.35, v2rings: 1.1,
   miranda: 1.05, mirandaclose: 1.0, verona: 1.0, ariel: 1.05, arielcolor: 1.1, hstaurora: 1.0, hst2021: 0.85, hst2007: 1.05, neptune: 1.0,
-  hst2014: 1.0, hst2022: 1.0, v2approach: 1.0, webbfield: 1.2, oberon: 1.0, titania: 1.0, umbriel: 1.25, mirandacolor: 1.0, kao: 1.0,
+  hst2014: 1.0, hst2022: 1.0, v2approach: 1.0, webbfield: 1.2, oberon: 1.0, titania: 1.0, umbriel: 1.25, arielrow: 1.05, kao: 1.0, v2approachfc: 1.0,
 };
 export const ready = Promise.all([...Object.values(raw).map((i) => i.decode()), preparePlanets(['sun', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune', 'moon'])]).then(() => {
   for (const [k, img] of Object.entries(raw)) {

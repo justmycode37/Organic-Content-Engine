@@ -271,7 +271,6 @@ function junoNightPhoto(t: number, g: number) {
 }
 function detectorJitter(t: number, g: number) {
   night(g, 0.25, 60, 141);
-  tag();
   const n = 11,
     cell = 36,
     r = 3.3;
@@ -282,7 +281,7 @@ function detectorJitter(t: number, g: number) {
     return s / 16;
   };
   const panels: [number, string][] = [
-    [190, 'observed'],
+    [190, 'observed · schematic'],
     [740, 'minus a model of the disc'],
   ];
   panels.forEach(([x0, name], p) => {
@@ -335,7 +334,7 @@ function confidence(t: number, g: number) {
   lab(v < 90 ? 'below 90%' : '99.9%', x1 + 24, y + 9, 1, 30, v < 90 ? coral : ink, 'left', 'title');
   lab('the team’s confidence in the plume signal', 104, 636, ease(t, 0.2, 1), 20, muted);
   caption(t, '', '');
-  lab('Hubble plume candidates 2014 and 2016 · NASA/ESA/W. Sparks (STScI)/USGS Astrogeology', W - 104, 684, ease(t, 0.3, 1.2), 17, muted, 'right');
+  lab('Hubble candidates 2014, 2016 · NASA/ESA/W. Sparks (STScI)/USGS', W - 104, 112, ease(t, 0.3, 1.2), 17, muted, 'right');
 }
 
 // ── 15 ────────────────────────────────────────────────────────────────────
@@ -538,14 +537,14 @@ function co2Rise(t: number, g: number) {
   c.lineTo(580, bot);
   c.fill();
   lensGlow(640, top, 160, yellow, 0.45);
-  lab('Tara Regio', 640, top - 24, 1, 22, ink, 'center');
+  lab('Tara Regio', 640, top - 24, 1 - on(t, 'later', 0.6), 22, ink, 'center');
   for (let i = 0; i < 9; i++) {
     const u = (hash(i) + g * 0.12) % 1;
     const y = mix(bot + 120, top + 10, u),
       x = 640 + 30 * Math.sin(u * 8 + i) * (y > bot ? 3 : 1);
     co2Mol(x, y, 0.8, Math.min(1, (1 - u) * 4) * ease(t, 0.2, 1));
   }
-  lab('likely from inside, probably the ocean', 900, 560, on(t, 'likely came from', 1), 24, ink, 'center', 'title');
+  lab('likely from inside, probably the ocean', 104, 590, on(t, 'likely came from', 1), 26, ink, 'left', 'title');
   lab('arrived recently · how it got up intact: still uncertain', 104, 636, on(t, 'and arrived recently', 1), 22, ink);
   lab('later Webb looks: the ice there is still changing', 104, 108, on(t, 'later', 1), 22, muted);
 }
@@ -807,17 +806,17 @@ function convect(t: number, g: number) {
     }
   }
   iceLab('rigid outer shell ≈ 29 km', 640, (top + lid) / 2 + 8, 1, 22);
-  lab('warmer ice below, slowly churning?', 640, lid + 40, a, 22, ink, 'center');
+  iceLab('warmer ice below, slowly churning?', 640, lid + 40, a, 22);
   lab('the whole shell: thicker still', 104, 636, on(t, 'the whole shell', 1), 26, ink, 'left', 'title');
 }
 function pores(t: number, g: number) {
   night(g, 0.25, 60, 193);
   tag();
   c.fillStyle = grad(0, 140, 0, 460, ['#ffffff', '#d9d4ff', '#9f96dc']);
-  c.fillRect(300, 140, 680, 440);
+  c.fillRect(300, 170, 680, 410);
   for (let i = 0; i < 90; i++) {
     const x = 310 + hash(i) * 660,
-      y = 150 + hash(i + 90) * 420,
+      y = 182 + hash(i + 90) * 388,
       r = 4 + 12 * hash(i + 180);
     c.fillStyle = '#2a2160c0';
     c.beginPath();
@@ -826,7 +825,7 @@ function pores(t: number, g: number) {
   }
   for (let i = 0; i < 14; i++) {
     let x = 310 + hash(i + 400) * 660,
-      y = 150 + hash(i + 500) * 420;
+      y = 182 + hash(i + 500) * 360;
     const pts: [number, number][] = [[x, y]];
     for (let j = 0; j < 8; j++) {
       x += (hash(i * 20 + j) - 0.5) * 50;
@@ -836,13 +835,13 @@ function pores(t: number, g: number) {
     line(pts, '#2a2160d0', 2.5);
   }
   const a = ease(t, 0.3, 1.2);
-  line([[1010, 140], [1010, 580]], `rgba(255,244,234,${a})`, 3);
+  line([[1010, 170], [1010, 580]], `rgba(255,244,234,${a})`, 3);
   lab('down', 1030, 330, on(t, 'reaching down', 1), 20, ink);
   lab('hundreds', 1030, 358, on(t, 'reaching down', 1), 20, ink);
   lab('of metres', 1030, 386, on(t, 'reaching down', 1), 20, ink);
   line([[320, 610], [380, 610]], `rgba(255,244,234,${a})`, 3);
   lab('a few cm', 390, 618, a, 18, muted);
-  lab('riddled with tiny cracks and pores', 104, 112, ease(t, 0.1, 0.9), 24, ink);
+  lab('riddled with tiny cracks and pores', 104, 130, ease(t, 0.1, 0.9), 24, ink);
 }
 
 function stillMore(t: number, g: number) {
@@ -1289,7 +1288,9 @@ function ganymedeBridge(t: number, g: number) {
   lab('all of Earth’s surface?', 104, 292, on(t, 'with more water', 1), 22, ink);
   lab('under ≈ 150 km of ice', 104, 340, on(t, 'under about a', 1), 22, muted);
   lab('How would anyone ever reach it?', 104, 440, on(t, 'how would anyone', 1), 32, coral, 'left', 'title');
-  lab('Ganymede from Juno, 2021 · NASA/JPL-Caltech/SwRI/MSSS · ocean: Hubble 2015, NASA/ESA', 104, 660, ease(t, 0.5, 1.4), 17, muted);
+  lab('Ganymede from Juno, 2021', 104, 588, ease(t, 0.5, 1.4), 17, muted);
+  lab('NASA/JPL-Caltech/SwRI/MSSS', 104, 612, ease(t, 0.5, 1.4), 17, muted);
+  lab('ocean: Hubble 2015, NASA/ESA', 104, 636, ease(t, 0.5, 1.4), 17, muted);
 }
 
 function credits(t: number, g: number) {

@@ -126,20 +126,51 @@ Object.assign(window, {
 /** Labels clear in the last ~0.4 s before any change of scene (alternate framings of the same
  *  scene excepted) and never draw on an outgoing frame, so tiles and dissolves slice no words. */
 const cutTimes = cuts as [number, string][];
+/** Episode time of the last frame in which an outgoing shot was drawn (a mosaic or dissolve). */
+let outG = -99;
 function clearing() {
   if (shotCue.prev !== undefined && shotCue.key === shotCue.prev) return 0;
   const g = shotCue.g,
     base = shotCue.key.split('~')[0];
-  for (const [at, k] of cutTimes) if (at > g + 1e-3 && k.split('~')[0] !== base) return 1 - ease(g, at - 0.45, at - 0.12);
-  return 1;
+  // Incoming text waits until the tiles or the dissolve have finished, then fades in: no half-words.
+  const d = g - outG,
+    arrive = d === 0 ? 0 : d > 0 && d < 0.35 ? ease(d, 0, 0.35) : 1;
+  for (const [at, k] of cutTimes) if (at > g + 1e-3 && k.split('~')[0] !== base) return arrive * (1 - ease(g, at - 0.45, at - 0.12));
+  return arrive;
+}
+/** Text gets a soft dark halo so it stays legible on bright photographs. */
+function halo(fn: () => void) {
+  c.save();
+  c.shadowColor = 'rgba(13,10,30,0.9)';
+  c.shadowBlur = 14;
+  fn();
+  c.restore();
 }
 /** Attached label: drawn in the scene (moves with the camera and framings). Never under 18 px. */
-const label: typeof kitLabel = (s, x, y, a, size = 22, ...rest) => kitLabel(s, x, y, a * clearing(), Math.max(18, size), ...rest);
+const label: typeof kitLabel = (s, x, y, a, size = 22, ...rest) => halo(() => kitLabel(s, x, y, a * clearing(), Math.max(18, size), ...rest));
 /** Frame label (titles, notes, credits): drawn in unzoomed screen space, inside the 104 px margin. */
 const head: typeof kitLabel = (s, x, y, a, size = 22, ...rest) => {
   const k = a * clearing();
-  if (k > 0.01) hud(() => kitLabel(s, x, y, k, Math.max(18, size), ...rest));
+  if (k > 0.01) hud(() => halo(() => kitLabel(s, x, y, k, Math.max(18, size), ...rest)));
 };
+/** A label on a dark rounded pill (for text over bright photographs). Screen space. */
+function pill(s: string, x: number, y: number, a: number, size = 26, color = ink) {
+  const k = a * clearing();
+  if (k <= 0.01) return;
+  hud(() => {
+    const w = s.length * size * 0.52 + 36,
+      left = lim(x - w / 2, 104, W - 104 - w),
+      top = lim(y - size - 10, 84, H - 84 - size - 22);
+    c.save();
+    c.globalAlpha *= k;
+    c.fillStyle = '#0d0a1ed0';
+    c.beginPath();
+    c.roundRect(left, top, w, size + 22, (size + 22) / 2);
+    c.fill();
+    c.restore();
+    kitLabel(s, left + w / 2, top + size + 6, k, size, color, 'center');
+  });
+}
 const lim = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 const plateInk = '#2a1d3a';
 const coralDeep = '#c46d65',
@@ -184,6 +215,15 @@ function topScrim(h = 200) {
   g.addColorStop(1, '#0d0a1e00');
   c.fillStyle = g;
   c.fillRect(-40, -40, W + 80, h + 40);
+}
+/** Extra dark band behind bottom credits on bright surface photos. */
+function bottomScrim(h = 170) {
+  const g = c.createLinearGradient(0, H - h, 0, H + 40);
+  g.addColorStop(0, '#0d0a1e00');
+  g.addColorStop(0.55, '#0d0a1ec8');
+  g.addColorStop(1, '#0d0a1ee8');
+  c.fillStyle = g;
+  c.fillRect(-40, H - h, W + 80, h + 40);
 }
 function caption(s: string, t: number, a = 1) {
   scrim();
@@ -421,37 +461,45 @@ function bigDial(t: number, g: number, from: number, to: number, o: { spoken?: s
   label('minutes on the surface', x, y + 80, 1, 20, muted, 'center');
   label('Venera 13 · 1 March 1982', x, y - 72, 1, 20, muted, 'center');
   if (o.note) head(o.note, 640, 636, ease(t, 1, 2), 20, blush, 'center');
+  tag('schematic clock');
 }
 // ── 01 A hundred and twenty-seven minutes ─────────────────────────────────
 const clockScene = (from: number, to: number, spoken: string, note = '', sweep: [number, number] = [0.3, 3.5]) => (t: number, g: number) => bigDial(t, g, from, to, { spoken, note, sweep });
 function panoColor(t: number, g: number) {
-  // The whole colour panorama as a panning strip; Venera 13's clock joins in the corner.
+  // The whole colour panorama as a full-height panning strip; Venera 13's clock joins in the corner.
   black();
-  strip(T.v13color, 370, 560, 0.3 + 0.036 * t);
-  head('the first colour photographs from the surface of another planet', 104, 112, ease(t, 0.3, 1.1), 22, ink);
-  tag('Venera 13, archive colour composite · USSR Academy of Sciences / NSSDCA');
-  const a = on(t, 'its clock runs', 0.8);
+  strip(T.v13color, 360, H + 80, 0.22 + 0.03 * t);
+  topScrim(220);
+  head('the first colour photographs from the surface of Venus', 104, 112, ease(t, 0.3, 1.1) * (1 - on(t, 'what the last photos', 0.6)), 24, ink);
+  head('the last photos', 104, 112, on(t, 'what the last photos', 0.6), 36, ink, 'left', 'title');
+  caption('Venera 13, archive colour composite · USSR Academy of Sciences / NSSDCA', t);
+  const a = on(t, 'its clock runs', 0.8) * (1 - on(t, 'what the last photos', 0.6));
   if (a > 0) {
     hud(() => clockWidget(g, a));
-    hud(() => ring(1132, 112, 66 + 10 * Math.sin(t * 4), a * (1 - ease(t, cue('its clock runs') + 2, cue('its clock runs') + 3)), lime, 3));
+    hud(() => ring(1132, 112, 66 + 10 * Math.sin(t * 4), a * (1 - ease(t, cue('its clock runs') + 2, cue('its clock runs') + 3)), coral, 3));
     head('Venera 13’s clock · it runs through this film', 1040, 196, a, 20, ink, 'right');
   }
 }
 function v14First(t: number) {
+  // Within the first five seconds: a real surface panorama, full height, already panning.
   black();
-  strip(P.v14a, 400, 440, 0.25 + 0.05 * t);
-  head('5 March 1982', 104, 112, ease(t, 0.2, 0.8), 36, ink, 'left', 'title');
-  head('Venera 14, its twin, lands', 106, 160, ease(t, 0.4, 1.0), 22, blush);
-  tag('Venera 14 · USSR Academy of Sciences / NSSDCA');
+  strip(P.v14a, 360, H + 80, 0.12 + 0.11 * t);
+  topScrim(300);
+  topScrim(220);
+  head('5 March 1982', 104, 112, ease(t, 0.1, 0.6), 36, ink, 'left', 'title');
+  pill('Venera 14, its twin, lands', 104 + (26 * 22 * 0.52 + 36) / 2, 174, ease(t, 0.3, 0.9), 22, ink);
+  bottomScrim();
+  caption('Venera 14, camera A · USSR Academy of Sciences / NSSDCA', t);
 }
+/** Picture-in-picture inset over the moving WISPR footage: Venera 13's clock from 0 to 127. */
 function title(t: number) {
   black();
   framed(P.gula, W / 2, H / 2, W + 80, H + 80, 1.08 + 0.02 * t, 0.5, 0.55);
   c.fillStyle = '#0d0a1eb8';
   c.fillRect(-40, -40, W + 80, H + 80);
-  head('This is', 640, 260, ease(t, 0.05, 0.4), 24, muted, 'center', 'caps');
-  head('Mysteries of the Sky', 640, 340, ease(t, 0.15, 0.6), 64, ink, 'center', 'title');
-  head('The Last Photos From the Surface of Venus', 640, 420, ease(t, 0.5, 1.1), 28, blush, 'center', 'italic');
+  head('This is', 640, 260, ease(t, 0.05, 0.3), 24, muted, 'center', 'caps');
+  head('Mysteries of the Sky', 640, 340, ease(t, 0.1, 0.45), 64, ink, 'center', 'title');
+  head('The Last Photos From the Surface of Venus', 640, 420, ease(t, 0.35, 0.8), 28, blush, 'center', 'italic');
   tag('Gula Mons, Magellan radar 3-D view · NASA/JPL (PIA00234)');
 }
 // ── 02 What is that lying in the dirt? ─────────────────────────────────────
@@ -576,6 +624,7 @@ function scanBuild(t: number) {
   // the scan head
   line([[sx + sw * k, 40], [sx + sw * k, H - 40]], '#ffe1cf', 3);
   lensGlow(sx + sw * k, 360, 120, '#ffe1cf', 0.4);
+  topScrim(220);
   head('each scan line: 252 pixels tall', 110, 130, on(t, 'each scan line', 1), 26, ink, 'left', 'title');
   head('one line about every 0.8 seconds', 112, 168, on(t, 'each scan line', 1), 20, muted);
   caption('Venera 13, camera B · USSR Academy of Sciences / NSSDCA', t);
@@ -722,18 +771,29 @@ function drill(t: number, g: number) {
     dot(dx + Math.cos(a) * 30 * hash(k), bit + Math.sin(a) * 12, 2 + 2 * hash(k + 3), '#f0a58a');
   }
   const secs = Math.round(120 * ease(t, 2.4, 5.4));
-  text(`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, 900, 260, 72, measured(t, 'two minutes'), 'left', 'title');
+  text(`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, 900, 260, 72, secs >= 120 && spoken(t, 'two minutes') ? lime : ink, 'left', 'title');
   head('drilling, at 460 °C', 904, 300, ease(t, 1, 2), 22, muted);
   tag('schematic');
 }
 function samplePath(t: number, g: number) {
   // Schematic: the crushing outside air pushes the sample up the tubes, through airlocks,
-  // into a chamber pumped down to a few hundredths of an atmosphere.
+  // into a chamber pumped down to a few hundredths of an atmosphere. Bold, frame-filling.
   venusBg(g, 0.7);
-  const pts: [number, number][] = [[230, 600], [230, 430], [480, 430], [480, 320], [720, 320]];
-  line(pts, '#c9b6d855', 26);
-  line(pts, '#2e1d2d', 18);
-  const k = ease(t, 0.5, 7);
+  const gy = 640;
+  c.fillStyle = grad(0, gy, 0, 120, ['#873f40', '#2e1d2d']);
+  c.fillRect(-40, gy, W + 80, 200);
+  lander(170, gy + 4, 0.9);
+  const pts: [number, number][] = [[300, 610], [300, 440], [520, 440], [520, 300], [700, 300]];
+  line(pts, '#c9b6d877', 44);
+  line(pts, '#2e1d2d', 32);
+  // air pressure arrows pushing along the tube
+  for (let i = 0; i < 6; i++) {
+    const p = (t * 0.5 + i / 6) % 1;
+    c.globalAlpha = 0.6 * Math.sin(p * Math.PI);
+    arrow(260 - 40 * p, 640 - 30 * i, 290, 640 - 30 * i - 4, '#f0a58a', 3);
+  }
+  c.globalAlpha = 1;
+  const k = ease(t, 0.5, 6);
   const total = pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
   let d = k * total,
     pos = pts[0];
@@ -743,23 +803,37 @@ function samplePath(t: number, g: number) {
     pos = [mix(pts[i - 1][0], pts[i][0], u), mix(pts[i - 1][1], pts[i][1], u)];
     d -= L;
   }
-  sphere(pos[0], pos[1], 13, ['#ffe8d6', '#f0a58a', '#873f40', '#2e1d2d']);
-  for (const [x, y] of [[230, 515], [480, 375]]) {
+  if (k >= 1) pos = [860, 340];
+  for (const [x, y, horiz] of [[300, 520, 1], [520, 370, 1]] as [number, number, number][]) {
     c.fillStyle = '#e9e2d6';
-    c.fillRect(x - 22, y - 6, 44, 12);
+    if (horiz) c.fillRect(x - 32, y - 8, 64, 16);
   }
-  label('airlock', 268, 520, ease(t, 1, 2), 18, muted);
-  label('airlock', 518, 380, ease(t, 2, 3), 18, muted);
-  c.fillStyle = grad(720, 240, 300, 170, ['#3b2440', '#140c1c']);
-  c.fillRect(720, 240, 300, 170);
+  label('airlock', 344, 526, ease(t, 1, 2), 20, muted);
+  label('airlock', 564, 376, ease(t, 2, 3), 20, muted);
+  const cx = 700,
+    cy = 200,
+    cw = 400,
+    ch = 260;
+  c.fillStyle = grad(cx, cy, cw, ch, ['#3b2440', '#140c1c']);
+  c.fillRect(cx, cy, cw, ch);
   c.strokeStyle = '#c9b6d8';
-  c.lineWidth = 3;
-  c.strokeRect(720, 240, 300, 170);
-  lensGlow(870, 325, 120, '#ffe1cf', 0.25 * on(t, 'pumped down', 1));
-  label('X-ray chamber', 870, 230, 1, 20, ink, 'center');
-  const atm = mix(89, 0.06, on(t, 'pumped down', 2.5));
-  text((atm < 1 ? atm.toFixed(2) : atm.toFixed(0)) + ' atm', 870, 480, 44, ink, 'center', 'title');
-  label('outside: about 89 atm', 262, 606, ease(t, 0.5, 1.5), 20, muted, 'left');
+  c.lineWidth = 5;
+  c.strokeRect(cx, cy, cw, ch);
+  sphere(pos[0], pos[1], 16, ['#ffe8d6', '#f0a58a', '#873f40', '#2e1d2d']);
+  // X-rays fluorescing off the sample once it is inside
+  const xr = ease(t, 6.2, 7);
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * tau + t * 0.6,
+      p = (t * 0.9 + i / 9) % 1;
+    c.globalAlpha = xr * (1 - p);
+    line([[860 + Math.cos(a) * 24, 340 + Math.sin(a) * 24], [860 + Math.cos(a) * (24 + 110 * p), 340 + Math.sin(a) * (24 + 80 * p)]], '#ffe1cf', 2.5);
+  }
+  c.globalAlpha = 1;
+  lensGlow(900, 330, 160, '#ffe1cf', 0.25 * on(t, 'pumped down', 1));
+  label('X-ray chamber', cx + cw / 2, cy - 18, 1, 24, ink, 'center');
+  const atm = mix(89, 0.06, on(t, 'pumped down', 1.2));
+  text((atm < 1 ? atm.toFixed(2) : atm.toFixed(0)) + ' atm', cx + cw / 2, cy + ch + 62, 50, ink, 'center', 'title');
+  label('outside: about 89 atm', 360, 610, ease(t, 0.5, 1.5), 20, muted, 'left');
   head('the air itself pushes the sample along', 640, 112, on(t, 'crushing air', 1), 22, blush, 'center');
   tag('schematic');
 }
@@ -789,33 +863,47 @@ function oxideBars(t: number, g: number) {
   label('basalt', 960, 300, on(t, 'basalt', 1), 44, ink, 'center', 'title');
   label('like Hawaii and the ocean floor', 960, 340, on(t, 'hawaii', 1), 20, muted, 'center');
   label('unusually rich in potassium', 960, 470, kk, 22, blush, 'center');
-  tag('Surkov et al. 1984');
+  tag('data chart · Surkov et al. 1984');
 }
 // ── 13 The sounds of Venus ─────────────────────────────────────────────────
 function micTrace(t: number, g: number) {
+  // Schematic trace, drawn bold and filled, with the lander that heard it.
   venusBg(g, 0.6);
-  const x0 = 100,
+  const x0 = 260,
     x1 = 1180,
     y = 360;
+  lander(150, 560, 0.7);
+  lensGlow(150, 470, 60, '#ffe1cf', 0.3 + 0.2 * Math.sin(g * 3));
   const k = ease(t, 0.2, 5);
   const events = [
-    { u: 0.12, amp: 150, s: 'camera covers' },
-    { u: 0.42, amp: 90, s: 'drill' },
-    { u: 0.62, amp: 130, s: 'sample charge' },
+    { u: 0.12, amp: 170, s: 'camera covers' },
+    { u: 0.42, amp: 110, s: 'drill' },
+    { u: 0.62, amp: 150, s: 'sample charge' },
   ];
   const pts: [number, number][] = [];
   for (let i = 0; i <= 600; i++) {
     const u = i / 600;
     if (u > k) break;
-    let v = 10 * Math.sin(u * 180 + g) * (0.5 + 0.5 * Math.sin(u * 23));
+    let v = 12 * Math.sin(u * 180 + g) * (0.5 + 0.5 * Math.sin(u * 23));
     for (const e of events) v += e.amp * Math.exp(-((u - e.u) ** 2) / 0.00012) * Math.sin(u * 900);
-    if (u > 0.75) v = 26 * Math.sin(u * 140 + g * 2) * (0.5 + 0.5 * Math.sin(u * 37 + g));
+    if (u > 0.75) v = 34 * Math.sin(u * 140 + g * 2) * (0.5 + 0.5 * Math.sin(u * 37 + g));
     pts.push([mix(x0, x1, u), y - v]);
   }
-  line(pts, '#ffd9c9', 2);
-  events.forEach((e) => label(e.s, mix(x0, x1, e.u), y + 190, k > e.u ? 1 : 0, 20, muted, 'center'));
-  label('wind', mix(x0, x1, 0.87), y + 190, on(t, 'picked up the wind', 1), 24, blush, 'center');
-  head('Venera 13 microphone (Groza-2) · schematic trace', 640, 130, ease(t, 0.2, 1), 22, ink, 'center');
+  if (pts.length > 1) {
+    c.fillStyle = '#f0878f22';
+    c.beginPath();
+    c.moveTo(pts[0][0], y);
+    pts.forEach(([px, py]) => c.lineTo(px, py));
+    c.lineTo(pts[pts.length - 1][0], y);
+    c.fill();
+    line(pts, '#ffd9c9', 3.5);
+    lensGlow(pts[pts.length - 1][0], pts[pts.length - 1][1], 50, '#ffe1cf', 0.6 * (1 - ease(t, 5, 5.5)));
+  }
+  line([[x0, y], [x1, y]], '#c9b9dd33', 1.5);
+  events.forEach((e) => label(e.s, mix(x0, x1, e.u), y + 210, k > e.u ? 1 : 0, 22, muted, 'center'));
+  label('wind', mix(x0, x1, 0.87), y + 210, on(t, 'picked up the wind', 1), 28, blush, 'center');
+  head('Venera 13 microphone (Groza-2)', 640, 130, ease(t, 0.2, 1), 24, ink, 'center');
+  tag('schematic trace');
 }
 function superRotation(t: number, g: number) {
   black();
@@ -838,7 +926,7 @@ function superRotation(t: number, g: number) {
   const ax = 420 + 30 * ((t * 0.05) % 1);
   arrow(ax, 640, ax + 46, 640, '#ffe1cf', 3);
   c.globalAlpha = 1;
-  numHead(['at the ground: about ', '0.5 m/s', ', a slow walk'], 640, 590, gr, 24, 'center', spoken(t, 'half a meter'));
+  numHead(['at the ground: about ', '0.5 m/s', ', slower than a stroll'], 640, 590, gr, 24, 'center', spoken(t, 'half a metre'));
   tag('Venus cloud tops · Mariner 10 · NASA/JPL-Caltech, Kevin M. Gill · wind arrows schematic');
 }
 function dustRing(t: number) {
@@ -894,9 +982,10 @@ function gauges(t: number, g: number) {
   const pv = 89 * on(t, '89 times', 0.6);
   const pa = Math.PI * 0.75 + (pv / 100) * Math.PI * 1.5;
   line([[px, py], [px + Math.cos(pa) * (pr - 30), py + Math.sin(pa) * (pr - 30)]], '#ffe1cf', 5);
-  text(`${Math.round(pv)} atm`, px, py + 100, 44, measured(t, '89 times'), 'center', 'title');
+  text(`${Math.round(pv)} atm`, px, py + 100, 44, pv >= 88.5 && spoken(t, '89 times') ? lime : ink, 'center', 'title');
   label('outside pressure (Earth = 1)', px, py + pr + 64, 1, 20, muted, 'center');
   head('inside, the heat creeps through the insulation', 640, 112, on(t, 'creeping', 1), 22, blush, 'center');
+  tag('schematic gauges · values: Venera 13 landing site');
 }
 function twinApproach(t: number, g: number) {
   dusk(g, 0.5);
@@ -920,6 +1009,7 @@ function rewind(t: number, g: number) {
   const yr = Math.round(mix(1982, 1967, ease(t, 0.6, 4)));
   text(String(yr), 640, 400, 150, ink, 'center', 'title');
   head('back to the first machines that tried', 640, 480, on(t, 'the first machines', 1), 24, blush, 'center');
+  tag('schematic');
   for (let i = 0; i < 30; i++) {
     const y = hash(i) * H,
       x = ((t * 900 * (0.5 + hash(i + 3))) % (W + 400)) - 200;
@@ -934,8 +1024,8 @@ function marinerGlobe(t: number, g: number) {
   black();
   stars(g, 70, 30, 0.2);
   soft(P.mariner, 700, 360, 660, 660, 1.0 + 0.02 * t, 0.5, 0.5, true);
-  head('cloud, all the way down', 104, 360, ease(t, 0.6, 1.4), 26, ink, 'left', 'title');
-  tag('Venus · Mariner 10, 5 February 1974 · NASA/JPL-Caltech, processed by Kevin M. Gill');
+  head('hidden by clouds', 104, 360, ease(t, 0.6, 1.4), 30, ink, 'left', 'title');
+  tag('Venus · Mariner 10, 7–8 February 1974 · NASA/JPL-Caltech, processed by Kevin M. Gill');
 }
 function sizeCompare(t: number, g: number) {
   dusk(g, 0.4);
@@ -1039,9 +1129,11 @@ function venera7(t: number, g: number) {
   tag('schematic');
 }
 function v9Strip(t: number) {
+  // Full-height panorama, panning slowly toward the rocks the narration describes.
   black();
   const second = t > cue('the rocks are') - 0.4;
-  strip(P.v9, 400, 204 * 1.5, 0.3 + 0.012 * t);
+  strip(P.v9, 360, H + 80, 0.2 + 0.016 * t);
+  topScrim(230);
   const intro = 1 - ease(t, cue('one of its two') - 0.4, cue('one of its two'));
   head('22 October 1975', 104, 112, ease(t, 0.3, 1.2) * intro, 36, ink, 'left', 'title');
   head('Venera 9 · the first photograph from the surface of another planet', 106, 156, on(t, 'first photograph', 1) * intro, 20, blush);
@@ -1055,7 +1147,7 @@ function v9Strip(t: number) {
       const x = 1000,
         y = 200,
         r = 76;
-      c.fillStyle = '#0d0a1ecc';
+      c.fillStyle = '#0d0a1ee0';
       c.fillRect(x - 130, y - 110, 260, 300);
       c.fillStyle = '#ffd9c966';
       c.beginPath();
@@ -1074,35 +1166,45 @@ function v9Strip(t: number) {
     head('camera 1: worked', 900, 330, a, 20, ink);
     head('camera 2: cover stuck', 900, 362, a, 20, coral);
   }
-  if (second) head('sharp-edged, broken, barely worn', 640, 112, ease(t, cue('the rocks are') + 0.2, cue('the rocks are') + 1), 26, ink, 'center');
-  tag('Venera 9 · IPPI, USSR Academy of Sciences / NSSDCA · inset schematic');
+  if (second) pill('sharp-edged, broken, barely worn', 640, 112, ease(t, cue('the rocks are') + 0.2, cue('the rocks are') + 1), 26);
+  caption('Venera 9 · IPPI, USSR Academy of Sciences / NSSDCA · inset schematic', t);
 }
 // ── 05 It was still working ────────────────────────────────────────────────
 function v10Strip(t: number) {
   black();
-  strip(P.v10, 400, 218 * 1.5, 0.3 + 0.016 * t);
+  strip(P.v10, 360, H + 80, 0.18 + 0.018 * t);
+  topScrim(230);
   head('25 October 1975 · Venera 10', 104, 112, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
   numHead(['about ', '2,200 km', ' from Venera 9'], 106, 156, on(t, '2200', 0.8), 22, 'left', spoken(t, '2200'), blush);
-  head('flat slabs, like a cracked pavement', 640, 590, on(t, 'flat slabs', 1), 24, ink, 'center');
-  tag('Venera 10 · IPPI, USSR Academy of Sciences / NSSDCA');
+  pill('flat slabs, like a cracked pavement', 640, 560, on(t, 'flat slabs', 1), 26);
+  caption('Venera 10 · IPPI, USSR Academy of Sciences / NSSDCA', t);
 }
 function durations(t: number, g: number) {
+  // How long each lander talked, with the orbiter relays drawn crossing the sky above the bars.
   venusBg(g, 0.6);
   const x0 = 260,
     sx = 11;
   const rows: [string, number, string][] = [['Venera 9', 53, '53'], ['Venera 10', 65, '65']];
   rows.forEach(([n, v, ph], i) => {
-    const y = 260 + i * 140;
+    const y = 250 + i * 150;
     const a = on(t, ph, 1.6);
-    label(n, x0 - 20, y + 40, 1, 26, ink, 'right');
+    label(n, x0 - 20, y + 44, 1, 28, ink, 'right');
+    c.fillStyle = '#140c1c';
+    c.fillRect(x0, y, 70 * sx, 64);
     const gg = c.createLinearGradient(x0, 0, x0 + v * sx, 0);
     gg.addColorStop(0, '#63374a');
     gg.addColorStop(1, '#f0878f');
     c.fillStyle = gg;
-    c.fillRect(x0, y, v * sx * a, 56);
-    label(v + ' min', x0 + v * sx * a + 16, y + 40, a, 26, measured(t, ph));
+    c.fillRect(x0, y, v * sx * a, 64);
+    // the relay overhead, moving across while the bar grows, gone when contact ends
+    const ox = x0 + v * sx * a;
+    lensGlow(ox, y - 26, 30, '#ffe1cf', 0.7 * a * (1 - ease(t, cue(ph) + 1.6, cue(ph) + 2.4)));
+    dot(ox, y - 26, 4, '#ffe1cf');
+    label(v + ' min', ox + 16, y + 44, a, 28, a >= 0.999 && spoken(t, ph) ? lime : ink);
   });
+  label('orbiter overhead', x0, 214, ease(t, 0.5, 1.4), 18, muted);
   head('neither was killed by the heat', 640, 590, on(t, 'neither was killed', 1), 26, blush, 'center');
+  tag('data chart · contact times: NSSDCA, D. P. Mitchell');
 }
 function relayScene(name: string, lostPhrase: string) {
   return (t: number, g: number) => {
@@ -1167,7 +1269,7 @@ function oven(t: number, g: number) {
   c.fillStyle = tg;
   c.fillRect(tx - 16, yAt(v), 32, bot - yAt(v));
   sphere(tx, bot + 34, 48, ['#ffe1cf', '#f0878f', '#873f40', '#2e1d2d']);
-  text(`${Math.round(v)} °C`, tx + 70, yAt(v) + 14, 44, measured(t, '464'), 'left', 'title');
+  text(`${Math.round(v)} °C`, tx + 70, yAt(v) + 14, 44, v >= 463.5 && spoken(t, '464') && !spoken(t, '327') ? lime : ink, 'left', 'title');
   label('average at the surface', tx + 72, yAt(v) + 48, ease(t, 1, 2), 20, muted);
   const lm = on(t, 'lead melts', 1);
   c.setLineDash([8, 6]);
@@ -1213,7 +1315,7 @@ function depth(t: number, g: number) {
     label(d + ' m', 150, yy + 6, 1, 18, muted, 'right');
   }
   text(`${m} m`, 760, y + 14, 44, ink, 'left', 'title');
-  label('92 times Earth’s air pressure', 760, y + 54, on(t, '92 times', 1), 22, measured(t, '92 times'));
+  numHead(['', '92', ' times Earth’s air pressure'], 760, y + 54, on(t, '92 times', 1), 22, 'left', spoken(t, '92 times'), ink, 'sans', true);
   tag('equivalent depth of water · schematic');
 }
 function fluid(t: number, g: number) {
@@ -1236,7 +1338,7 @@ function fluid(t: number, g: number) {
     label(lab, cx, 590, 1, 22, ink, 'center');
   }
   head('carbon dioxide: about 65 kg in every cubic metre', 640, 110, on(t, 'carbon dioxide', 1), 22, blush, 'center');
-  head('more like a heavy fluid than a gas', 640, 590, on(t, 'heavy fluid', 1), 22, ink, 'center');
+  head('more like a heavy fluid than a gas', 640, 636, on(t, 'heavy fluid', 1), 22, ink, 'center');
   tag('schematic');
 }
 function cloudDeck(t: number, g: number) {
@@ -1268,8 +1370,8 @@ function albedo(t: number, g: number) {
   const k = ease(t, 0.2, 2.5);
   for (let i = 0; i < 8; i++) {
     const x = 400 + i * 70;
-    line([[x - 160, 40], [x - 160 + 160 * k, 40 + 220 * k]], '#ffe1cf', 3);
-    if (i < 6 && k > 0.95) arrow(x, 260, x + 120, 60, '#ffe1cfaa', 3);
+    line([[x - 160, 170], [x - 160 + 160 * k, 170 + 150 * k]], '#ffe1cf', 4);
+    if (i < 6 && k > 0.95) arrow(x, 320, x + 110, 180, '#ffe1cfaa', 3);
   }
   numHead(['about ', '3/4', ' of sunlight reflected by the clouds'], 640, 112, on(t, 'threequarters', 1), 24, 'center', spoken(t, 'threequarters'));
   tag('Bond albedo 0.77 · NASA fact sheet · globe: artist’s impression');
@@ -1293,61 +1395,74 @@ function hotter(t: number, g: number) {
     label(n, x, bot + 100, 1, 22, muted, 'center');
   });
   head('the reason is the air', 640, 590, on(t, 'the reason is', 1), 24, blush, 'center');
+  tag('data chart · NASA planetary fact sheets');
 }
 function greenhouse(t: number, g: number) {
-  // Schematic: sunlight in, infrared out, absorbed and returned by the CO₂ blanket.
-  venusBg(g, 1);
-  const gy = 560;
-  c.fillStyle = grad(0, gy, 0, 160, ['#c46d65', '#63374a']);
-  c.fillRect(-40, gy, W + 80, 200);
-  c.fillStyle = '#c46d6522';
+  // Sunlight in, infrared out, absorbed and returned by the CO₂ blanket, over real Venus ground.
+  black();
+  framed(P.sapas, W / 2, 620, W + 80, 360, 1.04 + 0.01 * t, 0.5, 0.7);
+  const gy = 470;
+  const air = c.createLinearGradient(0, -40, 0, gy + 60);
+  air.addColorStop(0, '#120a18');
+  air.addColorStop(0.5, '#2e1d2d');
+  air.addColorStop(0.9, '#63374af0');
+  air.addColorStop(1, '#63374a00');
+  c.fillStyle = air;
+  c.fillRect(-40, -40, W + 80, gy + 100);
+  c.fillStyle = '#c46d6530';
   c.fillRect(-40, 170, W + 80, gy - 170);
-  head('carbon dioxide blanket', 1180, 200, 1, 20, muted, 'right');
+  head('carbon dioxide blanket', 1176, 200, 1, 22, muted, 'right');
   const k = ease(t, 0.2, 2);
-  for (let i = 0; i < 4; i++) {
-    const x = 200 + i * 80;
-    line([[x, 40], [x + 60 * k, 40 + (gy - 40) * k]], '#ffe1cf', 3);
-  }
-  head('sunlight in', 200, 30 + 22, ease(t, 0.2, 1), 22, ink);
-  const ir = on(t, 'infrared', 1.5);
   for (let i = 0; i < 5; i++) {
-    const x = 640 + i * 90,
-      p = (t * 0.4 + i * 0.2) % 1;
-    const y = mix(gy, 200, Math.min(1, p * 2));
+    const x = 160 + i * 80;
+    line([[x, 40], [x + 60 * k, 40 + (gy - 40) * k]], '#ffe1cf', 6);
+    lensGlow(x + 60 * k, 40 + (gy - 40) * k, 40, '#ffe1cf', 0.5 * k);
+  }
+  head('sunlight in', 160, 30 + 22, ease(t, 0.2, 1), 24, ink);
+  const ir = on(t, 'infrared', 1.5);
+  for (let i = 0; i < 6; i++) {
+    const x = 600 + i * 90,
+      p = (t * 0.4 + i * 0.17) % 1;
     const back = p > 0.5;
-    const yy = back ? mix(200, gy, (p - 0.5) * 2) : y;
+    const yy = back ? mix(200, gy, (p - 0.5) * 2) : mix(gy, 200, Math.min(1, p * 2));
     c.globalAlpha = ir;
-    const pts = path((u) => [x + 8 * Math.sin(u * 30 + g * 4), back ? mix(200, yy, u) : mix(gy, yy, u)], 40);
-    line(pts, back ? '#f0878f' : '#ffb08a', 3);
+    const pts = path((u) => [x + 12 * Math.sin(u * 30 + g * 4), back ? mix(200, yy, u) : mix(gy, yy, u)], 40);
+    line(pts, back ? '#f0878f' : '#ffb08a', 5);
     c.globalAlpha = 1;
   }
-  head('heat leaves as infrared…', 640, 140, ir, 22, ink);
-  head('…and is sent back down', 640, 520, on(t, 'sends it back', 1), 22, blush);
+  head('heat leaves as infrared…', 600, 140, ir, 24, ink);
+  head('…and is sent back down', 600, 420, on(t, 'sends it back', 1), 24, blush);
   const heat = on(t, 'the heat builds', 3);
-  lensGlow(640, gy, 700, '#ff7a4d', 0.4 * heat);
-  head('day and night, equator to poles', 640, 590, on(t, 'day and night', 1), 22, ink, 'center');
-  tag('schematic');
+  lensGlow(640, gy + 60, 800, '#ff7a4d', 0.45 * heat);
+  head('day and night, equator to poles', 640, 560, on(t, 'day and night', 1), 24, ink, 'center');
+  tag('schematic over Sapas Mons, Magellan 3-D view · NASA/JPL (PIA00107)');
 }
-
 // ── 08 A thermos falling into a furnace ────────────────────────────────────
 function thermos(t: number, g: number) {
-  // Schematic cutaway of a Venera lander's pressure hull, built up part by part.
+  // Schematic cutaway of a Venera lander's pressure hull, built up part by part; it turns slowly and
+  // heat shimmers outside while the inside warms.
   venusBg(g, 1.1);
   const x = 520,
-    y = 380;
+    y = 380,
+    spin = g * 0.05;
   const ins = on(t, 'insulation', 1);
-  // insulation shell
   c.fillStyle = `rgba(233,226,214,${0.15 + 0.5 * ins})`;
   c.beginPath();
   c.arc(x, y, 250, 0, tau);
   c.fill();
   for (let i = 0; i < 60; i++) {
-    const a = (i / 60) * tau;
+    const a = (i / 60) * tau + spin;
     c.globalAlpha = 0.5 * ins;
     line([[x + Math.cos(a) * 200, y + Math.sin(a) * 200], [x + Math.cos(a) * 248, y + Math.sin(a) * 248]], '#c9b6d8', 2);
   }
   c.globalAlpha = 1;
-  // titanium hull
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * tau,
+      p = (t * 0.35 + hash(i)) % 1;
+    c.globalAlpha = 0.35 * Math.sin(p * Math.PI);
+    line(path((u) => [x + Math.cos(a) * (262 + 60 * p) + 6 * Math.sin(u * 8 + g * 4), y + Math.sin(a) * (262 + 60 * p) + u * 30], 10), '#ff9a7a', 2);
+  }
+  c.globalAlpha = 1;
   const hull = c.createRadialGradient(x - 50, y - 60, 20, x, y, 200);
   hull.addColorStop(0, '#e9e2d6');
   hull.addColorStop(0.75, '#8a7a9a');
@@ -1360,7 +1475,6 @@ function thermos(t: number, g: number) {
   c.beginPath();
   c.arc(x, y, 176, 0, tau);
   c.fill();
-  // gold seam
   const gold = on(t, 'gold wire', 1);
   c.strokeStyle = `rgba(255,214,120,${gold})`;
   c.lineWidth = 6;
@@ -1368,37 +1482,37 @@ function thermos(t: number, g: number) {
   c.moveTo(x - 196, y);
   c.lineTo(x + 196, y);
   c.stroke();
-  // lithium salt block
   const salt = on(t, 'lithium salt', 1);
   c.globalAlpha = salt;
   c.fillStyle = grad(x - 60, y + 40, 120, 80, ['#ffffff', '#c7c9ff']);
   c.fillRect(x - 60, y + 40, 120, 80);
   c.globalAlpha = 1;
-  // inside temperature
+  // Inside temperature: ink while it counts, chartreuse only once it lands on the spoken 60.
   const chilled = on(t, 'chilled', 1),
-    warm = on(t, '60 degrees', 1.5);
+    warm = on(t, 'sixty degrees', 1.5);
   const inside = chilled > 0 ? Math.round(mix(-10, 60, warm)) : null;
   if (inside !== null) {
     lensGlow(x, y - 60, 160, warm > 0 ? '#ff7a4d' : '#7d8cf0', 0.5);
-    text(`${inside} °C`, x, y - 50, 54, warm > 0 ? measured(t, '60 degrees') : ink, 'center', 'title');
-    label(warm > 0 ? 'inside, near the end of contact (Venera 9)' : 'chilled before entry', x, y - 10, 1, 20, muted, 'center');
+    text(`${inside} °C`, x, y - 60, 54, warm >= 0.999 && spoken(t, 'sixty degrees') ? lime : ink, 'center', 'title');
+    if (warm > 0) {
+      label('inside, by the end', x, y - 18, 1, 20, muted, 'center');
+      label('of contact (Venera 9)', x, y + 10, 1, 20, muted, 'center');
+    } else label('chilled before entry', x, y - 18, 1, 20, muted, 'center');
   }
-  // callouts on the right
   const rows: [string, string][] = [
-    ['titanium sphere', '~80 cm across'],
+    ['titanium sphere', 'titanium'],
     ['gold wire seals', 'gold wire'],
     ['12 cm of insulation', 'insulation'],
     ['lithium salt, melts at 30 °C', 'lithium salt'],
   ];
   rows.forEach(([s, ph], i) => {
-    const a = i === 0 ? on(t, 'titanium', 1) : on(t, ph, 1);
+    const a = on(t, ph, 1);
     label(s, 840, 200 + i * 70, a, 24, ink);
     if (a > 0) line([[830, 192 + i * 70], [x + 160 + i * 10, y - 120 + i * 80]], `rgba(201,185,221,${0.6 * a})`, 1.5);
   });
   head('like ice keeping a drink cold', 840, 500, on(t, 'ice keeps', 1), 20, blush);
   tag('schematic');
 }
-
 // ── 09 Falling through the clouds ──────────────────────────────────────────
 function descent(t: number, g: number) {
   venusBg(g, 0.9);
@@ -1436,13 +1550,15 @@ function v14Probe(t: number) {
   black();
   const probe = on(t, 'probe to test', 1.6);
   const u = mix(0.62 + 0.012 * t, 0.37, probe);
-  const s = strip(P.v14b, 360, 290 * 1.5, u);
+  const s = strip(P.v14b, 360, H + 80, u);
+  topScrim(230);
   head('Venera 14, camera B', 104, 112, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
-  head('very little loose soil: flat, layered rock', 106, 156, on(t, 'very little', 1) * (1 - probe), 22, blush);
+  pill('very little loose soil: flat, layered rock', 420, 168, on(t, 'very little', 1) * (1 - probe), 24, blush);
   const [px, py] = s.at(0.38, 0.5);
-  ring(px, py, 120, probe, coral, 3);
-  label('the soil probe (penetrometer) arm', px + 140, py - 120, probe, 22, ink);
-  tag('Venera 14, camera B · USSR Academy of Sciences / NSSDCA');
+  ring(px, py, 140, probe, coral, 4);
+  pill('the soil probe (penetrometer) arm', lim(px + 260, 360, 920), lim(py - 150, 200, 520), probe, 24);
+  bottomScrim();
+  caption('Venera 14, camera B · USSR Academy of Sciences / NSSDCA', t);
 }
 function lensCap(t: number, g: number) {
   venusBg(g, 0.9);
@@ -1501,8 +1617,8 @@ function payoff(t: number) {
     const a = on(t, ph, 0.35) * (1 - on(t, next, 0.4));
     if (a <= 0) return;
     const [x, y] = pt(u, v, b);
-    ring(sx(x), sy(y), r, a, coral, 3);
-    label(name, lim(sx(x), 160, 1120), lim(sy(y) - r - 20, 130, 560), a, 24, ink, 'center');
+    ring(sx(x), sy(y), r, a, coral, 4);
+    pill(name, lim(sx(x), 220, 1060), lim(sy(y) - r - 14, 150, 540), a, 30);
   });
   topScrim(150);
   numHead(['', '57 minutes', ' · Venera 14'], 104, 112, ease(t, 0.2, 1) * (1 - on(t, 'layered plates', 0.6)), 30, 'left', spoken(t, 'fiftyseven minutes'), ink, 'title');
@@ -1513,52 +1629,65 @@ function payoff(t: number) {
   band.addColorStop(1, '#0d0a1ef0');
   c.fillStyle = band;
   c.fillRect(-40, 520, W + 80, H - 520 + 40);
-  head('the last photographs taken on the surface of Venus · 5 March 1982', 104, 590, ease(t, 1, 2), 22, ink);
+  head('the last photographs taken on the surface of Venus · 5 March 1982', 104, 590, ease(t, 1, 2), 24, ink);
   head('Venera 14, cameras A and B · USSR Academy of Sciences / NSSDCA', 104, 636, ease(t, 1.5, 2.5), 18, muted);
 }
 // ── 18 Seeing through the clouds ───────────────────────────────────────────
 function radarDiagram(t: number, g: number) {
   // Schematic: radio pulses pass through the clouds; rough ground echoes brightly, smooth lava weakly.
   venusBg(g, 0.6);
-  const gy = 560;
-  c.fillStyle = '#f0e0b022';
+  const gy = 540;
+  c.fillStyle = '#f0e0b030';
   c.fillRect(-40, 230, W + 80, 140);
-  head('clouds', 60, 300, 1, 18, muted);
-  // ground: rough left, smooth right
-  c.fillStyle = '#63374a';
+  for (let i = 0; i < 6; i++) {
+    c.globalAlpha = 0.12;
+    c.fillStyle = '#f0e0b0';
+    c.beginPath();
+    c.ellipse(((i * 260 + g * 20) % (W + 400)) - 200, 300 + 30 * Math.sin(i), 260, 34, 0, 0, tau);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  head('clouds', 110, 300, 1, 20, muted);
+  c.fillStyle = grad(0, gy - 20, 0, 200, ['#873f40', '#2e1d2d']);
   c.beginPath();
   c.moveTo(-40, H + 40);
-  for (let x = -40; x <= 640; x += 12) c.lineTo(x, gy - 10 * hash(x));
+  for (let x = -40; x <= 640; x += 10) c.lineTo(x, gy - 26 * hash(x));
   c.lineTo(640, gy);
   c.lineTo(W + 40, gy);
   c.lineTo(W + 40, H + 40);
   c.fill();
-  label('rough rock', 300, gy + 60, 1, 22, ink, 'center');
-  label('smooth lava', 960, gy + 60, 1, 22, ink, 'center');
-  // spacecraft
+  label('rough rock', 300, gy + 44, 1, 24, ink, 'center');
+  label('smooth lava', 960, gy + 44, 1, 24, ink, 'center');
   const sx = 640,
-    sy = 120;
+    sy = 130;
   c.fillStyle = '#e9e2d6';
-  c.fillRect(sx - 30, sy - 14, 60, 28);
+  c.fillRect(sx - 44, sy - 20, 88, 40);
   c.fillStyle = '#3b3c9a';
-  c.fillRect(sx - 110, sy - 6, 70, 12);
-  c.fillRect(sx + 40, sy - 6, 70, 12);
-  label('Magellan', sx, sy - 30, 1, 20, ink, 'center');
-  const p = (t * 0.5) % 1;
+  c.fillRect(sx - 160, sy - 9, 104, 18);
+  c.fillRect(sx + 56, sy - 9, 104, 18);
+  label('Magellan', sx, sy - 36, 1, 22, ink, 'center');
   for (const [tx, bright] of [[300, 1], [960, 0.2]] as [number, number][]) {
-    c.strokeStyle = `rgba(255,225,207,${0.8 * (1 - p)})`;
-    c.lineWidth = 3;
-    c.beginPath();
-    c.moveTo(mix(sx, tx, p), mix(sy, gy, p));
-    c.lineTo(mix(sx, tx, Math.max(0, p - 0.1)), mix(sy, gy, Math.max(0, p - 0.1)));
-    c.stroke();
+    for (let j = 0; j < 3; j++) {
+      const p = (t * 0.5 + j / 3) % 1;
+      c.strokeStyle = `rgba(255,225,207,${0.9 * (1 - p)})`;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.moveTo(mix(sx, tx, p), mix(sy, gy, p));
+      c.lineTo(mix(sx, tx, Math.max(0, p - 0.12)), mix(sy, gy, Math.max(0, p - 0.12)));
+      c.stroke();
+    }
     const e = on(t, 'bright', 1);
     if (e > 0) {
-      lensGlow(tx, gy, 120 * bright + 20, '#ffe1cf', e * bright);
-      label(bright > 0.5 ? 'bright echo' : 'dark echo', tx, gy - 50, e, 22, bright > 0.5 ? blush : muted, 'center');
+      lensGlow(tx, gy, 160 * bright + 30, '#ffe1cf', e * bright);
+      // returning echo rings
+      for (let j = 0; j < 3; j++) {
+        const p = (t * 0.7 + j / 3) % 1;
+        ring(tx, gy - 10, 30 + 160 * p * bright + 20 * p, e * (1 - p) * (0.3 + 0.7 * bright), '#ffe1cf', 3);
+      }
+      label(bright > 0.5 ? 'bright echo' : 'dark echo', tx, gy - 60, e, 26, bright > 0.5 ? blush : muted, 'center');
     }
   }
-  head('radio waves pass straight through the clouds', 640, 200 - 10, on(t, 'radio waves', 1), 22, ink, 'center');
+  head('radio waves pass straight through the clouds', 640, 210, on(t, 'radio waves', 1), 24, ink, 'center');
   tag('schematic');
 }
 function stripMap(t: number, g: number) {
@@ -1686,49 +1815,69 @@ const sifPhoto = photo('sifflows', 0.5, 0.45, 'context: lava flows on the northe
   head('2024: fresh flows at Sif Mons and Niobe Planitia?', 640, 112, ease(t, 0.3, 1.2), 24, ink, 'center');
 });
 function lookAngle(t: number, g: number) {
-  // Schematic: Magellan cycles 1 and 3 both looked left, but from different incidence angles;
-  // the same slope can return a different brightness.
+  // Schematic after the Magellan cycle 1/3 comparisons: both passes looked left, cycle 3 from a
+  // steeper (smaller incidence) angle, and the later images of the same flows are brighter.
   venusBg(g, 0.5);
-  const gy = 540;
+  const gy = 560;
   c.fillStyle = grad(0, gy - 140, 0, 300, ['#873f40', '#2e1d2d']);
   c.beginPath();
   c.moveTo(-40, gy);
-  c.lineTo(560, gy);
-  c.lineTo(780, gy - 140);
-  c.lineTo(W + 40, gy - 140);
-  c.lineTo(W + 40, H + 40);
+  c.lineTo(400, gy);
+  c.lineTo(620, gy - 140);
+  c.lineTo(860, gy - 140);
+  c.lineTo(860, H + 40);
   c.lineTo(-40, H + 40);
   c.fill();
-  const hit: [number, number] = [670, gy - 70];
+  const hit: [number, number] = [510, gy - 70];
   const views: [number, number, string, string][] = [
-    [230, 150, 'cycle 1 · looking left', '#ffd9c9'],
-    [120, 330, 'cycle 3 · looking left, lower angle', '#c7c9ff'],
+    [90, 170, 'cycle 1 · 1990–91|looking left', '#c7c9ff'],
+    [330, 150, 'cycle 3 · 1992|looking left, steeper', '#ffd9c9'],
   ];
   views.forEach(([x, y, s, col], i) => {
     const a = i === 0 ? ease(t, 0.3, 1) : ease(t, 1.2, 2);
     c.globalAlpha = a;
-    const p = (t * 0.6 + i * 0.5) % 1;
-    line([[x, y], hit], col + '88', 2);
-    dot(mix(x, hit[0], p), mix(y, hit[1], p), 5, col);
+    for (let j = 0; j < 2; j++) {
+      const p = (t * 0.6 + i * 0.5 + j / 2) % 1;
+      dot(mix(x, hit[0], p), mix(y, hit[1], p), 6, col);
+    }
+    line([[x, y], hit], col + 'aa', 3);
     c.fillStyle = '#e9e2d6';
-    c.fillRect(x - 24, y - 10, 48, 20);
+    c.fillRect(x - 30, y - 13, 60, 26);
     c.fillStyle = '#3b3c9a';
-    c.fillRect(x - 70, y - 5, 40, 10);
-    c.fillRect(x + 30, y - 5, 40, 10);
+    c.fillRect(x - 86, y - 6, 50, 12);
+    c.fillRect(x + 36, y - 6, 50, 12);
     c.globalAlpha = 1;
-    label(s, x - 70, y - 26, a, 20, ink);
-    // the brightness each pass recorded for the same patch
-    const shade = i === 0 ? '#ffe1cf' : '#8a6a7a';
-    c.globalAlpha = a;
-    c.fillStyle = shade;
-    c.fillRect(1000, 170 + i * 120, 90, 90);
-    c.globalAlpha = 1;
-    label(i === 0 ? 'cycle 1: brighter' : 'cycle 3: darker', 1110, 222 + i * 120, a, 20, muted);
+    const [l1, l2] = s.split('|');
+    // cycle 1 labels sit above-left of its craft, cycle 3 labels to the right of its solar panel
+    const lx = i ? x + 104 : x - 40,
+      ly = i ? y + 2 : y - 58;
+    label(l1, lx, ly, a, 20, ink);
+    label(l2, lx, ly + 26, a, 20, muted);
   });
-  ring(hit[0], hit[1], 36, ease(t, 1.5, 2.3), coral, 2.5);
-  head('same ground, different brightness', 640, 590, on(t, 'different viewing angles', 1), 24, blush, 'center');
+  ring(hit[0], hit[1], 40, ease(t, 1.5, 2.3), coral, 3);
+  // The same patch as each cycle recorded it: real Magellan radar of the Sif Mons flows.
+  [['cycle 1', 0.55], ['cycle 3: brighter', 1.25]].forEach(([s, gain], i) => {
+    const a = i === 0 ? ease(t, 0.6, 1.4) : ease(t, 1.6, 2.4);
+    if (a <= 0) return;
+    const bx = 920,
+      by = 170 + i * 220;
+    c.save();
+    c.globalAlpha = a;
+    c.beginPath();
+    c.rect(bx, by, 180, 180);
+    c.clip();
+    c.filter = `brightness(${gain})`;
+    c.drawImage(P.sifflows, P.sifflows.width * 0.42, P.sifflows.height * 0.4, P.sifflows.width * 0.18, P.sifflows.width * 0.18, bx, by, 180, 180);
+    c.filter = 'none';
+    c.restore();
+    c.strokeStyle = `rgba(201,185,221,${0.8 * a})`;
+    c.lineWidth = 2;
+    c.strokeRect(bx, by, 180, 180);
+    label(String(s), bx - 16, by + 100, a, 22, i ? blush : muted, 'right');
+  });
+  head('same ground, different brightness', 640, 584, on(t, 'different viewing angles', 1), 24, blush, 'center');
   head('the debate is still open', 640, 112, on(t, 'debate', 1), 24, ink, 'center', 'title');
-  tag('schematic · after the Magellan cycle 1/3 comparisons');
+  tag('schematic · patches: Magellan radar, Sif Mons flows · NASA/JPL');
 }
 // ── 21 A tunnel under Nyx Mons ─────────────────────────────────────────────
 function globeOrange(t: number, g: number) {
@@ -1769,36 +1918,50 @@ function tubeSection(t: number, g: number) {
     sc = 0.95; // px per metre
   c.fillStyle = grad(0, gy, 0, 520, ['#873f40', '#2e1d2d']);
   c.fillRect(-40, gy, W + 80, H);
+  for (let i = 0; i < 7; i++) line([[-40, gy + 30 + i * 22], [W + 40, gy + 34 + i * 22 + 5 * Math.sin(i + g * 0.2)]], '#63374a', 2);
   const roof = 150 * sc,
     voidH = 375 * sc * 0.9;
-  // tube void
   c.fillStyle = '#0d0a1e';
   c.beginPath();
   c.ellipse(640, gy + roof + voidH / 2, 420, voidH / 2, 0, 0, tau);
   c.fill();
-  // skylight
   c.fillStyle = '#0d0a1e';
   c.fillRect(560, gy - 2, 160, roof + 10);
-  lensGlow(640, gy + roof + 40, 200, '#f0a58a', 0.25);
-  // rubble pile
+  // light falling through the skylight, and dust drifting down it
+  const shaft = c.createLinearGradient(0, gy, 0, gy + roof + voidH);
+  shaft.addColorStop(0, '#f0a58a55');
+  shaft.addColorStop(1, '#f0a58a00');
+  c.fillStyle = shaft;
+  c.beginPath();
+  c.moveTo(560, gy);
+  c.lineTo(720, gy);
+  c.lineTo(780, gy + roof + voidH);
+  c.lineTo(500, gy + roof + voidH);
+  c.fill();
+  for (let i = 0; i < 40; i++) {
+    const p = (t * 0.08 + hash(i)) % 1;
+    c.globalAlpha = 0.6 * Math.sin(p * Math.PI);
+    dot(560 + 160 * hash(i + 3) + 30 * Math.sin(g + i), gy + p * (roof + voidH), 1.5 + 1.5 * hash(i + 5), '#ffe1cf');
+  }
+  c.globalAlpha = 1;
   c.fillStyle = '#63374a';
   c.beginPath();
   c.moveTo(500, gy + roof + voidH);
   c.quadraticCurveTo(640, gy + roof + voidH - 90, 780, gy + roof + voidH);
   c.fill();
-  // dimension marks
+  // dimension marks grow on their words
   const r1 = on(t, '150 meters', 1),
     r2 = on(t, '375 meters', 1);
-  line([[150, gy], [150, gy + roof]], `rgba(255,225,207,${r1})`, 3);
-  label('roof ≥ 150 m', 170, gy + roof / 2 + 8, r1, 24, measured(t, '150 meters'));
-  line([[150, gy + roof], [150, gy + roof + voidH]], `rgba(255,225,207,${r2})`, 3);
-  label('empty ≥ 375 m', 170, gy + roof + voidH / 2, r2, 24, measured(t, '375 meters'));
-  // Eiffel Tower for scale (330 m)
-  const e = on(t, 'deep', 1);
-  c.globalAlpha = e * 0.8;
-  const ex = 900,
+  line([[150, gy], [150, gy + roof * r1]], `rgba(255,225,207,${r1})`, 4);
+  numHead(['roof ≥ ', '150 m', ''], 170, gy + roof / 2 + 8, r1, 26, 'left', spoken(t, '150 meters'), ink, 'sans', true);
+  line([[150, gy + roof], [150, gy + roof + voidH * r2]], `rgba(255,225,207,${r2})`, 4);
+  numHead(['empty ≥ ', '375 m', ''], 170, gy + roof + voidH / 2, r2, 26, 'left', spoken(t, '375 meters'), ink, 'sans', true);
+  // Eiffel Tower for scale (330 m), rising into place
+  const e = on(t, 'deep', 1.5);
+  c.globalAlpha = e * 0.85;
+  const ex = 920,
     eb = gy + roof + voidH - 20,
-    eh = 330 * sc * 0.9;
+    eh = 330 * sc * 0.9 * e;
   c.fillStyle = '#c9b9dd';
   c.beginPath();
   c.moveTo(ex - 40, eb);
@@ -1808,9 +1971,9 @@ function tubeSection(t: number, g: number) {
   c.closePath();
   c.fill();
   c.globalAlpha = 1;
-  label('Eiffel Tower, 330 m, for scale', ex, eb - eh - 16, e, 18, muted, 'center');
+  label('Eiffel Tower, 330 m', ex, eb - eh - 16, e, 20, muted, 'center');
   head('a hole in the roof of a buried lava tube', 640, 130, on(t, 'a hole in the roof', 1), 26, ink, 'center');
-  tag('schematic after Carrer et al., Nature Communications 2026');
+  tag('schematic after Carrer et al., Nature Comms 2026');
 }
 function tubeExtent(t: number, g: number) {
   venusBg(g, 0.5);
@@ -1844,9 +2007,9 @@ const wisprFirst = wispr('wispr3', 'Parker Solar Probe WISPR · night side of Ve
   head('Parker Solar Probe', 104, 140, ease(t, 0.3, 1.2), 30, ink, 'left', 'title');
   head('flying past on its way to the Sun', 106, 184, ease(t, 0.6, 1.4), 20, muted);
 });
-const wisprSecond = wispr('wispr4', 'WISPR · night side, 20 February 2021 · NASA/APL/NRL · monochrome, tinted', 640, 380, 900, 560, (t) => {
+const wisprSecond = wispr('wispr4', 'WISPR · night side, 20 February 2021 · NASA/APL/NRL · monochrome, tinted', 640, 380, 880, 554, (t) => {
   head('the surface itself, glowing', 640, 112, on(t, 'the surface itself', 1), 28, ink, 'center', 'title');
-}, 1.0, 0.44);
+}, 1.0, 0.5);
 function glowDiagram(t: number, g: number) {
   venusBg(g, 1.4);
   const gy = 560;
@@ -1898,14 +2061,15 @@ function phosphine(t: number, g: number) {
   for (const [x, y] of Hs) sphere(x, y, 44, ['#ffffff', '#e9e2d6', '#8a7a9a', '#2e1d2d']);
   text('P', cx, cy + 18, 54, plateInk, 'center', 'title');
   label('phosphine, PH₃', cx, 590, 1, 26, ink, 'center');
-  numHead(['~', '20', ' parts per billion'], 820, 300, on(t, '20 parts per billion', 1), 34, 'left', spoken(t, '20 parts per billion'), ink, 'title');
+  numHead(['~', '20', ' parts per billion'], 820, 300, on(t, 'twenty parts per billion', 1), 34, 'left', spoken(t, 'twenty parts per billion'), ink, 'title');
   head('reported September 2020', 822, 344, ease(t, 0.5, 1.4), 20, muted);
   head('JCMT (Hawaii) · ALMA (Chile)', 822, 384, on(t, 'hawaii', 1), 20, muted);
   head('on Earth: microbes and industry', 822, 464, on(t, 'microbes', 1), 22, blush);
   tag('molecule schematic');
 }
 function ppbChart(t: number, g: number) {
-  // 2020 claim (~20 ppb), SOFIA 2022 upper limit (0.8 ppb, "less than one"), 2023 reanalysis (1–3 ppb).
+  // 2020 claim (~20 ppb); SOFIA 2022 upper limit (0.8 ppb, "less than one"), probing higher up
+  // (about 75–110 km); 2023 reanalysis of the same SOFIA data by the original team: ~3 ppb candidate.
   venusBg(g, 0.4);
   const x0 = 240,
     y0 = 510,
@@ -1914,38 +2078,34 @@ function ppbChart(t: number, g: number) {
     line([[x0, y0 - v * sy], [1100, y0 - v * sy]], v ? '#c9b9dd22' : '#c9b9dd88', v ? 1 : 2);
     label(v + ' ppb', x0 - 14, y0 - v * sy + 6, 1, 18, muted, 'right');
   }
-  const bars: [string, number, number, string, string][] = [
-    ['2020 · JCMT + ALMA', 20, 20, 'reported', ''],
-    ['2022 · SOFIA', 0, 0.8, 'upper limit', 'sofia'],
-    ['2023 · same team, reanalysis', 1, 3, 'claimed', 'defended'],
+  const bars: [string, number, string, string][] = [
+    ['2020 · JCMT + ALMA', 20, 'reported, cloud level', ''],
+    ['2022 · SOFIA', 0.8, 'upper limit, higher up', 'sofia'],
+    ['2023 · reanalysis of SOFIA', 3, 'candidate, disputed', 'defended'],
   ];
-  bars.forEach(([n, lo, hi, note, ph], i) => {
+  bars.forEach(([n, v, note, ph], i) => {
     const a = i === 0 ? ease(t, 0.2, 1) : on(t, ph, 1);
     const x = x0 + 140 + i * 300;
     if (i === 1) {
       c.fillStyle = `rgba(201,185,221,${0.35 * a})`;
-      c.fillRect(x - 50, y0 - hi * sy * a, 100, hi * sy * a);
+      c.fillRect(x - 50, y0 - v * sy * a, 100, v * sy * a);
       c.setLineDash([6, 5]);
-      line([[x - 64, y0 - hi * sy], [x + 64, y0 - hi * sy]], `rgba(255,225,207,${a})`, 2);
+      line([[x - 64, y0 - v * sy], [x + 64, y0 - v * sy]], `rgba(255,225,207,${a})`, 2);
       c.setLineDash([]);
       numHead(['', '< 1 ppb', ''], x, y0 - 40, a, 28, 'center', spoken(t, 'less than one part'), ink, 'title', true);
-      label('(upper limit 0.8)', x, y0 - 78, a, 18, muted, 'center');
-    } else if (i === 2) {
-      c.fillStyle = grad(x, y0 - hi * sy, 0, hi * sy, ['#f0878f', '#63374a']);
-      c.globalAlpha = a;
-      c.fillRect(x - 50, y0 - hi * sy, 100, (hi - lo) * sy);
-      c.globalAlpha = 1;
-      label('1–3 ppb', x, y0 - hi * sy - 40, a, 26, ink, 'center', 'title');
+      label('(upper limit 0.8, at 75–110 km)', x, y0 - 78, a, 18, muted, 'center');
     } else {
-      c.fillStyle = grad(x, y0 - hi * sy, 0, hi * sy, ['#f0878f', '#63374a']);
-      c.fillRect(x - 50, y0 - hi * sy * a, 100, hi * sy * a);
-      label('~20 ppb', x, y0 - hi * sy * a - 16, a, 26, ink, 'center', 'title');
+      c.fillStyle = grad(x, y0 - v * sy, 0, v * sy, ['#f0878f', '#63374a']);
+      c.globalAlpha = i === 2 ? 0.75 : 1;
+      c.fillRect(x - 50, y0 - v * sy * a, 100, v * sy * a);
+      c.globalAlpha = 1;
+      label(i === 2 ? '~3 ppb' : '~20 ppb', x, y0 - v * sy * a - 16, a, 26, ink, 'center', 'title');
     }
     label(n, x, y0 + 30, a, 18, muted, 'center');
     label(note, x, y0 + 54, a, 18, muted, 'center');
   });
   head('the doubts arrived', 640, 112, ease(t, 0.3, 1.2), 28, ink, 'center', 'title');
-  tag('Greaves et al. 2020 · Cordiner et al. 2022 · Greaves et al. 2023');
+  tag('data chart · Greaves et al. 2020 · Cordiner et al. 2022 · Greaves et al. 2023');
 }
 function disputed(t: number, g: number) {
   black();
@@ -1964,7 +2124,7 @@ function disputed(t: number, g: number) {
   text('DISPUTED', 0, 22, 64, coral, 'center', 'caps');
   c.restore();
   head('phosphine and ammonia: not confirmed', 640, 112, on(t, 'none of it', 1), 24, ink, 'center');
-  tag('Magellan hemispheric view centred on the north pole, false colour · NASA/JPL (PIA00007)');
+  tag('Magellan hemispheric view centred on the north pole, false colour · NASA/JPL/USGS (PIA00007)');
 }
 // ── 24 Life in the clouds? ─────────────────────────────────────────────────
 function tempProfile(t: number, g: number) {
@@ -1986,21 +2146,21 @@ function tempProfile(t: number, g: number) {
   const k = ease(t, 0.3, 3);
   const pts = prof.filter(([km]) => km <= 70 * k + 0.1).map(([km, tc]) => [X(tc), Y(km)] as [number, number]);
   line(pts, '#ffd9c9', 4);
-  const p50 = on(t, '50 kilometers', 0.8),
-    p55 = on(t, '55 kilometers', 0.8);
+  const p50 = on(t, 'fifty kilometres', 0.8),
+    p55 = on(t, 'fiftyfive kilometres', 0.8);
   if (p50 > 0) {
     ring(X(77), Y(50), 16, p50, coral, 3);
     line([[X(77) + 16, Y(50) + 4], [690, Y(50) + 24]], `rgba(240,135,143,${p50})`, 1.5);
-    numHead(['', '50 km', ': air pressure ~1 bar, like sea level'], 700, Y(50) + 30, p50, 20, 'left', spoken(t, '50 kilometers'), ink, 'sans', true);
+    numHead(['', '50 km', ': air pressure ~1 bar, like sea level'], 700, Y(50) + 30, p50, 20, 'left', spoken(t, 'fifty kilometres'), ink, 'sans', true);
     label('but still ~77 °C', 700, Y(50) + 56, p50, 18, muted);
   }
   if (p55 > 0) {
     ring(X(29), Y(55), 16, p55, coral, 3);
     line([[X(29) + 16, Y(55) - 4], [690, Y(55) - 30]], `rgba(240,135,143,${p55})`, 1.5);
-    numHead(['', '55 km', ': a mild ~30 °C'], 700, Y(55) - 30, p55, 20, 'left', spoken(t, '55 kilometers') || spoken(t, '30 degrees'), ink, 'sans', true);
+    numHead(['', '55 km', ': a mild ~30 °C'], 700, Y(55) - 30, p55, 20, 'left', spoken(t, 'fiftyfive kilometres') || spoken(t, 'thirty degrees'), ink, 'sans', true);
   }
   head('temperature with height', 640, 112, ease(t, 0.2, 1), 24, ink, 'center');
-  tag('VIRA reference atmosphere (Seiff et al. 1985)');
+  tag('data chart · VIRA reference atmosphere (Seiff et al. 1985)');
 }
 function acidDrop(t: number, g: number) {
   venusBg(g, 0.6);
@@ -2019,24 +2179,35 @@ function acidDrop(t: number, g: number) {
   tag('schematic');
 }
 function abstractCard(t: number, g: number) {
+  // The 2026 study, in the film's own grammar: Earth rock thrown into space, carried to Venus,
+  // burning up in the cloud layer. A model, not a detection.
   venusBg(g, 0.4);
-  const k = ease(t, 0.2, 1);
-  c.save();
-  c.translate(640, 360);
-  c.rotate(-0.03 + 0.004 * t);
-  c.scale(1 + 0.01 * t, 1 + 0.01 * t);
-  c.fillStyle = '#0d0a1e80';
-  c.fillRect(-318, -202, 660, 440);
-  c.fillStyle = '#efe7da';
-  c.fillRect(-330, -220, 660, 440);
-  c.fillStyle = '#ddd1c0';
-  for (let i = 0; i < 6; i++) c.fillRect(-280, 80 + i * 18, 400 + 120 * hash(i), 6);
-  c.restore();
-  head('“Life on Venus?” headlines, spring 2026', 640, 200, k, 26, plateInk, 'center', 'title');
-  head('source: a conference abstract (LPSC 2026)', 640, 262, on(t, 'conference study', 1), 22, plateInk, 'center');
-  head('a model of Earth microbes reaching the clouds', 640, 308, on(t, 'modeling', 1), 22, plateInk, 'center');
-  head('inside meteorites', 640, 344, on(t, 'meteorites', 1), 22, plateInk, 'center');
-  head('an idea worth testing · not a discovery', 640, 410, on(t, 'worth testing', 1), 26, wine, 'center', 'title');
+  stars(g, 60, 91, 0.3);
+  globe('earth', 220, 380, 120, { lon: g * 0.05 });
+  globe('venus', 1010, 380, 170, { lon: g * 0.03 });
+  const band = ease(t, 0.5, 1.5);
+  c.strokeStyle = `rgba(240,224,176,${0.35 * band})`;
+  c.lineWidth = 18;
+  c.beginPath();
+  c.arc(1010, 380, 186, 0, tau);
+  c.stroke();
+  const arcPt = (u: number) => [mix(340, 830, u), 380 - 190 * Math.sin(Math.PI * u)] as [number, number];
+  c.setLineDash([8, 10]);
+  line(path(arcPt, 40), '#c9b9dd66', 2);
+  c.setLineDash([]);
+  for (let i = 0; i < 3; i++) {
+    const p = (t * 0.22 + i / 3) % 1;
+    const [mx, my] = arcPt(p);
+    lensGlow(mx, my, 30 + 30 * p, p > 0.85 ? '#ff9a7a' : '#ffe1cf', 0.8);
+    dot(mx, my, 5, '#ffe1cf');
+  }
+  head('“Life on Venus?” headlines, spring 2026', 640, 112, ease(t, 0.2, 1), 28, ink, 'center', 'title');
+  head('source: Guinan et al., JGR Planets (March 2026) · LPSC 2026 abstract', 640, 156, on(t, 'modelling study', 1), 20, muted, 'center');
+  label('Earth', 220, 540, ease(t, 0.3, 1), 22, ink, 'center');
+  label('Venus’s cloud layer', 1010, 600, band, 22, ink, 'center');
+  label('microbes inside meteorites (modelled)', 585, 160 + 70, on(t, 'meteorites', 1), 20, blush, 'center');
+  pill('an idea worth testing · not a discovery', 640, 610, on(t, 'worth testing', 1), 26, ink);
+  tag('schematic · globes: artist’s impression');
 }
 // ── 25 Going back ──────────────────────────────────────────────────────────
 function davinci(t: number) {
@@ -2082,29 +2253,48 @@ function missions(t: number, g: number) {
   tag('globes: artist’s impression · targets as of late 2026');
 }
 function budget(t: number, g: number) {
+  // Two budget requests as cards that slide in, and a timeline whose "today" marker moves
+  // toward the end of the stopgap.
   venusBg(g, 0.4);
-  // a simple 2026–2027 timeline under the two requests
-  const x0 = 160,
-    x1 = 1120;
-  line([[x0, 520], [x1, 520]], '#c9b9dd66', 2);
-  for (const [u, s] of [[0.05, '2026'], [0.55, '2027']] as [number, string][]) {
-    dot(mix(x0, x1, u), 520, 6, '#ffe1cf');
-    label(s, mix(x0, x1, u), 556, 1, 20, muted, 'center');
-  }
-  const rows: [string, string, string, string][] = [
-    ['budget request for 2026', 'proposed cancelling NASA’s Venus missions', 'Congress funded them', '2026'],
-    ['budget request for 2027', 'proposed cancelling them again, and NASA’s part in EnVision', 'not yet decided', '2027'],
+  const rows: [string, string, string, string, string][] = [
+    ['FY2026 request', 'proposed cancelling|NASA’s Venus missions', 'Congress funded them', '2026', 'congress saved'],
+    ['FY2027 request', 'proposed cancelling them again,|and NASA’s part in EnVision', 'not yet decided', '2027', 'not yet settled'],
   ];
-  rows.forEach(([a, b, d, ph], i) => {
-    const y = 180 + i * 160;
+  rows.forEach(([a, b, d, ph, ph2], i) => {
     const al = on(t, ph, 1);
-    head(a, 160, y, al, 26, ink, 'left', 'title');
-    head(b, 160, y + 38, al, 20, coral);
-    const done = i === 0 ? on(t, 'congress saved', 1) : on(t, 'not yet settled', 1);
-    head('→ ' + d, 160, y + 76, done, 24, i === 0 ? blush : ink);
+    if (al <= 0) return;
+    const x = 100 + i * 560 + 60 * (1 - al),
+      y = 150;
+    c.globalAlpha = al;
+    c.fillStyle = grad(x, y, 0, 290, ['#3b2440', '#140c1c']);
+    c.fillRect(x, y, 520, 290);
+    c.fillStyle = i ? '#c9b9dd' : '#f0878f';
+    c.fillRect(x, y, 8, 290);
+    c.globalAlpha = 1;
+    label(a, x + 36, y + 56, al, 30, ink, 'left', 'title');
+    const [b1, b2] = b.split('|');
+    label(b1, x + 36, y + 110, al, 22, coral);
+    label(b2, x + 36, y + 142, al, 22, coral);
+    const done = on(t, ph2, 1);
+    label('→ ' + d, x + 36, y + 230, done, 26, i === 0 ? blush : ink);
   });
-  head('temporary (stopgap) funding runs to 19 March 2027', 640, 600, on(t, 'not yet settled', 1), 20, muted, 'center');
-  tag('NASA budget requests FY2026, FY2027 · US federal stopgap, December 2026');
+  const x0 = 160,
+    x1 = 1120,
+    ty = 520;
+  line([[x0, ty], [x1, ty]], '#c9b9dd66', 3);
+  const X = (m: number) => mix(x0, x1, m / 18); // months from Jan 2026
+  for (const [m, s] of [[0, 'Jan 2026'], [12, 'Jan 2027']] as [number, string][]) {
+    dot(X(m), ty, 7, '#ffe1cf');
+    label(s, X(m), ty + 36, 1, 20, muted, 'center');
+  }
+  const sg = on(t, 'not yet settled', 1);
+  c.fillStyle = `rgba(240,135,143,${0.35 * sg})`;
+  c.fillRect(X(11.6), ty - 10, (X(14.6) - X(11.6)) * sg, 20);
+  label('stopgap to 19 March 2027', X(14.6), ty - 22, sg, 20, muted, 'right');
+  const now = X(11.6) * ease(t, 0.3, 4) + X(0) * (1 - ease(t, 0.3, 4));
+  lensGlow(now, ty, 30, '#ffe1cf', 0.8);
+  dot(now, ty, 6, '#ffe1cf');
+  tag('data chart · NASA budget requests FY2026, FY2027 · US stopgap, Dec 2026');
 }
 // ── 26 Minute one hundred and twenty-seven ─────────────────────────────────
 function signalNoise(t: number, g: number) {
@@ -2123,7 +2313,7 @@ function signalNoise(t: number, g: number) {
   }
   line(pts, '#ffd9c9', 2.5);
   head('reception ends · minute 127', 640, 560, gone, 30, ink, 'center', 'title');
-  tag('illustrative trace');
+  tag('illustrative trace · schematic');
 }
 function lastStripes(t: number) {
   black();
@@ -2143,6 +2333,7 @@ const openQuestion = photo('maat2', 0.5, 0.4, 'Maat Mons, 3-D view from radar, h
 
 // ── 27 The next mystery ────────────────────────────────────────────────────
 function titanTease(t: number, g: number) {
+  // Huygens' own frame, full height and sharp, over a blurred full-bleed copy of itself.
   const sky = c.createLinearGradient(0, -40, 0, H + 40);
   sky.addColorStop(0, '#1a0f1e');
   sky.addColorStop(0.5, '#873f40');
@@ -2159,13 +2350,31 @@ function titanTease(t: number, g: number) {
   }
   c.globalAlpha = 1;
   const a = ease(t, cue('took pictures') - 0.3, cue('took pictures') + 0.8);
-  c.globalAlpha = a;
-  soft(T.huygens, 960, 350, 300, 600, 1.0 + 0.008 * t, 0.5, 0.5);
-  c.globalAlpha = 1;
+  if (a > 0) {
+    const img = T.huygens,
+      z = 1.0 + 0.01 * t;
+    c.save();
+    c.globalAlpha = a;
+    c.filter = 'blur(22px) brightness(0.55)';
+    const s = ((W + 120) / img.width) * z;
+    c.drawImage(img, W / 2 - (img.width * s) / 2, H / 2 - (img.height * s) * 0.62, img.width * s, img.height * s);
+    c.filter = 'none';
+    const h = (H + 40) * z,
+      w = (img.width / img.height) * h;
+    c.drawImage(img, 900 - w / 2, H / 2 - h / 2, w, h);
+    c.restore();
+    const side = c.createLinearGradient(0, 0, 760, 0);
+    side.addColorStop(0, '#0d0a1ee0');
+    side.addColorStop(1, '#0d0a1e00');
+    c.fillStyle = side;
+    c.globalAlpha = a;
+    c.fillRect(-40, -40, 800, H + 80);
+    c.globalAlpha = 1;
+  }
   head('Next', 104, 300, ease(t, 0.6, 1.6), 22, muted, 'left', 'caps');
   head('The Only Photos Ever Taken', 104, 360, ease(t, 1, 2.2), 34, ink, 'left', 'title');
   head('on Titan’s Surface', 104, 404, ease(t, 1.2, 2.4), 34, ink, 'left', 'title');
-  tag('Huygens on Titan, 14 January 2005 · ESA/NASA/JPL/University of Arizona (PIA07232)', a);
+  tag(a > 0.5 ? 'Huygens on Titan, 14 January 2005 · ESA/NASA/JPL/University of Arizona (PIA07232)' : 'haze: schematic', 1);
   void g;
 }
 function credits(t: number) {
@@ -2201,6 +2410,8 @@ function numHead(parts: [string, string, string], x: number, y: number, a: numbe
     const yy = Math.min(Math.max(y, 84 + size), H - 84);
     c.save();
     c.globalAlpha *= Math.min(1, k);
+    c.shadowColor = 'rgba(13,10,30,0.9)';
+    c.shadowBlur = 14;
     text(parts[0], left, yy, size, color, 'left', style);
     text(parts[1], left + ws[0], yy, size, lit ? lime : color, 'left', style);
     text(parts[2], left + ws[0] + ws[1], yy, size, color, 'left', style);
@@ -2239,12 +2450,6 @@ function soft(img: HTMLCanvasElement, cx: number, cy: number, w: number, h: numb
   x.restore();
   c.drawImage(softCanvas, 0, 0);
 }
-function flashPano(t: number) {
-  black();
-  strip(P.v14b, 360, 290 * 1.5, 0.15 + 0.09 * t);
-  head('the last photos', 104, 590, ease(t, 0.05, 0.4), 36, ink, 'left', 'title');
-  tag('Venera 14 · USSR Academy of Sciences / NSSDCA');
-}
 function flashCook(t: number, g: number) {
   venusBg(g, 1.6);
   const gy = 600;
@@ -2266,7 +2471,7 @@ function flashGround(t: number) {
   black();
   soft(P.landslide, 640, 380, 1000, 560, 1.06 + 0.02 * t, 0.5, 0.5);
   head('a restless ground?', 104, 112, ease(t, 0.05, 0.4), 36, ink, 'left', 'title');
-  head('the same slope in 1990 and in 1991: a landslide', 104, 160, ease(t, 0.3, 0.9), 20, blush);
+  head('the same slope in 1990 and in 1991: likely a landslide', 104, 160, ease(t, 0.3, 0.9), 20, blush);
   tag('Magellan radar, Aphrodite Terra, Nov 1990 and Jul 1991 · NASA/JPL (PIA00248)');
 }
 function touchdown14(t: number) {
@@ -2288,7 +2493,7 @@ function touchdown14(t: number) {
   label('a large raindrop: about 9 m/s', 1040, 336, on(t, 'raindrop', 1), 20, muted, 'right');
   head('the last camera to reach the ground of Venus', 104, 112, ease(t, 0.4, 1.4), 30, ink, 'left', 'title');
   head('and nothing has photographed it from the ground since', 106, 156, ease(t, 1.4, 2.4), 20, blush);
-  tag('Sif Mons, Magellan 3-D view, height exaggerated · NASA/JPL (PIA00108) · lander schematic');
+  tag('Sif Mons (illustrative terrain, not the landing site), Magellan 3-D view · NASA/JPL (PIA00108) · lander schematic');
 }
 function twinMap(t: number, g: number) {
   // Approximate landing sites on a drawn globe: Venera 13 (7.5°S, 303.7°E) and Venera 14
@@ -2324,7 +2529,7 @@ function twinMap(t: number, g: number) {
 }
 function flyby13(t: number, g: number) {
   // Schematic: Venera 13's relay was the flyby bus on an open (hyperbolic) path, racing away
-  // past Venus. As its window closed, controllers on Earth ended reception.
+  // past Venus; contact lasted until the relay flew out of range (NASA 2007, p. 59).
   venusBg(g, 0.8);
   const cx = 640,
     cy = 1180,
@@ -2336,14 +2541,13 @@ function flyby13(t: number, g: number) {
   const lx = 300,
     ly = cy - Math.sqrt(R * R - (lx - cx) ** 2);
   lander(lx, ly + 4, 0.45);
-  // open path: enters from upper left, passes, leaves to the right and away
   const orbit = (u: number) => [mix(-80, 1360, u), 205 + 80 * Math.cosh((u - 0.35) * 2.4) - 80] as [number, number];
-  const u = 0.38 + 0.55 * ease(t, 0, cue('ended the session') + 1);
+  const u = 0.38 + 0.55 * ease(t, 0, cue('out of range') + 1);
   c.setLineDash([8, 8]);
   line(path((s) => orbit(s), 60), '#c9b9dd55', 2);
   c.setLineDash([]);
   const [ox, oy] = orbit(u);
-  const link = 1 - on(t, 'ended the session', 0.8);
+  const link = 1 - on(t, 'out of range', 0.8);
   for (let k = 0; k < 8; k++) {
     const p = (t * 0.8 + k / 8) % 1;
     c.globalAlpha = link * (1 - 0.6 * ease(t, 0, 8));
@@ -2353,14 +2557,14 @@ function flyby13(t: number, g: number) {
   const sc = 1 - 0.5 * ease(t, 0, 10);
   lensGlow(ox, oy, 40 * sc, '#ffe1cf', 0.8);
   dot(ox, oy, 6 * sc, '#ffe1cf');
-  label('flyby craft (relay)', ox, oy - 28, 1, 20, ink, 'center');
+  label('flyby craft (relay)', Math.min(ox, 1040), oy - 28, 1 - ease(ox, 1120, 1240), 20, ink, 'center');
   head('the relay races away past Venus', 104, 112, on(t, 'flyby spacecraft', 0.8), 24, ink);
-  head('its window closing', 106, 150, on(t, 'window was closing', 0.8), 22, blush);
-  head('controllers on Earth end the session', 640, 590, on(t, 'ended the session', 0.8), 24, coral, 'center');
+  head('contact lasts only until it flies out of range', 640, 590, on(t, 'out of range', 0.8), 24, coral, 'center');
   tag('schematic');
 }
 function sites(t: number, g: number) {
-  // The only four places Venus has been photographed from the ground (drawn globe, approximate).
+  // The only four places Venus has been photographed from the ground (drawn globe, approximate);
+  // names sit outside the globe on leader lines.
   black();
   stars(g, 90, 111, 0.2);
   const R = 280 + 2 * t,
@@ -2374,13 +2578,15 @@ function sites(t: number, g: number) {
       lo = lon * (Math.PI / 180);
     return [cx + R * Math.cos(la) * Math.sin(lo - l0), cy - R * (Math.cos(b0) * Math.sin(la) - Math.sin(b0) * Math.cos(la) * Math.cos(lo - l0))] as [number, number];
   };
-  const list: [string, number, number, number][] = [['Venera 9 · 1975', 31.01, 291.64, -1], ['Venera 10 · 1975', 15.42, 291.51, -1], ['Venera 13 · 1982', -7.55, 303.69, 1], ['Venera 14 · 1982', -13.05, 310.19, 1]];
-  list.forEach(([s, la, lo, side], i) => {
+  const list: [string, number, number, number][] = [['Venera 9 · 1975', 31.01, 291.64, 250], ['Venera 10 · 1975', 15.42, 291.51, 330], ['Venera 13 · 1982', -7.55, 303.69, 430], ['Venera 14 · 1982', -13.05, 310.19, 510]];
+  list.forEach(([s, la, lo, ly], i) => {
     const a = ease(t, 0.3 + i * 0.4, 1 + i * 0.4);
     const [x, y] = pt(la, lo);
     lensGlow(x, y, 36, '#ffe1cf', 0.8 * a);
-    dot(x, y, 5, '#ffe1cf');
-    label(s, x + side * 18, y + [7, 7, -6, 26][i], a, 20, ink, side < 0 ? 'right' : 'left');
+    dot(x, y, 6, '#ffe1cf');
+    const lx = 470;
+    line([[x - 8, y], [lx + 10, ly - 7]], `rgba(255,225,207,${0.7 * a})`, 1.5);
+    label(s, lx, ly, a, 22, ink, 'right');
   });
   head('every photo ever taken on the ground of Venus', 104, 112, ease(t, 0.5, 1.4), 26, ink, 'left', 'title');
   head('came from these four places', 106, 156, ease(t, 0.9, 1.8), 22, blush);
@@ -2389,14 +2595,54 @@ function sites(t: number, g: number) {
   c.fillStyle = `rgba(13,10,30,${fade})`;
   c.fillRect(-40, -40, W + 80, H + 80);
 }
+function clockInset(t: number, g: number) {
+  c.fillStyle = '#0d0a1e';
+  c.fillRect(-40, -40, W + 80, H + 80);
+  lensGlow(640, 360, 520, coralDeep, 0.35);
+  const t32 = cue('thirtytwo minutes'),
+    t127 = cue('twentyseven');
+  const m = t < t32 ? 32 * ease(t, cue('the first was built'), t32 + 0.3) : mix(32, 127, ease(t, t127 - 1.2, t127 + 0.2));
+  const x = 640,
+    y = 360,
+    r = 270;
+  c.fillStyle = '#f0878f30';
+  c.beginPath();
+  c.moveTo(x, y);
+  c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + tau * (32 / 127));
+  c.closePath();
+  c.fill();
+  for (let k = 0; k <= 127; k++) {
+    const a = -Math.PI / 2 + tau * (k / 127),
+      major = k % 10 === 0 || k === 32 || k === 127,
+      r0 = r - (major ? 40 : 18);
+    line([[x + Math.cos(a) * r0, y + Math.sin(a) * r0], [x + Math.cos(a) * r, y + Math.sin(a) * r]], k <= m ? '#ffd9c9' : '#c9b9dd55', major ? 6 : 3);
+  }
+  c.strokeStyle = coral;
+  c.lineWidth = 18;
+  c.beginPath();
+  c.arc(x, y, r + 22, -Math.PI / 2, -Math.PI / 2 + tau * (m / 127));
+  c.stroke();
+  const hand = -Math.PI / 2 + tau * (m / 127);
+  line([[x, y], [x + Math.cos(hand) * (r - 56), y + Math.sin(hand) * (r - 56)]], '#ffe1cf', 8);
+  const landed = m >= 126.9 && t < t127 + 1.8;
+  text(String(Math.floor(m)), x, y + 60, 170, landed ? lime : ink, 'center', 'title');
+  text('minutes on the surface', x, y + 130, 44, muted, 'center');
+  text('Venera 13’s clock', 70, 92, 50, ink, 'left', 'title');
+  const a32 = -Math.PI / 2 + tau * (32 / 127);
+  text('32 · design life', x + Math.cos(a32) * (r + 70), y + Math.sin(a32) * (r + 70) + 14, 44, blush, 'left');
+  c.strokeStyle = '#ffe1cf';
+  c.lineWidth = 10;
+  c.strokeRect(5, 5, W - 10, H - 10);
+  void g;
+}
 const base: Record<string, (t: number, g: number) => void> = {
   bigClock: clockScene(0, 127, 'twentyseven', 'built for 32 minutes · it kept talking for 127', [0.3, 3.9]),
   panoColor,
   v14First: (t) => v14First(t),
-  flashPano: (t) => flashPano(t),
   flashCook,
   flashGround: (t) => flashGround(t),
-  title: (t) => title(t),
+  venusTitle: (t) => title(t),
+  clockInset,
   lookHere: (t) => lookHere(t),
   scanGeom,
   coverPop,
@@ -2480,10 +2726,11 @@ const base: Record<string, (t: number, g: number) => void> = {
 };
 // The countdown widget rides on top: always during Venera 13's own chapters, otherwise for
 // the first seconds of each chapter. It never sits over the title, payoff or credits.
-const noClock = new Set(['bigClock', 'panoColor', 'v14First', 'flashPano', 'flashCook', 'flashGround', 'title', 'clock32', 'clock60', 'clock127', 'payoff', 'credits', 'sites', 'titanTease', 'rewind', 'signalNoise', 'touchdown14', 'twinMap']);
+const noClock = new Set(['bigClock', 'clockInset', 'panoColor', 'v14First', 'flashCook', 'flashGround', 'venusTitle', 'clock32', 'clock60', 'clock127', 'payoff', 'credits', 'sites', 'titanTease', 'rewind', 'signalNoise', 'touchdown14', 'twinMap']);
 const scenes: Record<string, (t: number, g: number) => void> = {};
 for (const [k, fn] of Object.entries(base)) {
   scenes[k] = (t, g) => {
+    if (shotCue.prev !== undefined && shotCue.key === shotCue.prev) outG = g;
     fn(t, g);
     if (noClock.has(k)) return;
     let ch = chapterStarts[0];
@@ -2502,6 +2749,6 @@ arriveByMosaic([
   'lookHere', 'scanBuild', 'colorTrue', 'marinerGlobe', 'v9Strip', 'v10Strip', 'oven', 'superRotation', 'dustRing', 'touchdown14', 'v14Probe', 'payoff',
   'eistlaPhoto', 'pancakePhoto', 'maatPhoto', 'idunnPhoto', 'sifPhoto', 'globeOrange', 'wisprFirst', 'wisprSecond', 'disputed', 'lastStripes', 'openQuestion', 'sites',
 ]);
-cutTo(['title', 'rewind', 'signalNoise', 'panoColor', 'flashPano', 'flashCook', 'flashGround']);
-lockCamera(['payoff', 'bigClock', 'v14First']);
+cutTo(['venusTitle', 'rewind', 'signalNoise', 'panoColor', 'v14First', 'flashCook', 'flashGround']);
+lockCamera(['payoff', 'bigClock', 'v14First', 'clockInset']);
 Object.assign(window, { venusFrame: episodeFrame(scenes) });

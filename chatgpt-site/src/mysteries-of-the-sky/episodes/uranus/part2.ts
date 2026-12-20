@@ -4,7 +4,7 @@ import { tau, ease, mix, ink, muted, lilac, coral, blush, text } from '../aurora
 import { path, dot } from '../aurora-scenes.ts';
 import { lime, hash, on, cue, sphere, grad, line, lensGlow, globe, arrow, framedPoint } from '../sky-kit.ts';
 import { label, P, lim, night, black, photo, skyImage, window2, tag, ringAt, sunAt, probe, uranus, fieldLines, bubblePath, fillPath, wind, bar, panel } from './kit.ts';
-import { wheel, TILT, ledger } from './part1.ts';
+import { wheel, TILT, ledger, moonRow } from './part1.ts';
 
 type Scene = (t: number, g: number) => void;
 
@@ -55,131 +55,148 @@ function daysBefore(t: number, g: number) {
 
 // ── 17 The squeeze ─────────────────────────────────────────────────────
 function windGauge(t: number, g: number) {
-  night(g, 0.25, 227);
-  sunAt(-110, 300, 100);
-  const rise = ease(t, cue('for two days') - 0.2, cue('about 20') + 0.4);
-  wind(g, 0, 1280, 90, 520, 0.6 + 1.6 * rise, 1);
-  probe(330, 300, 1.6, 0.2);
-  // gauge
-  const gx = 860,
-    gy = 360,
-    R = 170;
-  c.lineWidth = 26;
-  c.strokeStyle = '#1e1f55';
-  c.beginPath();
-  c.arc(gx, gy, R, Math.PI, tau);
-  c.stroke();
-  c.strokeStyle = grad(gx - R, 0, 2 * R, 0, ['#6d5fc4', '#f0878f', '#ffe1cf']);
-  c.beginPath();
-  c.arc(gx, gy, R, Math.PI, Math.PI + Math.PI * rise);
-  c.stroke();
-  const a = Math.PI + Math.PI * rise;
-  line([[gx, gy], [gx + Math.cos(a) * (R - 30), gy + Math.sin(a) * (R - 30)]], '#fff4e8', 4);
-  dot(gx, gy, 8, '#fff4e8');
-  label('1×', gx - R, gy + 44, 1, 20, muted, 'center');
-  label('20×', gx + R, gy + 44, 1, 20, muted, 'center');
-  label('solar-wind pressure', gx, gy - R - 40, ease(t, 0.3, 1), 22, muted, 'center');
-  label('about {20×} harder', gx, gy + 110, on(t, 'about 20', 0.6), 32, t < cue('about 20') + 2.6 ? lime : ink, 'center', 'title');
-  label('rising for two days before the flyby', 104, 590, on(t, 'for two days', 1), 24, ink);
-  tag('schematic');
+  night(g, 0.2, 227);
+  // Solar-wind dynamic pressure upstream of Uranus, January 1986 (Jasinski et al. 2024).
+  const x0 = 170,
+    x1 = 1110,
+    yb = 520,
+    yt = 150,
+    X = (d: number) => mix(x0, x1, (d - 12) / 13),
+    Y = (p: number) => mix(yb, yt, p / 0.02);
+  line([[x0, yb], [x1, yb]], '#c9b9dd88', 2);
+  line([[x0, yb], [x0, yt]], '#c9b9dd55', 1.5);
+  for (const p of [0, 0.01, 0.02]) label(p === 0 ? '0' : p.toFixed(2), x0 - 14, Y(p) + 6, 1, 18, muted, 'right');
+  label('solar-wind pressure, nPa', x0, yt - 24, ease(t, 0.2, 1), 20, muted);
+  // the data gap, days 16 to 21
+  c.fillStyle = '#1e1f5599';
+  c.fillRect(X(16), yt, X(21) - X(16), yb - yt);
+  label('no data', (X(16) + X(21)) / 2, yb - 16, ease(t, 0.4, 1.2), 18, muted, 'center');
+  for (let d = 13; d <= 24; d++) label(String(d), X(d), yb + 30, 1, 18, d === 24 ? ink : muted, 'center');
+  label('January 1986', x1, yb + 62, 1, 18, muted, 'right');
+  const pts: [number, number, number][] = [
+    [13, 0.00078, 0.3],
+    [14, 0.001, 0.5],
+    [21, 0.005, 1.0],
+    [22, 0.005, 1.2],
+    [24, 0.018, 1.6],
+  ];
+  const grow = ease(t, cue('for two days') - 0.3, cue('for two days') + 1.4);
+  pts.forEach(([d, p, s0], i) => {
+    const a = i < 2 ? ease(t, s0, s0 + 0.6) : grow;
+    const h = (yb - Y(p)) * (i < 2 ? a : grow);
+    c.globalAlpha = Math.max(0.0001, a);
+    c.fillStyle = d === 24 ? '#f0878f' : '#a99cf0';
+    c.fillRect(X(d) - 14, yb - h, 28, h);
+    c.globalAlpha = 1;
+  });
+  const four = ease(t, cue('for two days') + 1.4, cue('for two days') + 2.2);
+  arrow(X(22) + 20, Y(0.005) - 18, X(24) - 22, Y(0.018) + 10, '#fff4e8', 2.5);
+  label('almost {4×} in two days', X(22) - 30, Y(0.0125), four, 24, t < cue('for two days') + 5 ? lime : ink, 'right');
+  const tw = on(t, 'about 20', 0.6);
+  label('about {20×} the pressure a week before', 1176, 112, tw, 30, t < cue('about 20') + 2.6 ? lime : ink, 'right', 'title');
+  ringAt(X(13), yb - 8, 26, tw, '#fff4e8', 2);
+  label('data: Jasinski et al. 2024, Nature Astronomy · Voyager 2 plasma instrument', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function squeeze(t: number, g: number) {
   night(g, 0.2, 229);
   sunAt(-140, 340, 110);
-  const px = 900,
-    py = 340,
-    ru = 13;
+  const px = 960,
+    py = 330,
+    ru = 15;
   const k = ease(t, cue('instead it met') - 0.2, cue('at about 17') + 0.6);
   const R = mix(28, 17, k) * ru;
-  wind(g, 0, px - R + 10, 100, 580, 1.2 + 1.2 * k, 0.9);
-  fillPath(bubblePath(px, py, R, 420, 0.62), grad(px - R, 0, 2 * R, 0, ['#6d5fc466', '#3b3c9a33', '#1e1f5500']), '#a99cf0', 3);
+  wind(g, 0, px - R + 10, 90, 590, 1.2 + 1.2 * k, 0.9);
+  fillPath(bubblePath(px, py, R, 460, 0.62), grad(px - R, 0, 2 * R, 0, ['#6d5fc466', '#3b3c9a33', '#1e1f5500']), '#a99cf0', 3);
   c.save();
   c.globalAlpha = 0.6 * on(t, 'a week earlier', 1);
   c.setLineDash([8, 8]);
-  fillPath(bubblePath(px, py, 28 * ru, 420, 0.62), '#00000000', '#fff4e8', 2);
+  fillPath(bubblePath(px, py, 28 * ru, 460, 0.62), '#00000000', '#fff4e8', 2);
   c.setLineDash([]);
   c.restore();
   uranus(px, py, ru, { tilt: TILT, spin: g });
-  // ruler in Uranus radii
   for (let r = 0; r <= 30; r += 5) {
     const x = px - r * ru;
-    line([[x, 600], [x, 612]], '#c9b9dd88', 2);
-    label(String(r), x, 640, 1, 18, muted, 'center');
+    line([[x, 596], [x, 608]], '#c9b9dd88', 2);
+    label(String(r), x, 630, 1, 18, muted, 'center');
   }
-  label('Uranus radii →', px - 30 * ru, 580, 1, 18, muted);
-  label('a week earlier: 28', px - 28 * ru, 180, on(t, 'a week earlier', 1), 24, ink, 'center');
-  label('flyby day: {17}', px - 17 * ru, 230, on(t, 'at about 17', 0.6), 28, t < cue('at about 17') + 2.4 ? lime : ink, 'center', 'title');
-  label('squashed', 1176, 150, on(t, 'squashed', 1), 26, coral, 'right');
-  tag('schematic');
+  label('distance from Uranus, in Uranus radii', px - 30 * ru, 578, 1, 18, muted);
+  label('a week earlier (estimate): 28', px - 28 * ru, 160, on(t, 'a week earlier', 1), 22, ink, 'center');
+  label('flyby day: {17}', px - 17 * ru, 214, on(t, 'at about 17', 0.6), 30, t < cue('at about 17') + 2.4 ? lime : ink, 'center', 'title');
+  label('squashed', 1176, 120, on(t, 'squashed', 1), 26, coral, 'right');
+  tag('schematic · to scale');
 }
 function volumeLoss(t: number, g: number) {
   night(g, 0.3, 233);
   const k = ease(t, 0.3, 2.2);
-  const big = 300,
-    small = (big * 17) / 28;
+  const big = 330,
+    small = (big * 17) / 28,
+    cx = 560;
   c.save();
   c.globalAlpha = 0.5;
   c.setLineDash([8, 8]);
   c.strokeStyle = '#fff4e8';
   c.lineWidth = 2;
   c.beginPath();
-  c.arc(640, 340, big, Math.PI / 2, Math.PI * 1.5);
+  c.arc(cx, 350, big, Math.PI / 2, Math.PI * 1.5);
   c.stroke();
   c.setLineDash([]);
   c.restore();
   const r = mix(big, small, k);
-  c.fillStyle = grad(640 - r, 340 - r, r, r * 2, ['#6d5fc488', '#3b3c9a44']);
+  c.fillStyle = grad(cx - r, 350 - r, r, r * 2, ['#6d5fc488', '#3b3c9a44']);
   c.beginPath();
-  c.arc(640, 340, r, Math.PI / 2, Math.PI * 1.5);
+  c.arc(cx, 350, r, Math.PI / 2, Math.PI * 1.5);
   c.closePath();
   c.fill();
-  uranus(640, 340, 18, { tilt: TILT, spin: g });
-  label('the dayside bubble', 860, 260, ease(t, 0.2, 1), 24, muted);
-  label('lost roughly four fifths', 860, 330, on(t, 'roughly fourfifths', 1), 34, ink, 'left', 'title');
-  label('of its volume', 860, 370, on(t, 'of its volume', 1), 24, ink);
+  uranus(cx, 350, 22, { tilt: TILT, spin: g });
+  label('the dayside bubble', 700, 260, ease(t, 0.2, 1), 24, muted);
+  label('lost roughly four fifths', 700, 330, on(t, 'roughly fourfifths', 1), 36, ink, 'left', 'title');
+  label('of its volume', 700, 372, on(t, 'of its volume', 1), 24, ink);
+  label('(an estimate, for a simple dome shape)', 700, 410, on(t, 'of its volume', 1), 20, muted, 'left', 'italic');
   tag('schematic');
 }
-
 // ── 18 Four days in a hundred ──────────────────────────────────────────
 function calendar100(t: number, g: number) {
-  night(g, 0.3, 239);
-  const x0 = 140,
-    y0 = 120,
-    s = 44,
-    lit = [17, 18, 53, 86];
-  for (let i = 0; i < 100; i++) {
-    const cx = x0 + (i % 10) * s,
-      cy = y0 + Math.floor(i / 10) * s,
-      a = ease(t, 0.1 + i * 0.012, 0.5 + i * 0.012),
-      hot = lit.includes(i) && on(t, 'about 4', 0.6) > 0;
-    c.globalAlpha = a;
-    c.fillStyle = hot ? '#f0878f' : '#1e1f55';
-    c.fillRect(cx, cy, s - 6, s - 6);
-    if (hot) lensGlow(cx + s / 2, cy + s / 2, 50, '#f0878f', 0.5);
-  }
-  c.globalAlpha = 1;
-  label('100 days at Uranus', x0, y0 - 24, ease(t, 0.2, 1), 22, muted);
-  label('squeezed this hard', 700, 260, on(t, 'squeezed this hard', 1), 28, ink, 'left', 'title');
-  label('about {4%} of the time', 700, 320, on(t, 'about 4', 0.6), 34, t < cue('about 4') + 2.6 ? lime : ink, 'left', 'title');
-  tag('schematic');
+  black();
+  c.save();
+  c.globalAlpha = 0.55;
+  skyImage('hstaurora', 920, 350, 620, 1.0 + 0.02 * t);
+  c.restore();
+  const cx = 330,
+    cy = 340,
+    R = 160,
+    k = ease(t, cue('about 4') - 0.6, cue('about 4') + 0.4);
+  c.lineWidth = 42;
+  c.strokeStyle = '#1e1f55';
+  c.beginPath();
+  c.arc(cx, cy, R, 0, tau);
+  c.stroke();
+  c.strokeStyle = '#f0878f';
+  c.beginPath();
+  c.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + tau * 0.04 * k);
+  c.stroke();
+  label('{4%}', cx, cy + 22, k, 64, t < cue('about 4') + 2.6 ? lime : ink, 'center', 'title');
+  label('squeezed this hard', 640, 150, on(t, 'squeezed this hard', 1), 34, ink, 'left', 'title');
+  label('only about 4% of the time', 640, 198, on(t, 'about 4', 0.6), 26, ink);
+  label('model estimate from decades of solar-wind conditions', 640, 236, on(t, 'about 4', 0.6), 20, muted, 'left', 'italic');
+  label('Hubble, Oct 2022 · ESA/Hubble, NASA, L. Lamy, L. Sromovsky · CC BY 4.0', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function plasmaOut(t: number, g: number) {
   night(g, 0.2, 241);
   sunAt(-120, 340, 100);
-  wind(g, 0, 1280, 110, 570, 1.8, 0.8);
-  const px = 520,
+  wind(g, 0, 1280, 90, 590, 1.8, 0.8);
+  const px = 470,
     py = 340;
-  fillPath(bubblePath(px, py, 130, 760, 0.62), '#3b3c9a33', '#a99cf0', 2.5);
-  for (let i = 0; i < 120; i++) {
+  fillPath(bubblePath(px, py, 210, 900, 0.62), '#3b3c9a33', '#a99cf0', 2.5);
+  for (let i = 0; i < 160; i++) {
     const u = (hash(i) + g * 0.12 * (0.5 + hash(i + 2))) % 1,
-      y = py + (hash(i + 7) - 0.5) * 150;
+      y = py + (hash(i + 7) - 0.5) * 240;
     c.globalAlpha = 1 - u;
-    dot(px - 60 + u * 760, y, 2, '#ffd9c9');
+    dot(px - 80 + u * 860, y, 2.4, '#ffd9c9');
   }
   c.globalAlpha = 1;
-  uranus(px, py, 30, { tilt: TILT, spin: g });
-  label('plasma pushed out', 104, 590, on(t, 'push plasma out', 1), 26, ink);
-  label('the missing gas', 1176, 590, on(t, 'missing gas', 1), 26, coral, 'right');
+  uranus(px, py, 60, { tilt: TILT, spin: g, rings: 0.6, open: 0.2 });
+  label('plasma could be pushed out', 104, 600, on(t, 'push plasma out', 1), 26, ink);
+  label('the missing gas?', 1176, 600, on(t, 'missing gas', 1), 26, coral, 'right');
   tag('schematic');
 }
 function electronsIn(t: number, g: number) {
@@ -197,7 +214,7 @@ function electronsIn(t: number, g: number) {
   }
   c.globalAlpha = 1;
   uranus(x, y, r, { tilt: TILT, spin: g * 0.6 });
-  label('electrons driven inward, and energised', 104, 590, on(t, 'drive electrons', 1), 26, ink);
+  label('electrons could be driven inward and energised', 104, 590, on(t, 'drive electrons', 1), 26, ink);
   label('the fierce radiation belts', 1176, 636, on(t, 'fierce radiation', 1), 22, ink, 'right');
   tag('schematic');
 }
@@ -219,24 +236,16 @@ function twoBubbles(t: number, g: number) {
   side(400, 220, 90, 'a few days earlier', ease(t, 0.2, 1));
   side(960, 130, 6, '24 Jan 1986', ease(t, 0.6, 1.4));
   label('a completely different magnetosphere', 640, 120, on(t, 'completely different', 1), 30, ink, 'center', 'title');
-  label('a matter of timing', 640, 636, on(t, 'a matter', 0.8), 30, coral, 'center', 'title');
   tag('schematic');
 }
 
 // ── 19 Moons that may be alive ─────────────────────────────────────────
 function moonsAgain(t: number, g: number) {
-  night(g, 0.4, 263);
-  const moons: [string, number][] = [['Miranda', 24], ['Ariel', 42], ['Umbriel', 42], ['Titania', 50], ['Oberon', 48]];
+  black();
   const warm = on(t, 'some may be', 1.5);
-  moons.forEach(([n, r], i) => {
-    const x = 210 + i * 215;
-    sphere(x, 320, r * 1.6, ['#e8dcef', '#8f7fa8', '#3b3c9a', '#120f2c']);
-    if (i < 2) lensGlow(x, 320, r * 3, '#f0878f', 0.5 * warm);
-    label(n, x, 440, 1, 20, muted, 'center');
-  });
+  moonRow(t, warm);
   label('no longer proof that the moons are dead', 640, 160, on(t, 'no longer proves', 1), 30, ink, 'center', 'title');
-  label('some may be active after all', 640, 590, warm, 26, ink, 'center');
-  tag('schematic');
+  label('some may be active after all', 640, 580, warm, 26, ink, 'center');
 }
 function arielPhoto(t: number) {
   black();
@@ -359,11 +368,19 @@ function opalStrip(t: number) {
   const [cx, cy] = framedPoint(P.hst2022, 940, 340, 560, 560, 1.15 + 0.02 * t, 0.5, 0.5, 0.6, 0.47);
   ringAt(cx, cy, 70, on(t, 'cap growing', 1), '#fff4e8', 2.5);
   label('the polar haze cap grows and brightens', 640, 112, on(t, 'cap growing', 1), 26, ink, 'center');
-  label('Hubble · NASA, ESA, STScI, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley), J. DePasquale (STScI) · CC BY 4.0', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('Hubble, 2014 and 2022 · NASA, ESA, STScI, A. Simon, M. H. Wong, J. DePasquale', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 const northSummer: Scene = (t, g) => {
   wheel(t, g, 0.75 + 0.2 * ease(t, 0, 4), 0, [['northern summer is almost here', 'northern summer'], ['no longer bland', 'no longer']]);
 };
+
+/** Inner moons in Webb's Sept 2023 image (weic2332), positions in the webbwide crop (named clockwise from 2 o'clock in the ESA caption). */
+const INNER: [string, number, number][] = [
+  ['Rosalind', 407, 115], ['Puck', 462, 171], ['Belinda', 418, 293], ['Desdemona', 384, 301], ['Cressida', 339, 338],
+  ['Bianca', 192, 319], ['Portia', 151, 288], ['Juliet', 166, 127], ['Perdita', 216, 45],
+];
+const OUTER: [number, number][] = [[410, 90], [1530, 186], [1546, 894], [1220, 990], [60, 356]];
+const wwPt = (z: number, px: number, py: number) => framedPoint(P.webbwide, W / 2, H / 2, W + 80, H + 80, z, 0.502, 0.504, px / 2400, py / 1350);
 
 // ── 22 Webb's Uranus (payoff: full-frame real images) ──────────────────
 function webbRings(t: number) {
@@ -381,88 +398,156 @@ function webbRings(t: number) {
   label('Webb NIRCam, 6 Feb 2023 · NASA, ESA, CSA, STScI, J. DePasquale', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function webbWide(t: number) {
-  const z = 1.0 + 0.05 * t;
-  photo('webbwide', Math.min(1.7, z), 0.5, 0.5);
-  label('later that year: a longer look', 104, 150, ease(t, 0.3, 1.1), 26, ink);
-  label('the faint zeta ring, closest to the planet', 104, 196, on(t, 'zeta ring', 1), 22, ink);
-  label('14 of its moons in one frame', 1176, 150, on(t, '14 of its moons', 1), 30, ink, 'right', 'title');
-  label('photographed in minutes', 1176, 590, on(t, 'photographed', 1), 26, ink, 'right', 'italic');
-  label('Webb NIRCam, 4 Sept 2023 · NASA, ESA, CSA, STScI', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  const out = ease(t, cue('14 of its moons') - 0.4, cue('14 of its moons') + 2.4),
+    z = mix(3.1, 1.0, out) * (1 + 0.008 * t);
+  photo('webbwide', z, 0.502, 0.504);
+  const inner = 1 - out;
+  // the zeta ring: the faint diffuse glow just inside the bright main rings
+  const [zx, zy] = wwPt(z, 922 + 283 + 62, 476 + 205 + 52);
+  const zk = on(t, 'zeta ring', 1) * inner;
+  arrow(zx + 150, zy + 120, zx + 12, zy + 10, '#fff4e8', 2.5);
+  label('zeta ring: faint, closest to the planet', zx + 160, zy + 150, zk, 22, ink);
+  INNER.forEach(([n, x, y], i) => {
+    const [mx, my] = wwPt(z, 922 + x, 476 + y),
+      a = ease(t, 0.8 + i * 0.12, 1.3 + i * 0.12) * inner;
+    ringAt(mx, my, 11, a, '#fff4e8', 2);
+    if (['Puck', 'Portia', 'Juliet', 'Perdita', 'Rosalind', 'Bianca'].includes(n)) {
+      const right = x > 283;
+      label(n, mx + (right ? 18 : -18), my + 6, a, 18, ink, right ? 'left' : 'right');
+    }
+  });
+  OUTER.forEach(([x, y], i) => {
+    const [mx, my] = wwPt(z, x, y);
+    ringAt(mx, my, 26, ease(t, cue('14 of its moons') + 1.6 + i * 0.12, cue('14 of its moons') + 2.2 + i * 0.12), '#fff4e8', 2);
+  });
+  label('later that year: a second look, in four colours', 104, 120, ease(t, 0.3, 1.1), 24, ink);
+  label('{14} of its moons in one frame', 1176, 590, on(t, '14 of its moons', 1), 30, t < cue('14 of its moons') + 2.6 ? lime : ink, 'right', 'title');
+  label('photographed in minutes', 1176, 540, on(t, 'photographed', 1), 24, ink, 'right', 'italic');
+  label('Webb NIRCam, Sept 2023 · NASA, ESA, CSA, STScI · CC BY 4.0 · moon names: ESA caption', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+}
+// Spectra traced from Belyakov et al. 2026 (ApJL 1010, L18), Fig. 2, normalised to 1 at 2.5 µm.
+const SPEC: Record<string, [number, number][]> = {
+  rings: [[1.5, 0.96], [2.0, 1.0], [2.5, 1.0], [3.0, 0.33], [3.5, 0.9], [4.0, 0.95], [4.27, 0.75], [5.0, 1.04]],
+  puck: [[1.5, 0.95], [2.0, 1.0], [2.5, 1.0], [3.0, 0.11], [3.5, 0.97], [4.0, 0.8], [4.27, 0.42], [5.0, 0.76]],
+  moons: [[1.5, 0.94], [2.0, 1.0], [2.5, 1.0], [3.0, 0.12], [3.5, 0.97], [4.0, 0.8], [4.27, 0.44], [5.0, 0.76]],
+  kbo: [[1.5, 0.87], [2.0, 0.93], [2.5, 1.0], [3.0, 0.33], [3.5, 0.95], [4.0, 0.75], [4.27, 0.45], [5.0, 0.82]],
+};
+type Axes = { X: (w: number) => number; Y: (v: number) => number };
+function specAxes(t: number): Axes {
+  const x0 = 170,
+    x1 = 1110,
+    yb = 540,
+    yt = 230,
+    X = (w: number) => mix(x0, x1, (w - 1.5) / 3.5),
+    Y = (v: number) => mix(yb, yt, v / 1.1);
+  line([[x0, yb], [x1, yb]], '#c9b9dd88', 2);
+  for (let w = 2; w <= 5; w++) label(w + ' µm', X(w), yb + 30, 1, 18, muted, 'center');
+  label('reflectance', x0, yt - 18, ease(t, 0.2, 1), 18, muted);
+  void ease;
+  return { X, Y };
+}
+function specLine(A: Axes, pts: [number, number][], col: string, a: number, name: string, dash = false) {
+  if (a <= 0.01) return;
+  const n = Math.max(2, Math.ceil(pts.length * a));
+  c.save();
+  c.globalAlpha *= Math.min(1, a * 1.5);
+  if (dash) c.setLineDash([10, 8]);
+  line(pts.slice(0, n).map(([w, v]) => [A.X(w), A.Y(v)] as [number, number]), col, 3.5);
+  c.restore();
+  const [w, v] = pts[n - 1];
+  label(name, A.X(w) + 12, A.Y(v) - 10, Math.min(1, a * 1.5), 20, col, 'left');
+}
+function bandMark(A: Axes, w: number, name: string, a: number) {
+  if (a <= 0.01) return;
+  c.save();
+  c.globalAlpha *= a;
+  c.setLineDash([5, 6]);
+  line([[A.X(w), A.Y(1.08)], [A.X(w), A.Y(0.02)]], '#fff4e8aa', 2);
+  c.setLineDash([]);
+  c.restore();
+  label(name, A.X(w), A.Y(1.08) - 12, a, 24, ink, 'center');
 }
 
 // ── 23 What the rings are made of ──────────────────────────────────────
 function webbClose(t: number) {
-  black();
-  skyImage('webbclose', 760, 340, 560, 1.0 + 0.01 * t);
-  label('Caltech, 2026', 104, 250, ease(t, 0.3, 1.1), 36, ink, 'left', 'title');
-  label('Webb’s spectrograph, aimed at the rings', 106, 296, on(t, 'spectrograph', 1), 20, ink);
-  label('and at four small moons:', 106, 334, on(t, 'four of the small', 1), 20, ink);
-  label('Puck · Perdita · Portia · Juliet', 106, 372, on(t, 'four of the small', 1), 20, muted);
-  label('image: Webb, Sept 2023 · NASA, ESA, CSA, STScI', 104, 636, ease(t, 0.5, 1.5), 18, muted);
-}
-function spectrumBar(x0: number, x1: number, y: number, h: number, bands: [number, number, number][], a: number, label0: string) {
-  const um = (w: number) => mix(x0, x1, (w - 1) / 4);
-  c.save();
-  c.globalAlpha = a;
-  c.fillStyle = grad(x0, y, x1 - x0, 0, ['#ffe1cf', '#f0878f', '#b073c4', '#6d5fc4']);
-  c.fillRect(x0, y, x1 - x0, h);
-  for (const [w, wid, depth] of bands) {
-    const gr = c.createLinearGradient(um(w - wid), 0, um(w + wid), 0);
-    gr.addColorStop(0, '#0d0a1e00');
-    gr.addColorStop(0.5, `rgba(13,10,30,${depth})`);
-    gr.addColorStop(1, '#0d0a1e00');
-    c.fillStyle = gr;
-    c.fillRect(um(w - wid), y, um(w + wid) - um(w - wid), h);
-  }
-  c.restore();
-  label(label0, x0, y - 14, a, 20, muted);
+  const z = 2.6 * (1 + 0.01 * t);
+  photo('webbwide', z, 0.502, 0.504);
+  label('Caltech · published 2026', 104, 120, ease(t, 0.3, 1.1), 30, ink, 'left', 'title');
+  label('Webb’s spectrograph, aimed at the rings', 106, 160, on(t, 'spectrograph', 1), 22, ink);
+  label('and at four small moons', 106, 196, on(t, 'four of the small', 1), 22, ink);
+  const k = on(t, 'four of the small', 1);
+  INNER.filter(([n]) => ['Puck', 'Portia', 'Juliet', 'Perdita'].includes(n)).forEach(([n, x, y], i) => {
+    const [mx, my] = wwPt(z, 922 + x, 476 + y),
+      a = k * ease(t, cue('four of the small') + i * 0.2, cue('four of the small') + 0.5 + i * 0.2),
+      right = x > 283;
+    ringAt(mx, my, 14, a, '#f0878f', 2.5);
+    label(n, mx + (right ? 22 : -22), my + 7, a, 20, ink, right ? 'left' : 'right');
+  });
+  label('spectra observed Jan 2025 · image: Webb, Sept 2023 · NASA, ESA, CSA, STScI', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function fingerprint(t: number, g: number) {
-  night(g, 0.25, 281);
-  const x0 = 170,
-    x1 = 1110;
-  spectrumBar(x0, x1, 260, 90, [[3.0, 0.32, 0.95 * on(t, 'water ice', 1)], [4.27, 0.07, 0.95 * on(t, 'carbon dioxide ice', 1)]], 1, 'reflected sunlight, 1 to 5 micrometres');
-  for (let w = 1; w <= 5; w++) {
-    label(w + ' µm', mix(x0, x1, (w - 1) / 4), 390, 1, 18, muted, 'center');
-  }
-  label('water ice', mix(x0, x1, 0.5), 440, on(t, 'water ice', 1), 24, ink, 'center');
-  label('CO₂ ice', mix(x0, x1, 0.8175), 440, on(t, 'carbon dioxide ice', 1), 24, ink, 'center');
-  label('the fingerprints of what a surface is made of', 104, 590, ease(t, 0.3, 1.1), 24, ink);
-  tag('schematic · band positions from Belyakov et al. 2026');
+  black();
+  c.save();
+  c.globalAlpha = 0.22;
+  photo('webbwide', 2.6, 0.502, 0.504);
+  c.restore();
+  const X = specAxes(t);
+  specLine(X, SPEC.rings, '#c9b9dd', ease(t, 0.3, 1.5), 'rings');
+  specLine(X, SPEC.puck, '#ffe1cf', ease(t, 0.8, 2.0), 'Puck');
+  const w = on(t, 'water ice', 1),
+    co = on(t, 'carbon dioxide ice', 1);
+  bandMark(X, 3.0, 'water ice', w);
+  bandMark(X, 4.27, 'CO₂ ice', co);
+  label('reflected sunlight, by wavelength', 104, 120, ease(t, 0.3, 1.1), 26, ink);
+  label('the fingerprints of what a surface is made of', 104, 160, ease(t, 0.6, 1.4), 20, muted, 'left', 'italic');
+  label('spectra traced from Belyakov et al. 2026, ApJL, Fig. 2 (normalised, approximate)', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function kbMatch(t: number, g: number) {
-  night(g, 0.3, 283);
-  const x0 = 170,
-    x1 = 1110,
-    bands: [number, number, number][] = [[3.0, 0.32, 0.9], [4.27, 0.07, 0.9]];
-  spectrumBar(x0, x1, 180, 70, bands, 1, 'Uranus’ rings and small moons');
-  spectrumBar(x0, x1, 360, 70, bands, ease(t, 0.3, 1.2), 'water-rich bodies in the Kuiper belt');
-  const ox = mix(x0, x1, 0.6);
-  c.setLineDash([5, 6]);
-  line([[ox, 160], [ox, 450]], '#fff4e8aa', 2);
-  c.setLineDash([]);
-  label('no organics band', ox, 490, ease(t, 1.5, 2.5), 20, muted, 'center');
-  label('a close match', 104, 590, on(t, 'closely matches', 1), 30, ink, 'left', 'title');
-  label('the icy zone beyond Neptune', 1176, 590, on(t, 'the icy zone', 1), 22, ink, 'right');
-  tag('schematic');
+  black();
+  c.save();
+  c.globalAlpha = 0.22;
+  photo('webbwide', 2.6, 0.502, 0.504);
+  c.restore();
+  const X = specAxes(t);
+  specLine(X, SPEC.moons, '#ffe1cf', 1, 'small moons');
+  specLine(X, SPEC.kbo, '#f0878f', ease(t, 0.3, 1.6), 'water-rich Kuiper belt objects', true);
+  label('a close match', 104, 120, on(t, 'closely matches', 1), 32, ink, 'left', 'title');
+  label('the icy zone beyond Neptune', 104, 160, on(t, 'the icy zone', 1), 22, ink);
+  label('spectra traced from Belyakov et al. 2026, ApJL, Fig. 2 (normalised, approximate)', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function depthGradient(t: number, g: number) {
-  night(g, 0.3, 293);
-  globe('uranus', 60, 360, 150, { lon: g * 0.2 });
-  const items: [string, number][] = [['rings', 51], ['Juliet', 64], ['Portia', 66], ['Perdita', 76], ['Puck', 86]];
-  items.forEach(([n, km], i) => {
-    const x = mix(360, 1110, i / 4),
-      a = ease(t, 0.3 + i * 0.3, 1 + i * 0.3),
-      h = 60 + i * 45;
-    c.fillStyle = grad(x - 22, 460 - h, 0, h, ['#ffe1cf', '#6d5fc4']);
+  night(g, 0.25, 293);
+  const x0 = 220,
+    x1 = 1100,
+    yb = 520,
+    yt = 190,
+    X = (r: number) => mix(x0, x1, (r - 1.5) / 2.1),
+    Y = (d: number) => mix(yb, yt, (d - 0.5) / 0.4);
+  line([[x0, yb], [x1, yb]], '#c9b9dd88', 2);
+  line([[x0, yb], [x0, yt]], '#c9b9dd55', 1.5);
+  for (const d of [0.5, 0.6, 0.7, 0.8, 0.9]) label(d.toFixed(1), x0 - 14, Y(d) + 6, 1, 18, muted, 'right');
+  for (const r of [2, 2.5, 3, 3.5]) label(String(r), X(r), yb + 30, 1, 18, muted, 'center');
+  label('distance from Uranus’ centre, in Uranus radii', x1, yb + 62, 1, 18, muted, 'right');
+  label('water-ice band depth at 3 µm', x0, yt - 26, 1, 20, muted);
+  const pts: [string, number, number, number][] = [
+    ['inner rings', 1.76, 0.58, 1],
+    ['ε ring', 2.0, 0.62, -1],
+    ['Juliet', 2.52, 0.79, 1],
+    ['Portia', 2.59, 0.8, -1],
+    ['Perdita', 2.99, 0.81, 1],
+    ['Puck', 3.37, 0.84, -1],
+  ];
+  pts.forEach(([n, r, d, side], i) => {
+    const a = ease(t, 0.3 + i * 0.25, 0.8 + i * 0.25);
     c.globalAlpha = a;
-    c.fillRect(x - 22, 460 - h, 44, h);
+    dot(X(r), Y(d), 9, i < 2 ? '#c9b9dd' : '#ffe1cf');
     c.globalAlpha = 1;
-    label(n, x, 500, a, 20, ink, 'center');
-    label(km + ',000 km', x, 530, a, 18, muted, 'center');
+    label(n, X(r), Y(d) + (side > 0 ? 34 : -20), a, 18, ink, 'center');
   });
-  label('ice bands grow deeper farther out', 104, 150, on(t, 'grow deeper', 1), 30, ink, 'left', 'title');
-  label('band depth (schematic) · distance from Uranus’ centre', 104, 636, 1, 18, muted);
+  const k = on(t, 'grow deeper', 1);
+  arrow(X(1.8), Y(0.66), X(3.3), Y(0.9), '#f0878f', 3 * k + 0.01);
+  label('deeper farther out', 1176, 120, k, 32, ink, 'right', 'title');
+  label('values read from Belyakov et al. 2026, ApJL, Fig. 3', 104, 636, 1, 18, muted);
 }
 function visitorHint(t: number, g: number) {
   night(g, 0.4, 307);
@@ -627,16 +712,19 @@ function exposures(t: number, g: number) {
 }
 function newMoonPhoto(t: number) {
   black();
-  const z = 1.02 + 0.02 * t;
-  window2('newmoon', 640, 350, 780, 650, z, 0.45, 0.45);
-  const [mx, my] = framedPoint(P.newmoon, 640, 350, 780, 650, z, 0.45, 0.45, 131 / 735, 185 / 620);
+  const z = 1.0 + 0.025 * t;
+  skyImage('newmoon', 640, 360, 720, z, 0.45, 0.45);
+  const w = 720,
+    h = (720 * 620) / 735;
+  const [mx, my] = framedPoint(P.newmoon, 640, 360, w, h, z, 0.45, 0.45, 131 / 735, 185 / 620);
   const k = ease(t, 0.6, 1.6);
   lensGlow(mx, my, 26, '#fff4e8', 0.55 * k);
   ringAt(mx, my, 22, k, '#f0878f', 3);
-  label('S/2025 U1', mx - 30, my - 34, k, 24, coral, 'right');
+  label('S/2025 U1', mx + 34, my - 26, k, 24, coral);
   label('a new moon', 1176, 150, ease(t, 0.3, 1.1), 34, ink, 'right', 'title');
-  label('about 10 km across', 1176, 196, on(t, 'about 10 kilometers', 1), 24, ink, 'right');
-  label('Webb NIRCam, 2 Feb 2025 · NASA, ESA, CSA, STScI, M. El Moutamid, M. Hedman · labels removed', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('about {10 km} across', 1176, 196, on(t, 'about 10 kilometers', 1), 24, t < cue('about 10 kilometers') + 2.6 ? lime : ink, 'right');
+  label('Webb NIRCam, 2 Feb 2025 · NASA, ESA, CSA, STScI, M. El Moutamid (SwRI), M. Hedman (U. Idaho)', 104, 612, ease(t, 0.5, 1.5), 16, muted);
+  label('J. DePasquale (STScI), N. Bartmann (ESA/Webb) · CC BY 4.0 · labels removed', 104, 638, ease(t, 0.5, 1.5), 16, muted);
 }
 function moonOrbits(t: number, g: number) {
   night(g, 0.25, 349);
@@ -665,38 +753,51 @@ function moonOrbits(t: number, g: number) {
 }
 function tooFaint(t: number, g: number) {
   night(g, 0.25, 353);
-  const x0 = 160,
-    x1 = 1120,
-    y = 380;
-  c.fillStyle = grad(x0, y - 20, x1 - x0, 0, ['#fff4e8', '#8f7fa8', '#1e1f55']);
-  c.fillRect(x0, y - 20, x1 - x0, 40);
-  label('brighter', x0, y + 60, 1, 20, muted);
-  label('fainter', x1, y + 60, 1, 20, muted, 'right');
-  const lx = mix(x0, x1, 0.58);
-  line([[lx, y - 80], [lx, y + 40]], '#fff4e8', 3);
-  label('Voyager 2’s cameras could see to here', lx, y - 96, ease(t, 0.3, 1.1), 20, ink, 'center');
-  const mx = mix(x0, x1, 0.86);
-  dot(mx, y, 7, '#f0878f');
-  label('S/2025 U1', mx, y + 100, on(t, 'far too faint', 1), 22, coral, 'center');
-  probe(mix(200, 1100, lim(t / 6, 0, 1)), 200, 1.1, 0.1);
-  label('Voyager 2 flew right through this region', 104, 590, ease(t, 0.3, 1.1), 24, ink);
-  tag('schematic');
+  // to scale: 1 px = 210 km
+  const cx = 250,
+    cy = 360,
+    s = 1 / 210;
+  globe('uranus', cx, cy, 25559 * s, { lon: g * 0.2, lat: 0.2 });
+  const arc = (km: number, col: string, wdt: number, a: number, dash = false) => {
+    c.save();
+    c.globalAlpha *= a;
+    c.strokeStyle = col;
+    c.lineWidth = wdt;
+    if (dash) c.setLineDash([8, 8]);
+    c.beginPath();
+    c.arc(cx, cy, km * s, -1.0, 1.0);
+    c.stroke();
+    c.restore();
+  };
+  const a1 = ease(t, 0.3, 1.1),
+    a2 = on(t, 'even at its closest', 1);
+  arc(56000, '#f0878f', 3, a1);
+  dot(cx + 56000 * s, cy, 6, '#f0878f');
+  label('S/2025 U1 · 56,000 km', cx + 56000 * s + 14, cy - 14, a1, 22, coral);
+  arc(107100, '#c9b9dd', 2.5, a2, true);
+  probe(cx + 107100 * s * Math.cos(-0.5), cy + 107100 * s * Math.sin(-0.5), 1.1, 0.4, a2);
+  label('Voyager 2 at its closest · about 107,000 km', cx + 107100 * s + 14, cy + 40, a2, 22, ink);
+  label('from Uranus’ centre', cx + 107100 * s + 14, cy + 72, a2, 18, muted);
+  label('about twice as far out', 1176, 150, a2, 32, ink, 'right', 'title');
+  label('and the moon far too small and faint for its cameras', 1176, 196, on(t, 'far too small', 1), 22, ink, 'right');
+  tag('schematic · distances to scale');
 }
 function count29(t: number, g: number) {
   night(g, 0.3, 359);
-  uranus(640, 330, 70, { tilt: TILT, rings: 0.7, open: 0.25, spin: g * 0.4 });
-  const n = Math.round(29 * ease(t, 0.1, 1.8));
+  uranus(560, 340, 110, { tilt: TILT, rings: 0.8, open: 0.25, spin: g * 0.4 });
+  const land = cue('29th') + 0.15,
+    n = Math.round(29 * ease(t, Math.min(0.1, land - 1.6), land));
   for (let i = 0; i < 29; i++) {
     const a = (i / 29) * tau - Math.PI / 2,
-      R = 240;
-    const x = 640 + R * Math.cos(a),
-      y = 330 + R * 0.78 * Math.sin(a);
-    if (i < n) dot(x, y, i === 28 ? 8 : 5, i === 28 ? '#f0878f' : '#e8dcef');
+      R = 280;
+    const x = 560 + R * Math.cos(a),
+      y = 340 + R * 0.8 * Math.sin(a);
+    if (i < n) dot(x, y, i === 28 ? 9 : 6, i === 28 ? '#f0878f' : '#e8dcef');
   }
-  label(String(n), 1060, 340, 1, 90, ink, 'center', 'title');
+  label(String(n), 1060, 340, 1, 96, n === 29 && t < land + 2.6 ? lime : ink, 'center', 'title');
   label('known moons', 1060, 390, 1, 22, muted, 'center');
+  tag('schematic');
 }
-
 // ── 26 The air above the clouds ────────────────────────────────────────
 function webbAurora(t: number) {
   black();
@@ -710,7 +811,7 @@ function webbAurora(t: number) {
   label('Webb NIRSpec · Jan 2025', 104, 200, ease(t, 0.3, 1.1), 24, ink);
   label('about 15 hours: almost a full turn', 104, 244, on(t, 'about 15 hours', 1), 22, ink);
   label('two bands of aurora', 1176, 200, k, 28, ink, 'right', 'title');
-  label('ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani · CC BY 4.0', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function hotLayer(t: number, g: number) {
   night(g, 0.3, 367);
@@ -794,14 +895,18 @@ function orbiterArt(x: number, y: number, s: number) {
   c.restore();
 }
 function decadal(t: number, g: number) {
-  night(g, 0.35, 383);
-  panel(130, 140, 560, 360, 1);
-  label('Origins, Worlds, and Life', 160, 200, ease(t, 0.3, 1.1), 32, ink, 'left', 'title');
-  label('US planetary science decadal survey, 2022', 162, 240, ease(t, 0.5, 1.3), 20, muted);
-  label('#1 new flagship mission:', 162, 330, on(t, 'named a uranus', 1), 24, ink);
-  label('Uranus Orbiter and Probe', 162, 376, on(t, 'orbiter and', 1), 32, coral, 'left', 'title');
-  orbiterArt(940, 330, 2.2 + 0.05 * Math.sin(g));
-  label('orbiter with probe · artist’s impression', 940, 560, 1, 18, muted, 'center');
+  black();
+  c.save();
+  c.globalAlpha = 0.75;
+  skyImage('hst2014', 930, 350, 620, 1.1 + 0.02 * t);
+  c.restore();
+  label('Origins, Worlds, and Life', 104, 180, ease(t, 0.3, 1.1), 34, ink, 'left', 'title');
+  label('US planetary science decadal survey, 2022', 106, 222, ease(t, 0.5, 1.3), 20, muted);
+  label('#1 new flagship mission:', 106, 320, on(t, 'named a uranus', 1), 24, ink);
+  label('Uranus Orbiter and Probe', 104, 368, on(t, 'orbiter and', 1), 36, coral, 'left', 'title');
+  orbiterArt(1060, 170, 0.9 + 0.02 * Math.sin(g));
+  label('orbiter: artist’s impression', 1176, 250, 1, 18, muted, 'right', 'italic');
+  label('Uranus: Hubble, Nov 2014 · NASA, ESA, STScI, A. Simon, M. H. Wong, J. DePasquale', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function orbiterLoops(t: number, g: number) {
   night(g, 0.2, 389);
@@ -874,19 +979,24 @@ function launchWindows(t: number, g: number) {
 
 // ── 28 One strange day ─────────────────────────────────────────────────
 function verdictBoard(t: number, g: number, stage: number, lit = 0) {
-  night(g, 0.35, 401);
-  const rows: [string, string, string, number][] = [
-    ['lies on its side', 'real', ink, Math.max(lit, ease(t, cue('mostly yes') - 0.2, cue('mostly yes') + 1))],
-    ['tilted, off-centre field', 'real', ink, Math.max(lit, on(t, 'magnetic field really', 1))],
-    ['empty, radiation-soaked magnetosphere', 'bad timing', coral, stage],
+  black();
+  void g;
+  const cols: [string, string, string, string, number][] = [
+    ['webb2023', 'lies on its side', 'real', ink, Math.max(lit, ease(t, cue('mostly yes') - 0.2, cue('mostly yes') + 1))],
+    ['hstaurora1', 'tilted, off-centre field', 'real', ink, Math.max(lit, on(t, 'magnetic field really', 1))],
+    ['v2approachfc', 'the empty magnetosphere', 'maybe bad timing', coral, stage],
   ];
-  rows.forEach(([s, v, col, a], i) => {
-    const y = 210 + i * 130;
-    panel(130, y - 60, 1020, 100, Math.max(0.25, a));
-    label(s, 170, y + 8, Math.max(0.35, a), 28, ink, 'left', 'title');
-    label(v, 1110, y + 8, a, 30, col, 'right', 'title');
+  cols.forEach(([k, s, v, col, a], i) => {
+    const x = 246 + i * 394,
+      show = ease(t, 0.1 + i * 0.25, 0.7 + i * 0.25);
+    c.save();
+    c.globalAlpha = show * (0.45 + 0.55 * Math.max(0.2, a));
+    skyImage(k, x, 320, 360, 1.08 + 0.02 * t);
+    c.restore();
+    label(s, x, 530, show, 24, ink, 'center', 'title');
+    label(v, x, 574, a, 28, col, 'center', 'title');
   });
-  tag('the verdict');
+  label('Webb 2023 · Hubble 2022 · Voyager 2, 1986 · NASA, ESA, CSA, STScI, L. Lamy, NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 16, muted);
 }
 const verdict: Scene = (t, g) => verdictBoard(t, g, 0);
 const verdictTiming: Scene = (t, g) => verdictBoard(t, g, on(t, 'largely bad timing', 1), 1);
@@ -917,22 +1027,23 @@ function twin(t: number) {
 function credits(t: number) {
   night(t, 0.3, 421);
   const rows = [
-    'Webb: NASA, ESA, CSA, STScI, J. DePasquale (STScI) · CC BY 4.0',
-    'Webb: M. El Moutamid (SwRI), M. Hedman (U. Idaho)',
-    'Webb: ESA/Webb, P. Tiranti, H. Melin, M. Zamani',
-    'Hubble: NASA, ESA, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley),',
-    '   J. DePasquale, OPAL team; L. Lamy, L. Sromovsky; M. Showalter (SETI)',
-    'Voyager 2: Uranus, rings, Miranda, Ariel, Neptune · NASA/JPL-Caltech',
-    'Papers: Jasinski 2024 · Belyakov 2026 · Irwin 2025 · Wang 2025',
-    '   Lamy 2025 · Tiranti 2026 · Strom 2024 · Cartwright 2024',
+    'Webb: NASA, ESA, CSA, STScI, J. DePasquale (STScI), N. Bartmann (ESA/Webb)',
+    'S/2025 U1: M. El Moutamid (SwRI), M. Hedman (U. Idaho)',
+    'Upper atmosphere: ESA/Webb, P. Tiranti, H. Melin, M. Zamani',
+    'Hubble: NASA, ESA, STScI, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley), J. DePasquale;',
+    '   ESA/Hubble, L. Lamy, L. Sromovsky; M. Showalter (SETI Institute)',
+    'ESA/Webb and ESA/Hubble images: CC BY 4.0, cropped and graded',
+    'Voyager 2: NASA/JPL-Caltech, USGS · KAO photo: NASA Ames Research Center',
+    'Planet texture maps: Solar System Scope · CC BY 4.0',
+    'Papers: Jasinski 2024 · Belyakov 2026 · Irwin 2025 · Wang 2025 · Lamy 2025',
+    '   Tiranti 2026 · Strom 2024 · Cartwright 2024',
     'Diagrams are schematic; impacts and spacecraft are artist’s impressions',
   ];
   text('Uranus, the Weirdest Planet', 104, 150, 40, ink, 'left', 'title');
   text('We’ve Only Visited Once', 104, 196, 40, ink, 'left', 'title');
-  rows.forEach((r, i) => label(r, 106, 262 + i * 40, ease(t, 0.4 + i * 0.25, 1.1 + i * 0.25), 18));
+  rows.forEach((r, i) => label(r, 106, 250 + i * 32, ease(t, 0.3 + i * 0.2, 1.0 + i * 0.2), 17));
   text('Mysteries of the Sky', 106, 636, 20, lilac, 'left', 'caps');
 }
-
 export const part2: Record<string, Scene> = {
   crescent: (t) => crescent(t),
   reanalysis,

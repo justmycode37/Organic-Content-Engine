@@ -84,7 +84,7 @@ All NASA, public domain, from images.nasa.gov, except the Apollo 17 liftoff tele
 | Flag planting, Apollo 11 television (frame 0; Thumbnail A is graded from it) | 0:00–0:02 | Apollo_11_moonwalk_montage_720p, 1:50.2 | Planting the first flag, Apollo 11 television, 20 July 1969 · NASA |
 | Apollo 11 in lunar orbit, 16 mm | 0:02–0:05 | KSC-19690716-MH-NAS01-0001-The_Flight_of_Apollo_11_The_Eagle_Has_Landed_HS_from_Film_JSC-DVC_1928 (HQ-194), 21:39.6 | From lunar orbit, Apollo 11, July 1969 · 16 mm film · NASA |
 | Eagle's descent, 16 mm window camera | 0:05–0:08 | HQ-194, 12:55.6 | Eagle's descent to Tranquility Base, 20 July 1969 · 16 mm film · NASA |
-| First moonwalk, Apollo 11 television (opens ch. 5 and Short 1) | CH5 | Apollo_11_moonwalk_montage_720p, 1:33.0 | The first moonwalk, Apollo 11 television, 20 July 1969 · NASA |
-| Challenger lifts off, Apollo 17 rover TV (ch. 13) | LIFT | archive.org youtube-9HQfauGJaTs (NASA TV), 0:07.4 | Challenger lifts off, filmed by the rover's TV camera, 14 Dec 1972 · NASA |
-| Aldrin carries out the experiments, 16 mm (opens ch. 19 and Short 2) | CH19 | HQ-194, 18:40.2 | Aldrin carries out the Apollo 11 experiments, 20 July 1969 · 16 mm film · NASA |
-| Flag planting, Apollo 11 television (ending, ch. 27) | END | Apollo_11_moonwalk_montage_720p, 1:44.0 | Planting the first flag, Apollo 11 television, 20 July 1969 · NASA |
+| First moonwalk, Apollo 11 television (opens ch. 5 and Short 1) | 2:07 | Apollo_11_moonwalk_montage_720p, 1:33.0 | The first moonwalk, Apollo 11 television, 20 July 1969 · NASA |
+| Challenger lifts off, Apollo 17 rover TV (ch. 13) | 6:37 | archive.org youtube-9HQfauGJaTs (NASA TV), 0:07.4 | Challenger lifts off, filmed by the rover's TV camera, 14 Dec 1972 · NASA |
+| Aldrin carries out the experiments, 16 mm (opens ch. 19 and Short 2) | 9:24 | HQ-194, 18:40.2 | Aldrin carries out the Apollo 11 experiments, 20 July 1969 · 16 mm film · NASA |
+| Flag planting, Apollo 11 television (ending, ch. 27) | 13:46 | Apollo_11_moonwalk_montage_720p, 1:44.0 | Planting the first flag, Apollo 11 television, 20 July 1969 · NASA |

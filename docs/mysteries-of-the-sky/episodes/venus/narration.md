@@ -4,7 +4,7 @@ Long-form script, about 2,450 words, about 12½ minutes. Titan narrates every ch
 
 ## 01 · A hundred and twenty-seven minutes
 
-On the first of March, nineteen eighty-two, a Soviet lander touched down on Venus and slowly began to cook. Four days later, its twin landed. Since then, no camera has looked at Venus from the ground. The first was built to last thirty-two minutes. It kept talking for a hundred and twenty-seven, and sent home the first colour photographs ever taken on the surface. Its clock runs alongside this film, from touchdown to the last signal. Before it stops: what the last photos show, why everything that lands there dies, and why the ground beneath them looks restless. This is Mysteries of the Sky.
+On the first of March, nineteen eighty-two, a Soviet lander touched down on Venus and began to cook. Four days later, its twin landed. No camera has looked at Venus from the ground since. The first was built to last thirty-two minutes. It kept talking for a hundred and twenty-seven, and sent home the first colour photographs of the surface of Venus. Its clock runs through this film. Before it stops: what the last photos show, why everything that lands there dies, and why the ground looks restless. This is Mysteries of the Sky.
 
 ## 02 · What is that lying in the dirt?
 
@@ -24,7 +24,7 @@ Then came the boldest experiment. A drill lowered itself to the ground and bored
 
 ## 13 · The sounds of Venus
 
-The microphone kept listening. Beyond the lander's own drill and bangs, it picked up the wind. Up at the cloud tops, the atmosphere races around the whole planet in about four days. But down at the ground, the air barely moves, about half a metre per second, a slow walking pace. And yet even that is enough to do something. Pictures taken about an hour apart show fine dust blown off the landing ring. Venus was moving, very gently, under the lander's eyes.
+The microphone kept listening. Beyond the lander's own drill and bangs, it picked up the wind. Up at the cloud tops, the atmosphere races around the whole planet in about four days. But down at the ground, the air barely moves, about half a metre per second, slower than a stroll. And yet even that is enough to do something. Pictures taken about an hour apart show fine dust blown off the landing ring. Venus was moving, very gently, under the lander's eyes.
 
 ## 14 · Minute thirty-two
 
@@ -52,7 +52,7 @@ Here is the strange part. Venus is almost twice as far from the Sun as Mercury, 
 
 ## 08 · A thermos falling into a furnace
 
-To survive even an hour, a lander was built like a thermos. Its heart was a sealed titanium sphere about eighty centimetres across, joined with gold wire seals. Around it sat twelve centimetres of insulation. Inside was a block of lithium salt that melts at thirty degrees and soaks up heat as it does, the way ice keeps a drink cold. Before entry, the whole lander was chilled to ten degrees below zero. On Venera nine, after one hour on the ground, the inside had warmed to sixty degrees. On our clock, Venera thirteen has now been down for more than an hour.
+To survive even an hour, a lander was built like a thermos. Its heart was a sealed titanium sphere about eighty centimetres across, joined with gold wire seals. Around it sat twelve centimetres of insulation. Inside was a block of lithium salt that melts at thirty degrees and soaks up heat as it does, the way ice keeps a drink cold. Before entry, the whole lander was chilled to ten degrees below zero. By the end of its signal, less than an hour after landing, the inside of Venera nine had warmed to about sixty degrees. On our clock, Venera thirteen has now been down for more than an hour.
 
 ## 09 · Falling through the clouds
 
@@ -88,11 +88,11 @@ In twenty twenty and twenty twenty-one, Parker Solar Probe swung past Venus on i
 
 ## 23 · A gas that should not be there
 
-In September twenty twenty, a team using telescopes in Hawaii and Chile reported phosphine in the clouds of Venus, about twenty parts per billion. On Earth, phosphine is made mostly by microbes and by industry. Headlines asked whether Venus had life. Then the doubts arrived. Reprocessed data cut the signal down. An airborne observatory, SOFIA, found less than one part per billion. The original team has defended a smaller detection, and reported hints of ammonia too. None of it has been confirmed. Phosphine on Venus remains disputed.
+In September twenty twenty, a team using telescopes in Hawaii and Chile reported phosphine in the clouds of Venus, about twenty parts per billion. On Earth, phosphine is made mostly by microbes and by industry. Headlines asked whether Venus had life. Then the doubts arrived. Reprocessed data cut the signal down. An airborne observatory, SOFIA, found none: less than one part per billion. The original team has defended a smaller detection, and reported hints of ammonia too. None of it has been confirmed. Phosphine on Venus remains disputed.
 
 ## 24 · Life in the clouds?
 
-Why does anyone even ask? About fifty kilometres up, the air pressure is close to Earth's at sea level, and a little higher, around fifty-five kilometres, the temperature is a mild thirty degrees. But those clouds are droplets of concentrated sulfuric acid, far drier than any place where life is known to survive. No one has found life there. In twenty twenty-six, headlines again suggested life on Venus. They came from a conference study modelling how microbes from Earth might reach the clouds inside meteorites. It is an idea worth testing. It is not a discovery.
+Why does anyone even ask? About fifty kilometres up, the air pressure is close to Earth's at sea level, and a little higher, around fifty-five kilometres, the temperature is a mild thirty degrees. But those clouds are droplets of concentrated sulfuric acid, far drier than any place where life is known to survive. No one has found life there. In twenty twenty-six, headlines again suggested life on Venus. They came from a modelling study of how microbes from Earth might reach the clouds inside meteorites. It is an idea worth testing. It is not a discovery.
 
 ## 25 · Going back
 
@@ -100,8 +100,8 @@ To test it, we have to go back. NASA's DAVINCI probe is planned to launch around
 
 ## 26 · Minute one hundred and twenty-seven
 
-Back on the surface, our clock has reached a hundred and twenty-seven minutes. Venera thirteen's signal grows noisy, and then it stops. Its relay was a flyby spacecraft, racing away past Venus, and its window was closing, so controllers on Earth ended the session. Down on the ground, the lander may still have been sweeping its cameras, sending stripes to no one, until the heat finally won. No one knows exactly when. And the open question is the one its photos cannot answer: is the ground of Venus still moving today?
+Back on the surface, our clock has reached a hundred and twenty-seven minutes. Venera thirteen's signal grows noisy, and then it stops. Its relay was a flyby spacecraft, racing away past Venus, and the link lasted only until the relay flew out of range. Down on the ground, the lander may still have been sweeping its cameras, sending stripes to no one, until the heat finally won. No one knows exactly when. And the open question is the one its photos cannot answer: is the ground of Venus still moving today?
 
 ## 27 · The next mystery
 
-Those few panoramas from nineteen eighty-two remain our only look at Venus from the ground. Until another probe falls through the clouds, they are all we have. But far beyond the asteroid belt, there is one more world where a single probe fell through thick orange haze, landed, and took pictures before falling silent. The next mystery: the only photos ever taken on the surface of Titan.
+Those panoramas from nineteen eighty-two remain our last look at Venus from the ground. Until another probe falls through the clouds, they are all we have. But far beyond the asteroid belt, there is one more world where a single probe fell through thick orange haze, landed, and took pictures before falling silent. The next mystery: the only photos ever taken on the surface of Titan.

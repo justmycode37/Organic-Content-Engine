@@ -3,7 +3,7 @@
 // globes are drawn from the USGS Voyager–Galileo map; chains, cross-sections,
 // trajectories and spacecraft are schematic; plumes are artist's impressions.
 // Lime marks one measured number while it is spoken: Juno's 29 km shell.
-import { setTimeline, episodeFrame, arriveByMosaic, lockCamera } from './aurora-core.ts';
+import { setTimeline, episodeFrame, arriveByMosaic, lockCamera, type Cue } from './aurora-core.ts';
 import words from './europa/words.json';
 import { ready, warmShadows } from './europa/kit.ts';
 import { scenesA } from './europa/scenes-a.ts';
@@ -52,4 +52,6 @@ arriveByMosaic([
   'junoCresFinal',
   'bookend',
 ]);
-Object.assign(window, { europaFrame: episodeFrame(scenes) });
+const frame = episodeFrame(scenes);
+// Keep the shot-local time beside the chained scene clock (see capA in kit.ts).
+Object.assign(window, { europaFrame: (k: string, t: number, cur?: Cue) => frame(k, t, cur && { ...cur, local: cur.t } as Cue) });

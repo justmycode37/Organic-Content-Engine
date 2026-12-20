@@ -29,7 +29,7 @@ const plan = {
   17: 'sharpCompare|is one of romans=jetPhoto|elsewhere in=embeddedPhoto',
   18: 'galaxyPhoto|and in another=pnPhoto|so one picture=threeMarkers',
   19: 'pointsToAnswer|the youngest stars=cocoon|so astronomers=ageMap',
-  20: 'predictions|if the clumps=noPattern|the simulations showed=manyBubbles',
+  20: 'predictions|if the clumps=noPattern|that is why=manyBubbles',
   21: 'etaContext|in the 1840s=brightRank|it threw off=etacarPhoto|astronomers expect=etauvPhoto',
   22: 'missionStart|then its galactic=surveyStrip|that survey will=wholeNebula',
   23: 'notObsolete|the way forward=relay|the survey tells=relayEnd',

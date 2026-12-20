@@ -1955,7 +1955,7 @@ function ligeiaEcho(t: number, g: number) {
   label('≈ 160 m', RX + 80, (top + bed) / 2 + 8, 1, 30, ink, 'left', 'title');
   label('liquid methane and ethane, clear enough for radar', 104, 150, ease(t, 0.3, 1.3), 24, ink);
   label('an echo from the seabed', 104, 196, on(t, 'reached the seabed', 1), 24, blush);
-  label('Cassini radar', RX - 44, 158, 1, 20, muted, 'right');
+  label('Cassini radar', RX + 40, 160, 1, 20, muted);
   schematic(1, 'cross-section · not to scale · schematic');
 }
 function openLiquid(t: number, g: number) {
@@ -2166,13 +2166,12 @@ function hcnCrystal(t: number, g: number) {
 function webbDip(t: number, g: number) {
   dusk(g, 0.4);
   // Published Webb spectra (Bézard, Lellouch et al. 2026, A&A 711, A294), recoloured for a dark frame.
-  const pl = on(t, 'on pluto', 1.2),
+  const pl = on(t, 'the same dip', 1.2),
     tw = 540 - 60 * pl,
     th = (tw * P.bezardTitan.height) / P.bezardTitan.width,
     tx = mix(640, 420, pl),
     ty = 350;
   framed(P.bezardTitan, tx, ty, tw, th, 1, 0.5, 0.5);
-  label('Titan · Webb NIRSpec and MIRI', tx, ty - th / 2 - 14, 1, 18, muted, 'center');
   // The dip at 5.11 µm on both Titan curves (axis 4.87–5.2 µm).
   const fx = 0.131 + ((5.113 - 4.87) / 0.33) * 0.865;
   const dx = tx - tw / 2 + fx * tw;
@@ -2196,7 +2195,7 @@ function webbDip(t: number, g: number) {
     ringAt(px - pw / 2 + pfx * pw, py - ph / 2 + 0.42 * ph, 60 * (pw / 520), pl, coral);
     label('the same dip on Pluto · Webb MIRI', px, ty + th / 2 + 36, pl, 22, blush, 'center', 'title');
   }
-  label('2026 · James Webb Space Telescope', 104, 110, ease(t, 0.3, 1.3), 24, ink);
+  label('2026 · James Webb Space Telescope · Titan', 104, 110, ease(t, 0.3, 1.3), 24, ink);
   caption('webbDip', t, 'Spectra: Bézard, Lellouch et al. 2026, A&A 711, A294 · CC BY 4.0, recoloured');
 }
 function almaDetect(t: number, g: number) {

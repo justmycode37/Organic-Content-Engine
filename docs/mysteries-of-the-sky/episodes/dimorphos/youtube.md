@@ -24,24 +24,24 @@ In 2022 NASA's DART spacecraft struck the small asteroid moon Dimorphos at 6.1 k
 2:35 The witness
 3:07 Finding the target
 3:38 The last eleven seconds
-4:12 What the witness saw
+4:13 What the witness saw
 4:43 A comet made by hand
 5:15 Thirty-three minutes
 5:45 The recoil
 6:17 A pile of rubble
-6:47 Clues from afar
+6:48 Clues from afar
 7:20 Three suspects
 7:49 The detective
 8:22 A detour past Mars
-8:49 Arrival
-9:18 The eclipse up close
+8:50 Arrival
+9:19 The eclipse up close
 9:47 The crater
-10:17 The crater face
+10:18 The crater face
 10:52 Tumbling
 11:21 Closer still
 11:51 The missing number
 12:19 Why a nudge matters
-12:45 Two forms
+12:46 Two forms
 
 Key sources:
 - Daly et al. 2023, Thomas et al. 2023 and Cheng et al. 2023, Nature 616 (DART impact, period change, momentum transfer)

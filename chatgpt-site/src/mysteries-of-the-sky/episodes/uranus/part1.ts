@@ -34,7 +34,7 @@ function oddCold(t: number, g: number) {
   label('Uranus · 19 AU from the Sun', 400, 590, ease(t, 0.4, 1.1), 22, ink, 'center');
   label('Neptune · 30 AU, half again as far', 900, 590, on(t, 'half again', 0.8), 22, ink, 'center');
   label('2 · as cold as Neptune', 104, 150, ease(t, 0.2, 1), 34, ink, 'left', 'title');
-  credit('Uranus: Hubble 2022 · NASA, ESA, STScI, A. Simon, M. H. Wong, J. DePasquale · Neptune: Voyager 2 · NASA/JPL', ease(t, 0.4, 1.2));
+  credit('Uranus: Hubble 2022 · NASA, ESA, STScI, A. Simon, M. H. Wong · Neptune: Voyager 2 · NASA/JPL', ease(t, 0.4, 1.2));
 }
 function oddField(t: number, g: number) {
   black();
@@ -52,7 +52,7 @@ function oddField(t: number, g: number) {
 }
 function oddVisit(t: number, g: number) {
   black();
-  skyImage('v2approach', 330, 350, 520, 1.0 + 0.02 * t);
+  skyImage('v2approachfc', 330, 350, 520, 1.0 + 0.02 * t);
   label('Voyager 2 on approach · 10 Jan 1986', 330, 120, ease(t, 0.3, 1.1), 20, ink, 'center');
   // a calendar of January 1986, the flyby days lit
   const x0 = 700,
@@ -71,7 +71,7 @@ function oddVisit(t: number, g: number) {
     label(String(d), x0 + col * s + 8, y0 + row * 50 + 29, a, 18, lit ? ink : muted);
   }
   label('4 · almost all of it from a few days', 104, 590, on(t, 'a few days', 0.8), 30, ink, 'left', 'title');
-  credit('Voyager 2, PIA01360 · NASA/JPL', ease(t, 0.4, 1.2));
+  credit('Voyager 2, 10 Jan 1986, false colour · PIA01360 · NASA/JPL', ease(t, 0.4, 1.2));
 }
 function promise(t: number) {
   black();
@@ -192,36 +192,15 @@ function rollOrbit(t: number, g: number) {
   tag('schematic · not to scale');
 }
 function bullseye(t: number, g: number) {
-  night(g, 0.3, 23);
-  const x = 640,
-    y = 340,
-    k = ease(t, 0.3, 4),
-    open = mix(0.22, 1, ease(t, cue('seen from the') - 0.5, cue('seen from the') + 2.5)),
-    tl = mix(TILT, 0, ease(t, cue('seen from the') - 0.5, cue('seen from the') + 2.5));
-  // moon orbits, compressed
-  ['Miranda', 'Ariel', 'Umbriel', 'Titania', 'Oberon'].forEach((m, i) => {
-    const R = 150 + i * 44;
-    c.save();
-    c.translate(x, y);
-    c.rotate(tl);
-    c.strokeStyle = `rgba(201,185,221,${0.35 * k})`;
-    c.lineWidth = 1.6;
-    c.beginPath();
-    c.ellipse(0, 0, R, R * open, 0, 0, tau);
-    c.stroke();
-    const a = g * (0.5 - i * 0.07) + i * 1.3;
-    dot(R * Math.cos(a), R * open * Math.sin(a), 5, '#e8dcef');
-    c.restore();
-    if (i === 4) label('main moons', x + R * 0.75, y - R * open * 0.7 - 16, k, 20, muted);
-  });
-  uranus(x, y, 70, { tilt: tl, rings: 1, open, axis: 0.6 * (1 - open), lat: open * 1.4 });
+  const z = 1.0 + 0.02 * t;
+  photo('webbfield', z, 0.62, 0.5);
+  const [x, y] = framedPoint(P.webbfield, W / 2, H / 2, W + 80, H + 80, z, 0.62, 0.5, 0.6, 0.5);
   const b = on(t, 'bullseye', 0.6);
-  ringAt(x, y, 84, b, '#fff4e8', 3);
-  label('the system circles the tipped equator', 104, 590, ease(t, 0.5, 1.4), 24, ink);
-  label('seen from the Sun: a target', 1176, 590, on(t, 'looks like a target', 1), 24, ink, 'right');
-  tag('schematic · moon orbits not to scale');
+  ringAt(x, y, 70, b, '#fff4e8', 3);
+  label('rings and moons circle the tipped equator', 104, 150, ease(t, 0.5, 1.4), 26, ink);
+  label('seen from the Sun: a target', 104, 590, on(t, 'looks like a target', 1), 30, ink, 'left', 'title');
+  label('Webb NIRCam, Feb 2023 · NASA, ESA, CSA, STScI, J. DePasquale (STScI) · CC BY 4.0', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
-
 // ── 03 Forty-two years of night ────────────────────────────────────────
 /** Season wheel: Sun in the middle, Uranus at four points of its orbit; `mark` 0..1 travels around. */
 function wheel(t: number, g: number, mark: number, focus: number, words: [string, string][]) {
@@ -338,14 +317,13 @@ function lifeline(t: number, g: number) {
   label('years at the north pole', 104, 636, 1, 20, muted);
 }
 function equinoxDay(t: number, g: number) {
-  night(g, 0.3, 41);
-  sunAt(-80, 330, 70);
-  uranus(700, 330, 170, { tilt: 0.12, rings: 0.9, open: 0.08, axis: 0.8, spin: t * 0.9, light: [-1, 0, 0.15] });
-  label('equinox: sunlight on the equator', 104, 590, ease(t, 0.3, 1.1), 26, ink);
-  label('a day and a night every 17 hours', 1176, 590, on(t, 'one every 17', 1), 26, ink, 'right');
-  tag('schematic');
+  black();
+  skyImage('hst2007', 760, 350, 690, 1.0 + 0.02 * t, 0.5, 0.42);
+  label('near the equinox', 104, 290, ease(t, 0.3, 1.1), 36, ink, 'left', 'title');
+  label('sunlight on the equator, rings edge-on', 106, 336, ease(t, 0.6, 1.4), 22, ink);
+  label('a day and a night every 17 hours', 106, 376, on(t, 'one every 17', 1), 22, ink);
+  label('Hubble, 2007 · NASA, ESA, M. Showalter (SETI Institute)', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
-
 // ── 04 What knocked it over? ───────────────────────────────────────────
 function impact(t: number, g: number) {
   night(g, 0.5, 43);
@@ -458,6 +436,7 @@ function thermo(t: number, g: number) {
   label('−224 °C', x - 40, yOf(49) + 48, on(t, 'minus 224', 0.8), 24, ink, 'right');
   globe('uranus', 860, 330, 190, { lon: g * 0.2, light: [-0.9, -0.1, 0.4] });
   label('coldest temperature measured on any planet', 1176, 590, ease(t, 0.5, 1.3), 24, ink, 'right');
+  label('so far from the Sun, no surprise', 1176, 120, on(t, 'not surprising', 1), 26, ink, 'right', 'italic');
   tag('schematic');
 }
 function neptunePhoto(t: number) {
@@ -465,6 +444,7 @@ function neptunePhoto(t: number) {
   skyImage('neptune', 840, 340, 620, 1.02 + 0.012 * t);
   label('Neptune', 104, 300, ease(t, 0.3, 1.1), 48, ink, 'left', 'title');
   label('the surprise', 106, 350, ease(t, 0.6, 1.4), 24, muted, 'left', 'italic');
+  label('about 1.5 times as far from the Sun', 106, 394, on(t, 'one and a half times', 1), 22, ink);
   label('Voyager 2, 1989 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function sunlight(t: number, g: number) {
@@ -515,7 +495,7 @@ function ledger(t: number, g: number, name: string, out: number, err: number, no
   label('absorbed from the Sun', x0, 255, ease(t, 0.4, 1.1), 22, muted);
   bar(x0, 290, wMax, 1, max, ease(t, 0.5, 1.8), '#ffd9a8', 56);
   label('given off', x0, 395, ease(t, 1, 1.6), 22, muted);
-  bar(x0, 430, wMax, out, max, ease(t, 1.4, 3.2), '#f0878f', 56);
+  bar(x0, 430, wMax, out, max, ease(t, 1.4, 4.6), '#f0878f', 56);
   const ex = x0 + (wMax * out) / max,
     ew = (wMax * err) / max;
   if (showErr > 0.01) {
@@ -593,35 +573,24 @@ function interiorCut(t: number, g: number) {
 }
 function textbook(t: number, g: number) {
   void g;
-  c.fillStyle = grad(0, 0, W, H, ['#efe7da', '#ddd1c0']);
-  c.fillRect(-40, -40, W + 80, H + 80);
-  const ink2 = '#2a1d3a';
-  c.fillStyle = '#c9b9a5';
-  c.fillRect(630, 60, 6, 600);
-  label('URANUS', 180, 170, 1, 34, ink2, 'left', 'title');
-  for (let i = 0; i < 8; i++) {
-    c.fillStyle = '#2a1d3a33';
-    c.fillRect(180, 210 + i * 30, 380 - (i % 3) * 40, 9);
-  }
-  label('Internal heat: none detected', 690, 210, ease(t, 0.4, 1.2), 30, ink2, 'left', 'title');
-  label('Voyager 2, January 1986', 692, 252, ease(t, 0.8, 1.6), 22, '#5a4a6a');
-  for (let i = 0; i < 6; i++) {
-    c.fillStyle = '#2a1d3a33';
-    c.fillRect(690, 300 + i * 30, 400 - (i % 2) * 60, 9);
-  }
+  const z = 1.0 + 0.02 * t;
+  black();
+  skyImage('v2disc', 820, 350, 600, z);
+  label('the textbook Uranus', 104, 200, ease(t, 0.3, 1.1), 36, ink, 'left', 'title');
+  label('internal heat: almost none', 106, 250, ease(t, 0.6, 1.4), 24, ink);
+  label('one measurement, in one season', 106, 292, ease(t, 0.9, 1.7), 22, muted, 'left', 'italic');
   const st = on(t, 'textbook number', 0.6);
   c.save();
   c.globalAlpha = st;
-  c.translate(860, 520);
-  c.rotate(-0.12);
-  c.strokeStyle = '#b4574a';
+  c.translate(300, 420);
+  c.rotate(-0.08);
+  c.strokeStyle = '#f0878f';
   c.lineWidth = 4;
-  c.strokeRect(-170, -40, 340, 80);
+  c.strokeRect(-190, -38, 380, 76);
   c.restore();
-  label('ONE PASS · ONE SEASON', 860, 532, st, 24, '#b4574a', 'center', 'caps');
-  tag('schematic');
+  label('ONE PASS · ONE SEASON', 300, 431, st, 24, coral, 'center', 'caps');
+  label('Uranus · Voyager 2, 1986 · PIA18182 · NASA/JPL-Caltech', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
-
 // ── 07 The only visitor ────────────────────────────────────────────────
 function grandTour(t: number, g: number) {
   night(g, 0.3, 89);
@@ -657,7 +626,7 @@ function grandTour(t: number, g: number) {
 }
 function flybyPhoto(t: number) {
   black();
-  skyImage('v2disc', 560, 350, 560, 1.0 + 0.01 * t);
+  skyImage('v2approach', 560, 350, 560, 1.0 + 0.02 * t);
   const u = lim((t - 0.5) / 9, 0, 1);
   const pts = path((v) => [mix(1180, 640, v), mix(-40, 760, v) - 70 * Math.sin(v * Math.PI)], 80);
   line(pts, '#f0878f99', 2.5);
@@ -666,8 +635,9 @@ function flybyPhoto(t: number) {
   const k = on(t, '81500 kilometers', 0.6);
   label('closest approach · 24 Jan 1986', 1176, 150, ease(t, 0.3, 1.1), 24, ink, 'right');
   label('{81,500 km} above the cloud tops', 1176, 196, k, 26, t < cue('81500 kilometers') + 2.6 ? lime : ink, 'right');
-  label('about 5½ hours of close study', 1176, 590, on(t, 'five and a half hours', 1), 24, ink, 'right');
-  label('Uranus · Voyager 2 · NASA/JPL-Caltech', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('about 5½ hours of close study', 1176, 560, on(t, 'five and a half hours', 1), 24, ink, 'right');
+  label('Uranus: Voyager 2 on approach, 10 Jan 1986 · PIA01360 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  tag('spacecraft: artist’s impression');
 }
 function newsDays(t: number, g: number) {
   night(g, 0.25, 97);
@@ -696,31 +666,31 @@ function v2True(t: number) {
 }
 function methane(t: number, g: number) {
   night(g, 0.25, 101);
-  const x0 = 140,
-    x1 = 1140;
-  // incoming sunlight as a spectrum bar
-  const spec = c.createLinearGradient(x0, 0, x0 + 420, 0);
-  ['#7a5cff', '#3f7bff', '#3fd0d0', '#7fe07f', '#f6e26a', '#f6a04a', '#e8434a'].forEach((col, i) => spec.addColorStop(i / 6, col));
-  c.fillStyle = spec;
-  c.fillRect(x0, 180, 420, 40);
-  label('sunlight', x0, 160, 1, 22, ink);
-  // atmosphere slab
-  c.fillStyle = grad(560, 120, 0, 480, ['#3b3c9a44', '#3b3c9aaa']);
-  c.fillRect(560, 120, 160, 480);
-  label('methane', 640, 640 - 10, ease(t, 0.4, 1.2), 22, ink, 'center');
-  for (let i = 0; i < 26; i++) dot(575 + 130 * hash(i), 140 + 440 * hash(i + 40), 2.5 + Math.sin(g * 2 + i), '#c9b9dd');
+  const x0 = 104,
+    x1 = 1176,
+    bw = 470;
+  const band = (y: number, cut: number, name: string, a: number) => {
+    const spec = c.createLinearGradient(x0, 0, x0 + bw, 0);
+    ['#6d5fc4', '#5f7fd0', '#7fc9cf', '#cfe7c9', '#ffe1cf', '#f0a58f', '#e0606a'].forEach((col, i) => spec.addColorStop(i / 6, col));
+    c.save();
+    c.globalAlpha = a;
+    c.fillStyle = spec;
+    c.fillRect(x0, y, bw, 56);
+    c.fillStyle = `rgba(13,10,30,${0.93 * cut})`;
+    c.fillRect(x0 + bw * 0.62, y - 2, bw * 0.38 + 2, 60);
+    c.restore();
+    label(name, x0, y - 16, a, 22, ink);
+  };
+  band(180, 0, 'sunlight arriving', ease(t, 0.2, 1));
   const eat = on(t, 'absorbs red light', 1.2);
-  const out = c.createLinearGradient(760, 0, 1180, 0);
-  ['#7a5cff', '#3f7bff', '#3fd0d0', '#7fe07f', '#f6e26a', '#f6a04a', '#e8434a'].forEach((col, i) => out.addColorStop(i / 6, col));
-  c.fillStyle = out;
-  c.fillRect(760, 420, 420, 40);
-  c.fillStyle = `rgba(13,10,30,${0.92 * eat})`;
-  c.fillRect(760 + 420 * 0.62, 418, 420 * 0.38 + 2, 44);
-  label('reflected: the red is gone', 760, 400, eat, 22, ink);
-  arrow(x0 + 430, 200, 560, 260, '#fff4e8', 2.5);
-  arrow(720, 380, 760, 430, '#fff4e8', 2.5);
-  label('what remains looks blue-green', 1176, 520, eat, 24, ink, 'right');
-  tag('schematic');
+  band(400, eat, 'sunlight reflected: the red is gone', ease(t, 0.8, 1.6));
+  label('blue', x0, 490, ease(t, 0.8, 1.6), 18, muted);
+  label('red', x0 + bw, 490, ease(t, 0.8, 1.6), 18, muted, 'right');
+  arrow(x0 + bw / 2, 250, x0 + bw / 2, 380, '#fff4e8', 2.5);
+  label('methane gas absorbs it', x0 + bw / 2 + 16, 322, eat, 22, coral);
+  skyImage('v2disc', 900, 340, 520, 1.0 + 0.015 * t, 0.5, 0.5, 1);
+  label('what remains looks blue-green', 900, 610, eat, 24, ink, 'center');
+  tag('spectrum: schematic');
 }
 function v2False(t: number) {
   black();
@@ -738,39 +708,12 @@ const summer1986: Scene = (t, g) => {
 
 // ── 09 Rings found by a blinking star ──────────────────────────────────
 function kao(t: number, g: number) {
-  night(g, 0.6, 103);
-  const x = mix(-150, 1100, lim(t / 9.5, 0, 1)),
-    y = 360;
-  c.save();
-  c.translate(x, y);
-  c.scale(1.8, 1.8);
-  lensGlow(0, 0, 200, '#6d5fc4', 0.35);
-  c.fillStyle = '#e8dcef';
-  c.beginPath();
-  c.ellipse(0, 0, 150, 16, 0, 0, tau);
-  c.fill();
-  c.beginPath();
-  c.moveTo(-20, 0);
-  c.lineTo(-80, 70);
-  c.lineTo(-40, 70);
-  c.lineTo(40, 0);
-  c.fill();
-  c.beginPath();
-  c.moveTo(-120, -6);
-  c.lineTo(-150, -60);
-  c.lineTo(-128, -60);
-  c.lineTo(-100, -8);
-  c.fill();
-  dot(-30, -14, 6, '#ffd9a8');
-  c.restore();
-  lensGlow(1000, 150, 60, '#fff4e8', 0.6);
-  dot(1000, 150, 3, '#ffffff');
-  dot(960, 170, 5, '#bfe7ef');
-  label('Uranus', 940, 200, 1, 18, muted, 'right');
-  label('star', 1016, 140, 1, 18, muted);
-  label('Kuiper Airborne Observatory', 104, 590, ease(t, 0.5, 1.3), 26, ink);
-  label('10 March 1977 · a telescope aboard an aircraft', 104, 636, ease(t, 1, 1.8), 20, ink);
-  tag('schematic');
+  photo('kao', 1.0 + 0.02 * t, 0.5, 0.5);
+  c.fillStyle = grad(0, 0, 0, 280, ['#0d0a1ee6', '#0d0a1e88', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 320);
+  label('Kuiper Airborne Observatory', 104, 150, ease(t, 0.5, 1.3), 34, ink, 'left', 'title');
+  label('a telescope aboard NASA’s C-141 · 10 March 1977', 106, 194, ease(t, 1, 1.8), 22, ink);
+  label('NASA Ames Research Center, photo AC74-4014-39 (1974)', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 const RINGS_KM: [string, number][] = [
   ['ζ', 39600], ['6', 41837], ['5', 42234], ['4', 42571], ['α', 44718], ['β', 45661], ['η', 47176], ['γ', 47627], ['δ', 48300], ['λ', 50024], ['ε', 51149],
@@ -783,7 +726,7 @@ function occTrack(t: number, g: number) {
     open = 0.62,
     rot = -0.35,
     sy = cy + 66;
-  const rings = RINGS_KM.slice(1);
+  const rings = RINGS_KM.filter(([n]) => 'αβγδε'.includes(n));
   c.save();
   c.translate(cx, cy);
   c.rotate(rot);
@@ -829,7 +772,7 @@ function occTrack(t: number, g: number) {
   label('starlight', x0, ty - 92, ease(t, 0.5, 1.2), 18, muted);
   label('blinks before', 380, ty + 64, on(t, 'blinked out', 1), 20, ink, 'center');
   label('blinks after: a mirror image', 670, ty + 64, on(t, 'mirror image', 1), 20, ink, 'center');
-  tag('schematic · ring radii to scale');
+  tag('schematic · the five rings found in 1977, radii to scale');
 }
 function ringsAppear(t: number, g: number) {
   night(g, 0.3, 109);
@@ -935,11 +878,11 @@ function epsilon(t: number, g: number) {
 }
 function v2Rings(t: number) {
   black();
-  window2('v2rings', 820, 350, 600, 620, 1.0 + 0.015 * t);
-  label('lit from behind', 104, 290, ease(t, 0.3, 1.1), 40, ink, 'left', 'title');
-  label('lanes of fine dust', 106, 340, on(t, 'lanes of fine dust', 1), 26, ink);
-  label('invisible from Earth', 106, 380, on(t, 'invisible from earth', 1), 22, muted);
-  label('Voyager 2 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  skyImage('v2rings', 790, 360, 720, 1.0 + 0.02 * t);
+  label('lit from behind', 104, 200, ease(t, 0.3, 1.1), 40, ink, 'left', 'title');
+  label('lanes of fine dust', 106, 250, on(t, 'lanes of fine dust', 1), 26, ink);
+  label('invisible from Earth', 106, 290, on(t, 'invisible from earth', 1), 22, muted);
+  label('Voyager 2, Jan 1986 · PIA00142 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function outerRings(t: number, g: number) {
   night(g, 0.3, 137);
@@ -978,15 +921,15 @@ const NEW_MOONS: [string, number][] = [
 ];
 function newMoons(t: number, g: number) {
   night(g, 0.3, 139);
-  const cx = 520,
-    cy = 340,
-    R = 80;
+  const cx = 500,
+    cy = 350,
+    R = 112;
   c.save();
   c.translate(cx, cy);
   c.rotate(-0.25);
   NEW_MOONS.forEach(([, km], i) => {
     const rr = (R * km) / 25559,
-      a = ease(t, 0.2 + i * 0.22, 0.6 + i * 0.22);
+      a = ease(t, 0.2 + i * 0.12, 0.6 + i * 0.12);
     c.strokeStyle = `rgba(201,185,221,${0.25 * a})`;
     c.lineWidth = 1;
     c.beginPath();
@@ -994,60 +937,53 @@ function newMoons(t: number, g: number) {
     c.stroke();
     const ang = g * (0.9 - i * 0.05) + i * 2.1;
     c.globalAlpha = a;
-    dot(rr * Math.cos(ang), rr * 0.5 * Math.sin(ang), 3.5, '#ffd9c9');
+    dot(rr * Math.cos(ang), rr * 0.5 * Math.sin(ang), 4, '#ffd9c9');
     c.globalAlpha = 1;
   });
   c.restore();
   globe('uranus', cx, cy, R, { lon: g * 0.2 });
-  const n = Math.round(10 * ease(t, 0.2, 2.6));
-  label(String(n), 1050, 330, 1, 96, ink, 'center', 'title');
+  const land = cue('10 new moons') + 0.1,
+    n = Math.round(10 * ease(t, Math.min(0.1, land - 0.8), land));
+  label(String(n), 1050, 330, 1, 96, n === 10 && t < land + 2.5 ? lime : ink, 'center', 'title');
   label('new moons', 1050, 380, 1, 24, muted, 'center');
   tag('schematic · orbits to scale');
 }
 function mirandaPhoto(t: number) {
   black();
-  window2('miranda', 820, 350, 580, 600, 1.0 + 0.02 * t);
-  label('Miranda', 104, 290, ease(t, 0.3, 1.1), 48, ink, 'left', 'title');
-  label('about 500 km across', 106, 340, on(t, '500 kilometers', 1), 24, ink);
-  label('broken apart and stuck back together?', 106, 384, on(t, 'broken apart', 1), 22, muted, 'left', 'italic');
-  label('Voyager 2, 24 Jan 1986 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  skyImage('miranda', 780, 360, 740, 1.0 + 0.025 * t);
+  label('Miranda', 104, 200, ease(t, 0.3, 1.1), 48, ink, 'left', 'title');
+  label('about 500 km across', 106, 250, on(t, '500 kilometers', 1), 24, ink);
+  label('broken apart and', 106, 294, on(t, 'broken apart', 1), 22, muted, 'left', 'italic');
+  label('stuck back together?', 106, 326, on(t, 'broken apart', 1), 22, muted, 'left', 'italic');
+  label('Voyager 2, 24 Jan 1986 · PIA01490 · NASA/JPL/USGS', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function mirandaClose(t: number) {
-  black();
-  window2('mirandaclose', 800, 350, 680, 640, 1.0 + 0.025 * t, 0.5, 0.5);
-  label('grooved patches', 104, 290, ease(t, 0.3, 1.1), 36, ink, 'left', 'title');
-  label('with sharp corners', 106, 336, on(t, 'sharp corners', 1), 24, ink);
-  label('Miranda · Voyager 2 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  photo('mirandaclose', 1.2 + 0.03 * t, 0.62, 0.42);
+  c.fillStyle = grad(0, 0, 0, 280, ['#0d0a1ed0', '#0d0a1e70', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 320);
+  label('grooved patches', 104, 150, ease(t, 0.3, 1.1), 36, ink, 'left', 'title');
+  label('with sharp corners', 106, 194, on(t, 'sharp corners', 1), 24, ink);
+  label('Miranda, Voyager 2, 24 Jan 1986 · PIA00043 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function verona(t: number) {
-  black();
   const z = 1.0 + 0.03 * t;
-  window2('verona', 860, 350, 640, 640, z, 0.6, 0.6);
-  const [x, y] = framedPoint(P.verona, 860, 350, 640, 640, z, 0.6, 0.6, 0.8, 0.66);
-  arrow(x + 160, y - 150, x + 20, y - 20, '#fff4e8', 3);
-  label('Verona Rupes', 104, 290, on(t, 'verona rupes', 1), 40, ink, 'left', 'title');
-  label('estimated up to about 20 km high', 106, 336, on(t, 'up to about 20', 1), 22, ink);
-  label('perhaps the tallest cliff known', 106, 376, on(t, 'perhaps the tallest', 1), 20, muted, 'left', 'italic');
-  label('Voyager 2 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  photo('verona', z, 0.6, 0.62);
+  const [x, y] = framedPoint(P.verona, W / 2, H / 2, W + 80, H + 80, z, 0.6, 0.62, 0.8, 0.66);
+  c.fillStyle = grad(0, 0, 0, 300, ['#0d0a1ed0', '#0d0a1e70', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 340);
+  arrow(x - 170, y - 160, x - 20, y - 20, '#fff4e8', 3);
+  label('Verona Rupes', 104, 150, on(t, 'verona rupes', 1), 40, ink, 'left', 'title');
+  label('estimated up to about {20 km} high', 106, 196, on(t, 'up to about 20', 1), 22, t < cue('up to about 20') + 2.6 ? lime : ink);
+  label('perhaps the tallest cliff known', 106, 236, on(t, 'perhaps the tallest', 1), 20, muted, 'left', 'italic');
+  label('Miranda’s great fault scarp, Voyager 2, 24 Jan 1986 · PIA00044 · NASA/JPL', 104, 636, ease(t, 0.5, 1.5), 18, muted);
   void O;
 }
 function quietMoons(t: number, g: number) {
-  night(g, 0.35, 149);
-  const moons: [string, number][] = [['Miranda', 24], ['Ariel', 42], ['Umbriel', 42], ['Titania', 50], ['Oberon', 48]];
-  moons.forEach(([n, r], i) => {
-    const x = 210 + i * 215,
-      a = ease(t, 0.2 + i * 0.2, 0.8 + i * 0.2);
-    c.save();
-    c.globalAlpha = a;
-    sphere(x, 330, r * 1.6, ['#e8dcef', '#8f7fa8', '#3b3c9a', '#120f2c']);
-    c.restore();
-    label(n, x, 450, a, 20, muted, 'center');
-  });
-  label('quiet today?', 640, 200, on(t, 'quiet today', 1), 40, ink, 'center', 'title');
-  label('the evidence came from the magnetic field', 640, 590, on(t, 'strangest discovery', 1), 24, ink, 'center');
-  tag('schematic');
+  black();
+  moonRow(t);
+  label('quiet today?', 640, 160, on(t, 'quiet today', 1), 40, ink, 'center', 'title');
+  label('the evidence came from the magnetic field', 640, 580, on(t, 'strangest discovery', 1), 24, ink, 'center');
 }
-
 // ── 12 A magnetic field in the wrong place ─────────────────────────────
 function earthField(t: number, g: number) {
   night(g, 0.3, 151);
@@ -1061,11 +997,10 @@ function earthField(t: number, g: number) {
 function fieldPhoto(t: number) {
   black();
   const z = 1.0 + 0.012 * t;
-  skyImage('v2disc', 560, 350, 620, z);
-  // In Voyager's view the spin pole points almost at the camera.
-  const cx = 560,
-    cy = 350,
-    r = 286;
+  skyImage('v2approach', 560, 350, 620, z);
+  // In Voyager's approach view the spin pole points almost at the camera.
+  const [cx, cy] = framedPoint(P.v2approach, 560, 350, 620, 620, z, 0.5, 0.5, 0.491, 0.496),
+    r = 205 * z;
   dot(cx, cy, 6, '#fff4e8');
   label('spin pole', cx + 14, cy - 14, ease(t, 0.8, 1.6), 20, ink);
   const k = on(t, 'about 60', 1);
@@ -1083,15 +1018,15 @@ function fieldPhoto(t: number) {
   label('magnetic pole', mx + 20, my + 40, k, 20, coral);
   label('field tilted about {60°}', 1176, 200, k, 30, t < cue('about 60') + 2.6 ? lime : ink, 'right', 'title');
   label('from the spin axis', 1176, 240, k, 22, ink, 'right');
-  label('Uranus · Voyager 2 · NASA/JPL-Caltech · markers schematic', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+  label('Uranus · Voyager 2, 10 Jan 1986 · PIA01360 · NASA/JPL · markers schematic', 104, 636, ease(t, 0.5, 1.5), 18, muted);
 }
 function offsetDipole(t: number, g: number) {
   night(g, 0.35, 157);
   const x = 600,
     y = 340,
     r = 180,
-    k = ease(t, 0.5, 3);
-  const mt = -1.05;
+    k = ease(t, 0.5, 4.5);
+  const mt = -1.05 + 0.06 * Math.sin(g * 0.8);
   const ox = 0.33 * k * Math.sin(-mt),
     oy = -0.33 * k * Math.cos(-mt) * -1;
   fieldLines(x, y, r * 0.55, mt, (ox * r) / (r * 0.55), (oy * r) / (r * 0.55), 0.9, 4, '#a99cf0', 1.6);
@@ -1266,19 +1201,10 @@ function emptyPlasma(t: number, g: number) {
   tag('schematic');
 }
 function deadMoons(t: number, g: number) {
-  night(g, 0.35, 193);
-  uranus(640, 340, 90, { tilt: TILT, rings: 0.6, open: 0.22, spin: g * 0.4 });
-  ['Miranda', 'Ariel', 'Umbriel', 'Titania', 'Oberon'].forEach((n, i) => {
-    const a = (i / 5) * tau + g * 0.08,
-      R = 200 + i * 30;
-    const x = 640 + R * Math.cos(a),
-      y = 340 + R * 0.5 * Math.sin(a);
-    sphere(x, y, 14 + i * 2, ['#c9c4cf', '#6f6a78', '#2a2730']);
-    label(n, x, y + 40, ease(t, 0.3, 1), 18, muted, 'center');
-  });
-  label('as if the moons were dead', 104, 160, on(t, 'as if the moons', 1), 32, ink, 'left', 'title');
-  label('fierce radiation, and nothing to feed it', 640, 610, on(t, 'fierce radiation', 1), 26, ink, 'center');
-  tag('schematic');
+  black();
+  moonRow(t, 0, on(t, 'as if the moons', 1));
+  label('as if the moons were dead', 640, 160, on(t, 'as if the moons', 1), 36, ink, 'center', 'title');
+  label('fierce radiation, and nothing to feed it', 640, 580, on(t, 'fierce radiation', 1), 26, ink, 'center');
 }
 function brokeRules(t: number, g: number) {
   night(g, 0.4, 197);
@@ -1295,7 +1221,31 @@ function brokeRules(t: number, g: number) {
   probe(x0, y - 100, 1.2, -0.3, 1);
 }
 
+function moonRow(t: number, warm = 0, dim = 0) {
+  const moons: [string, string][] = [['miranda', 'Miranda'], ['arielrow', 'Ariel'], ['umbriel', 'Umbriel'], ['titania', 'Titania'], ['oberon', 'Oberon']];
+  moons.forEach(([k, n], i) => {
+    const x = 104 + 107 + i * 214,
+      a = ease(t, 0.1 + i * 0.15, 0.7 + i * 0.15);
+    c.save();
+    c.globalAlpha = a * (1 - 0.55 * dim);
+    skyImage(k, x, 350, 230, 1.15 + 0.02 * t, 0.5, 0.5);
+    c.restore();
+    if (warm > 0.01 && i < 2) lensGlow(x, 350, 150, '#f0878f', 0.45 * warm);
+    label(n, x, 500, a, 22, ink, 'center');
+  });
+  label('Voyager 2, Jan 1986 · PIA01490, PIA01534, PIA00040, PIA00036, PIA00034 · NASA/JPL, USGS', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+}
+
+function auroraField(t: number) {
+  black();
+  skyImage('hstaurora0', 780, 350, 640, 1.04 + 0.025 * t);
+  label('a planet’s magnetic field', 104, 200, ease(t, 0.3, 1.1), 34, ink, 'left', 'title');
+  label('Uranus’ aurora, seen by Hubble', 106, 246, ease(t, 0.6, 1.4), 22, ink);
+  label('glows where the field meets the air', 106, 284, ease(t, 0.9, 1.7), 20, muted, 'left', 'italic');
+  label('Hubble, 8 Oct 2022 · ESA/Hubble, NASA, L. Lamy, L. Sromovsky · CC BY 4.0', 104, 636, ease(t, 0.5, 1.5), 18, muted);
+}
 export const part1: Record<string, Scene> = {
+  auroraField: (t) => auroraField(t),
   openPlate: (t) => openPlate(t),
   oddTilt,
   oddCold,
@@ -1358,5 +1308,5 @@ export const part1: Record<string, Scene> = {
   deadMoons,
   brokeRules,
 };
-export { wheel, TILT, NEW_MOONS, RINGS_KM, ledger };
+export { wheel, TILT, NEW_MOONS, RINGS_KM, ledger, moonRow };
 void [plum, wine, brick, ice, muted];

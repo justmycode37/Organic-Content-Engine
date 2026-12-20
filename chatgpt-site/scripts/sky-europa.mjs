@@ -9,7 +9,7 @@ import { renderSkyChapters } from './sky-render-chapters.mjs';
 
 const work = resolve(process.argv[2]);
 const plan = {
-  1: 'J@1.0|as in all=E@0.6|nobody has ever=K@15|no probe has=J2@4.4|every piece of evidence=K2@27|a magnetic field that=J3@6.6|cracks=K3@4|and jets of=J4@9.2|by the end=R@3|that chain of=L@2.15|which link broke=B@0.6|and what is on=FA@4|this is mysteries=title',
+  1: 'J@2.0|as in all=E@0.6|nobody has ever=K@15|no probe has=J2@4.4|every piece of evidence=K2@27|a magnetic field that=J3@6.6|cracks=K3@4|and jets of=J4@9.2|by the end=R@3|that chain of=L@2.15|which link broke=B@0.6|and what is on=FA@4|this is mysteries=title',
   2: 'sizeCompare|it circles jupiter=jupiterPhoto|where sunlight is=sunlight27|even at noon=coldSurface|by every simple rule=solidIce|the first clue=voyagerPath',
   3: 'voyagerPhoto|a bright=linesTrace|as if a giant=crackedEgg|just as strange=craterCompare|and on the scale=craterCompare~1.1:640:360',
   4: 'resonance|their regular tugs=tidalFlex|io closest to=ioPhoto|europa gets a gentler=gentler',
@@ -18,7 +18,7 @@ const plan = {
   7: 'twoWays|the two ideas make=flipPredict|margaret kivelsons team=galColorPhoto',
   8: 'flyby2000|jupiters field now pointed=compassFlip|ice does not conduct=conductors|the best explanation=oceanShell',
   28: 'chainNow|cracks and chaos could=fossilOcean|an induced field cannot=realTime|at the time=chainStrong',
-  9: 'layersCut|earths oceans average=layersCut~1.08:640:360|gather all of=waterBalls|and the ball comes=waterBalls~1.08:640:360',
+  9: 'layersCut|gather all of=waterBalls',
   10: 'galileoYears|that raised a strange=contamination|so in september 2003=plunge',
   11: 'theraPhoto|they argued that=lensSection|if they are right=lensSection~1.1:640:360',
   27: 'greenlandPhoto|a small copy=ridgesEcho|radar found=sillSection|if europas double=pocketsGlobe',
@@ -30,7 +30,7 @@ const plan = {
   18: 'webbSpacePhoto|it was not spread=webbCO2|the teams concluded=co2Rise|later webb observations=co2Rise~1.1:640:360|one patch of ice=clueStack',
   19: 'threeNeeds|tides supply heat=threeNeeds~1.1:640:360|radiation at the surface=oxidants|juno measured the=junoOxygen|salt may even=seafloor',
   20: 'junoStripPhoto|the closest anyone=junoGillPhoto|its camera filled=junoClosePhoto|and together they have=sruPhoto|on the scale of=junoCresPhoto',
-  21: 'mwr|the cold=shell29|if the deeper ice=convect|even then=stillMore|the ice is also=pores|reaching down=pores~1.1:640:360',
+  21: 'mwr|the cold=shell29|if the deeper ice=convect|even then=stillMore|the ice is also=pores|reaching down=pores~1.06:640:360',
   22: 'caseChain|somewhere beneath this=junoBjornPayoff',
   23: 'clipperRoomPhoto|europa clipper launched=launchHPhoto|with its solar arrays=clipperSpan|it swung past mars=cruise|taking our planets=earthViews',
   24: 'arrival|instead=petals|its radar will=radarCut|its magnetometer will=flipAgain|and if a plume=flyThrough',

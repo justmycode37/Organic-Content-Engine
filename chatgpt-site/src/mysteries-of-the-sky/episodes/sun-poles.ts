@@ -1862,7 +1862,6 @@ function mosaicPoles(t: number) {
 function archiveEcho(t: number, g: number) {
   // the callback: four centuries of solar pictures, every pole on the rim
   archiveGrid(t, g, { set: ARCHIVE2, rims: ease(t, 1.2, 2.4) });
-  label('400 years, one blind spot', 640, 70 + 30, ease(t, 0.3, 1.2), 28, ink, 'center', 'title');
 }
 
 // ── 17 Seventeen degrees ──────────────────────────────────────────────────
@@ -2013,10 +2012,10 @@ function bothPoles(t: number, g: number) {
   dusk(g, 0.3);
   const k = on(t, 'already reversed', 1.2);
   const z = 1.04 + 0.012 * t;
-  framed(P.northEUI, 330, 380, 520, 500, z, 0.5, 0.4);
-  framed(P.spice, 950, 380, 520, 500, z, 0.5, 0.55);
-  label('north pole · EUI, April 2025', 330, 660, 1, 18, muted, 'center');
-  label('south pole · SPICE, March 2025', 950, 660, 1, 18, muted, 'center');
+  framed(P.northEUI, 330, 350, 520, 440, z, 0.5, 0.4);
+  framed(P.spice, 950, 350, 520, 440, z, 0.5, 0.55);
+  label('north pole · EUI, April 2025', 330, 600, 1, 18, muted, 'center');
+  label('south pole · SPICE, March 2025', 950, 600, 1, 18, muted, 'center');
   label('weighed from ≈ 15° · PHI team, Calchetti et al., ApJL', 640, 96, ease(t, 0.3, 1.2), 22, ink, 'center');
   for (const x of [330, 950]) {
     c.save();
@@ -2026,7 +2025,7 @@ function bothPoles(t: number, g: number) {
     c.restore();
     label('reversed', x, 370, k, 30, '#ffe1cf', 'center', 'title');
   }
-  label('ESA & NASA/Solar Orbiter EUI and SPICE teams', 640, 690, 1, 18, muted, 'center');
+  label('ESA & NASA/Solar Orbiter EUI and SPICE teams', 640, 634, 1, 18, muted, 'center');
 }
 function networkDrift(t: number, g: number) {
   // EUI view of the south pole; marks show the measured drift (schematic tracking)

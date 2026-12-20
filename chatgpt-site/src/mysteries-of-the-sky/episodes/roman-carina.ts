@@ -1744,7 +1744,7 @@ function ionFront(t: number, g: number) {
   const fx = front(t, g);
   const uv = ease(t, 0.2, 1.2);
   for (let i = 0; i < 6; i++) {
-    const y = 215 + i * 74,
+    const y = 205 + i * 64,
       ph = (g * 0.8 + i * 0.37) % 1;
     c.save();
     c.globalAlpha = uv;
@@ -2167,8 +2167,10 @@ function pixelSolar(t: number, g: number) {
   label('Neptune’s orbit', lx, ly, k, 22, ink, 'left', 'italic');
   label('60 AU across', lx, ly + 30, k, 20, muted, 'left', 'italic');
   label('one pixel of Roman’s picture', 104, 112, ease(t, 0.6, 1.4), 26, ink, 'left', 'title');
-  num('≈ 250 × Earth–Sun distance', 104, 600, t, '250 times', 26, 'left', 'title', when(t, '250 times', 0.8, 1.5, 2.3));
-  label('every planet fits, with room to spare', 104, 636, on(t, 'room to', 0.8), 22, blush, 'left', 'italic');
+  // In the dark right margin, clear of the pixel.
+  num('≈ 250 × Earth–Sun distance', 1176, 470, t, '250 times', 24, 'right', 'title', when(t, '250 times', 0.8, 1.5, 2.3));
+  label('every planet fits,', 1176, 512, on(t, 'room to', 0.8), 22, blush, 'right', 'italic');
+  label('with room to spare', 1176, 542, on(t, 'room to', 0.8), 22, blush, 'right', 'italic');
   schematic(t, 'schematic · real pixel, orbits drawn to scale', true);
 }
 function pullOut(t: number) {
@@ -2247,7 +2249,7 @@ function census(t: number) {
   }
   c.restore();
   label('Spitzer + WISE + Herschel, 2013', 104, 150, ease(t, 0.3, 1.1), 28, ink, 'left', 'title');
-  num('≈ 600 likely young stars, estimated', 104, 196, t, 'six hundred likely', 30, 'left', 'title', n);
+  num('≈ 600 likely young stars, estimated', 104, 196, t, 'six hundred likely', 30, 'left', 'title', when(t, 'six hundred likely', 1, 5, 6));
   label('many lined up along the rim', 106, 236, on(t, 'lined up', 1), 22, blush);
   schematic(t, 'schematic · after Ohlendorf et al. 2013, not actual positions');
 }
@@ -2514,7 +2516,8 @@ function manyBubbles(t: number, g: number) {
     for (let k = 0; k < m; k++) dot(x + Math.cos(k * 0.9 + i) * r, y + Math.sin(k * 0.9 + i) * r, 2.5 + 2 * (i === 0 ? 1 - f : 0), k % 2 ? coral : '#c8d2ff');
     c.restore();
   }
-  const bad = on(t, 'mislead', 1);
+  // 'mislead' is now spoken in the previous shot, so this falls back to the shot's own clock.
+  const bad = when(t, 'mislead', 1, 0.2, 0.9);
   label('?', mix(640, 210, f), mix(390, 266, f), bad, mix(90, 40, f), coral, 'center', 'title');
   label('clues can mislead', 640, 600, bad * (1 - f), 24, blush, 'center', 'italic');
   label('one bubble can mislead', 104, 140, when(t, 'mislead', 1, 0.5, 1.3), 28, ink, 'left', 'title');
@@ -2707,9 +2710,8 @@ function wholeNebula(t: number) {
   scrim();
   label('next: the entire Carina Nebula', 104, 180, noteAlpha(t, '@0.3'), 34, ink, 'left', 'title');
   const a2 = noteAlpha(t, 'ten thousand|@3');
-  label('and a', 104, 236, a2, 26, blush, 'left');
-  num('10,000 light-year', 176, 236, t, 'ten thousand', 26, 'left', 'sans', a2);
-  label('stretch of the spiral arm', 104, 272, a2, 26, blush, 'left');
+  num('10,000 light-years', 104, 236, t, 'ten thousand', 26, 'left', 'sans', a2);
+  label('of the spiral arm', 104, 272, a2, 26, blush, 'left');
   label('and many more bubbles along the way', 104, 328, noteAlpha(t, 'many more|@6'), 26, blush, 'left');
   caption(t, 'Carina Nebula · NASA, ESA, N. Smith (UC Berkeley), Hubble Heritage Team (STScI/AURA)');
 }

@@ -2322,7 +2322,7 @@ function plume(t: number, g: number) {
   label('smoothing the soil, blowing the finest dust outward', 104, 156, on(t, 'smoothing the soil', 0.8), 22, blush);
   schematic(ease(t, 0.5, 1), 'schematic · not to scale');
 }
-const haloMap = photo('a17High', 0.5, 0.52, 'Apollo 17 site, high Sun, about 900 m across · ' + LROC + ' · blast zones: Clegg et al. 2014', {
+const haloMap = photo('a17High', 0.5, 0.52, 'Apollo 17 site, high Sun · LROC NAC · NASA/GSFC/ASU · blast zones: Clegg et al. 2014', {
   z: 1.05,
   rate: 0.025,
   over: (t, _g, pt, iw) => {
@@ -2343,7 +2343,7 @@ const haloMap = photo('a17High', 0.5, 0.52, 'Apollo 17 site, high Sun, about 900
   },
 });
 function kaguyaScene(t: number, g: number, again = false) {
-  photo(again ? 'a15Mid' : 'a15Halo', 0.5, 0.52, (again ? 'Apollo 15 site · ' : 'Apollo 15 site, high Sun, about 1.1 km across · ') + LROC + ' · Kaguya’s own image not shown', {
+  photo(again ? 'a15Mid' : 'a15Halo', 0.5, 0.52, (again ? 'Apollo 15 site' : 'Apollo 15 site, high Sun') + ' · LROC NAC · NASA/GSFC/ASU · not Kaguya’s image', {
     z: again ? 1.1 : 1.05,
     rate: 0.02,
     over: (tt, _g, pt, iw) => {
@@ -2421,8 +2421,8 @@ function sivbArc(t: number, g: number) {
     c.restore();
     label('seismometer trace (illustrative)', x1, y0 + 66, tr, 18, muted, 'right');
   }
-  label('seismometers left by earlier crews listened', 104, 548, on(t, 'so the seismometers', 0.8), 24, blush);
-  label('to the ringing of the impact', 104, 584, on(t, 'ringing of the impact', 0.8), 24, blush);
+  label('seismometers left by earlier crews listened', 104, 164, on(t, 'so the seismometers', 0.8), 24, blush);
+  label('to the ringing of the impact', 104, 198, on(t, 'ringing of the impact', 0.8), 24, blush);
   schematic(ease(t, 0.5, 1), 'schematic · not to scale');
 }
 function sivb4(t: number, g: number) {
@@ -2666,7 +2666,7 @@ const a11End = photo('a11Nac', 0.5, 0.52, NAC11, {
   over: (t, _g, pt) => {
     const [x, y] = pt(A11_LM[0], A11_LM[1]);
     ringAt(x, y, 22, ease(t, 0.4, 1.1), '#fff4e8', 2.5);
-    tagAt(x, y, 'Eagle’s descent stage', ease(t, 0.6, 1.3), 60, -70, 22);
+    tagAt(x, y, 'Eagle’s descent stage', ease(t, 0.6, 1.3), -90, -70, 22);
     label('the first flag stood a few metres from here', 104, 548, ease(t, 0.8, 1.6), 28, ink, 'left', 'title');
     label('someone has to go and look', 104, 590, on(t, 'go and look', 0.8), 26, blush, 'left', 'italic');
   },

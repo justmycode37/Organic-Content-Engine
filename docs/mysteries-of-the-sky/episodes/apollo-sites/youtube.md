@@ -11,23 +11,23 @@ From lunar orbit, three Apollo flags can still be found by their shadows, and th
 3:08 Two spacecraft, one crater
 3:38 The same scene from above
 4:06 What thirty-one months did
-4:40 The cart and the crater
+4:41 The cart and the crater
 5:10 The first car on the Moon
-5:41 The highlands
+5:42 The highlands
 6:11 The last footprints
 6:43 Taurus-Littrow from 21 km
 7:17 How we know the flags stand
 8:04 Why not just use a telescope?
-8:33 Circles on the Moon
+8:34 Circles on the Moon
 9:23 A light that comes back
 9:54 The mirrors are fading
-10:27 Sunlight without a sky
+10:28 Sunlight without a sky
 10:54 A rain of tiny stones
-11:24 A halo around every lander
-11:55 The craters we made
-12:27 Seen by other eyes
+11:25 A halo around every lander
+11:56 The craters we made
+12:28 Seen by other eyes
 12:57 Human eyes again
-13:25 How long will they last?
+13:26 How long will they last?
 
 Key sources: LROC team releases (NASA/GSFC/Arizona State University); Apollo Lunar Surface Journal; NASA NSSDC mission pages; NASA SP-284 (Surveyor 3 analysis); Speyerer et al. 2016, Nature 538:215; Murphy et al. 2010, Icarus (APOLLO laser ranging); Clegg et al. 2014, Icarus; JAXA Kaguya release, May 2008; NASA Artemis II mission blog, April 2026.
 

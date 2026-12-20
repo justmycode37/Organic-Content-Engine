@@ -13,7 +13,7 @@ const scenes = { ...part1, ...part2 };
 const mosaic = [
   'title', 'promise', 'poleSun', 'neptunePhoto', 'flybyPhoto', 'v2True', 'v2False', 'v2Rings', 'mirandaPhoto', 'mirandaClose', 'verona', 'fieldPhoto',
   'crescent', 'arielPhoto', 'hstAurora', 'auroraPanels', 'equinox2007', 'opalStrip', 'webbRings', 'webbWide', 'webbClose', 'newMoonPhoto', 'webbAurora',
-  'farewell', 'twin',
+  'farewell', 'twin', 'kao', 'equinoxDay', 'bullseye', 'auroraField',
 ];
 arriveByMosaic(mosaic);
 mosaic.forEach((k) => mosaicKeys.add(k));

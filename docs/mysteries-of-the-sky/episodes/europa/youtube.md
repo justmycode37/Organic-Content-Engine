@@ -23,31 +23,31 @@ this year. Then it follows Europa Clipper and Juice, the two spacecraft on their
 
 0:00 A sea nobody has seen
 0:25 A moon that should be frozen solid
-0:50 The cracked egg
-1:16 Squeezed by a giant
-1:51 Rafts of ice
-2:18 The disturbance
-2:46 The flip test
-3:12 The compass answers
-3:42 An ocean now, not then
-4:07 Two oceans of water
-4:33 Galileo's last orders
-5:00 A lake inside the ice
-5:25 A ridge in Greenland
-5:48 Vapour at the south pole
-6:13 Shadows against Jupiter
-6:36 The link that broke
-7:05 What one broken link means
-7:31 The yellow salt
-7:56 Carbon in the same place
-8:25 Ingredients, not life
-9:00 Three hundred and fifty kilometres
-9:30 Twenty-nine kilometres of ice
-9:54 The case so far
-10:21 Five and a half years to Jupiter
-10:46 Forty-nine passes
-11:15 A second explorer
-11:46 The only ocean we know
+0:52 The cracked egg
+1:18 Squeezed by a giant
+1:53 Rafts of ice
+2:21 The disturbance
+2:48 The flip test
+3:15 The compass answers
+3:46 An ocean now, not then
+4:12 Two oceans of water
+4:40 Galileo's last orders
+5:06 A lake inside the ice
+5:31 A ridge in Greenland
+5:58 Vapour at the south pole
+6:23 Shadows against Jupiter
+6:51 The link that broke
+7:21 What one broken link means
+7:33 The yellow salt
+7:59 Carbon in the same place
+8:33 Ingredients, not life
+9:11 Three hundred and fifty kilometres
+9:41 Twenty-nine kilometres of ice
+10:13 The case so far
+10:41 Five and a half years to Jupiter
+11:06 Forty-nine passes
+11:36 A second explorer
+12:06 The only ocean we know
 
 Key sources:
 - NASA Science, Europa facts; Kivelson et al. 2000, Science 289 (Galileo magnetometer, 3 Jan 2000 flyby)
@@ -64,15 +64,15 @@ Narrated with a synthetic voice; imagery from NASA/ESA/ESO (credits in the film)
 
 ## Shorts candidates
 
-Both open on moving NASA footage at frame 0 (owner rule 2026-12-19).
+Both open on moving footage at frame 0 (owner rule 2026-12-19).
 
-1. **ch01 + ch02** "A sea nobody has seen" + "A moon that should be frozen solid" (≈ 49 s; ch01 cut before
-   the "This is Mysteries of the Sky" sting). Opens on the Falcon Heavy rising past the tower camera,
-   then Clipper skimming the cracked ice.
+1. **ch01 + ch02** "A sea nobody has seen" + "A moon that should be frozen solid" (0:00–0:23.4 + 0:25.5–0:52.6
+   of the film, ≈ 50.5 s; ch01 cut at 23.4 s, before the "This is Mysteries of the Sky" sting at 23.62 s). Opens on
+   real JunoCam footage of Europa turning past (Eichstädt reconstruction, CC BY), cutting every ~2 s through
+   Earth from Clipper's upper stage, the Falcon Heavy launch and the evidence-chain row.
    Hook: "There may be more water under this ice than in all of Earth's oceans."
    Resolves: why, by every simple rule, Europa should be ice all the way down, and what first said otherwise.
-2. **ch14 + ch15** "The link that broke" + "What one broken link means" (≈ 55 s). Opens on the NASA/JPL
-   animation of Europa Clipper crossing a plume (tagged "animation").
+2. **ch14 + ch15** "The link that broke" + "What one broken link means" (6:51.8–7:33.7 of the film, ≈ 41.9 s:
+   29.5 s + 12.5 s). Opens on the NASA/JPL animation of Europa Clipper crossing a plume (tagged "animation").
    Hook: "Europa's famous water plumes may not exist."
    Resolves: why losing the plumes does not sink the ocean (the other links still hold).
-

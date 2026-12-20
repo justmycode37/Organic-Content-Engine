@@ -9,31 +9,31 @@ On 1 March 1982 the Soviet lander Venera 13 touched down on Venus, survived for 
 ## Chapters
 
 0:00 A hundred and twenty-seven minutes
-0:34 What is that lying in the dirt?
-1:04 One stripe at a time
-1:36 Orange light
-2:06 Two minutes of drilling
-2:34 The sounds of Venus
-3:01 Minute thirty-two
-3:26 A planet that hides
-3:57 The first picture
-4:33 It was still working
-5:01 An oven at the bottom of the sea
-5:31 Hotter than Mercury
-6:00 A thermos falling into a furnace
-6:34 Falling through the clouds
-7:03 The lens cap
-7:30 The last photos
-8:03 Seeing through the clouds
-8:34 A world of volcanoes
-9:04 Caught in the act
-9:39 A tunnel under Nyx Mons
-10:13 The night side glows
-10:44 A gas that should not be there
+0:31 What is that lying in the dirt?
+1:00 One stripe at a time
+1:32 Orange light
+2:03 Two minutes of drilling
+2:31 The sounds of Venus
+2:57 Minute thirty-two
+3:22 A planet that hides
+3:53 The first picture
+4:29 It was still working
+4:58 An oven at the bottom of the sea
+5:27 Hotter than Mercury
+5:57 A thermos falling into a furnace
+6:31 Falling through the clouds
+7:00 The lens cap
+7:27 The last photos
+8:00 Seeing through the clouds
+8:31 A world of volcanoes
+9:01 Caught in the act
+9:36 A tunnel under Nyx Mons
+10:10 The night side glows
+10:41 A gas that should not be there
 11:15 Life in the clouds?
-11:47 Going back
-12:15 Minute one hundred and twenty-seven
-12:45 The next mystery
+11:48 Going back
+12:16 Minute one hundred and twenty-seven
+12:49 The next mystery
 
 ## Key sources
 

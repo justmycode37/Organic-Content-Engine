@@ -3,7 +3,7 @@
 import { c, W, H } from '../stage.ts';
 import { tau, ease, mix, clamp, ink, muted, lilac, coral, blush } from '../aurora-core.ts';
 import { dot } from '../aurora-scenes.ts';
-import { on, cue, framed, globe, sphere, chartStrip, arrow, hash } from '../sky-kit.ts';
+import { on, cue, framed, framedPoint, globe, sphere, chartStrip, arrow, hash } from '../sky-kit.ts';
 import { P, lab, caption, tag, night, eGlobe, ePoint, lonFacing, wedge, chain, photo, ringAt, capA, iceLab, grad, line, lensGlow, type Link } from './kit.ts';
 import { craft } from './craft.ts';
 
@@ -294,14 +294,13 @@ function crackedEgg(t: number, g: number) {
 function craterCompare(t: number, g: number) {
   night(g, 0.3, 110, 23);
   tag();
-  lab('What was missing?', 104, 130, ease(t, 0.2, 1), 30, ink, 'left', 'title');
   globe('moon', 340, 370, 220, { lon: 2.2 + g * 0.02, light: [-0.75, 0.3, 0.6] });
   const ex = 940,
     ey = 370,
     R = 220;
   eGlobe(ex, ey, R, { lon: lonFacing(210) + g * 0.03 });
   lab('our Moon: craters everywhere', 340, 620, on(t, 'our moon is covered', 1), 22, ink, 'center');
-  lab('Europa: almost none', ex, 620, on(t, 'europa had almost', 1), 22, ink, 'center');
+  lab('Europa: almost none', ex, 620, on(t, 'europa had almost', 1) * (1 - on(t, 'and on the scale', 0.6)), 22, ink, 'center');
   const w = on(t, 'something had been wiping', 3.5);
   if (w > 0 && w < 1) {
     c.save();
@@ -313,7 +312,8 @@ function craterCompare(t: number, g: number) {
     c.fillRect(bx - 90, ey - R, 180, 2 * R);
     c.restore();
   }
-  lab('wiped clean — recently', ex, 112, on(t, 'and on the scale', 1), 24, coral, 'center');
+  lab('wiped clean — recently', ex, 620, on(t, 'and on the scale', 1), 24, coral, 'center');
+  lab('What was missing?', 104, 130, ease(t, 0.2, 1), 30, ink, 'left', 'title');
 }
 
 // ── 04 ────────────────────────────────────────────────────────────────────
@@ -453,14 +453,6 @@ function gentler(t: number, g: number) {
 
 // ── 05 ────────────────────────────────────────────────────────────────────
 const galileoArrive = photo('galileoBay', 0.5, 0.42, '1995: Galileo arrives at Jupiter', 'Galileo in Atlantis’s payload bay before release · Oct 1989 · NASA', 1.03, 0.02);
-function ridgeWindow(fx: number, fy: number, zoom: number, head: string, credit: string, extra?: (t: number) => void) {
-  return (t: number, g: number) => {
-    night(g, 0.25, 60, 33);
-    framed(P.ridges, 640, 320, 900, 392, zoom + 0.02 * t, fx, fy);
-    extra?.(t);
-    caption(t, head, credit);
-  };
-}
 const ridgesPhoto = photo('ridgesSru', 0.5, 0.5, 'Ridges that run in pairs across the plains', 'double ridges · Juno star-tracker camera, 2022 · NASA/JPL-Caltech/SwRI', 1.03, 0.02);
 const chaosPhoto = photo('chaos', 0.5, 0.42, 'Chaos terrain: the crust broken into blocks', 'Conamara region · Galileo · NASA/JPL', 1.12, 0.02);
 const raftsPhoto = photo('rafts', 0.45, 0.5, 'Conamara Chaos: slabs several km across', 'Galileo · NASA/JPL/University of Arizona', 1.15, 0.025, (t, g, pt) => {
@@ -486,6 +478,8 @@ const raftsPhoto = photo('rafts', 0.45, 0.5, 'Conamara Chaos: slabs several km a
   void g;
 });
 const seaIce = photo('seaIce', 0.5, 0.5, 'On Earth, sea ice breaks up like this when it floats on water', 'refrozen lead, Bellingshausen Sea, Antarctica · NASA/George Hale', 1.04, 0.02, (t) => {
+  c.fillStyle = grad(0, 0, 0, 260, ['#0d0a1ed8', '#0d0a1e00']);
+  c.fillRect(-40, -40, W + 80, 300);
   lab('suggestive — not proof', 640, 160, on(t, 'the pictures were', 1), 36, coral, 'center', 'title');
 });
 
@@ -868,8 +862,18 @@ function chainNow(t: number, g: number) {
   );
   lab('Ocean now — or long ago?', 640, 150, ease(t, 0.2, 1.1), 32, ink, 'center', 'title');
 }
-const fossilOcean = photo('thera', 0.62, 0.45, 'Formed over an ocean since frozen solid?', 'Thrace Macula and its plains · Galileo · NASA/JPL/University of Arizona', 1.15, 0.02, (t) => {
-  lab('millions of years ago?', 104, 150, on(t, 'millions of years', 1), 26, ink, 'left', 'title');
+/** Thera/Thrace mosaic in a window: full-bleed crops would show its black mosaic edges or upscale it. */
+function theraWindow(fx: number, fy: number, head: string, credit: string, extra?: (t: number, pt: (px: number, py: number) => [number, number]) => void) {
+  return (t: number, g: number) => {
+    night(g, 0.25, 60, 35);
+    const z = 1.6 + 0.012 * t;
+    framed(P.thera, 640, 320, 960, 420, z, fx, fy);
+    extra?.(t, (px, py) => framedPoint(P.thera, 640, 320, 960, 420, z, fx, fy, px, py));
+    caption(t, head, credit);
+  };
+}
+const fossilOcean = theraWindow(0.6, 0.4, 'Formed over an ocean since frozen solid?', 'Thrace Macula and its plains · Galileo · NASA/JPL/University of Arizona', (t) => {
+  lab('millions of years ago?', 104, 112, on(t, 'millions of years', 1), 26, ink, 'left', 'title');
 });
 function realTime(t: number, g: number) {
   night(g, 0.3, 90, 71);
@@ -922,10 +926,11 @@ function terrain(key: string, t: number, fx: number, fy: number, zoom: number, d
   framed(P[key], W / 2, H / 2, W + 80, H + 80, zoom + 0.012 * t, fx, fy);
   c.fillStyle = `rgba(13,10,30,${dim})`;
   c.fillRect(-40, -40, W + 80, H + 80);
-  lab(credit, W - 104, 684, ease(t, 0.3, 1.2), 17, muted, 'right');
+  void credit;
 }
+const terrainCredit = (t: number, s: string) => lab(s, 104, 636, ease(t, 0.3, 1.2), 17, muted);
 function layersCut(t: number, g: number) {
-  terrain('rafts', t, 0.45, 0.5, 1.08, 0.5, 'backdrop: Conamara Chaos · Galileo · NASA/JPL/University of Arizona');
+  terrain('rafts', t, 0.45, 0.5, 1.08, 0.5, '');
   void g;
   tag('schematic · depths to scale');
   const x0 = 140,
@@ -940,7 +945,7 @@ function layersCut(t: number, g: number) {
   c.clip();
   // rock
   c.fillStyle = grad(0, Y(150), 0, 200, ['#7a4a4a', '#3a1f30']);
-  c.fillRect(x0, Y(160), x1 - x0, 200);
+  c.fillRect(x0, Y(160), x1 - x0, 40);
   // ocean
   const oc = c.createLinearGradient(0, Y(20), 0, Y(160));
   oc.addColorStop(0, '#6d7fe0');
@@ -977,9 +982,10 @@ function layersCut(t: number, g: number) {
     lab('Earth’s ocean: ≈ 3.7 km', 1176, 636, a3, 18, ink, 'right');
   }
   lab('How much water would that be?', 104, 112 + 10, ease(t, 0.1, 1), 22, muted);
+  terrainCredit(t, 'backdrop: Conamara Chaos · Galileo · NASA/JPL/Univ. of Arizona');
 }
 function waterBalls(t: number, g: number) {
-  terrain('junoClose', t, 0.5, 0.5, 1.05, 0.55, 'Europa: JunoCam · NASA/JPL-Caltech/SwRI/MSSS · P. Schenk, CC BY 3.0 · Earth globe: Solar System Scope textures, CC BY 4.0');
+  terrain('junoClose', t, 0.5, 0.5, 1.05, 0.55, '');
   tag('schematic (to scale)');
   const z = on(t, 'do the same for', 1.6);
   // Phase A: worlds to scale with their water gathered into balls
@@ -994,10 +1000,10 @@ function waterBalls(t: number, g: number) {
     c.globalAlpha = 1;
   }
   const bx = mix(720, 420, z),
-    by = mix(500, 380, z),
+    by = mix(500, 340, z),
     br = mix(wE, 130, z);
   const ux = mix(1060, 860, z),
-    uy = mix(380, 380, z),
+    uy = mix(380, 340, z),
     ur = mix(wU, (130 * 1721) / 1366, z);
   const a = on(t, 'gather all of', 1);
   c.globalAlpha = a;
@@ -1025,6 +1031,10 @@ function waterBalls(t: number, g: number) {
     lab('≈ 1,700 km · range 1,500–2,000', ux, uy + ur + 78, b, 18, muted, 'center');
   }
   lab('≈ twice the water', 640, 150, on(t, 'roughly twice as', 1), 40, ink, 'center', 'title');
+  const ca = ease(t, 0.3, 1.2);
+  lab('backdrop: JunoCam, P. Schenk (CC BY 3.0)', 104, 588, ca, 17, muted);
+  lab('NASA/JPL-Caltech/SwRI/MSSS', 104, 612, ca, 17, muted);
+  lab('Earth: Solar System Scope (CC BY 4.0)', 104, 636, ca, 17, muted);
 }
 
 // ── 10 ────────────────────────────────────────────────────────────────────
@@ -1083,11 +1093,11 @@ function plunge(t: number, g: number) {
 }
 
 // ── 11 ────────────────────────────────────────────────────────────────────
-const theraPhoto = photo('thera', 0.4, 0.42, '2011: Thera Macula', 'Galileo · NASA/JPL/University of Arizona', 1.15, 0.02, (t, _g, pt) => {
-  const [x, y] = pt(0.37, 0.36);
-  ringAt(x, y, 95, on(t, 'a jumble of', 1.2));
-  lab('Britney Schmidt and colleagues', 104, 150, on(t, 'britney schmidt', 1), 22, ink);
-  lab('broken ice, lower than the plains around it', 104, 186, on(t, 'sits lower than', 1), 18, muted);
+const theraPhoto = theraWindow(0.42, 0.47, '2011: Thera Macula', 'Galileo · NASA/JPL/University of Arizona', (t, pt) => {
+  const [x, y] = pt(0.39, 0.4);
+  ringAt(x, y, 110, on(t, 'a jumble of', 1.2));
+  lab('Britney Schmidt and colleagues', 104, 112, on(t, 'britney schmidt', 1), 22, ink);
+  lab('broken ice, lower than the plains around it', 104, 572, on(t, 'sits lower than', 1), 18, muted);
 });
 function lensSection(t: number, g: number) {
   night(g, 0.25, 60, 101);
@@ -1142,7 +1152,7 @@ function lensSection(t: number, g: number) {
 const greenlandPhoto = photo('greenland', 0.5, 0.5, '2022: a double ridge in Greenland', 'Greenland ice sheet (not the studied ridge) · NASA Operation IceBridge', 1.06, 0.02, (t) => {
   lab('Riley Culberg’s team', 104, 150, on(t, 'riley culbergs team', 1), 24, ink, 'left', 'title');
 });
-const ridgesEcho = ridgeWindow(0.3, 0.45, 1.25, 'A small copy of Europa’s paired ridges', 'double ridges on Europa · Galileo · NASA/JPL/DLR');
+const ridgesEcho = photo('ridgesSru', 0.25, 0.7, 'A small copy of Europa’s paired ridges', 'double ridges on Europa · Juno star-tracker camera · NASA/JPL-Caltech/SwRI', 1.25, 0.02);
 function sillSection(t: number, g: number) {
   night(g, 0.25, 60, 103);
   tag();

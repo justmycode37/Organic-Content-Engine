@@ -4,7 +4,7 @@ Long-form script, problem to solution, about 2,450 words in 25 chapters. Titan n
 
 ## 01 · Closest, and hardest
 
-Mercury is the closest planet to the Sun, and the hardest planet in the solar system to stop at. Getting into orbit around it takes more energy than sending a probe all the way to Pluto. On the twenty-first of November, twenty twenty-six, after eight years and nine planetary flybys, the European and Japanese mission BepiColombo finally made it, and even then, its main burn stopped early. By the end of this film, you will know why the nearest planet is the hardest to reach, and why a world that bakes at four hundred and thirty degrees is hiding ice. This is Mysteries of the Sky.
+Mercury is the closest planet to the Sun, and the hardest planet in the solar system to stop at. Getting into orbit around it takes more energy than sending a probe all the way to Pluto. On the twenty-first of November, twenty twenty-six, after eight years and nine planetary flybys, the European and Japanese mission BepiColombo finally made it, and even then, its main burn stopped early. By the end of this film, you will know why the planet closest to the Sun is the hardest to reach, and why a world that bakes at four hundred and thirty degrees is hiding ice. This is Mysteries of the Sky.
 
 ## 02 · Falling is the easy part
 
@@ -12,15 +12,15 @@ Here is the puzzle. To reach Mercury, a spacecraft only has to fall toward the S
 
 ## 03 · Too fast to stop
 
-Send a spacecraft on the most economical path, a half ellipse from Earth's orbit down to Mercury's, and it arrives nearly ten kilometres per second faster than Mercury itself. It would simply race past. And Mercury cannot help much. It is small, with less than two fifths of Earth's gravity, so it barely bends the path of anything flying by that fast. It has no thick atmosphere to brake against either, the trick spacecraft have used at Mars. Whatever speed is too much, the spacecraft has to get rid of by itself.
+Send a spacecraft on the most economical path, a half ellipse from Earth's orbit down to Mercury's, and it arrives nearly ten kilometres per second faster than Mercury itself. It would simply race past. And Mercury cannot help much. It is small, with less than two fifths of Earth's gravity, so it barely bends the path of anything flying by that fast. It has no thick atmosphere either, so there is no air to help slow a spacecraft down. Whatever speed is too much, the spacecraft has to get rid of by itself.
 
 ## 04 · The fuel bill
 
-With ordinary rocket fuel, being caught by Mercury from that speed means cancelling more than six kilometres per second close to the planet. For that, nearly nine tenths of the arriving spacecraft would have to be propellant, leaving very little for cameras and instruments. Counted by the change in speed it takes, no planet is harder to stop at. The European Space Agency puts it simply: orbiting Mercury takes more energy than sending a mission to Pluto. So engineers stopped fighting the Sun with fuel alone, and started borrowing from the planets.
+With ordinary rocket fuel, just being captured by Mercury from that speed means cancelling more than six kilometres per second close to the planet. For that, nearly nine tenths of the arriving spacecraft would have to be propellant, leaving very little for cameras and instruments. Add the push to leave Earth, and the total comes to about twelve kilometres per second, more than a probe needs to fly all the way out past Pluto. The European Space Agency puts it simply: orbiting Mercury takes more energy than sending a mission to Pluto. So engineers stopped fighting the Sun with fuel alone, and started borrowing from the planets.
 
 ## 05 · Borrowing from planets
 
-A gravity assist is a trade with a moving world. Fly across the path in front of a planet as it travels around the Sun, and its gravity tugs you backwards, so you leave slower than you came, measured against the Sun. The planet gains exactly what you lost, but it is so massive that the change is far too small to ever notice. The flyby costs no fuel at all. The catch is time. Every pass has to be lined up years in advance, and each one only takes off a little speed.
+A gravity assist is a trade with a moving world. Fly across the path in front of a planet as it travels around the Sun, and its gravity tugs you backwards, so you leave slower than you came, measured against the Sun. The planet gains exactly the momentum you lost, but it is so massive that its own speed barely changes at all. The flyby costs no fuel at all. The catch is time. Every pass has to be lined up years in advance, and each one only takes off a little speed.
 
 ## 06 · The first slingshot
 
@@ -28,7 +28,7 @@ The first spacecraft to try it was NASA's Mariner 10. It launched in November ni
 
 ## 07 · Colombo's clockwork
 
-Then an Italian mathematician, Giuseppe Colombo, known to everyone as Bepi, noticed something. Mariner 10's new orbit around the Sun could be tuned to take one hundred and seventy-six days, almost exactly two Mercury years. Every time the spacecraft came back around, Mercury would be waiting in the same place. One flyby could become three. Mariner 10 returned in September nineteen seventy-four, and again in March nineteen seventy-five. But the clockwork had a flaw. Every pass saw the same side of Mercury in sunlight, and less than half of the planet was ever mapped.
+Even before launch, an Italian mathematician, Giuseppe Colombo, known to everyone as Bepi, had noticed something. After the Mercury flyby, Mariner 10's orbit around the Sun could be tuned to take one hundred and seventy-six days, almost exactly two Mercury years. Every time the spacecraft came back around, Mercury would be waiting in the same place. One flyby could become three. Mariner 10 returned in September nineteen seventy-four, and again in March nineteen seventy-five. But the clockwork had a flaw. Every pass saw the same side of Mercury in sunlight, and less than half of the planet was ever mapped.
 
 ## 08 · A magnet that should not exist
 
@@ -48,7 +48,7 @@ In nineteen ninety-one, radio telescopes on Earth bounced radar off Mercury and 
 
 ## 12 · Proof under a dark blanket
 
-MESSENGER tested the idea three independent ways. Its neutron instrument found hydrogen concentrated near the north pole. Its laser, built to measure heights, also measured brightness, and saw bright ice on the coldest crater floors, and dark material elsewhere. A temperature model showed exactly where ice could survive. In twenty twelve, the team announced it: water ice, somewhere between twenty billion and a trillion tonnes, much of it buried under a dark layer, probably rich in organic compounds. Two years later, its camera even photographed the ice inside Prokofiev crater, lit only by sunlight bouncing off the crater's walls.
+MESSENGER tested the idea three independent ways. Its neutron instrument found hydrogen concentrated near the north pole. Its laser, built to measure heights, also measured brightness, and saw bright ice on the coldest crater floors, and dark material elsewhere. A temperature model showed exactly where ice could survive. In twenty twelve, the team announced it: water ice, somewhere between twenty billion and a trillion tonnes, much of it buried under a dark layer, probably rich in organic compounds. And in twenty fourteen, the team published a photograph of the ice itself, inside Prokofiev crater, lit only by sunlight bouncing off the crater's walls.
 
 ## 13 · The shrinking planet
 
@@ -100,4 +100,4 @@ Over the coming months, the two orbiters will settle into their working orbits. 
 
 ## 26 · Where the ice came from
 
-Which brings us back to the ice. The sharp edges of the dark deposits suggest the ice is young, or at least recently renewed. But where did it come from? Most likely from comets and water-rich asteroids crashing into Mercury. Yet some of it may be made on the spot, when hydrogen in the solar wind reacts with the hot ground, and the water drifts into the shadows. Nobody knows the mix. The closest planet to the Sun was the hardest to reach. Now that we are finally there, it may tell us how water reaches the worlds nearest the Sun, including our own. The next mystery is waiting.
+Which brings us back to the ice. The sharp edges of the dark deposits suggest the ice is young, or at least recently renewed. But where did it come from? Most likely from comets and water-rich asteroids crashing into Mercury. Yet some of it may be made on the spot, when hydrogen in the solar wind reacts with the hot ground, and the water drifts into the shadows. Nobody knows the mix. The closest planet to the Sun was the hardest to reach. Now that we are finally there, it may tell us how water reaches the worlds nearest the Sun, including our own. Next, a planet we have visited only once, for a few hours, in nineteen eighty-six. Uranus. And that one visit may have caught it on a very strange day.
