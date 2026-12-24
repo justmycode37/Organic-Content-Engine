@@ -51,7 +51,7 @@ def one(i):
             if a.get('rotate'): vf.append({90: 'transpose=1', -90: 'transpose=2', 180: 'hflip,vflip'}[a['rotate']])
             space, h = (run('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_space,height', '-of', 'csv=p=0:nk=0', raw).strip().split('\n')[0].split(',') + ['', ''])[:2]; d = dict(x.split('=') for x in (space, h) if '=' in x)
             tag = 'in_color_matrix=bt709:' if d.get('color_space', 'unknown') == 'unknown' and int(d.get('height', 0)) >= 720 else ''   # untagged HD is bt709; ffmpeg would guess bt601
-            m = a.get('max', 1920); vf.append(f"scale='min({m},iw)':-2:{tag}out_color_matrix=bt709:out_range=tv,setsar=1"); tmp = dst.with_suffix('.part.mp4')
+            m = a.get('max', 1920); vf.append(f"scale='trunc(min({m},iw)/2)*2':-2:{tag}out_color_matrix=bt709:out_range=tv,setsar=1"); tmp = dst.with_suffix('.part.mp4')
             color = ['-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ac', '2']
             with slot():
                 try:

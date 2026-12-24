@@ -616,9 +616,23 @@ def key(f, i):
     return hashlib.sha1(json.dumps(tidy(q), sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
+def jumps(p, s):
+    """Hard picture changes inside one finished shot: the clip runs over a cut, a flash or a black tail of its source."""
+    if not s.get('clip'): return []
+    a = np.frombuffer(run('ffmpeg', '-v', 'error', '-threads', '2', '-i', p, '-vf', 'scale=96:96:flags=area', '-pix_fmt', 'gray', '-f', 'rawvideo', '-'), np.uint8).reshape(-1, 96 * 96).astype(np.int16)
+    d = np.abs(np.diff(a, axis=0)).mean(1); t0 = .2 if s.get('fx', 'cut') == 'cut' else 1.0; J = []
+    for k, x in enumerate(d):
+        t = (k + 1) / FPS
+        if t >= t0 and x > 9 and x > 5 * np.median(d[max(0, k - 8):k + 9]) and (not J or t - J[-1] > .3): J.append(round(t, 2))
+    return J if len(J) < 5 else []   # many regular steps: a slow picture sequence, not cuts
+
+
 def shot_job(ep, unit, i):
     f = Film(ep, unit); prepare(f); s = f.shots[i]; dst = f.ep / 'shots' / unit / f'{key(f, i)}.mp4'; info = dst.with_suffix('.json')
-    if dst.exists() and info.exists(): return i, json.loads(info.read_text())
+    if dst.exists() and info.exists():
+        r = json.loads(info.read_text())
+        if 'jumps' not in r: r['jumps'] = jumps(dst, s); info.write_text(json.dumps(r))
+        return i, r
     dst.parent.mkdir(parents=True, exist_ok=True); tmp = dst.with_suffix(f'.{os.getpid()}.part.mp4')
     srcs = {i: source(f, s)}
     if i and s.get('fx', 'cut') not in ('cut', 'flash', 'dip'): srcs[i - 1] = source(f, f.shots[i - 1])
@@ -635,7 +649,7 @@ def shot_job(ep, unit, i):
     if enc.wait(): raise RuntimeError(f'shot {i + 1}: encoder failed')
     r = dict(scale=round(float(max(ks)), 2), frozen=round(worst / FPS, 1), black=round(dark / FPS, 2), ran_out=getattr(srcs[i], 'ran_out', None))
     if r['ran_out'] is not None and r['ran_out'] >= s['dur'] - .04: r['ran_out'] = None
-    tmp.rename(dst); info.write_text(json.dumps(r)); return i, r
+    r['jumps'] = jumps(tmp, s); tmp.rename(dst); info.write_text(json.dumps(r)); return i, r
 
 
 # ------------------------------------------------------------------ sound
@@ -767,7 +781,7 @@ def draws(f, only=None):
         if x.returncode and not bad: bad = out or 'drawing failed'
         elif out: print(out[-1500:])
         p.unlink(); p.with_suffix('.log').unlink()
-    if bad: raise SystemExit('DRAWING FAILED\n' + bad[-2500:])
+    if bad: raise SystemExit('DRAWING FAILED\n' + (bad if len(bad) < 5000 else bad[:2500] + '\n[...]\n' + bad[-2500:]))
 
 
 def freeze(ep):
@@ -823,6 +837,7 @@ def main():
         if r['frozen'] > 2.0 and not s.get('credits'): q.append(w + f'nothing moves for {r["frozen"]} s')
         if r['black'] > .4 and not s.get('credits'): q.append(w + f'black for {r["black"]} s')
         if r['ran_out'] is not None: q.append(w + f'clip runs out after {r["ran_out"]:.1f} of {s["dur"]:.1f} s and freezes')
+        if r['jumps']: q.append(w + f'the picture jumps inside the shot at +{r["jumps"]} s: a cut or flash in the source? (look with sky frames)')
         if s['dur'] > (4.5 if f.short else 8) and not s.get('credits'): q.append(w + f'{s["dur"]:.1f} s without a cut')
     use = {}
     for s in f.shots:
