@@ -12,14 +12,27 @@
  "credits": [],
  "shots": [
   {
-   "clip": "fireball2",
-   "in": 0.3,
+   "clip": "fireball",
+   "in": 2.3,
+   "speed": 0.8,
+   "move": [
+    [
+     0.42,
+     0.5,
+     1
+    ],
+    [
+     0.5,
+     0.5,
+     1.06
+    ]
+   ],
    "text": [
     {
      "s": "THE PARACHUTE",
      "pos": [
       0.5,
-      0.15
+      0.5
      ],
      "size": "l",
      "until": "Ten seconds"
@@ -28,7 +41,7 @@
      "s": "DIDN'T OPEN",
      "pos": [
       0.5,
-      0.205
+      0.56
      ],
      "size": "xl",
      "color": "#F2332B",
@@ -39,41 +52,136 @@
   },
   {
    "at": "and its parachute didn't",
-   "clip": "streak3",
-   "in": 0.2
+   "clip": "chute1",
+   "in": 0,
+   "speed": 0.8,
+   "move": [
+    [
+     0.53,
+     0.55,
+     1.35
+    ],
+    [
+     0.53,
+     0.55,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "THE PARACHUTE",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "size": "l"
+    },
+    {
+     "s": "DIDN'T OPEN",
+     "pos": [
+      0.5,
+      0.56
+     ],
+     "size": "xl",
+     "color": "#F2332B"
+    }
+   ]
   },
   {
    "at": "Ten seconds late",
-   "clip": "dive",
-   "in": 9,
+   "clip": "plunge",
+   "in": 6,
    "speed": 2,
    "text": [
     {
      "s": "+{} s",
      "count": {
       "from": 0,
-      "to": 53,
-      "dur": 3.4
+      "to": 10,
+      "dur": 0.5
      },
      "size": "num",
      "pos": [
       0.5,
-      0.2
-     ]
+      0.42
+     ],
+     "until": "Thirty"
+    },
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 10,
+      "to": 30,
+      "dur": 0.5
+     },
+     "size": "num",
+     "pos": [
+      0.5,
+      0.42
+     ],
+     "at": "Thirty"
+    },
+    {
+     "s": "Simulation · Enhanced image by Gerald Eichstädt / Justin\nCowart based on images provided courtesy of\nNASA/JPL-Caltech/SwRI/MSSS",
+     "pos": [
+      0.42,
+      0.6
+     ],
+     "size": "s"
     }
    ],
-   "sfx": "heartbeat"
+   "sfx": "heartbeat",
+   "nocredit": true
   },
   {
    "at": "Fifty-three seconds late",
-   "clip": "juno27",
-   "in": 80,
-   "speed": 2.5
+   "clip": "vortex",
+   "in": 11,
+   "speed": 1.6,
+   "text": [
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 30,
+      "to": 53,
+      "dur": 0.6
+     },
+     "size": "num",
+     "pos": [
+      0.5,
+      0.42
+     ]
+    },
+    {
+     "s": "Image data: NASA/JPL-Caltech/SwRI/MSSS\nImage processing: Gerald Eichstädt",
+     "pos": [
+      0.42,
+      0.612
+     ],
+     "size": "s"
+    }
+   ],
+   "nocredit": true
   },
   {
    "at": "it finally opened",
    "clip": "chute2",
-   "in": 5,
+   "in": 6.6,
+   "grade": {
+    "exposure": 0.8
+   },
+   "move": [
+    [
+     0.44,
+     0.5,
+     1
+    ],
+    [
+     0.44,
+     0.5,
+     1
+    ]
+   ],
    "sfx": "parachute"
   },
   {
@@ -88,7 +196,7 @@
     [
      0.3,
      0.3,
-     1.0
+     1.08
     ],
     [
      0.33,
@@ -119,9 +227,8 @@
       0.5,
       0.17
      ],
-     "size": "xl",
-     "at": "cross-wired",
-     "color": "#F2332B"
+     "size": "l",
+     "at": "cross-wired"
     }
    ],
    "sfx": [
@@ -138,8 +245,19 @@
   },
   {
    "at": "Nine years later",
-   "clip": "genlaunch",
-   "in": 0.5,
+   "still": "gencap1",
+   "move": [
+    [
+     0.58,
+     0.55,
+     1.0
+    ],
+    [
+     0.6,
+     0.55,
+     1.35
+    ]
+   ],
    "text": [
     {
      "s": "GENESIS",
@@ -147,26 +265,92 @@
       0.5,
       0.16
      ],
-     "size": "l"
+     "size": "xl"
+    },
+    {
+     "s": "The capsule before launch, 2001",
+     "pos": [
+      0.5,
+      0.21
+     ],
+     "size": "s"
+    }
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "capsule came home",
+   "clip": "genplan",
+   "in": 0.5,
+   "fit": "contain",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.7
+    ]
+   ],
+   "text": [
+    {
+     "s": "THE PLAN",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "NASA animation of the landing",
+     "pos": [
+      0.5,
+      0.21
+     ],
+     "size": "s"
     }
    ]
   },
   {
-   "at": "carrying pieces of the",
-   "clip": "genentry",
-   "in": 0.35,
-   "speed": 0.85
+   "at": "carrying pieces of",
+   "still": "genarr",
+   "move": [
+    [
+     0.62,
+     0.5,
+     1.0
+    ],
+    [
+     0.62,
+     0.5,
+     1.2
+    ]
+   ]
   },
   {
    "at": "Its braking switches",
-   "clip": "genplan",
-   "in": 0.5,
+   "still": "gencap2",
+   "move": [
+    [
+     0.86,
+     0.4,
+     1.05
+    ],
+    [
+     0.86,
+     0.4,
+     1.3
+    ]
+   ],
    "text": [
     {
      "s": "BACKWARDS",
      "pos": [
       0.5,
-      0.17
+      0.52
      ],
      "size": "xl",
      "at": "backwards",
@@ -181,32 +365,40 @@
    ]
   },
   {
-   "at": "And this time",
-   "clip": "genplan",
-   "in": 6
+   "at": "the parachute never opened",
+   "still": "gendes",
+   "fit": "contain",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.7
+    ],
+    [
+     0.55,
+     0.5,
+     1.95
+    ]
+   ],
+   "sfx": "impact_deep",
+   "shake": 6
   },
   {
    "at": "It hit the Utah",
-   "clip": "gencrash",
-   "in": 0.2,
+   "still": "genclose",
+   "fit": "contain",
    "move": [
     [
+     0.62,
      0.45,
-     0.5,
-     1.0
+     1.75
     ],
     [
+     0.62,
      0.45,
-     0.5,
-     1.3
+     2.0
     ]
    ],
-   "sfx": "impact_deep"
-  },
-  {
-   "at": "at a hundred and ninety-three",
-   "clip": "genwreck",
-   "in": 0.3,
    "text": [
     {
      "s": "193 MPH",
@@ -215,20 +407,37 @@
       0.17
      ],
      "size": "xl",
-     "at": "+0.1"
+     "at": "a hundred and ninety-three"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "boom",
+     "at": "a hundred and ninety-three"
     }
    ]
   },
   {
    "at": "Some of the samples",
-   "clip": "genlab",
-   "in": 0.2
+   "still": "genfrag",
+   "move": [
+    [
+     0.45,
+     0.45,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     1.15
+    ]
+   ]
   },
   {
-   "at": "Now NASA teaches",
+   "at": "A NASA safety briefing",
    "compare": [
     "model82",
-    "gencrash"
+    "genside"
    ],
    "split": true,
    "moves": [
@@ -236,24 +445,24 @@
      [
       0.6,
       0.4,
-      1.2
+      1.05
      ],
      [
       0.6,
       0.4,
-      1.4
+      1.2
      ]
     ],
     [
      [
-      0.45,
       0.5,
-      1.1
+      0.45,
+      1.02
      ],
      [
-      0.45,
       0.5,
-      1.3
+      0.45,
+      1.12
      ]
     ]
    ]

@@ -4,7 +4,7 @@ NASA dropped a probe into Jupiter, and for fifty-eight minutes, it kept talking.
 
 ## 02 · The bet
 
-The probe was four feet wide, about the size of a round kitchen table. It weighed three hundred and thirty-nine kilograms, and nearly half of that was heat shield. It carried six instruments and no camera, because its radio was far too slow for pictures. The team at NASA's Ames Research Center wanted something nobody had ever had: a taste of the real Jupiter. Until then, we had only seen the tops of its clouds. Below them, scientists expected three layers. Ammonia clouds first. Then a layer of ammonia and sulfur. And at the bottom, the thickest of all, clouds of water. That last one was the prize. Jupiter holds more than twice as much material as everything else that circles the Sun, put together. So if you know how much water went into Jupiter, you know a lot about how all the planets were built, including ours. The bet was at least twice the Sun's share. And NASA had one probe to check it.
+The probe was four feet wide, about the size of a round kitchen table. It weighed three hundred and thirty-nine kilograms, and nearly half of that was heat shield. It carried six instruments and no camera, because its radio was far too slow for pictures. The team at NASA's Ames Research Center wanted something nobody had ever had: a taste of the real Jupiter. Until then, we had only seen the tops of its clouds. Below them, scientists expected three layers. Ammonia clouds first. Then a layer of ammonia and sulfur. And at the bottom, the thickest of all, clouds of water. That last one was the prize. Jupiter holds more than twice as much material as everything else that circles the Sun, put together. So if you know how much water went into Jupiter, you know a lot about how all the planets were built, including ours. Scientists compare it with the Sun, by counting oxygen, the main part of water. The bet was at least twice the Sun's share. And NASA had one probe to check it.
 
 ## 03 · No steering
 
@@ -16,11 +16,19 @@ Then, eight weeks before arrival, something broke on the mother ship. Galileo st
 
 ## 05 · Two minutes of fire
 
-December seventh, nineteen ninety-five. Six hours out, the timer wakes the probe. Jupiter's gravity has been pulling it faster and faster, and now it hits the top of the atmosphere at forty-seven kilometers a second. That's a hundred and six thousand miles an hour. New York to Los Angeles, in under ninety seconds. The gas around the probe flares up to fourteen thousand degrees Celsius, more than twice as hot as the surface of the Sun. The shield is made to burn. Layer by layer it turns to gas and carries the heat away with it, until more than half of it is gone. Then comes the braking. Two hundred and thirty times the force of gravity. Under that load, a one-kilo bag of sugar weighs as much as a piano. No probe had ever been through an entry like it. And this one survives. It's finally slow enough for the parachute. But the parachute doesn't open.
+December seventh, nineteen ninety-five. Six hours out, the timer wakes the probe. Jupiter's gravity has been pulling it faster and faster, and now it hits the top of the atmosphere at forty-seven kilometers a second. That's a hundred and six thousand miles an hour.
+
+## 05b ·  
+
+New York to Los Angeles, in under ninety seconds. The gas around the probe flares up to fourteen thousand degrees Celsius, more than twice as hot as the surface of the Sun. The shield is made to burn. Layer by layer it turns to gas and carries the heat away with it, until more than half of it is gone. Then comes the braking. Two hundred and thirty times the force of gravity. Under that load, a one-kilo bag of sugar weighs as much as a piano. No probe had ever been through an entry like it. And this one survives. It's finally slow enough for the parachute. But the parachute doesn't open.
 
 ## 06 · Fifty-three seconds
 
-Ten seconds late. Twenty. The probe is falling through the very air it came to measure, and its instruments are still sealed inside the shield. Thirty. Forty. And then, after fifty-three seconds, the parachute opens. At the time, nobody knew why it was late. A NASA engineering review later gave the reason in one line: two switches, made to feel the braking, had been wired the wrong way round. That mistake cost the first stretch of the measurements. It could have cost everything. But the big parachute fills, and the burned shield drops away. The probe starts to talk. And two hundred and fifteen thousand kilometers above it, Galileo hears.
+Ten seconds late. Twenty. The probe is falling through the very air it came to measure, and its instruments are still sealed inside the shield. Thirty. Forty. And then, after fifty-three seconds, the parachute opens.
+
+## 06b ·  
+
+At the time, nobody knew why it was late. NASA engineers later put it down to two switches, made to feel the braking. They had been wired the wrong way round. That mistake cost the first stretch of the measurements. It could have cost everything. But the big parachute fills, and the burned shield drops away. The probe starts to talk. And two hundred and fifteen thousand kilometers above it, Galileo hears.
 
 ## 07 · One bit
 
@@ -32,15 +40,23 @@ So go back to the start of that hour. One bar, the same pressure as the air arou
 
 ## 09 · Minute fifty-eight
 
-Twelve bar. Eighty-four degrees, and climbing. The light from above is long gone. The probe was never sealed against the pressure. The gas is allowed in, and the heat comes with it. Twenty bar. That's the pressure two hundred meters under the sea. A hundred and fifty degrees, hotter than boiling water. The signal gets weaker. And at twenty-two bar, fifty-eight minutes after its first word, the probe goes silent. It hadn't hit anything. It got too hot to speak. And it was still falling.
+Twelve bar. Eighty-four degrees, and climbing. The light from above is long gone. The probe was never sealed against the pressure. The gas is allowed in, and the heat comes with it. Twenty bar. That's the pressure two hundred meters under the sea. A hundred and fifty degrees, hotter than boiling water. The signal gets weaker. And at twenty-two bar, fifty-eight minutes after its first word, the probe goes silent.
+
+## 09b ·  
+
+It hadn't hit anything. It got too hot to speak. And it was still falling.
 
 ## 10 · Where is the water?
 
-Six weeks later, NASA shows the first results, and they make no sense. Three layers of cloud were expected. The probe met one, and it was thin. And the water? Less than the Sun's share, when at least twice as much was the bet. If that was true for all of Jupiter, then the story of how the giant planet formed was wrong. Reporters got a list of discoveries, and one of them was a question. Where is the water? But the numbers came from one spot, on one day. So somebody had to find out what kind of spot it was.
+Six weeks later, NASA shows the first results, and they make no sense. Three layers of cloud were expected. The probe met one, and it was thin. And the water? About the Sun's share at first. By spring, even less. The bet was at least twice as much. If that was true for all of Jupiter, then the story of how the giant planet formed was wrong. Reporters got a list of discoveries, and one of them was a question. Where is the water? But the numbers came from one spot, on one day. So somebody had to find out what kind of spot it was.
 
 ## 11 · The hole
 
-The answer had been glowing in telescopes on Earth. This is Jupiter in infrared, which shows heat instead of sunlight. Clouds look dark here, because they block the heat that rises from below. But look at these bright patches. There, the clouds have a hole, and you see right down into the hot, deep air. Astronomers call them hot spots. They cover less than one percent of the planet. And NASA's one probe had come down at the edge of one. This is the same kind of place seen by Juno, a spacecraft that circles Jupiter today. To our eyes it isn't bright at all. It's a dark gap between the clouds. Air sinks here, and it has already lost its rain somewhere else. One scientist called it the Sahara of Jupiter. Imagine someone out there drops a single probe on Earth. It lands in the desert, and the report says: this planet has no water.
+The answer had been glowing in telescopes on Earth. This is Jupiter in infrared, which shows heat instead of sunlight. Clouds look dark here, because they block the heat that rises from below. But look at these bright patches.
+
+## 11b ·  
+
+There, the clouds have a hole, and you see right down into the hot, deep air. Astronomers call them hot spots. They cover less than one percent of the planet. And NASA's one probe had come down at the edge of one. This is the same kind of place seen by Juno, a spacecraft that circles Jupiter today. To our eyes it isn't bright at all. It's a dark gap between the clouds. Air sinks here, and it has already lost its rain somewhere else. One scientist called it the Sahara of Jupiter. Imagine someone out there drops a single probe on Earth. It lands in the desert, and the report says: this planet has no water.
 
 ## 12 · Still rising
 

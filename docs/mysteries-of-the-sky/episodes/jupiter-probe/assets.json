@@ -44,21 +44,6 @@
    0.74
   ]
  },
- "overclouds": {
-  "url": "https://nasaplus.akamaized.net/output/11206-7_00022.ts",
-  "kind": "clip",
-  "from": 4.6,
-  "to": 9,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
-  "crop": [
-   0.127,
-   0,
-   0.873,
-   1
-  ]
- },
  "away": {
   "url": "https://nasaplus.akamaized.net/output/11206-7_00023.ts",
   "kind": "clip",
@@ -363,26 +348,6 @@
   "license": "PD",
   "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/"
  },
- "cruise": {
-  "url": "https://nasaplus.akamaized.net/output/11206-7_00146.ts",
-  "kind": "clip",
-  "from": 0,
-  "to": 9,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
-  "art": true
- },
- "cruise2": {
-  "url": "https://nasaplus.akamaized.net/output/11206-7_00147.ts",
-  "kind": "clip",
-  "from": 3,
-  "to": 9,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
-  "art": true
- },
  "orbjup": {
   "url": "https://nasaplus.akamaized.net/output/11206-7_00243.ts",
   "kind": "clip",
@@ -483,6 +448,21 @@
    1
   ]
  },
+ "fish204": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00204.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
  "fish206": {
   "url": "https://nasaplus.akamaized.net/output/11206-7_00206.ts",
   "kind": "clip",
@@ -518,51 +498,6 @@
   "kind": "clip",
   "from": 4.7,
   "to": 9,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
-  "crop": [
-   0.125,
-   0,
-   0.875,
-   1
-  ]
- },
- "slidecut": {
-  "url": "https://nasaplus.akamaized.net/output/11206-7_00246.ts",
-  "kind": "clip",
-  "from": 0,
-  "to": 7.5,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
-  "crop": [
-   0.125,
-   0,
-   0.875,
-   1
-  ]
- },
- "sitearrow": {
-  "url": "https://nasaplus.akamaized.net/output/11206-7_00247.ts",
-  "kind": "clip",
-  "from": 3.2,
-  "to": 9,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
-  "crop": [
-   0.125,
-   0,
-   0.875,
-   1
-  ]
- },
- "hstsite2": {
-  "url": "https://nasaplus.akamaized.net/output/11206-7_00255.ts",
-  "kind": "clip",
-  "from": 1,
-  "to": 7.3,
   "credit": "NASA/JPL-Caltech",
   "license": "PD",
   "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
@@ -624,8 +559,8 @@
  "vortex": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25723/PIA25723.mp4",
   "kind": "clip",
-  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstädt",
-  "license": "CC BY 3.0",
+  "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS, Image processing: Gerald Eichstädt",
+  "license": "NASA/JPL Photojournal release",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25723",
   "from": 26,
   "to": 46
@@ -642,8 +577,8 @@
  "fly22": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia22/pia22906/PIA22906.mp4",
   "kind": "clip",
-  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstädt",
-  "license": "CC BY 3.0",
+  "credit": "Enhanced image by Gerald Eichstädt based on images provided courtesy of NASA/JPL-Caltech/SwRI/MSSS",
+  "license": "NASA/JPL Photojournal release",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA22906"
  },
  "dive": {
@@ -654,13 +589,6 @@
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24041",
   "sim": true,
   "to": 41
- },
- "hotspots": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011204/G2012-099_Jupiter_Spots_MASTER_youtube_hq.mov",
-  "kind": "clip",
-  "credit": "NASA/JPL/SSI/GSFC",
-  "license": "PD",
-  "page": "https://svs.gsfc.nasa.gov/11204/"
  },
  "earthspin": {
   "url": "https://archive.org/download/SVS-1375/a001375.mp4",
@@ -673,22 +601,8 @@
    0,
    0.89,
    0.86
-  ]
- },
- "hayabusa": {
-  "url": "https://archive.org/download/nasaames-HpuU1hd_xeY/nasaames-HpuU1hd_xeY.mp4",
-  "kind": "clip",
-  "credit": "NASA Ames",
-  "license": "PD",
-  "page": "https://archive.org/details/nasaames-HpuU1hd_xeY",
-  "crop": [
-   0.4,
-   0.12,
-   0.95,
-   0.67
   ],
-  "from": 17,
-  "to": 29
+  "sim": true
  },
  "marschute": {
   "url": "https://archive.org/download/nasa_tv-Supersonic_Parachute_for_NASA_s_Mars_2020_Rover_Is_Go/Supersonic_Parachute_for_NASA_s_Mars_2020_Rover_Is_Go.HD.mov",
@@ -708,24 +622,11 @@
   "from": 62,
   "to": 80
  },
- "entrysite": {
-  "url": "https://images-assets.nasa.gov/image/PIA01259/PIA01259~orig.jpg",
-  "kind": "still",
-  "credit": "NASA/New Mexico State Univ.",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA01259",
-  "crop": [
-   0,
-   0,
-   1,
-   0.86
-  ]
- },
  "lightning": {
   "url": "https://images-assets.nasa.gov/image/PIA24301/PIA24301~orig.jpg",
   "kind": "still",
-  "credit": "NASA/JPL-Caltech/SwRI/MSSS",
-  "license": "PD",
+  "credit": "NASA/JPL-Caltech/SSI/SwRI/MSSS/ASI/INAF/JIRAM/Björn Jónsson",
+  "license": "CC BY",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24301",
   "crop": [
    0.525,
@@ -821,19 +722,6 @@
    0.99
   ]
  },
- "wake": {
-  "url": "https://images-assets.nasa.gov/image/ARC-1983-AC83-0188-7/ARC-1983-AC83-0188-7~orig.jpg",
-  "kind": "still",
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/ARC-1983-AC83-0188-7",
-  "crop": [
-   0,
-   0.085,
-   1,
-   0.915
-  ]
- },
  "freeflight": {
   "url": "https://images-assets.nasa.gov/image/ARC-1979-AC79-0892/ARC-1979-AC79-0892~orig.jpg",
   "kind": "still",
@@ -896,19 +784,6 @@
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA07782"
  },
- "ir300": {
-  "url": "https://images-assets.nasa.gov/image/PIA24300/PIA24300~orig.jpg",
-  "kind": "still",
-  "credit": "NASA/IRTF/University of Hawaii/G. S. Orton",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24300",
-  "crop": [
-   0.04,
-   0.1,
-   0.505,
-   0.75
-  ]
- },
  "vis300": {
   "url": "https://images-assets.nasa.gov/image/PIA24300/PIA24300~orig.jpg",
   "kind": "still",
@@ -922,19 +797,6 @@
    0.628
   ]
  },
- "ir299": {
-  "url": "https://images-assets.nasa.gov/image/PIA24299/PIA24299~orig.jpg",
-  "kind": "still",
-  "credit": "Gemini Observatory/NOIRLab/NSF/AURA/M. H. Wong",
-  "license": "CC BY 4.0",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24299",
-  "crop": [
-   0.03,
-   0.16,
-   0.5,
-   0.82
-  ]
- },
  "vis299": {
   "url": "https://images-assets.nasa.gov/image/PIA24299/PIA24299~orig.jpg",
   "kind": "still",
@@ -946,19 +808,6 @@
    0.312,
    0.932,
    0.67
-  ]
- },
- "vishs": {
-  "url": "https://images-assets.nasa.gov/image/PIA24298/PIA24298~orig.jpg",
-  "kind": "still",
-  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Brian Swift",
-  "license": "CC BY 3.0",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24298",
-  "crop": [
-   0.009,
-   0.012,
-   0.28,
-   0.985
   ]
  },
  "nebc": {
@@ -988,87 +837,11 @@
   "license": "PD",
   "page": "https://images.nasa.gov/details/iss013e65526"
  },
- "gencrash": {
-  "url": "https://images-assets.nasa.gov/video/ksc_091704_genesis/ksc_091704_genesis~orig.mp4",
-  "kind": "clip",
-  "from": 13.4,
-  "to": 19,
-  "crop": [
-   0.06,
-   0.02,
-   0.95,
-   0.98
-  ],
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/ksc_091704_genesis"
- },
- "genlab": {
-  "url": "https://images-assets.nasa.gov/video/ksc_091704_genesis/ksc_091704_genesis~orig.mp4",
-  "kind": "clip",
-  "from": 19.4,
-  "to": 24.5,
-  "crop": [
-   0.06,
-   0.02,
-   0.95,
-   0.98
-  ],
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/ksc_091704_genesis"
- },
- "genwreck": {
-  "url": "https://images-assets.nasa.gov/video/ksc_091704_genesis/ksc_091704_genesis~orig.mp4",
-  "kind": "clip",
-  "from": 7,
-  "to": 12.6,
-  "crop": [
-   0.06,
-   0.02,
-   0.95,
-   0.78
-  ],
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/ksc_091704_genesis"
- },
  "genplan": {
   "url": "https://images-assets.nasa.gov/video/ksc_081904_genesis_returns/ksc_081904_genesis_returns~orig.mp4",
   "kind": "clip",
   "from": 60,
   "to": 73,
-  "crop": [
-   0.06,
-   0.09,
-   0.95,
-   0.98
-  ],
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/ksc_081904_genesis_returns",
-  "art": true
- },
- "genlaunch": {
-  "url": "https://images-assets.nasa.gov/video/ksc_081904_genesis_returns/ksc_081904_genesis_returns~orig.mp4",
-  "kind": "clip",
-  "from": 22,
-  "to": 28,
-  "crop": [
-   0.06,
-   0.02,
-   0.95,
-   0.98
-  ],
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/ksc_081904_genesis_returns"
- },
- "genentry": {
-  "url": "https://images-assets.nasa.gov/video/ksc_081904_genesis_returns/ksc_081904_genesis_returns~orig.mp4",
-  "kind": "clip",
-  "from": 57,
-  "to": 59.5,
   "crop": [
    0.06,
    0.09,
@@ -1086,5 +859,240 @@
   "credit": "NASA Earth Observatory/Reto Stöckli",
   "license": "PD",
   "page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/"
+ },
+ "orion": {
+  "url": "https://images-assets.nasa.gov/video/art001m1203451716/art001m1203451716~large.mp4",
+  "kind": "clip",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art001m1203451716",
+  "from": 314,
+  "to": 328,
+  "crop": [
+   0.1,
+   0,
+   0.99,
+   0.89
+  ]
+ },
+ "marsopen": {
+  "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars~orig.mp4",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars",
+  "from": 14.5,
+  "to": 25,
+  "crop": [
+   0.0,
+   0.28,
+   0.49,
+   0.77
+  ]
+ },
+ "marsshield": {
+  "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars~orig.mp4",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars",
+  "from": 32.3,
+  "to": 36.6,
+  "crop": [
+   0.23,
+   0.1,
+   0.8,
+   0.67
+  ]
+ },
+ "farfall": {
+  "url": "https://images-assets.nasa.gov/video/GSFC_20180313_Jupiter_m12878_GreatRedSpot/GSFC_20180313_Jupiter_m12878_GreatRedSpot~orig.mp4",
+  "kind": "clip",
+  "credit": "NASA/GSFC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot",
+  "from": 2.2,
+  "to": 15.6,
+  "sim": true
+ },
+ "grsdark": {
+  "url": "https://images-assets.nasa.gov/video/GSFC_20180313_Jupiter_m12878_GreatRedSpot/GSFC_20180313_Jupiter_m12878_GreatRedSpot~orig.mp4",
+  "kind": "clip",
+  "credit": "NASA/GSFC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot",
+  "from": 16,
+  "to": 20.2,
+  "sim": true
+ },
+ "grsfly": {
+  "url": "https://images-assets.nasa.gov/video/GSFC_20180313_Jupiter_m12878_GreatRedSpot/GSFC_20180313_Jupiter_m12878_GreatRedSpot~orig.mp4",
+  "kind": "clip",
+  "credit": "NASA/GSFC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot",
+  "from": 33,
+  "to": 41.3,
+  "sim": true
+ },
+ "sun": {
+  "url": "https://images-assets.nasa.gov/video/GSFC_20140709_SDO_m11605_Firework_Flare/GSFC_20140709_SDO_m11605_Firework_Flare~orig.mp4",
+  "kind": "clip",
+  "credit": "NASA/SDO/GSFC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/GSFC_20140709_SDO_m11605_Firework_Flare",
+  "from": 29,
+  "to": 36.6
+ },
+ "europa": {
+  "url": "https://images-assets.nasa.gov/image/PIA19048/PIA19048~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SETI Institute",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA19048"
+ },
+ "earthmoon": {
+  "url": "https://images-assets.nasa.gov/image/PIA00342/PIA00342~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL/USGS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00342"
+ },
+ "depl3": {
+  "url": "https://images-assets.nasa.gov/image/s34-71-000ak/s34-71-000ak~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/s34-71-000ak"
+ },
+ "gemir": {
+  "url": "https://storage.noirlab.edu/media/archives/images/large/noirlab2116a.jpg",
+  "kind": "still",
+  "credit": "International Gemini Observatory/NOIRLab/NSF/AURA, M.H. Wong (UC Berkeley) et al. Acknowledgments: M. Zamani",
+  "license": "CC BY 4.0",
+  "page": "https://noirlab.edu/public/images/noirlab2116a/"
+ },
+ "hstvis": {
+  "url": "https://storage.noirlab.edu/media/archives/images/large/noirlab2116b.jpg",
+  "kind": "still",
+  "credit": "NASA/ESA/NOIRLab/NSF/AURA/M.H. Wong and I. de Pater (UC Berkeley) et al. Acknowledgments: M. Zamani",
+  "license": "CC BY 4.0",
+  "page": "https://noirlab.edu/public/images/noirlab2116b/"
+ },
+ "gem19": {
+  "url": "https://storage.noirlab.edu/media/archives/images/large/noirlab2011a.jpg",
+  "kind": "still",
+  "credit": "International Gemini Observatory/NOIRLab/NSF/AURA, M.H. Wong (UC Berkeley) and team. Acknowledgments: Mahdi Zamani",
+  "license": "CC BY 4.0",
+  "page": "https://noirlab.edu/public/images/noirlab2011a/"
+ },
+ "plunge": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia22/pia22176/PIA22176.mp4",
+  "kind": "clip",
+  "credit": "Enhanced image by Gerald Eichstädt / Justin Cowart based on images provided courtesy of NASA/JPL-Caltech/SwRI/MSSS",
+  "license": "NASA/JPL Photojournal release",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA22176",
+  "sim": true,
+  "crop": [
+   0.12,
+   0.06,
+   1,
+   0.94
+  ],
+  "to": 62.5
+ },
+ "grsrot": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia22/pia22178/PIA22178.mov",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstadt/Justin Cowart",
+  "license": "NASA/JPL Photojournal release",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA22178",
+  "sim": true
+ },
+ "mwr": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24961/PIA24961.mp4",
+  "kind": "clip",
+  "credit": "NASA-JPL/SwRI/Univ. Leicester",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24961"
+ },
+ "jet": {
+  "url": "https://images-assets.nasa.gov/video/GSFC_20120313_Jupiter_m10927_Weather/GSFC_20120313_Jupiter_m10927_Weather~orig.mov",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech/SSI/GSFC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/GSFC_20120313_Jupiter_m10927_Weather",
+  "from": 19,
+  "to": 24.6
+ },
+ "gendes": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/july/Genesisimpact_nasa_960.jpg",
+  "kind": "still",
+  "credit": "USAF 388th Range Squadron/NASA",
+  "license": "PD",
+  "page": "https://science.nasa.gov/image-article/apod-2026-july-19-flying-saucer-crash-lands-in-utah-desert/"
+ },
+ "genclose": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Closeup_of_Genesis_Capsule_Shortly_After_Return_return3.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://commons.wikimedia.org/wiki/File:Closeup_of_Genesis_Capsule_Shortly_After_Return_return3.jpg"
+ },
+ "genside": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Genesis_Capsule_Shortly_After_Return_D2006_0509_S005.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://commons.wikimedia.org/wiki/File:Genesis_Capsule_Shortly_After_Return_D2006_0509_S005.jpg"
+ },
+ "genarr": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Genesis_Collector_Array.jpg/960px-Genesis_Collector_Array.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://commons.wikimedia.org/wiki/File:Genesis_Collector_Array.jpg"
+ },
+ "genfrag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Genesis_Collector_Fragments_Sorted_by_Material_Composition_DSC_3066_large.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://commons.wikimedia.org/wiki/File:Genesis_Collector_Fragments_Sorted_by_Material_Composition_DSC_3066_large.jpg"
+ },
+ "hst95": {
+  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1995/11/STScI-01EVVG030TWTYRDQ577FJ608F2.tif?w=2000&format=jpg",
+  "kind": "still",
+  "credit": "Reta Beebe and Amy Simon (New Mexico State Univ.), and NASA",
+  "license": "PD",
+  "page": "https://science.nasa.gov/missions/hubble/hubble-views-the-galileo-probe-entry-site-on-jupiter/"
+ },
+ "site95": {
+  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1995/11/STScI-01EVVG08JSM5PCAN06831FDX5N.tif?w=2000&format=jpg",
+  "kind": "still",
+  "credit": "Reta Beebe and Amy Simon (New Mexico State Univ.), and NASA",
+  "license": "PD",
+  "page": "https://science.nasa.gov/missions/hubble/hubble-views-the-galileo-probe-entry-site-on-jupiter/"
+ },
+ "gencap1": {
+  "url": "https://images-assets.nasa.gov/image/KSC-01pp1072/KSC-01pp1072~large.jpg",
+  "kind": "still",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/KSC-01pp1072"
+ },
+ "gencap2": {
+  "url": "https://images-assets.nasa.gov/image/KSC-01pp1073/KSC-01pp1073~large.jpg",
+  "kind": "still",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/KSC-01pp1073"
+ },
+ "ksc2": {
+  "url": "https://images-assets.nasa.gov/image/S89-42091/S89-42091~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/S89-42091"
  }
 }

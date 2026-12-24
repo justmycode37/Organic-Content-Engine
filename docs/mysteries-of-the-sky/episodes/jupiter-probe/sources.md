@@ -22,7 +22,7 @@ All opened 2026-12-24. "Ames" pages are the NASA Ames Galileo Probe site of 1995
 | New York–Los Angeles under 90 s | own arithmetic | 3,940 km / 47.4 km/s = 83 s |
 | Hardest entry | NASA 96-10 https://nssdc.gsfc.nasa.gov/planetary/text/gal_probe_conf.txt | "most difficult planetary atmospheric entry ever attempted" |
 | Parachute 53 s late, start at 0.35 bar; reason unknown then | Ames first_science_summary.html | "53 seconds late"; 0.35 instead of 0.1 bar |
-| Cross-wired switches | J. Young, Novack, NASA MSFC, Nov 2017 https://ntrs.nasa.gov/api/citations/20170012469/downloads/20170012469.pdf | "High G and low G g-switches cross-wired. Parachute deployed at wrong altitude but mission still successful." |
+| Cross-wired switches | Aaron Young, NASA, slides of Nov 2017 https://ntrs.nasa.gov/api/citations/20170012469/downloads/20170012469.pdf | "High G and low G g-switches cross-wired. Parachute deployed at wrong altitude but mission still successful." |
 | Orbiter 215,000 km above | Ames probe_events.html | 134,000 miles |
 | Signal needs 52 min; confirmation 3:04–3:08 pm PST | Ames key_times.html | 23:04–23:08 GMT, Earth received |
 | The probe's hour was almost up when Earth heard | own arithmetic | entry 22:04:44 UT + 61.4 min = 23:06 UT |
@@ -43,3 +43,26 @@ All opened 2026-12-24. "Ames" pages are the NASA Ames Galileo Probe site of 1995
 **Often told wrongly:** the probe was not crushed at 58 minutes (its radio overheated); it did not land; 22 bar was not its end, only its last word. The melting sequence is an estimate, nobody measured it.
 
 **Not settled:** the water in all of Jupiter. New papers of 2026 disagree; not opened, so not quoted.
+
+## Pictures from other missions, labelled on screen
+
+| Picture | Source | Terms |
+|---|---|---|
+| Plasma outside Orion's window, December 2022 | https://images.nasa.gov/details/art001m1203451716 | NASA |
+| Parachute opening and heat shield falling on Mars, February 2021 | NASA image library, "Perseverance Rover's Descent and Touchdown on Mars", JPL-20210222-M2020f-0001 | NASA/JPL-Caltech |
+| Sun in ultraviolet, 2014 | https://images.nasa.gov/details/GSFC_20140709_SDO_m11605_Firework_Flare | NASA/SDO/GSFC |
+| Flight to Jupiter and over the Great Red Spot (simulation) | https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot | NASA/GSFC |
+| Juno flight film PIA25723 | https://photojournal.jpl.nasa.gov/catalog/PIA25723 | The page names no licence. Credit as on the page: Image data: NASA/JPL-Caltech/SwRI/MSSS, Image processing: Gerald Eichstädt |
+| Juno flight film PIA22906 | https://photojournal.jpl.nasa.gov/catalog/PIA22906 | The page names no licence. Credit as on the page: Enhanced image by Gerald Eichstädt based on images provided courtesy of NASA/JPL-Caltech/SwRI/MSSS |
+| Flight into the Great Red Spot, PIA22176 (simulation on a real Juno picture) | https://photojournal.jpl.nasa.gov/catalog/PIA22176 | The page names no licence. Credit as on the page: Enhanced image by Gerald Eichstädt / Justin Cowart based on images provided courtesy of NASA/JPL-Caltech/SwRI/MSSS |
+| Winds of the Great Red Spot, PIA22178 (simulation on a real Juno picture) | https://photojournal.jpl.nasa.gov/catalog/PIA22178 | NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstadt/Justin Cowart |
+| Lightning, PIA24301 | https://photojournal.jpl.nasa.gov/catalog/PIA24301 | NASA/JPL-Caltech/SSI/SwRI/MSSS/ASI/INAF/JIRAM/Björn Jónsson, CC BY |
+| Jupiter in microwaves, PIA24961 | https://photojournal.jpl.nasa.gov/catalog/PIA24961 | NASA-JPL/SwRI/Univ. Leicester |
+| Jupiter in infrared, 11 Jan 2017 (Gemini) | https://noirlab.edu/public/images/noirlab2116a/ | CC BY 4.0, full credit visible: International Gemini Observatory/NOIRLab/NSF/AURA, M.H. Wong (UC Berkeley) et al. Acknowledgments: M. Zamani |
+| Jupiter in visible light, 11 Jan 2017 (Hubble): same face, same scale | https://noirlab.edu/public/images/noirlab2116b/ | CC BY 4.0: NASA/ESA/NOIRLab/NSF/AURA/M.H. Wong and I. de Pater (UC Berkeley) et al. Acknowledgments: M. Zamani |
+| Jupiter in infrared, 29 May 2019 (Gemini) | https://noirlab.edu/public/images/noirlab2011a/ | CC BY 4.0: International Gemini Observatory/NOIRLab/NSF/AURA, M.H. Wong (UC Berkeley) and team. Acknowledgments: Mahdi Zamani |
+| Where the probe came down, October 1995 (Hubble). The predicted entry site is the exact center of the close-up | https://science.nasa.gov/missions/hubble/hubble-views-the-galileo-probe-entry-site-on-jupiter/ | Reta Beebe and Amy Simon (New Mexico State Univ.), and NASA |
+| Rotating Jupiter (Cassini pictures) | https://images.nasa.gov/details/GSFC_20120313_Jupiter_m10927_Weather | NASA/JPL-Caltech/SSI/GSFC |
+| Genesis before launch, 2001 | https://images.nasa.gov/details/KSC-01pp1072 and /KSC-01pp1073 | NASA/KSC |
+| Genesis wreck in the Utah desert, 8 Sep 2004 | https://science.nasa.gov/image-article/apod-2026-july-19-flying-saucer-crash-lands-in-utah-desert/ ; Wikimedia Commons "Closeup of Genesis Capsule Shortly After Return return3.jpg" and "Genesis Capsule Shortly After Return D2006 0509 S005.jpg" | USAF 388th Range Squadron/NASA; NASA (public domain) |
+| Genesis collectors before launch and sorted fragments | Wikimedia Commons "Genesis Collector Array.jpg"; "Genesis Collector Fragments Sorted by Material Composition DSC 3066 large.jpg" | NASA/JPL; NASA (public domain) |
