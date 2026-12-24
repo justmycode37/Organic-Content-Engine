@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""sky: makes Mysteries of the Sky films on Google Colab. The Mac only holds text, voice takes, contact sheets and the finished files.
+
+  sky fetch  SLUG [ids]              download what assets.json lists (on Colab); contact sheets arrive in ~/.cache/mots-tools/s4/SLUG/look/
+  sky zoom   SLUG ASSET T0 T1 [N]    closer contact sheet of one clip -> look/ASSET-zoom.jpg
+  sky check  SLUG UNIT [v]           cues, timing, long shots (v: list every shot). UNIT = film, short-a, short-b, short-c
+  sky stills SLUG UNIT [12 15-20]    one picture per shot -> out/UNIT/stills-NN.jpg   (fast; use it before every render)
+  sky render SLUG UNIT               full render -> out/UNIT/preview.mp4, sheet-NN.jpg, qa.json, film.srt
+  sky frames SLUG UNIT T0 T1 [N]     N pictures of the rendered film between two times -> out/UNIT/frames-T0-T1.jpg
+  sky heard  SLUG UNIT               transcribes the voice takes, writes their word timings and lists every difference from the script
+  sky final  SLUG UNIT               pulls film.mp4 (full quality)
+  sky up NAME [colab options] | sky setup NAME | sky status | sky down NAME      (lead only)
+
+SLUG folder: docs/mysteries-of-the-sky/episodes/SLUG   Voice takes: ~/.cache/mots-tools/s4/SLUG/voice/UNIT/NN.mp3 + NN.words.json"""
+import json, os, random, subprocess, sys, time, hashlib
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]; ENG = Path(__file__).resolve().parent; H = Path.home()
+CO = H / '.cache/mots-tools/colab'; W = H / '.cache/mots-tools/s4'; COLAB = H / '.cache/sf-tools/colab/bin/colab'; CFG = CO / 'ssh_config'; MAP = CO / 'machines.json'
+R = '/content/mots'
+
+
+def sh(*a, check=True, t=600, **k):
+    r = subprocess.run([str(x) for x in a], text=True, capture_output=True, timeout=t, **k)
+    if check and r.returncode: raise SystemExit(f'{" ".join(map(str, a))[:160]}\n{(r.stderr or r.stdout)[-1500:]}')
+    return r
+
+
+def reset(m, k):
+    """All agents share one connection: drop it only when it is dead, or as a last resort."""
+    dead = sh('ssh', '-F', CFG, '-O', 'check', m, check=False, t=30).returncode
+    if dead or k >= 2: sh('ssh', '-F', CFG, '-O', 'exit', m, check=False, t=30)
+    time.sleep(3 + 5 * k + random.random() * 4)
+
+
+def ssh(m, cmd, check=True, t=600):
+    for k in range(4):
+        try: r = sh('ssh', '-F', CFG, m, cmd, check=False, t=t)
+        except subprocess.TimeoutExpired: reset(m, k); continue
+        if r.returncode != 255: break
+        reset(m, k)
+    else: raise SystemExit(f'machine {m} does not answer; tell the lead')
+    if check and r.returncode: raise SystemExit((r.stdout + r.stderr)[-2500:])
+    return r
+
+
+def rsync(m, src, dst, *opt, up=True, strict=False):
+    for k in range(4):
+        try: r = sh('rsync', '-rltz', '-e', f'ssh -F {CFG}', *opt, src if up else f'{m}:{src}', f'{m}:{dst}' if up else dst, check=False, t=1800)
+        except subprocess.TimeoutExpired: reset(m, k); continue
+        if r.returncode in ((0,) if strict else (0, 23, 24)): return r
+        if r.returncode in (23, 24): break
+        reset(m, k)
+    raise SystemExit(f'transfer failed: {src}')
+
+
+def machine(slug):
+    M = json.loads(MAP.read_text()); return M['slugs'].get(slug) or M['default']
+
+
+def push(m, slug):
+    ep = ROOT / 'docs/mysteries-of-the-sky/episodes' / slug
+    if not ep.exists(): raise SystemExit(f'no folder {ep}')
+    (W / slug / 'voice').mkdir(parents=True, exist_ok=True); (W / slug / 'music').mkdir(exist_ok=True)
+    ssh(m, f'mkdir -p {R}/{slug}/src {R}/{slug}/voice {R}/{slug}/music {R}/engine {R}/_lib'); rsync(m, f'{ENG}/', f'{R}/engine/', '--exclude=node_modules', '--exclude=__pycache__')
+    rsync(m, f'{ep}/', f'{R}/{slug}/src/'); rsync(m, f'{W}/{slug}/voice/', f'{R}/{slug}/voice/', '--delete'); rsync(m, f'{W}/{slug}/music/', f'{R}/{slug}/music/')
+
+
+def job(m, slug, cmd, lane):
+    """Runs detached on the machine, so a dropped connection never kills it. lane: heavy (one at a time) or light."""
+    i = hashlib.sha1(f'{time.time()}{slug}{cmd}'.encode()).hexdigest()[:10]; d = f'{R}/_jobs/{i}'; slots = dict(heavy=1, light=2, fetch=4)[lane]
+    env = f'export SKY_LIB={R}/_lib SKY_FONT={R}/_lib/fonts/Archivo.ttf CHROME={R}/_lib/chrome PATH=$PATH:/usr/local/bin:/tools/node/bin'
+    pick = f'while :; do for s in $(seq {slots}); do exec 9>/tmp/{lane}.$s; flock -n 9 && break 2; done; sleep 2; done'
+    script = f'echo $$ > {d}/pid; {env}; {pick}; echo started > {d}/state; cd {R}; {cmd} > {d}/log 2>&1; echo $? > {d}/rc'
+    ssh(m, f"mkdir -p {d}; cat > {d}/run.sh <<'E_O_F'\n{script}\nE_O_F\nsetsid nohup bash {d}/run.sh </dev/null >/dev/null 2>&1 &"); t0 = time.time(); told = False; gone = 0
+    while True:
+        r = ssh(m, f'for i in $(seq 25); do [ -s {d}/rc ] && break; sleep 1; done; cat {d}/state 2>/dev/null; [ -s {d}/rc ] && echo RC $(cat {d}/rc) || kill -0 $(cat {d}/pid) 2>/dev/null || echo GONE; true', t=90).stdout
+        if 'RC ' in r: break
+        if 'GONE' in r:
+            gone += 1
+            if gone > 2: raise SystemExit('the job was killed on the machine; try again, and tell the lead if it happens twice')
+        if 'started' not in r and not told and time.time() - t0 > 60: print('waiting for a free slot on the machine...', flush=True); told = True
+    print(ssh(m, f'cat {d}/log').stdout.strip()); rc = int(r.split('RC ')[1].split()[0]); print(f'[{time.time() - t0:.0f} s]')
+    return rc
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ('-h', 'help', '--help'): return print(__doc__)
+    c = a[0]; MAP.exists() or MAP.write_text(json.dumps(dict(default='mots1', slugs={})))
+    if c == 'up':
+        r = subprocess.run([str(COLAB), 'new', '-s', a[1], *a[2:]], capture_output=True, text=True); print('\n'.join(l for l in r.stdout.splitlines() if '[colab]' in l)[-600:]); return
+    if c == 'setup':
+        ssh(a[1], f'mkdir -p {R}/engine {R}/_lib'); rsync(a[1], f'{ENG}/', f'{R}/engine/', '--exclude=node_modules', '--exclude=__pycache__'); rsync(a[1], f'{W}/_lib/', f'{R}/_lib/')
+        print(ssh(a[1], f'bash {R}/engine/setup.sh', t=900).stdout[-800:]); return
+    if c == 'down': return print(sh(COLAB, 'stop', '-s', a[1], check=False).stdout[-300:])
+    if c == 'status':
+        print(sh(COLAB, 'sessions', check=False).stdout[-700:]); print(MAP.read_text())
+        for m in sorted({json.loads(MAP.read_text())['default'], *json.loads(MAP.read_text())['slugs'].values()}): print(m, ssh(m, 'uptime; df -h /content | tail -1', check=False).stdout)
+        return
+    slug, rest = a[1], a[2:]; m = machine(slug) if c != 'heard' else json.loads(MAP.read_text()).get('listen') or machine(slug); L = W / slug; E = f'{R}/{slug}'; push(m, slug); (L / 'look').mkdir(exist_ok=True); py = f'python3 {R}/engine/skyfilm.py'
+    if c == 'fetch':
+        rc = job(m, slug, f'flock /tmp/fetch-{slug} python3 {R}/engine/fetch.py {E} {" ".join(rest)}', 'fetch'); rsync(m, f'{E}/look/', f'{L}/look/', up=False); print(f'pictures: {L}/look/'); sys.exit(rc)
+    if c == 'zoom':
+        rc = job(m, slug, f'python3 {R}/engine/fetch.py {E} --sheet {" ".join(rest)}', 'light'); rsync(m, f'{E}/look/{rest[0]}-zoom.jpg', f'{L}/look/', up=False); print(f'{L}/look/{rest[0]}-zoom.jpg'); sys.exit(rc)
+    if c in ('stills', 'render', 'frames', 'check', 'heard', 'final'):
+        unit = rest[0]; o = L / 'out' / unit; o.mkdir(parents=True, exist_ok=True); args = ' '.join(rest[1:])
+        if c == 'final': (o / 'film.mp4').unlink(missing_ok=True); rsync(m, f'{E}/out/{unit}/film.mp4', f'{o}/', up=False, strict=True); print(o / 'film.mp4', f'{(o / "film.mp4").stat().st_size / 1e6:.0f} MB'); return
+        rc = job(m, slug, f'python3 {R}/engine/heard.py {E} {unit} {args}' if c == 'heard' else f'{py} {c} {E} {unit} {args}', 'heavy' if c == 'render' else 'light')
+        if c == 'heard': ssh(m, f'mkdir -p {E}/heard/{unit}'); rsync(m, f'{E}/heard/{unit}/', f'{L}/voice/{unit}/', '--ignore-existing', up=False); ssh(m, f'rm -rf {E}/heard/{unit}')
+        if c in ('stills', 'frames', 'render') and not rc:
+            if c == 'stills': [p.unlink() for p in o.glob('stills-*.jpg')]
+            if c == 'render': [p.unlink() for p in o.glob('sheet-*.jpg')]
+            rsync(m, f'{E}/out/{unit}/', f'{o}/', '--exclude=film.mp4', '--exclude=mix.m4a', '--exclude=list.txt', '--exclude=*.f32', up=False); print(f'results: {o}/')
+        sys.exit(rc)
+    raise SystemExit(__doc__)
+
+
+main()
