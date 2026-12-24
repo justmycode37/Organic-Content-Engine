@@ -141,7 +141,7 @@
  },
  "st_annot": {
   "url": "https://images-assets.nasa.gov/image/art002e016252_impactflash_annotation_cropped/art002e016252_impactflash_annotation_cropped~orig.jpg",
-  "credit": "NASA",
+  "credit": "NASA/CSA",
   "license": "PD",
   "page": "https://images.nasa.gov/details/art002e016252_impactflash_annotation_cropped"
  },
@@ -631,12 +631,11 @@
  },
  "thick": {
   "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004000/a004014/boug_thick_1080p30.mov",
-  "credit": "NASA/GSFC/MIT, GRAIL",
+  "credit": "GRAIL data \u00b7 NASA/GSFC/MIT",
   "license": "PD",
   "page": "https://svs.gsfc.nasa.gov/4014",
   "from": 0,
   "to": 20,
-  "sim": true,
   "crop": [
    0.51,
    0.15,
@@ -738,5 +737,17 @@
   "credit": "NASA",
   "license": "PD",
   "page": "https://images.nasa.gov/details/_art002m1201002333A_SHARED_ART-SAW1_2026_100_2333A"
+ },
+ "st_ecl17": {
+  "url": "https://images-assets.nasa.gov/image/NHQ201708210100/NHQ201708210100~large.jpg",
+  "credit": "NASA/Aubrey Gemignani",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/NHQ201708210100"
+ },
+ "st_met": {
+  "url": "https://images-assets.nasa.gov/image/PIA22245/PIA22245~large.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/PIA22245"
  }
 }

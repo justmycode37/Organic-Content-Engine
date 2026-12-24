@@ -11,22 +11,20 @@
  ],
  "shots": [
   {
-   "clip": "flash13",
-   "in": 0.1,
-   "speed": 0.45,
+   "clip": "hit",
+   "in": 5.0,
+   "speed": 0.5,
    "smooth": true,
-   "shake": 10,
-   "ease": "out",
    "move": [
     [
-     0.7,
+     0.56,
      0.6,
      1.0
     ],
     [
-     0.79,
-     0.67,
-     1.6
+     0.56,
+     0.6,
+     1.12
     ]
    ],
    "text": [
@@ -35,58 +33,48 @@
      "size": "xl",
      "pos": [
       0.5,
-      0.24
+      0.185
      ]
     }
-   ],
-   "sfx": [
-    "boom"
-   ],
-   "mark": [
-    {
-     "kind": "ring",
-     "x": 0.793,
-     "y": 0.675,
-     "r": 0.035
-    }
-   ]
-  },
-  {
-   "at": "smash",
-   "clip": "hit",
-   "in": 4.9,
-   "speed": 0.8,
-   "move": [
-    [
-     0.56,
-     0.6,
-     1.0
-    ],
-    [
-     0.56,
-     0.6,
-     1.1
-    ]
    ],
    "sfx": [
     "hit_orch"
    ]
   },
   {
-   "at": "In April",
-   "clip": "fset",
-   "in": 40,
-   "speed": 14,
+   "at": "smash",
+   "clip": "mo",
+   "in": 66.72,
+   "speed": 1.2,
+   "shake": 6,
    "move": [
     [
-     0.72,
+     0.5,
      0.5,
      1.0
     ],
     [
-     0.74,
+     0.52,
+     0.55,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "In April",
+   "clip": "earthset_v",
+   "in": 8,
+   "speed": 4,
+   "move": [
+    [
      0.5,
-     1.1
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
     ]
    ]
   },
@@ -122,28 +110,7 @@
      [
       1,
       "flashed."
-     ]
-    ],
-    "z": [
-     1.5,
-     1.6
-    ],
-    "at": [
-     0.42,
-     0.53
-    ],
-    "hold": 0.6,
-    "ring": true
-   },
-   "sfx": [
-    "hit_orch"
-   ]
-  },
-  {
-   "at": "Then it flashed",
-   "draw": "flash",
-   "args": {
-    "f": [
+     ],
      [
       2,
       "flashed again"
@@ -151,27 +118,54 @@
     ],
     "z": [
      1.5,
-     1.6
+     1.7
     ],
     "at": [
-     0.4,
+     0.41,
      0.53
     ],
     "hold": 0.6,
     "ring": true
-   }
+   },
+   "sfx": [
+    {
+     "n": "hit_orch",
+     "at": "flashed."
+    },
+    {
+     "n": "hit_orch",
+     "at": "flashed again",
+     "gain": -3
+    }
+   ]
   },
   {
    "at": "They counted five",
-   "clip": "cheer",
-   "in": 8.3,
+   "still": "st_annot",
+   "move": [
+    [
+     0.5,
+     0.68,
+     1.12
+    ],
+    [
+     0.5,
+     0.68,
+     1.2
+    ]
+   ],
+   "fit": "contain",
+   "grade": {
+    "exposure": 1.1,
+    "gamma": 1.25
+   },
    "text": [
     {
      "s": "5 FLASHES",
      "size": "xl",
      "pos": [
       0.5,
-      0.2
+      0.165
      ]
     }
    ],
@@ -181,36 +175,16 @@
   },
   {
    "at": "Every one was",
-   "still": "st_annot",
-   "move": [
-    [
-     0.47,
-     0.58,
-     1.0
-    ],
-    [
-     0.48,
-     0.62,
-     1.4
-    ]
-   ],
-   "text": [
-    {
-     "s": "5 CM / 2 INCHES",
-     "size": "l",
-     "pos": [
-      0.5,
-      0.2
-     ],
-     "at": "a couple"
-    }
-   ]
+   "draw": "stone"
   },
   {
    "at": "landing at",
    "clip": "ev_small",
    "in": 3,
    "speed": 1.5,
+   "grade": {
+    "exposure": -0.6
+   },
    "text": [
     {
      "s": "{} MPH",
@@ -222,7 +196,7 @@
      "count": {
       "from": 0,
       "to": 45000,
-      "dur": 1.4
+      "dur": 0.9
      }
     }
    ]
@@ -267,18 +241,17 @@
   },
   {
    "at": "The same kind",
-   "clip": "reentry",
-   "in": 60,
+   "still": "st_blue",
    "move": [
     [
-     0.6,
-     0.5,
+     0.45,
+     0.42,
      1.0
     ],
     [
-     0.6,
-     0.6,
-     1.15
+     0.5,
+     0.45,
+     1.3
     ]
    ]
   },

@@ -28,7 +28,8 @@ Rules for this film: the flashes were seen during the **eclipse**, about 77 minu
 | 01 | five confirmed; Koch's search 22:57-23:22 UTC, no definitive flash outside the eclipse | R1, R6 |
 | 02 | diameter 3,474 km; about 40 min without radio | R1, R5 |
 | 03 | Earthset 6:41 pm, signal lost 6:44 pm | R1, R5, image captions |
-| 04 | lava plains 30 % near, 2 % far | R12 |
+| 04 | lava plains 30 % near, 2 % far | R12, opened again 2026-12-24: "30 percent of the nearside and 2 percent of the farside" |
+| 05 | Koch's tape, played from 27.85 s to 45.95 s without a cut, with her own caveat ("a little bit", "I would be able to see something bright") | R6 art002a000014 |
 | 04 | Vavilov quote ("came and slapped itself down right on top of that other crater") | R1 |
 | 04 | Orientale never seen in sunlight by Apollo crews; about 600 miles | R1, caption art002e009562 |
 | 05 | 6,544 km (4,067 mi) at 7:01 pm; 252,756 mi from Earth at 7:02 pm | R1, R5 |
@@ -41,8 +42,18 @@ Rules for this film: the flashes were seen during the **eclipse**, about 77 minu
 | 10 | 2013: 40 kg, 56,000 mph, 4th-magnitude star for about 1 s; crater 18 m | R8, R9 |
 | 10 | April's craters too small for the orbiter | R1 |
 | 11 | equal hits "likely"; lava filled the near side; thicker far crust, reason unknown | R10, R11 |
+| 09 | Apollo crews saw light flashes too, even with their eyes closed | R17, opened again 2026-12-24: "seeing flashes while they are in space, even when their eyes are closed. Neil Armstrong and Buzz Aldrin both reported these flashes", then Apollo 12, 13 and later |
 | 11 | Earth as a negligible shield (about 4 of 41,000 square degrees) | own arithmetic: Earth is about 2 degrees wide seen from the Moon, 3 to 4 of the sky's 41,253 square degrees; R10 |
 | 12 | 33 metric tons a day | R14 |
+
+## Extra footage, stage 2 (all NASA, images.nasa.gov)
+- "Artemis II For All Humanity": suited crew before launch (names checked against the flags and patches on the suits), launch, cabin, separation, re-entry cockpit. Parts with other owners' credits are not used.
+- jsc2026m000089 "Artemis II Moments Around the Moon": cabin and Houston.
+- ArtemisIIEclipseVideo: surface of the Sun.
+- art002m1201002333A: capsule leaving the service module.
+- Stage 3: NHQ201708210100 (total solar eclipse of 21 August 2017 over Oregon, NASA/Aubrey Gemignani); PIA22245 (a slice of a real meteorite from Mars in a hand, NASA/JPL-Caltech; JPL images may be used with credit). The slice shows the size, it is not one of the April stones.
+- The parachutes at the end: jsc2026m000089, no other owner's credit in that part.
+Cabin shots are illustrations of life on board, not of the minute being told.
 
 ## Not known / left out
 - Which spot each flash hit: only the crew's hand-drawn marks.
