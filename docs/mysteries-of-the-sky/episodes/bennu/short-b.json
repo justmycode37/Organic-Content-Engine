@@ -2,16 +2,17 @@
  "format": "short",
  "title": "One Tap Did This to an Asteroid",
  "accent": "#ffb547",
- "tail": 0.6,
- "music": [{"file": "s", "at": 0}],
+ "tail": 1.6,
+ "music": [{"file": "s", "at": 0, "in": 12}],
  "shots": [
-  {"still": "sitebefore", "move": [[0.4, 0.42, 1.0], [0.4, 0.42, 1.12]], "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "BEFORE", "pos": [0.5, 0.17], "size": "xl", "at": 0}},
-  {"at": "And this is", "still": "siteafter", "move": [[0.4, 0.42, 1.0], [0.4, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.41, "y": 0.42, "r": 0.075}, "grade": {"contrast": 1.4, "exposure": -0.2}, "fx": "flash", "sfx": "boom", "text": {"s": "AFTER", "pos": [0.5, 0.17], "size": "xl", "at": 0, "color": "accent"}},
-  {"at": "The tap was", "clip": "tag", "in": 4.9, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.46, 0.5, 1.1], [0.46, 0.53, 1.35]], "text": {"s": "one tap", "pos": [0.5, 0.17], "size": "xl", "at": "+0.3"}, "sfx": {"n": "impact_deep", "at": "+1.2"}},
-  {"at": "The hole is", "compare": ["sitebefore", "siteafter"], "wipe": "hole is|+0.3", "move": [[0.4, 0.42, 1.0], [0.4, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.41, "y": 0.42, "r": 0.075, "at": "eight metres"}, "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "8 m wide", "pos": [0.5, 0.17], "size": "xl", "at": "eight metres", "color": "accent"}, "sfx": "whoosh"},
-  {"at": "And this boulder", "clip": "tag", "in": 7.0, "speed": 0.45, "smooth": true, "grade": {"contrast": 1.12, "exposure": 0.12}, "sfx": {"n": "debris"}},
-  {"at": "seems to have", "clip": "scisink", "in": 36, "grade": {"contrast": 1.08, "sat": 1.18}, "text": {"s": "thrown 12 m", "pos": [0.5, 0.17], "size": "xl", "at": "flown twelve"}},
-  {"at": "One tap Look", "still": "sitebefore", "move": [[0.4, 0.42, 1.0], [0.4, 0.42, 1.12]], "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "BEFORE", "pos": [0.5, 0.17], "size": "xl", "at": 0}},
-  {"at": "Look again", "still": "siteafter", "move": [[0.4, 0.42, 1.0], [0.4, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.41, "y": 0.42, "r": 0.075}, "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "AFTER", "pos": [0.5, 0.17], "size": "xl", "at": 0, "color": "accent"}}
+  {"clip": "tag", "in": 6.95, "speed": 0.8, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.48, 0.45, 1], [0.48, 0.5, 1.12]], "sfx": ["boom", {"n": "debris", "gain": -3}], "text": [{"s": "ONE TAP", "pos": [0.5, 0.17], "size": "xl"}, {"s": "DID THIS", "pos": [0.5, 0.245], "size": "xl", "color": "accent"}]},
+  {"at": "This is an|-0.06", "still": "sitebefore", "move": [[0.445, 0.42, 1.0], [0.445, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.448, "y": 0.41, "r": 0.075}, "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "BEFORE", "pos": [0.5, 0.17], "size": "xl", "at": 0}},
+  {"at": "And this is", "still": "siteafter", "move": [[0.445, 0.42, 1.0], [0.445, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.448, "y": 0.41, "r": 0.075}, "grade": {"contrast": 1.4, "exposure": -0.2}, "fx": "flash", "sfx": "boom", "text": {"s": "AFTER", "pos": [0.5, 0.17], "size": "xl", "at": 0, "color": "accent"}},
+  {"at": "The tap was", "clip": "tag", "in": 4.9, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.46, 0.5, 1.1], [0.46, 0.53, 1.35]], "text": {"s": "one tap", "pos": [0.5, 0.17], "size": "xl", "at": 0}, "sfx": {"n": "impact_deep", "at": "+0.9"}},
+  {"at": "The hole is", "compare": ["sitebefore", "siteafter"], "wipe": "hole is|+0.1", "move": [[0.445, 0.42, 1.0], [0.445, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.448, "y": 0.41, "r": 0.075, "at": "eight metres|-0.3"}, "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "8 m wide", "pos": [0.5, 0.17], "size": "xl", "at": "eight metres|-0.3", "color": "accent"}, "sfx": "whoosh"},
+  {"at": "And this boulder", "draw": "thrown", "args": {"images": ["sitebefore"]}, "text": {"s": "BEFORE", "pos": [0.5, 0.17], "size": "xl", "at": 0}},
+  {"at": "seems to have", "draw": "thrown", "args": {"after": 1, "images": ["siteafter"]}, "text": {"s": "about 12 m", "pos": [0.5, 0.17], "size": "xl", "at": "flown twelve", "color": "accent"}, "sfx": {"n": "debris", "gain": -2}},
+  {"at": "One tap Look", "still": "sitebefore", "move": [[0.445, 0.42, 1.0], [0.445, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.448, "y": 0.41, "r": 0.075}, "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "BEFORE", "pos": [0.5, 0.17], "size": "xl", "at": 0}},
+  {"at": "Look again", "still": "siteafter", "move": [[0.445, 0.42, 1.0], [0.445, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.448, "y": 0.41, "r": 0.075}, "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "AFTER", "pos": [0.5, 0.17], "size": "xl", "at": 0, "color": "accent"}}
  ]
 }

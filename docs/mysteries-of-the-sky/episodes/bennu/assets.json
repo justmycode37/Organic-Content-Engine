@@ -580,5 +580,53 @@
   "from": 27.9,
   "to": 31,
   "art": true
+ },
+ "stone1": {
+  "url": "src:stone1.jpg",
+  "credit": "NASA/Goddard/University of Arizona",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/31244/"
+ },
+ "stone2": {
+  "url": "src:stone2.jpg",
+  "credit": "NASA/Goddard/University of Arizona",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/31244/"
+ },
+ "stone3": {
+  "url": "src:stone3.jpg",
+  "credit": "NASA/Goddard/University of Arizona",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/31244/"
+ },
+ "stone4": {
+  "url": "src:stone4.jpg",
+  "credit": "NASA/Goddard/University of Arizona",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/31244/"
+ },
+ "stone5": {
+  "url": "src:stone5.jpg",
+  "credit": "NASA/Goddard/University of Arizona",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/31244/"
+ },
+ "stone6": {
+  "url": "src:stone6.jpg",
+  "credit": "NASA/Goddard/University of Arizona",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/31244/"
+ },
+ "stone7": {
+  "url": "src:stone7.jpg",
+  "credit": "NASA/Goddard/University of Arizona",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/31244/"
+ },
+ "pia11688": {
+  "url": "https://images-assets.nasa.gov/image/PIA11688/PIA11688~orig.jpg",
+  "credit": "NASA/JPL/Space Science Institute",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/PIA11688"
  }
 }

@@ -31,6 +31,9 @@ Opened on 2026-12-24 unless marked. "Wording" is the source's own.
 | 25 | Real sound before chapter 4: "... below the 5 meter mark. The hazard map is go for TAG. And we have touchdown!" | [NASA SVS 13741](https://svs.gsfc.nasa.gov/13741/), file 13741_OSIRIS_MSA.mp4, 75.2 to 85.6 s | transcribed with Whisper; no music in the pauses (digital silence) |
 | 26 | Before and after pictures, size of the ring | [NASA SVS 13837](https://svs.gsfc.nasa.gov/13837/) | order checked against the "Before TAG" and "After TAG" labels of the flyover film; ring = 8 m on the 10 m scale bar of the scale version, position by eye |
 | 27 | The pale stone ringed in the tray | [NASA SVS 15124](https://svs.gsfc.nasa.gov/15124/) | position taken from NASA's own ATP graphic |
+| 28 | The boulder ringed at "about 12 m" | 3, before and after picture `nightingale_before-after_tag_v2.gif` | NASA circles the same boulder in both pictures; its circles were matched to our two pictures, which come from the same frames |
+| 29 | Bennu throwing particles is an enhanced composite | [NASA, 19 Mar 2019](https://www.nasa.gov/press-release/nasa-mission-reveals-asteroid-has-big-surprises) | "created by combining two images", with further processing |
+| 30 | Plumes of Enceladus | [NASA PIA11688](https://photojournal.jpl.nasa.gov/catalog/PIA11688) | Cassini picture, NASA/JPL/Space Science Institute |
 
 ## Often told wrongly
 - ATP was **not** found, only its parts (some headlines, even a press release's first line, say otherwise). No life was found.

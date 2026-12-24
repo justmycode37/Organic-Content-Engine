@@ -10,7 +10,7 @@ The asteroid is called Bennu. It is about half a kilometre wide, roughly the hei
 
 ## 03 · Mount Doom
 
-There were boulders. Everywhere. Lauretta said there was no obvious place to collect a sample anywhere. Then the asteroid began to throw stones. Small rocks were jumping off the ground and out into space. So the team searched for almost two years for one spot clear enough to touch. They found it inside a small crater. It was the size of a small parking lot, and beside it stood a rock as tall as a two-storey building. They called that rock Mount Doom. On the twentieth of October, twenty twenty, the spacecraft started down. Nobody was steering. A radio signal needed more than eighteen minutes to get there, so it had to do this alone. It compared what its camera saw with a map in its memory. If the map said danger, it would back away by itself. For more than four hours it crept closer. It passed Mount Doom. In Colorado, all they could do was listen.
+There were boulders. Everywhere. Lauretta said there was no obvious place to collect a sample anywhere. Then the asteroid began to throw stones. Small rocks were jumping off the ground and out into space. So the team spent a year searching for one spot clear enough to touch. They found it inside a small crater. It was the size of a small parking lot, and beside it stood a rock as tall as a two-storey building. They called that rock Mount Doom. On the twentieth of October, twenty twenty, the spacecraft started down. Nobody was steering. A radio signal needed more than eighteen minutes to get there, so it had to do this alone. It compared what its camera saw with a map in its memory. If the map said danger, it would back away by itself. For more than four hours it crept closer. It passed Mount Doom. In Colorado, all they could do was listen.
 
 ## 04 · No ground
 
@@ -22,7 +22,7 @@ But the arm had come up full. Two days after the touch, the team turned the coll
 
 ## 06 · The wrong wire
 
-On the twenty-fourth of September, twenty twenty-three, the capsule hit the air off California at more than twelve kilometres a second. High up, a small parachute was supposed to open and hold it steady. It did not. In the plans, one word, "main", had meant two different things, and two wires had probably been swapped because of it. So at the moment the small parachute should have opened, the capsule cut it loose instead, still packed inside. The capsule kept falling. Everything now hung on the big one.
+On the twenty-fourth of September, twenty twenty-three, the capsule hit the air off California at more than twelve kilometres a second. High up, a small parachute was supposed to open and hold it steady. It did not. In the plans, one word, "main", had meant two different things, and because of it, two wires had probably been connected the wrong way. So at the moment the small parachute should have opened, the capsule cut it loose instead, still packed inside. The capsule kept falling. Everything now hung on the big one.
 
 ## 07 · Two screws
 
@@ -30,11 +30,11 @@ It opened. The capsule came down in the desert of Utah, more than a minute early
 
 ## 08 · The pour
 
-And this is what they saw. Dust, pebbles and stones, untouched since Bennu. They poured it out, and weighed it. One hundred and twenty-one point six grams. Half of what they had guessed, and twice what they needed. Then it went out, in tiny portions, to laboratories around the world. The first answer was strange. The grains were full of salts, the kind that stay behind when salty water dries up. This dead rubble had once been wet. Not Bennu itself, but the bigger asteroid it came from. And in that old, salty water, something had been going on.
+And this is what they saw. Dust, pebbles and stones, untouched since Bennu. They poured it out, and added it all up. One hundred and twenty-one point six grams. Half of what they had guessed, and twice what they needed. Then it went out, in tiny portions, to laboratories around the world. The first answer was strange. The grains were full of salts, the kind that stay behind when salty water dries up. This dead rubble had once been wet. Not Bennu itself, but the bigger asteroid it came from. And in that old, salty water, something had been going on.
 
 ## 09 · The parts list
 
-In January twenty twenty-five came the list. Life on Earth builds its proteins from twenty small parts, called amino acids. Fourteen of them were in the dust. Our genes are written with five letters, across DNA and its cousin RNA. All five were there. Later came a sugar called ribose, which holds RNA together. But one thing was still missing. Every living cell on Earth runs on the same tiny battery, a molecule called ATP. You are using it right now, to follow this sentence. It has three parts. Two of them had turned up in the dust. The third is a chain made with phosphorus, and nobody had ever found that chain in anything from space.
+In January twenty twenty-five came the list. Life on Earth builds its proteins from twenty small parts, called amino acids. Fourteen of them were in the dust. Our genes are written with five letters, across DNA and its cousin RNA. All five were there. Later came a sugar called ribose, which holds RNA together. But one part had not turned up. Every living cell on Earth runs on the same tiny battery, a molecule called ATP. You are using it right now, to follow this sentence. It has three parts. Two of them had turned up in the dust. The third is a chain made with phosphorus, and nobody had ever found that chain in anything from space.
 
 ## 10 · The pale stone
 

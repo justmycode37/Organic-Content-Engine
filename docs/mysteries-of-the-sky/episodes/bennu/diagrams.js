@@ -34,7 +34,7 @@ export function battery(k) {
   poly(k, xa - 62 * s, y, 100 * s, 6, Math.PI / 6, ICE, on[0]); poly(k, xa + 100 * s, y, 86 * s, 5, 0, ICE, on[0]); poly(k, xr, y, 96 * s, 5, -Math.PI / 2, GOLD, on[1]);
   for (let i = 0; i < 3; i++) { const x = xp + i * 165 * s; if (i) k.line([[x - 105 * s, y], [x - 60 * s, y]], 'rgba(255,255,255,.7)', 9); poly(k, x, y, 60 * s, 30, 0, ROSE, on[2]); k.text('P', x, y + 4, { size: 64 * s, align: 'center', weight: 800, color: on[2] > 0.4 ? '#2a0b08' : 'rgba(255,255,255,.6)' }); }
   const yt = y + 200 * s, lab = (t, x, o, col) => k.text(t, x, yt, { size: 46 * s, align: 'center', weight: 700, color: o > 0.4 ? col : 'rgba(255,255,255,.6)' });
-  lab('adenine', xa, on[0], ICE); lab('ribose', xr, on[1], GOLD); lab(on[2] > 0.4 ? 'phosphorus chain' : 'not found', xp + 165 * s, on[2], ROSE);
+  lab('adenine', xa, on[0], ICE); k.text('a DNA letter', xa, yt + 54 * s, { size: 38 * s, align: 'center', weight: 600, color: on[0] > 0.4 ? ICE : 'rgba(255,255,255,.6)' }); lab('ribose', xr, on[1], GOLD); lab(on[2] > 0.4 ? 'phosphorus chain' : 'not found', xp + 165 * s, on[2], ROSE);
 }
 /** Left and right hands: life against Bennu. */
 function hand(k, x, y, s, flip, col, a) { // mitten-like hand, thumb on one side
@@ -43,9 +43,35 @@ function hand(k, x, y, s, flip, col, a) { // mitten-like hand, thumb on one side
 }
 export function hands(k) {
   tray(k, 0.72, 1.4, 1.5, 0.45, 0.4); const { W, H } = k, tl = Math.min(k.cue('Life on Earth'), k.dur * 0.3), tb = Math.min(k.cue('In Bennu'), k.dur * 0.62);
-  if (k.t < tl) { const a = k.out(k.t, 0.1, 0.5); hand(k, W * 0.38, H * 0.52, 3.6, false, ICE, a); hand(k, W * 0.62, H * 0.52, 3.6, true, ROSE, a); k.text('left', W * 0.38, H * 0.8, { size: 56, align: 'center', color: ICE }); k.text('right', W * 0.62, H * 0.8, { size: 56, align: 'center', color: ROSE }); return; }
-  const row = (y, t0, name, mix) => { k.text(name, W * 0.1, y, { size: 58, weight: 800, alpha: k.out(k.t, t0, 0.4) }); for (let i = 0; i < 8; i++) { const a = k.out(k.t, t0 + 0.1 + 0.09 * i, 0.35), R = mix && i % 2; hand(k, W * (0.36 + 0.075 * i), y - 5, 1.12, R, R ? ROSE : ICE, a); } };
-  row(H * 0.36, tl, 'Life', false); if (k.t > tb - 0.1) row(H * 0.68, tb, 'Bennu', true);
+  if (k.t < tl) { const a = k.out(k.t, 0, 0.35); hand(k, W * 0.38, H * 0.52, 3.6, false, ICE, a); hand(k, W * 0.62, H * 0.52, 3.6, true, ROSE, a); k.text('left', W * 0.38, H * 0.8, { size: 56, align: 'center', color: ICE }); k.text('right', W * 0.62, H * 0.8, { size: 56, align: 'center', color: ROSE }); return; }
+  const row = (y, t0, name, mix) => { k.text(name, W * 0.09, y, { size: 58, weight: 800, alpha: k.out(k.t, t0, 0.4) }); for (let i = 0; i < 6; i++) { const a = k.out(k.t, t0 + 0.1 + 0.1 * i, 0.35), R = mix && i % 2; hand(k, W * (0.315 + 0.116 * i), y - 5, 1.12, R, R ? ROSE : ICE, a); } };
+  row(H * 0.36, tl - 0.6, 'Life', false); if (k.t > tb - 0.1) row(H * 0.68, tb, 'Bennu', true);
+}
+/** Stones under the plate: seven real frames of the touch camera, blended; the ring follows one stone. */
+const FIN = [[0.411, 0.2825], [0.406, 0.289], [0.396, 0.297], [0.386, 0.311], [0.377, 0.325], [0.366, 0.3435], [0.353, 0.363]];
+export function stones(k) {
+  const n = FIN.length, p = k.clamp(k.t / k.dur) * (n - 1), i = Math.min(n - 2, Math.floor(p)), u = p - i, v = k.ease(u, 0.25, 0.75), z = k.mix(1.12, 1.3, p / (n - 1));
+  k.pic(k.args.images[i], 0, 0, k.W, k.H, z, 0.4, 0.42); const at = k.pic(k.args.images[i + 1], 0, 0, k.W, k.H, z, 0.4, 0.42, { alpha: v });
+  const [x, y] = at((k.mix(FIN[i][0], FIN[i + 1][0], v) - 0.05) / 0.9, (k.mix(FIN[i][1], FIN[i + 1][1], v) - 0.13) / 0.5124), a = k.out(k.t, 0.35, 0.5);
+  if (a > 0) for (const [c, w] of [['rgba(8,6,10,.9)', 11], [k.accent, 6]]) { k.c.beginPath(); k.c.arc(x, y, 92, -Math.PI / 2, -Math.PI / 2 + k.tau * a); k.c.strokeStyle = c; k.c.lineWidth = w; k.c.stroke(); }
+}
+/** The displaced boulder, at the two places NASA circled (before, after). args.after = 1 draws its way. */
+export function thrown(k) {
+  const { W, H, c } = k, tall = H > W, h = tall ? H * 0.8 : H, q = k.clamp(k.t / Math.max(1, k.dur)), z = tall ? k.mix(1.4, 1.46, q) : k.mix(1.55, 1.68, q), A = k.args.after;
+  c.filter = 'saturate(0) contrast(1.3) brightness(.9)'; const at = k.pic(k.args.images[0], 0, 0, W, h, z, 0.507, 0.72); c.filter = 'none';
+  const p0 = at(0.474, 0.531), p1 = at(0.541, 0.801), r = (at(0.531, 0)[0] - at(0.5, 0)[0]);
+  if (tall) { const g = c.createLinearGradient(0, h * 0.86, 0, h); g.addColorStop(0, 'rgba(7,9,20,0)'); g.addColorStop(1, 'rgba(7,9,20,1)'); c.fillStyle = g; c.fillRect(0, h * 0.86, W, h * 0.15); }
+  const ring = (p, a, dash) => { if (a <= 0) return; for (const [col, w] of [['rgba(8,6,10,.9)', 12], [dash ? '#fff' : k.accent, 6]]) { c.save(); if (dash) c.setLineDash([16, 14]); c.beginPath(); c.arc(p[0], p[1], r, -Math.PI / 2, -Math.PI / 2 + k.tau * a); c.strokeStyle = col; c.lineWidth = w; c.stroke(); c.restore(); } };
+  if (!A) { ring(p0, k.out(k.t, 0.05, 0.45)); return; }
+  const d = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), ux = (p1[0] - p0[0]) / d, uy = (p1[1] - p0[1]) / d, u = k.out(k.t, 0.25, 0.9);
+  ring(p0, 1, true); const s = [p0[0] + ux * r, p0[1] + uy * r], e = [p1[0] - ux * (r + 6), p1[1] - uy * (r + 6)]; k.arrow(...s, ...e, 'rgba(8,6,10,.85)', 15, u); k.arrow(...s, ...e, k.accent, 8, u); ring(p1, k.out(k.t, 0.9, 0.4));
+}
+/** A curve with peaks: the one he had not expected. */
+export function peaks(k) {
+  tray(k, 0.74, 2.2, 2.4, 0.4, 0.45); const { W, H, c } = k, x0 = W * 0.12, x1 = W * 0.88, y0 = H * 0.76, t1 = Math.min(k.cue('not expected'), k.dur * 0.55), P = [[0.14, 0.18, 0.012], [0.26, 0.34, 0.014], [0.36, 0.12, 0.01], [0.82, 0.22, 0.013], [0.91, 0.1, 0.01]], B = [[0.52, 0.5, 0.013], [0.6, 0.38, 0.013], [0.68, 0.27, 0.013]];
+  const g = (x, L) => L.reduce((s, [m, a, w]) => s + a * Math.exp(-(((x - m) / w) ** 2)), 0), b = k.out(k.t, 0.1, 1.6), f = (x) => y0 - H * 0.92 * (g(x, P) + g(x, B) + 0.004 * Math.sin(x * 190) + 0.003 * Math.sin(x * 77));
+  k.line([[x0, y0 + 14], [x1, y0 + 14]], 'rgba(255,255,255,.45)', 4); const seg = (a, z, col, w) => { c.save(); c.beginPath(); for (let i = 0; i <= 500; i++) { const x = a + ((z - a) * i) / 500; if (x > b) break; c.lineTo(k.mix(x0, x1, x), f(x)); } c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.stroke(); c.restore(); };
+  seg(0, 1, '#dfe8ff', 7); const o = k.out(k.t, t1 - 0.9, 0.5); if (o > 0) { c.globalAlpha = o; seg(0.475, 0.72, ROSE, 11); c.globalAlpha = 1; k.glow(k.mix(x0, x1, 0.58), y0 - H * 0.2, H * 0.36, ROSE, 0.22 * o); k.text('not expected', k.mix(x0, x1, 0.6), H * 0.21, { size: 58, weight: 800, align: 'center', color: ROSE, alpha: o }); }
 }
 /** One word, two meanings. */
 export function wires(k) {
