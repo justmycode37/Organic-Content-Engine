@@ -1,0 +1,393 @@
+{
+ "format": "short",
+ "title": "40 Minutes Cut Off Behind the Moon",
+ "accent": "#ff5a4f",
+ "tail": 0.7,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "earthset_v",
+   "in": 4,
+   "speed": 8,
+   "shake": 5,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "40 MINUTES\nCUT OFF",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.24
+     ]
+    }
+   ],
+   "sfx": [
+    "boom_soft"
+   ]
+  },
+  {
+   "at": "nobody on Earth",
+   "clip": "hu",
+   "in": 104.27,
+   "speed": 0.6,
+   "smooth": true,
+   "move": [
+    [
+     0.36,
+     0.5,
+     1.0
+    ],
+    [
+     0.56,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "Artemis Two had gone",
+   "clip": "earthset_v",
+   "in": 28,
+   "speed": 2
+  },
+  {
+   "at": "and radio",
+   "still": "st_far",
+   "move": [
+    [
+     0.7,
+     0.5,
+     1.0
+    ],
+    [
+     0.75,
+     0.55,
+     1.25
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "tv_static",
+     "gain": -7,
+     "len": 1.5
+    }
+   ]
+  },
+  {
+   "at": "While Houston",
+   "clip": "fmcc2",
+   "in": 24,
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.0
+    ],
+    [
+     0.7,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "Christina Koch searched",
+   "still": "st_kochgl",
+   "move": [
+    [
+     0.76,
+     0.45,
+     1.0
+    ],
+    [
+     0.83,
+     0.45,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "CHRISTINA KOCH",
+     "size": "m",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "at": "She said",
+   "still": "st_curve",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.76,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "She never called",
+   "clip": "hu",
+   "in": 82.0,
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.15
+    ]
+   ],
+   "sfx": [
+    "sub_drop"
+   ]
+  },
+  {
+   "at": "The Sun was",
+   "clip": "fsun",
+   "in": 3,
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Then the signal",
+   "clip": "fmcc",
+   "in": 2,
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "CONTACT",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ],
+   "sfx": [
+    "poweron"
+   ]
+  },
+  {
+   "at": "An hour later",
+   "clip": "feclin",
+   "in": 1,
+   "speed": 1.4,
+   "move": [
+    [
+     0.8,
+     0.5,
+     1.0
+    ],
+    [
+     0.8,
+     0.5,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "and it was finally",
+   "still": "st_ecl",
+   "move": [
+    [
+     0.408,
+     0.5,
+     1.0
+    ],
+    [
+     0.408,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Six minutes in",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      1,
+      "saw a flash"
+     ]
+    ],
+    "z": [
+     1.5,
+     1.7
+    ],
+    "at": [
+     0.42,
+     0.53
+    ],
+    "hold": 0.6,
+    "ring": true
+   },
+   "sfx": [
+    {
+     "n": "hit_orch",
+     "at": "saw a flash"
+    }
+   ]
+  },
+  {
+   "at": "A hundred percent",
+   "still": "st_wise",
+   "move": [
+    [
+     0.34,
+     0.48,
+     1.0
+    ],
+    [
+     0.42,
+     0.57,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "By the end",
+   "still": "st_annot",
+   "move": [
+    [
+     0.47,
+     0.56,
+     1.0
+    ],
+    [
+     0.48,
+     0.62,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "5 FLASHES",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": "Stones",
+   "clip": "hit",
+   "in": 4.9,
+   "speed": 0.7,
+   "move": [
+    [
+     0.56,
+     0.6,
+     1.0
+    ],
+    [
+     0.56,
+     0.6,
+     1.15
+    ]
+   ],
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "at": "They had probably",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      3,
+      0.3
+     ],
+     [
+      4,
+      0.9
+     ],
+     [
+      5,
+      1.4
+     ]
+    ],
+    "z": [
+     1.2,
+     1.35
+    ],
+    "at": [
+     0.42,
+     0.5
+    ],
+    "hold": 0.6
+   }
+  },
+  {
+   "at": "She just couldn't",
+   "clip": "fsun",
+   "in": 12,
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.2
+    ],
+    [
+     0.5,
+     0.45,
+     1.5
+    ]
+   ]
+  }
+ ]
+}

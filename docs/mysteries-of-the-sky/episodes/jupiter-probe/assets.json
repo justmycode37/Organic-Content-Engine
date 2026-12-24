@@ -1,0 +1,1090 @@
+{
+ "ignite": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00018.ts",
+  "kind": "clip",
+  "from": 4.6,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.22,
+   0.1,
+   0.78,
+   0.74
+  ]
+ },
+ "liftoff": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00019.ts",
+  "kind": "clip",
+  "from": 3.2,
+  "to": 6.5,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "deploy": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00022.ts",
+  "kind": "clip",
+  "from": 0.2,
+  "to": 5,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.12,
+   0,
+   0.88,
+   0.74
+  ]
+ },
+ "overclouds": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00022.ts",
+  "kind": "clip",
+  "from": 4.6,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "away": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00023.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 7.4,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "probeshop": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00120.ts",
+  "kind": "clip",
+  "from": 1.7,
+  "to": 7.1,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "orbiter": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00119.ts",
+  "kind": "clip",
+  "from": 3,
+  "to": 8.4,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true
+ },
+ "sep1": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00121.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "sep2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00122.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 7.4,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "jupcg": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00123.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 3.2,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "streak1": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00123.ts",
+  "kind": "clip",
+  "from": 4.7,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.13,
+   0,
+   0.862,
+   1
+  ]
+ },
+ "streak2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00124.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.13,
+   0,
+   0.862,
+   1
+  ]
+ },
+ "streak3": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00125.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 4.5,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.13,
+   0,
+   0.862,
+   1
+  ]
+ },
+ "fireball": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00125.ts",
+  "kind": "clip",
+  "from": 4.7,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.13,
+   0,
+   0.862,
+   1
+  ]
+ },
+ "fireball2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00126.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 3.4,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.13,
+   0,
+   0.862,
+   1
+  ]
+ },
+ "chute1": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00126.ts",
+  "kind": "clip",
+  "from": 4.7,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "chute2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00127.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "chute3": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00128.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 3.5,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "descent1": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00128.ts",
+  "kind": "clip",
+  "from": 4.6,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "descent2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00129.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 7.9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "fade1": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00130.ts",
+  "kind": "clip",
+  "from": 1.7,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "fade2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00131.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 6.9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true,
+  "crop": [
+   0.127,
+   0,
+   0.873,
+   1
+  ]
+ },
+ "tapepic": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00162.ts",
+  "kind": "clip",
+  "from": 3.2,
+  "to": 7.1,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "tapespin": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00151.ts",
+  "kind": "clip",
+  "from": 4.6,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/"
+ },
+ "cruise": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00146.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true
+ },
+ "cruise2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00147.ts",
+  "kind": "clip",
+  "from": 3,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true
+ },
+ "orbjup": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00243.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 4.7,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "art": true
+ },
+ "press": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00186.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "team": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00187.ts",
+  "kind": "clip",
+  "from": 1.7,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "control": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00188.ts",
+  "kind": "clip",
+  "from": 3.2,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "control2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00189.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "screens": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00193.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 1.4,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "fish202": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00202.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "fish206": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00206.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "cheer1": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00207.ts",
+  "kind": "clip",
+  "from": 2.9,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "shake": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00209.ts",
+  "kind": "clip",
+  "from": 4.7,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "slidecut": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00246.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 7.5,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "sitearrow": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00247.ts",
+  "kind": "clip",
+  "from": 3.2,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "hstsite2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00255.ts",
+  "kind": "clip",
+  "from": 1,
+  "to": 7.3,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "oldchute1": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00256.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 3,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ],
+  "art": true
+ },
+ "oldchute2": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00256.ts",
+  "kind": "clip",
+  "from": 3.2,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ],
+  "art": true
+ },
+ "oldchute3": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00257.ts",
+  "kind": "clip",
+  "from": 0,
+  "to": 6,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ],
+  "art": true
+ },
+ "vortex": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25723/PIA25723.mp4",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstädt",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25723",
+  "from": 26,
+  "to": 46
+ },
+ "juno27": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23807/PIA23807.mp4",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA23807",
+  "from": 80,
+  "to": 215
+ },
+ "fly22": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia22/pia22906/PIA22906.mp4",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstädt",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA22906"
+ },
+ "dive": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24041/PIA24041.mp4",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24041",
+  "sim": true,
+  "to": 41
+ },
+ "hotspots": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011204/G2012-099_Jupiter_Spots_MASTER_youtube_hq.mov",
+  "kind": "clip",
+  "credit": "NASA/JPL/SSI/GSFC",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/11204/"
+ },
+ "earthspin": {
+  "url": "https://archive.org/download/SVS-1375/a001375.mp4",
+  "kind": "clip",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://archive.org/details/SVS-1375",
+  "crop": [
+   0.03,
+   0,
+   0.89,
+   0.86
+  ]
+ },
+ "hayabusa": {
+  "url": "https://archive.org/download/nasaames-HpuU1hd_xeY/nasaames-HpuU1hd_xeY.mp4",
+  "kind": "clip",
+  "credit": "NASA Ames",
+  "license": "PD",
+  "page": "https://archive.org/details/nasaames-HpuU1hd_xeY",
+  "crop": [
+   0.4,
+   0.12,
+   0.95,
+   0.67
+  ],
+  "from": 17,
+  "to": 29
+ },
+ "marschute": {
+  "url": "https://archive.org/download/nasa_tv-Supersonic_Parachute_for_NASA_s_Mars_2020_Rover_Is_Go/Supersonic_Parachute_for_NASA_s_Mars_2020_Rover_Is_Go.HD.mov",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-Supersonic_Parachute_for_NASA_s_Mars_2020_Rover_Is_Go",
+  "from": 88,
+  "to": 98.5
+ },
+ "arcjet": {
+  "url": "https://archive.org/download/nasaames-mvpd8xmNJNk/nasaames-mvpd8xmNJNk.mp4",
+  "kind": "clip",
+  "credit": "NASA Ames",
+  "license": "PD",
+  "page": "https://archive.org/details/nasaames-mvpd8xmNJNk",
+  "from": 62,
+  "to": 80
+ },
+ "entrysite": {
+  "url": "https://images-assets.nasa.gov/image/PIA01259/PIA01259~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/New Mexico State Univ.",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA01259",
+  "crop": [
+   0,
+   0,
+   1,
+   0.86
+  ]
+ },
+ "lightning": {
+  "url": "https://images-assets.nasa.gov/image/PIA24301/PIA24301~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24301",
+  "crop": [
+   0.525,
+   0.25,
+   0.96,
+   0.57
+  ]
+ },
+ "pj26595": {
+  "url": "https://images-assets.nasa.gov/image/PIA26595/PIA26595~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Jackie Branc",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26595"
+ },
+ "pj25011": {
+  "url": "https://images-assets.nasa.gov/image/PIA25011/PIA25011~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Andrea Luck",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25011"
+ },
+ "pj25691": {
+  "url": "https://images-assets.nasa.gov/image/PIA25691/PIA25691~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25691"
+ },
+ "neb": {
+  "url": "https://images-assets.nasa.gov/image/PIA24972/PIA24972~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Brian Swift",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24972"
+ },
+ "skim": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25016/PIA25016.gif",
+  "kind": "clip",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Andrea Luck",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25016"
+ },
+ "module": {
+  "url": "https://images-assets.nasa.gov/image/ARC-1984-AC84-0228-3/ARC-1984-AC84-0228-3~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ARC-1984-AC84-0228-3",
+  "crop": [
+   0.115,
+   0.19,
+   0.94,
+   0.895
+  ]
+ },
+ "atjpl": {
+  "url": "https://images-assets.nasa.gov/image/ARC-1985-AC85-0354-6/ARC-1985-AC85-0354-6~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ARC-1985-AC85-0354-6",
+  "crop": [
+   0.125,
+   0.075,
+   0.87,
+   0.905
+  ]
+ },
+ "tunnel": {
+  "url": "https://images-assets.nasa.gov/image/ARC-1981-AC81-0483-1/ARC-1981-AC81-0483-1~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ARC-1981-AC81-0483-1",
+  "crop": [
+   0.085,
+   0.01,
+   0.915,
+   0.99
+  ]
+ },
+ "model82": {
+  "url": "https://images-assets.nasa.gov/image/ARC-1982-A82-0582-4/ARC-1982-A82-0582-4~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ARC-1982-A82-0582-4",
+  "crop": [
+   0.185,
+   0.01,
+   0.815,
+   0.99
+  ]
+ },
+ "wake": {
+  "url": "https://images-assets.nasa.gov/image/ARC-1983-AC83-0188-7/ARC-1983-AC83-0188-7~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ARC-1983-AC83-0188-7",
+  "crop": [
+   0,
+   0.085,
+   1,
+   0.915
+  ]
+ },
+ "freeflight": {
+  "url": "https://images-assets.nasa.gov/image/ARC-1979-AC79-0892/ARC-1979-AC79-0892~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ARC-1979-AC79-0892",
+  "crop": [
+   0.085,
+   0.01,
+   0.915,
+   0.99
+  ]
+ },
+ "display82": {
+  "url": "https://images-assets.nasa.gov/image/ARC-1982-A82-0129-8/ARC-1982-A82-0129-8~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ARC-1982-A82-0129-8",
+  "crop": [
+   0.17,
+   0.01,
+   0.825,
+   0.99
+  ]
+ },
+ "ksc1": {
+  "url": "https://images-assets.nasa.gov/image/89PC-0698/89PC-0698~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/89PC-0698"
+ },
+ "press3": {
+  "url": "https://nasaplus.akamaized.net/output/11206-7_00254.ts",
+  "kind": "clip",
+  "from": 3,
+  "to": 9,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://plus.nasa.gov/video/jpl-and-the-space-age-saving-galileo/",
+  "crop": [
+   0.125,
+   0,
+   0.875,
+   1
+  ]
+ },
+ "io": {
+  "url": "https://images-assets.nasa.gov/image/PIA02308/PIA02308~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL/University of Arizona",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02308"
+ },
+ "jmap": {
+  "url": "https://images-assets.nasa.gov/image/PIA07782/PIA07782~orig.jpg",
+  "kind": "map",
+  "credit": "NASA/JPL/Space Science Institute",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA07782"
+ },
+ "ir300": {
+  "url": "https://images-assets.nasa.gov/image/PIA24300/PIA24300~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/IRTF/University of Hawaii/G. S. Orton",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24300",
+  "crop": [
+   0.04,
+   0.1,
+   0.505,
+   0.75
+  ]
+ },
+ "vis300": {
+  "url": "https://images-assets.nasa.gov/image/PIA24300/PIA24300~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill/Tom Momary",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24300",
+  "crop": [
+   0.527,
+   0.272,
+   0.94,
+   0.628
+  ]
+ },
+ "ir299": {
+  "url": "https://images-assets.nasa.gov/image/PIA24299/PIA24299~orig.jpg",
+  "kind": "still",
+  "credit": "Gemini Observatory/NOIRLab/NSF/AURA/M. H. Wong",
+  "license": "CC BY 4.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24299",
+  "crop": [
+   0.03,
+   0.16,
+   0.5,
+   0.82
+  ]
+ },
+ "vis299": {
+  "url": "https://images-assets.nasa.gov/image/PIA24299/PIA24299~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Brian Swift/Tom Momary",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24299",
+  "crop": [
+   0.522,
+   0.312,
+   0.932,
+   0.67
+  ]
+ },
+ "vishs": {
+  "url": "https://images-assets.nasa.gov/image/PIA24298/PIA24298~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Brian Swift",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24298",
+  "crop": [
+   0.009,
+   0.012,
+   0.28,
+   0.985
+  ]
+ },
+ "nebc": {
+  "url": "https://images-assets.nasa.gov/image/PIA24972/PIA24972~orig.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Brian Swift",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24972",
+  "crop": [
+   0,
+   0,
+   0.66,
+   1
+  ]
+ },
+ "sahara1": {
+  "url": "https://images-assets.nasa.gov/image/iss005e11189/iss005e11189~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/iss005e11189"
+ },
+ "sahara2": {
+  "url": "https://images-assets.nasa.gov/image/iss013e65526/iss013e65526~orig.jpg",
+  "kind": "still",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/iss013e65526"
+ },
+ "gencrash": {
+  "url": "https://images-assets.nasa.gov/video/ksc_091704_genesis/ksc_091704_genesis~orig.mp4",
+  "kind": "clip",
+  "from": 13.4,
+  "to": 19,
+  "crop": [
+   0.06,
+   0.02,
+   0.95,
+   0.98
+  ],
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ksc_091704_genesis"
+ },
+ "genlab": {
+  "url": "https://images-assets.nasa.gov/video/ksc_091704_genesis/ksc_091704_genesis~orig.mp4",
+  "kind": "clip",
+  "from": 19.4,
+  "to": 24.5,
+  "crop": [
+   0.06,
+   0.02,
+   0.95,
+   0.98
+  ],
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ksc_091704_genesis"
+ },
+ "genwreck": {
+  "url": "https://images-assets.nasa.gov/video/ksc_091704_genesis/ksc_091704_genesis~orig.mp4",
+  "kind": "clip",
+  "from": 7,
+  "to": 12.6,
+  "crop": [
+   0.06,
+   0.02,
+   0.95,
+   0.78
+  ],
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ksc_091704_genesis"
+ },
+ "genplan": {
+  "url": "https://images-assets.nasa.gov/video/ksc_081904_genesis_returns/ksc_081904_genesis_returns~orig.mp4",
+  "kind": "clip",
+  "from": 60,
+  "to": 73,
+  "crop": [
+   0.06,
+   0.09,
+   0.95,
+   0.98
+  ],
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ksc_081904_genesis_returns",
+  "art": true
+ },
+ "genlaunch": {
+  "url": "https://images-assets.nasa.gov/video/ksc_081904_genesis_returns/ksc_081904_genesis_returns~orig.mp4",
+  "kind": "clip",
+  "from": 22,
+  "to": 28,
+  "crop": [
+   0.06,
+   0.02,
+   0.95,
+   0.98
+  ],
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ksc_081904_genesis_returns"
+ },
+ "genentry": {
+  "url": "https://images-assets.nasa.gov/video/ksc_081904_genesis_returns/ksc_081904_genesis_returns~orig.mp4",
+  "kind": "clip",
+  "from": 57,
+  "to": 59.5,
+  "crop": [
+   0.06,
+   0.09,
+   0.95,
+   0.98
+  ],
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ksc_081904_genesis_returns",
+  "art": true
+ },
+ "earthmap": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg",
+  "kind": "map",
+  "credit": "NASA Earth Observatory/Reto Stöckli",
+  "license": "PD",
+  "page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/"
+ }
+}

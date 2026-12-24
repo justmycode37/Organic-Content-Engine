@@ -1,0 +1,2958 @@
+{
+ "order": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "b1",
+  "b3",
+  "09",
+  "b4",
+  "10",
+  "b2",
+  "11",
+  "12"
+ ],
+ "bites": {
+  "b1": {
+   "clip": "callA",
+   "in": 2.6,
+   "out": 6.0,
+   "say": "it looks like they just had an impact"
+  },
+  "b3": {
+   "clip": "callA",
+   "in": 27.3,
+   "out": 31.0,
+   "say": "at this time we are at closest approach"
+  },
+  "b2": {
+   "clip": "joke",
+   "in": 3.9,
+   "out": 9.8,
+   "say": "You know, I make craters for a living, but I've never had to wait five and a half years to see the results."
+  },
+  "b4": {
+   "clip": "saw",
+   "in": 2.8,
+   "out": 9.0,
+   "say": "Hey, we saw the crater. Yeah, really, we really did see the crater."
+  }
+ },
+ "title": "NASA Hit a Comet at 23,000 mph. Then It Went Back to Find the Hole",
+ "accent": "#ff5a4f",
+ "tail": 12,
+ "pauses": {
+  "05": 1.2,
+  "06": 0.9,
+  "09": 0.6,
+  "b4": 0.8,
+  "10": 0.6,
+  "b2": 0.9,
+  "12": 0.5
+ },
+ "music": [
+  {
+   "file": "a",
+   "at": 0
+  },
+  {
+   "file": "b",
+   "at": "06"
+  },
+  {
+   "file": "c",
+   "at": "07:But there was"
+  },
+  {
+   "file": "d",
+   "at": "10"
+  }
+ ],
+ "credits": [
+  "NASA Hit a Comet. Then It Went Back to Find the Hole",
+  "Narration: AI voice"
+ ],
+ "shots": [
+  {
+   "clip": "pov",
+   "in": 7.2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.36
+    ],
+    [
+     0.5,
+     0.5,
+     1.45
+    ]
+   ],
+   "sfx": "riser"
+  },
+  {
+   "at": "These are the last",
+   "clip": "oneway",
+   "in": 3.9,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.12
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "from the probe",
+   "clip": "maas640",
+   "in": 30.5
+  },
+  {
+   "at": "on the fourth",
+   "clip": "pov",
+   "in": 9.9,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.36
+    ],
+    [
+     0.5,
+     0.5,
+     1.42
+    ]
+   ],
+   "text": [
+    {
+     "s": "4 JULY 2005",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "It's closing in",
+   "clip": "oneway",
+   "in": 5.4,
+   "speed": 0.8,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.15
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "{} km/h",
+     "count": {
+      "from": 0,
+      "to": 37000,
+      "dur": 1.4
+     },
+     "size": "num",
+     "pos": "bl",
+     "at": "thirty-seven thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "whoosh",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "at": "That's twenty-three thousand",
+   "still": "map5",
+   "move": [
+    [
+     0.58,
+     0.64,
+     2.2
+    ],
+    [
+     0.552,
+     0.722,
+     5.0
+    ]
+   ],
+   "ease": "in",
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   }
+  },
+  {
+   "at": "The plan was",
+   "still": "k_imp",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.62,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "The punch worked",
+   "clip": "flashhri",
+   "in": 1.7,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.15
+    ],
+    [
+     0.55,
+     0.55,
+     1.4
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "impact_deep",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "at": "But so much dust",
+   "still": "alive",
+   "move": [
+    [
+     0.5,
+     0.42,
+     1.0
+    ],
+    [
+     0.56,
+     0.5,
+     1.55
+    ]
+   ],
+   "grade": {
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "nobody could see",
+   "still": "eff",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.25
+    ],
+    [
+     0.55,
+     0.55,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "It took NASA",
+   "still": "terr1",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.5,
+     1.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.2,
+    "exposure": 0.35
+   },
+   "fx": "dip"
+  },
+  {
+   "at": "and a second-hand",
+   "clip": "swoop",
+   "in": 4.0,
+   "speed": 1.3,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "02",
+   "still": "map5",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.47,
+     1.35
+    ]
+   ],
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   }
+  },
+  {
+   "at": "about six kilometres",
+   "clip": "oneway",
+   "in": 3.2,
+   "speed": 0.4,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.3
+    ],
+    [
+     0.5,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "Comets are leftovers",
+   "still": "wild",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     1.4
+    ]
+   ],
+   "grade": {
+    "exposure": -0.35,
+    "contrast": 1.1
+   },
+   "text": [
+    {
+     "s": "Comet Wild 2",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "that old stuff",
+   "clip": "hz",
+   "in": 1,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "Comet Hartley 2",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "But the Sun has",
+   "still": "jets",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "You have to get",
+   "still": "cl05",
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     1.35
+    ]
+   ],
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   }
+  },
+  {
+   "at": "Michael A'Hearn",
+   "clip": "ahearn",
+   "in": 3,
+   "text": [
+    {
+     "s": "Michael A'Hearn",
+     "pos": "bl",
+     "size": "m",
+     "at": "+0.3"
+    }
+   ],
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.06
+    ]
+   ]
+  },
+  {
+   "at": "Throw something",
+   "still": "s60",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "The something was",
+   "still": "k_imp",
+   "move": [
+    [
+     0.45,
+     0.35,
+     1.0
+    ],
+    [
+     0.45,
+     0.6,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "with a nose made",
+   "still": "k_test",
+   "move": [
+    [
+     0.6,
+     0.35,
+     1.35
+    ],
+    [
+     0.5,
+     0.4,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "No explosives",
+   "clip": "bagA",
+   "in": 6.5,
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.08
+    ]
+   ],
+   "text": [
+    {
+     "s": "Lab test",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "The crash alone",
+   "clip": "bagB",
+   "in": 3.5,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "5 tons of TNT",
+     "pos": "bl",
+     "size": "l",
+     "at": "five tons"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "boom_soft",
+     "at": "hit like"
+    }
+   ]
+  },
+  {
+   "at": "In January",
+   "clip": "launchv",
+   "in": 18,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.08
+    ],
+    [
+     0.5,
+     0.45,
+     1.15
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "rumble",
+     "at": 0,
+     "gain": -4,
+     "len": 5
+    }
+   ]
+  },
+  {
+   "at": "That one only",
+   "clip": "maas640",
+   "in": 4.5,
+   "speed": 1.2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "03",
+   "clip": "maas640",
+   "in": 38,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "at": "NASA's press guide",
+   "draw": "bets",
+   "args": {
+    "images": [
+     "s90"
+    ]
+   }
+  },
+  {
+   "at": "Number one",
+   "clip": "bagB",
+   "in": 18,
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.0
+    ],
+    [
+     0.5,
+     0.6,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "1",
+     "pos": "tl",
+     "size": "num",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "Then the hole|-0.7",
+   "draw": "bet",
+   "args": {
+    "n": 0,
+    "hit": "Then the hole",
+    "size": "Two hundred metres",
+    "images": [
+     "s90"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "boom_soft",
+     "at": "Then the hole"
+    }
+   ]
+  },
+  {
+   "at": "Number two",
+   "draw": "bet",
+   "args": {
+    "n": 1,
+    "hit": "Then the hole",
+    "size": "ten metres",
+    "images": [
+     "s90"
+    ]
+   }
+  },
+  {
+   "at": "Number three",
+   "still": "bz",
+   "move": [
+    [
+     0.3,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.4,
+     1.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   },
+   "text": [
+    {
+     "s": "3",
+     "pos": "tl",
+     "size": "num",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "Then the probe crushes|-0.5",
+   "draw": "bet",
+   "args": {
+    "n": 2,
+    "hit": "crushes its way",
+    "size": "narrow",
+    "images": [
+     "s90"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "collapse",
+     "at": "crushes its way",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "In the lab",
+   "clip": "gun",
+   "in": 1.5,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.55,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "fire little balls",
+   "clip": "bagA",
+   "in": 10,
+   "speed": 1.3,
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "boom_soft",
+     "at": 0.3,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "But nobody on Earth",
+   "clip": "tray",
+   "in": 1,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.55,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "So pick one",
+   "draw": "bets",
+   "args": {
+    "lit": [
+     "Stadium",
+     "pothole",
+     "shaft"
+    ],
+    "images": [
+     "s90"
+    ]
+   }
+  },
+  {
+   "at": "We do get",
+   "still": "four2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.4,
+     1.3
+    ]
+   ],
+   "grade": {
+    "exposure": -0.5,
+    "contrast": 1.2
+   }
+  },
+  {
+   "at": "04",
+   "clip": "maas640",
+   "in": 6.5,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "The probe had one battery",
+   "still": "k_imp",
+   "move": [
+    [
+     0.4,
+     0.35,
+     1.8
+    ],
+    [
+     0.6,
+     0.35,
+     1.6
+    ]
+   ],
+   "sfx": "poweron"
+  },
+  {
+   "at": "The probe had one day",
+   "still": "sep",
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.8
+    ]
+   ]
+  },
+  {
+   "at": "And from here on",
+   "clip": "journey",
+   "in": 12,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "sfx": "signal_lost"
+  },
+  {
+   "at": "more than seven minutes",
+   "clip": "maas640",
+   "in": 24,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "So it had to aim",
+   "still": "opnav",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "One of the managers",
+   "clip": "maas640",
+   "in": 10,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "It fired its thrusters",
+   "clip": "maas640",
+   "in": 30,
+   "sfx": [
+    {
+     "n": "thruster",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "at": "The last push",
+   "still": "cyber",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "12:30",
+     "pos": "bl",
+     "size": "num",
+     "at": "twelve"
+    }
+   ]
+  },
+  {
+   "at": "And the dot",
+   "clip": "pov",
+   "in": 3.6,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.4
+    ],
+    [
+     0.5,
+     0.5,
+     1.5
+    ]
+   ],
+   "sfx": "riser_str"
+  },
+  {
+   "at": "05",
+   "clip": "oneway",
+   "in": 1.4,
+   "speed": 0.95,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.12
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "First there's",
+   "still": "s90",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "Then the potato",
+   "still": "s60",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Then it has rings",
+   "still": "map5",
+   "move": [
+    [
+     0.55,
+     0.66,
+     2.6
+    ],
+    [
+     0.56,
+     0.71,
+     3.6
+    ]
+   ],
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   },
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.574,
+     "y": 0.696,
+     "r": 0.024,
+     "at": "rings"
+    },
+    {
+     "kind": "ring",
+     "x": 0.548,
+     "y": 0.741,
+     "r": 0.03,
+     "at": "rings|0.3"
+    }
+   ]
+  },
+  {
+   "at": "Watch the picture",
+   "clip": "pov",
+   "in": 9.0,
+   "speed": 0.5,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.36
+    ],
+    [
+     0.5,
+     0.5,
+     1.42
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "debris",
+     "at": "grain of dust",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "at": "It swings back",
+   "clip": "pov",
+   "in": 12.2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.36
+    ],
+    [
+     0.5,
+     0.5,
+     1.42
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "debris",
+     "at": "another grain",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "at": "Now you can make",
+   "still": "s20",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "The probe keeps",
+   "clip": "pov",
+   "in": 14.7,
+   "speed": 0.5,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.36
+    ],
+    [
+     0.5,
+     0.5,
+     1.45
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "heartbeat",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "at": "And then the comet",
+   "still": "last",
+   "move": [
+    [
+     0.45,
+     0.35,
+     1.0
+    ],
+    [
+     0.45,
+     0.35,
+     2.2
+    ]
+   ],
+   "ease": "in",
+   "sfx": [
+    {
+     "n": "signal_lost",
+     "at": "runs it over"
+    }
+   ]
+  },
+  {
+   "at": "06",
+   "clip": "flashmri",
+   "in": 0.8,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.38
+    ],
+    [
+     0.52,
+     0.55,
+     1.5
+    ]
+   ],
+   "fx": "dip"
+  },
+  {
+   "at": "A flash",
+   "clip": "flashhri",
+   "in": 1.8,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.12
+    ],
+    [
+     0.55,
+     0.55,
+     1.3
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "impact_deep",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "at": "Then a cloud",
+   "still": "moment",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.56,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "brighter than",
+   "still": "alive",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     0.56,
+     0.5,
+     1.7
+    ]
+   ],
+   "sfx": "shimmer"
+  },
+  {
+   "at": "And that cloud",
+   "still": "flash13",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "It was powder",
+   "clip": "bagC",
+   "in": 1.5,
+   "speed": 0.8,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.05
+    ],
+    [
+     0.5,
+     0.6,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "The skin of this",
+   "still": "bz1",
+   "move": [
+    [
+     0.3,
+     0.4,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     1.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   }
+  },
+  {
+   "at": "So number two",
+   "draw": "bets",
+   "args": {
+    "x": {
+     "1": "number two"
+    },
+    "images": [
+     "s90"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "error_beep",
+     "at": "in trouble",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "The ship had thirteen",
+   "clip": "flashhri",
+   "in": 2.6,
+   "speed": 0.35,
+   "smooth": true,
+   "move": [
+    [
+     0.55,
+     0.55,
+     1.3
+    ],
+    [
+     0.55,
+     0.55,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "13:00",
+     "pos": "bl",
+     "size": "num",
+     "at": "thirteen"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "clock_tick",
+     "at": "thirteen",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "at": "After that it had",
+   "clip": "maas640",
+   "in": 46,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.06
+    ]
+   ]
+  },
+  {
+   "at": "It took picture",
+   "still": "fade",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.4
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "shutter",
+     "at": 0
+    },
+    {
+     "n": "shutter",
+     "at": 0.6
+    },
+    {
+     "n": "shutter",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "at": "and the cloud just",
+   "clip": "flashmri",
+   "in": 7.5,
+   "speed": 0.6,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.38
+    ],
+    [
+     0.5,
+     0.5,
+     1.45
+    ]
+   ]
+  },
+  {
+   "at": "Then the time was up",
+   "clip": "maas640",
+   "in": 56,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.06
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "powerdown",
+     "at": 0,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "When the ship looked",
+   "clip": "stream",
+   "in": 1,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "All it could see",
+   "still": "lookback",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.6
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "About four and a half",
+   "still": "silh",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "False colour",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "Not one of them",
+   "still": "eff",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.9
+    ],
+    [
+     0.5,
+     0.5,
+     1.5
+    ]
+   ],
+   "grade": {
+    "exposure": -0.3
+   }
+  },
+  {
+   "at": "07",
+   "clip": "hartmap",
+   "in": 12
+  },
+  {
+   "at": "But there was another",
+   "clip": "nx3",
+   "in": 1,
+   "fx": "dissolve"
+  },
+  {
+   "at": "In two thousand four",
+   "move": [
+    [
+     0.55,
+     0.45,
+     1.3
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ],
+   "clip": "sdc",
+   "in": 10
+  },
+  {
+   "at": "and caught grains",
+   "still": "tracks",
+   "move": [
+    [
+     0.3,
+     0.4,
+     1.0
+    ],
+    [
+     0.7,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Two years later",
+   "clip": "drop",
+   "in": 0.6,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "The capsule landed",
+   "clip": "land",
+   "in": 0.8,
+   "move": [
+    [
+     0.62,
+     0.5,
+     1.28
+    ],
+    [
+     0.62,
+     0.5,
+     1.34
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "sub_drop",
+     "at": 0.1,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "The ship flew on",
+   "clip": "sdc",
+   "in": 3
+  },
+  {
+   "at": "And there was a way",
+   "still": "sd_build",
+   "move": [
+    [
+     0.5,
+     0.3,
+     1.0
+    ],
+    [
+     0.55,
+     0.45,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "One swing past",
+   "clip": "orbA",
+   "in": 1.3,
+   "speed": 0.7,
+   "smooth": true,
+   "fit": "contain"
+  },
+  {
+   "at": "after the comet had been",
+   "clip": "journey",
+   "in": 20,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "No spacecraft had",
+   "still": "m5",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.6,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "The first mission",
+   "still": "k_lift",
+   "move": [
+    [
+     0.5,
+     0.35,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "text": [
+    {
+     "s": "$333 million",
+     "pos": "bl",
+     "size": "l",
+     "at": "three hundred"
+    }
+   ]
+  },
+  {
+   "at": "This one cost",
+   "still": "sd_room",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.3
+    ],
+    [
+     0.45,
+     0.4,
+     1.0
+    ]
+   ],
+   "text": [
+    {
+     "s": "$29 million",
+     "pos": "bl",
+     "size": "l",
+     "at": "twenty-nine",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "08",
+   "clip": "swoop",
+   "in": 6.3,
+   "speed": 0.95,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "and the hole is only",
+   "still": "four2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "grade": {
+    "exposure": -0.4,
+    "contrast": 1.2
+   }
+  },
+  {
+   "at": "Stardust would get",
+   "draw": "turn",
+   "args": {
+    "images": [
+     "t11"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "error_beep",
+     "at": "photograph the back",
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "at": "So they needed",
+   "still": "four3",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "And this comet",
+   "still": "four4",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     1.35
+    ]
+   ],
+   "grade": {
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "When it gets close",
+   "clip": "coma",
+   "in": 2.3
+  },
+  {
+   "at": "and blows out",
+   "still": "jets",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "In two thousand five",
+   "clip": "journey",
+   "in": 2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.3
+    ],
+    [
+     0.5,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "That's not much",
+   "still": "nucleus",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.2,
+    "exposure": -0.2
+   }
+  },
+  {
+   "at": "So telescopes",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.0
+    ],
+    [
+     0.55,
+     0.5,
+     1.25
+    ]
+   ],
+   "still": "hst1"
+  },
+  {
+   "at": "watched the comet",
+   "still": "hubble2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     3.15
+    ],
+    [
+     0.5,
+     0.5,
+     3.6
+    ]
+   ]
+  },
+  {
+   "at": "Close to two thousand",
+   "still": "first",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "So Stardust",
+   "clip": "nx",
+   "in": 6.5,
+   "speed": 0.7,
+   "sfx": [
+    {
+     "n": "thruster",
+     "at": "fired its engine"
+    }
+   ]
+  },
+  {
+   "at": "That was enough",
+   "draw": "turn",
+   "args": {
+    "late": true,
+    "images": [
+     "t11"
+    ]
+   },
+   "text": [
+    {
+     "s": "+ 8 h 20 min",
+     "pos": "bl",
+     "size": "l",
+     "at": "eight hours"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "shimmer",
+     "at": "twenty minutes"
+    }
+   ]
+  },
+  {
+   "at": "Then they waited",
+   "still": "worlds",
+   "move": [
+    [
+     0.75,
+     0.55,
+     2.2
+    ],
+    [
+     0.75,
+     0.55,
+     1.8
+    ]
+   ]
+  },
+  {
+   "at": "b1",
+   "clip": "simu",
+   "in": 2.6
+  },
+  {
+   "at": "b3",
+   "clip": "simu",
+   "in": 27.3,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.8,
+     0.2,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "09",
+   "clip": "room",
+   "in": 3.15,
+   "speed": 0.9,
+   "text": [
+    {
+     "s": "14 FEB 2011",
+     "pos": "bl",
+     "size": "l",
+     "at": "fourteenth"
+    }
+   ]
+  },
+  {
+   "at": "Stardust is flying past",
+   "clip": "nxhit",
+   "in": 1.5,
+   "speed": 0.85,
+   "move": [
+    [
+     0.55,
+     0.6,
+     1.3
+    ],
+    [
+     0.58,
+     0.6,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "A dozen grains",
+   "clip": "nx3",
+   "in": 5.9,
+   "shake": 5,
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.05
+    ],
+    [
+     0.62,
+     0.5,
+     1.2
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "debris",
+     "at": 0.2
+    },
+    {
+     "n": "metal_groan",
+     "at": "shield",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "at": "The ship makes it",
+   "clip": "cheer",
+   "in": 3.5
+  },
+  {
+   "at": "But they are the wrong",
+   "still": "first11",
+   "move": [
+    [
+     0.55,
+     0.53,
+     1.0
+    ],
+    [
+     0.55,
+     0.53,
+     1.5
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "error_beep",
+     "at": "wrong"
+    }
+   ]
+  },
+  {
+   "at": "The team wanted",
+   "clip": "cheer",
+   "in": 9.05,
+   "speed": 0.52,
+   "smooth": true,
+   "move": [
+    [
+     0.55,
+     0.38,
+     1.35
+    ],
+    [
+     0.5,
+     0.38,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "So they get a small",
+   "clip": "dotc",
+   "in": 3.05,
+   "speed": 0.4,
+   "move": [
+    [
+     0.42,
+     0.45,
+     1.5
+    ],
+    [
+     0.42,
+     0.45,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "and then a slightly",
+   "clip": "dotc",
+   "in": 4.05,
+   "speed": 0.4,
+   "move": [
+    [
+     0.4,
+     0.42,
+     1.5
+    ],
+    [
+     0.4,
+     0.42,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "And then, finally",
+   "still": "t11",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.42,
+     1.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.15
+   },
+   "sfx": [
+    {
+     "n": "shutter",
+     "at": "this"
+    }
+   ],
+   "fx": "flash"
+  },
+  {
+   "at": "They've seen that",
+   "still": "t11",
+   "move": [
+    [
+     0.38,
+     0.44,
+     2.2
+    ],
+    [
+     0.36,
+     0.44,
+     2.5
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "arrow",
+     "x": 0.3,
+     "y": 0.43,
+     "r": 0.06,
+     "at": "smooth plain"
+    }
+   ],
+   "fx": "zoom"
+  },
+  {
+   "at": "They've seen those",
+   "still": "stereo",
+   "move": [
+    [
+     0.24,
+     0.42,
+     2.0
+    ],
+    [
+     0.24,
+     0.47,
+     2.1
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.155,
+     "y": 0.3,
+     "r": 0.058,
+     "at": "rings"
+    },
+    {
+     "kind": "ring",
+     "x": 0.295,
+     "y": 0.64,
+     "r": 0.054,
+     "at": "rings|0.25"
+    }
+   ]
+  },
+  {
+   "at": "is the spot",
+   "still": "stereo",
+   "move": [
+    [
+     0.24,
+     0.5,
+     2.3
+    ],
+    [
+     0.236,
+     0.55,
+     3.2
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "arrow",
+     "x": 0.236,
+     "y": 0.554,
+     "r": 0.04
+    }
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "at": "b4",
+   "clip": "saw",
+   "in": 2.8,
+   "text": [
+    {
+     "s": "NASA briefing, 15 February 2011",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "10",
+   "still": "p05",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "2005",
+     "pos": "tl",
+     "size": "num"
+    }
+   ],
+   "fx": "dip"
+  },
+  {
+   "at": "See the dark mound",
+   "still": "p05",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.6
+    ],
+    [
+     0.5,
+     0.5,
+     1.9
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.485,
+     "y": 0.525,
+     "r": 0.06,
+     "at": "dark mound"
+    }
+   ]
+  },
+  {
+   "at": "And this is the same",
+   "still": "p11",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.9
+    ],
+    [
+     0.5,
+     0.5,
+     1.6
+    ]
+   ],
+   "text": [
+    {
+     "s": "2011",
+     "pos": "tl",
+     "size": "num"
+    }
+   ],
+   "fx": "dissolve",
+   "sfx": [
+    {
+     "n": "sub_drop",
+     "at": "the mound is gone"
+    }
+   ]
+  },
+  {
+   "at": "In its place",
+   "compare": [
+    "p05",
+    "p11"
+   ],
+   "split": true,
+   "move": [
+    [
+     0.5,
+     0.46,
+     1.3
+    ],
+    [
+     0.5,
+     0.48,
+     1.4
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "braam_soft",
+     "at": "ring"
+    }
+   ]
+  },
+  {
+   "at": "It's shallow and soft",
+   "still": "p11a",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.3
+    ],
+    [
+     0.5,
+     0.55,
+     1.75
+    ]
+   ]
+  },
+  {
+   "at": "This is the hole",
+   "still": "p11",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.8
+    ],
+    [
+     0.5,
+     0.55,
+     2.4
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.51,
+     "y": 0.55,
+     "r": 0.098,
+     "at": "hole"
+    }
+   ],
+   "text": [
+    {
+     "s": "150 m",
+     "pos": "bl",
+     "size": "num",
+     "at": "a hundred and fifty"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "boom",
+     "at": "hole"
+    }
+   ]
+  },
+  {
+   "at": "In the middle",
+   "still": "mound2",
+   "move": [
+    [
+     0.5,
+     0.55,
+     2.0
+    ],
+    [
+     0.5,
+     0.55,
+     2.4
+    ]
+   ]
+  },
+  {
+   "at": "Later, other teams",
+   "clip": "panel",
+   "in": 1,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "a dent about",
+   "still": "p11",
+   "move": [
+    [
+     0.5,
+     0.55,
+     2.2
+    ],
+    [
+     0.5,
+     0.55,
+     2.5
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.51,
+     "y": 0.55,
+     "r": 0.034
+    }
+   ],
+   "text": [
+    {
+     "s": "50 m",
+     "pos": "bl",
+     "size": "num"
+    }
+   ]
+  },
+  {
+   "at": "One idea is",
+   "draw": "sombrero",
+   "args": {
+    "images": [
+     "s90"
+    ]
+   }
+  },
+  {
+   "at": "So who won",
+   "draw": "bets",
+   "args": {
+    "x": {
+     "1": "Not the pothole",
+     "2": "Not the shaft"
+    },
+    "win": {
+     "n": 0,
+     "at": "closest to number one"
+    },
+    "images": [
+     "s90"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "hit_orch",
+     "at": "number one",
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "at": "But it was supposed",
+   "compare": [
+    "p05",
+    "p11a"
+   ],
+   "wipe": "footprint in",
+   "move": [
+    [
+     0.5,
+     0.52,
+     1.3
+    ],
+    [
+     0.5,
+     0.55,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Peter Schultz",
+   "clip": "pete",
+   "in": 3.2,
+   "text": [
+    {
+     "s": "Peter Schultz",
+     "pos": "bl",
+     "size": "m",
+     "at": "+0.3"
+    }
+   ]
+  },
+  {
+   "at": "making craters",
+   "clip": "bagB",
+   "in": 3,
+   "speed": 1.2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "b2",
+   "clip": "joke",
+   "in": 3.9
+  },
+  {
+   "at": "11",
+   "still": "t11",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.36,
+     0.42,
+     2.0
+    ]
+   ],
+   "grade": {
+    "contrast": 1.2
+   },
+   "fx": "dissolve"
+  },
+  {
+   "at": "This is the edge",
+   "still": "map5",
+   "move": [
+    [
+     0.5,
+     0.62,
+     2.2
+    ],
+    [
+     0.52,
+     0.61,
+     3.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   },
+   "mark": [
+    {
+     "kind": "arrow",
+     "x": 0.532,
+     "y": 0.606,
+     "r": 0.03,
+     "at": "low cliff"
+    }
+   ]
+  },
+  {
+   "at": "Here it is in",
+   "still": "cl05",
+   "move": [
+    [
+     0.6,
+     0.45,
+     1.1
+    ],
+    [
+     0.7,
+     0.42,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "2005",
+     "pos": "tl",
+     "size": "num"
+    }
+   ]
+  },
+  {
+   "at": "And here it is after",
+   "still": "cl11",
+   "move": [
+    [
+     0.6,
+     0.45,
+     1.1
+    ],
+    [
+     0.7,
+     0.45,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "2011",
+     "pos": "tl",
+     "size": "num"
+    }
+   ]
+  },
+  {
+   "at": "The edge has moved",
+   "compare": [
+    "cl05",
+    "cl11"
+   ],
+   "split": true,
+   "move": [
+    [
+     0.72,
+     0.45,
+     1.1
+    ],
+    [
+     0.75,
+     0.45,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "up to 50 m",
+     "pos": "bl",
+     "size": "l",
+     "at": "fifty metres"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "collapse",
+     "at": "crumbled"
+    }
+   ]
+  },
+  {
+   "at": "No probe did that",
+   "still": "lookback",
+   "move": [
+    [
+     0.35,
+     0.5,
+     1.8
+    ],
+    [
+     0.4,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "Every time this",
+   "clip": "coma",
+   "in": 1.75,
+   "speed": 0.9,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "NASA's hit threw",
+   "still": "alive",
+   "move": [
+    [
+     0.56,
+     0.5,
+     1.9
+    ],
+    [
+     0.55,
+     0.48,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "But on every single",
+   "draw": "lap",
+   "args": {},
+   "sfx": [
+    {
+     "n": "riser",
+     "at": "ten billion"
+    }
+   ]
+  },
+  {
+   "at": "It was the hardest",
+   "clip": "flashhri",
+   "in": 1.9,
+   "speed": 0.7,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.12
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "impact_deep",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "at": "and the comet hardly",
+   "clip": "flashmri",
+   "in": 7.4,
+   "speed": 0.55,
+   "smooth": true,
+   "move": [
+    [
+     0.52,
+     0.45,
+     1.4
+    ],
+    [
+     0.55,
+     0.42,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "12",
+   "still": "nextart",
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "powerdown",
+     "at": "went quiet",
+     "gain": -3
+    }
+   ],
+   "fx": "dissolve"
+  },
+  {
+   "at": "Deep Impact lasted",
+   "still": "ltwo",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.55,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Both of them",
+   "clip": "nx3",
+   "in": 5.7,
+   "speed": 0.8
+  },
+  {
+   "at": "It comes back",
+   "clip": "journey",
+   "in": 20,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.2
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "FEBRUARY 2028",
+     "pos": "bl",
+     "size": "l",
+     "at": "February"
+    }
+   ]
+  },
+  {
+   "at": "Somewhere on it",
+   "still": "map5",
+   "move": [
+    [
+     0.552,
+     0.722,
+     4.0
+    ],
+    [
+     0.55,
+     0.64,
+     2.2
+    ]
+   ],
+   "grade": {
+    "contrast": 1.18,
+    "exposure": 0.12
+   }
+  },
+  {
+   "at": "And on every lap",
+   "still": "t11",
+   "move": [
+    [
+     0.45,
+     0.42,
+     1.5
+    ],
+    [
+     0.5,
+     0.45,
+     1.0
+    ]
+   ],
+   "grade": {
+    "contrast": 1.15
+   },
+   "fx": "dissolve"
+  },
+  {
+   "at": "end",
+   "still": "t11",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.1
+    ]
+   ],
+   "credits": true
+  }
+ ]
+}

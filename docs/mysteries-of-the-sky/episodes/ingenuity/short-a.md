@@ -1,0 +1,3 @@
+## 01 · x
+
+A helicopter on Mars may have been fooled by its own shadow. It steered with one camera, pointed straight down, following pebbles to feel which way it was drifting. Then it flew out over empty sand. No pebbles. This is a real frame, with the computer's own marks. Red is what it lost. Green is what it could still follow. And that green knot? That's not a rock. That's the helicopter's shadow. Follow something that moves with you, and you think you're standing still. Two flights later it slammed down sideways, and all four blades broke. NASA can't prove the shadow did it. But their advice for the next Mars helicopters includes this: learn to ignore your own shadow.

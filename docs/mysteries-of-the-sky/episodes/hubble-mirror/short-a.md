@@ -1,0 +1,3 @@
+## 01 · Three Washers Helped Blur the Hubble Telescope
+
+Three ordinary washers helped blur the Hubble telescope. To shape its mirror, a lens had to sit in place to within a tenth of a hair. A laser measured the distance. But it probably hit the wrong thing: a bare patch, where a bit of the paint had come off. So the lens looked wrong, and it would not move any further. Instead of stopping, somebody flattened three household washers, and pushed it down. It ended up one point three millimeters off. Then they polished the mirror to match, and it came out perfect. Perfectly wrong. NASA put it in space, and every star looked like this. That is what can happen when a bit of paint goes missing.

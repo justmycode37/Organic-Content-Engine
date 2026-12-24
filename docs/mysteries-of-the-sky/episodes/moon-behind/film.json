@@ -1,0 +1,2941 @@
+{
+ "title": "Artemis II Flew Behind the Moon. Then Its Crew Saw Five Flashes",
+ "accent": "#ff5a4f",
+ "tail": 13,
+ "pauses": {
+  "01": 0.7,
+  "02": 0.35,
+  "b1": 0.3,
+  "b1h": 1.0,
+  "05": 0.5,
+  "b2": 1.3,
+  "06": 0.4,
+  "b3": 0.7,
+  "07": 1.0,
+  "b4": 0.5,
+  "09": 0.9,
+  "10": 1.0,
+  "11": 0.7
+ },
+ "music": [
+  {
+   "file": "a",
+   "at": 0
+  },
+  {
+   "file": "b",
+   "at": "05"
+  },
+  {
+   "file": "c",
+   "at": "07"
+  },
+  {
+   "file": "d",
+   "at": "10",
+   "gain": -1
+  }
+ ],
+ "credits": [
+  "Artemis II Flew Behind the Moon",
+  "Narration: AI voice"
+ ],
+ "order": [
+  "01",
+  "02",
+  "b1",
+  "b1h",
+  "03",
+  "04",
+  "05",
+  "b2",
+  "05b",
+  "06",
+  "b3",
+  "06b",
+  "07",
+  "b4",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12"
+ ],
+ "bites": {
+  "b1": {
+   "clip": "au_los",
+   "in": 101.2,
+   "out": 108.75,
+   "say": "And to all of you down there on Earth, and around Earth, we love you from the Moon."
+  },
+  "b1h": {
+   "clip": "au_los",
+   "in": 112.9,
+   "out": 118.1,
+   "say": "Houston copies. We’ll see you on the other side."
+  },
+  "b2": {
+   "clip": "au_koch",
+   "in": 37.15,
+   "out": 45.95,
+   "say": "So I’m just going to train on the dark side of the Moon for a few moments, and probably won’t hear anything from me unless I see something."
+  },
+  "b3": {
+   "clip": "au_contact",
+   "in": 9.2,
+   "out": 15.0,
+   "say": "Houston, we have you the same. And it is so great to hear from Earth again."
+  },
+  "b4": {
+   "clip": "au_flash",
+   "in": 180.1,
+   "out": 187.05,
+   "say": "Oh, I just saw a flash. Really? A hundred percent I just saw a flash. A hundred percent."
+  }
+ },
+ "shots": [
+  {
+   "clip": "feclin",
+   "in": 1.75,
+   "speed": 1.6,
+   "move": [
+    [
+     0.6,
+     0.55,
+     1.05
+    ],
+    [
+     0.74,
+     0.62,
+     1.35
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "boom"
+    },
+    {
+     "n": "powerdown",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "at": "an astronaut looked",
+   "still": "st_wise",
+   "move": [
+    [
+     0.36,
+     0.5,
+     1.02
+    ],
+    [
+     0.44,
+     0.6,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "dark Moon",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      1,
+      "it flashed"
+     ]
+    ],
+    "z": [
+     1.7,
+     1.9
+    ],
+    "at": [
+     0.43,
+     0.56
+    ],
+    "hold": 0.6
+   },
+   "sfx": [
+    {
+     "n": "hit_orch",
+     "at": "it flashed",
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "at": "One tiny point",
+   "still": "st_eclpart",
+   "move": [
+    [
+     0.7,
+     0.4,
+     1.25
+    ],
+    [
+     0.82,
+     0.6,
+     1.6
+    ]
+   ],
+   "grade": {
+    "exposure": 0.35
+   }
+  },
+  {
+   "at": "there and gone",
+   "clip": "mo",
+   "in": 57.97,
+   "speed": 0.46,
+   "smooth": true,
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.4,
+     0.55,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "Ten minutes later",
+   "clip": "fcabin",
+   "in": 5.5,
+   "grade": {
+    "exposure": 0.55,
+    "gamma": 1.15
+   }
+  },
+  {
+   "at": "and this time two",
+   "still": "st_hansen",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.0
+    ],
+    [
+     0.62,
+     0.62,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "When the crew",
+   "still": "st_annot",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.55,
+     1.35
+    ]
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": "But nothing down there",
+   "still": "st_spa",
+   "move": [
+    [
+     0.75,
+     0.35,
+     1.2
+    ],
+    [
+     0.6,
+     0.55,
+     1.45
+    ]
+   ]
+  },
+  {
+   "at": "The Moon has no weather",
+   "clip": "fhalf",
+   "in": 6,
+   "speed": 5
+  },
+  {
+   "at": "And there was something",
+   "clip": "hu",
+   "in": 73.95,
+   "speed": 0.74,
+   "smooth": true,
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.05
+    ],
+    [
+     0.35,
+     0.5,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "one of them had searched",
+   "still": "st_kochgl",
+   "move": [
+    [
+     0.6,
+     0.45,
+     1.1
+    ],
+    [
+     0.82,
+     0.45,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "from behind the Moon",
+   "clip": "earthset",
+   "in": 31
+  },
+  {
+   "at": "So what was flashing",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      1,
+      0.4
+     ],
+     [
+      2,
+      0.75
+     ],
+     [
+      3,
+      1.1
+     ],
+     [
+      4,
+      1.45
+     ],
+     [
+      5,
+      1.8
+     ]
+    ],
+    "z": [
+     1.25,
+     1.45
+    ],
+    "at": [
+     0.42,
+     0.5
+    ],
+    "hold": 0.9
+   }
+  },
+  {
+   "at": "And why did it only",
+   "clip": "feclin",
+   "in": 0.4
+  },
+  {
+   "at": "02",
+   "clip": "hu",
+   "in": 19.2,
+   "fx": "whip",
+   "move": [
+    [
+     0.42,
+     0.6,
+     1.35
+    ],
+    [
+     0.42,
+     0.62,
+     1.5
+    ]
+   ],
+   "sfx": [
+    "whoosh_big"
+   ]
+  },
+  {
+   "at": "+1.6",
+   "clip": "launchslow",
+   "in": 21,
+   "speed": 1.5,
+   "text": [
+    {
+     "s": "1 APRIL 2026",
+     "size": "s",
+     "pos": "bl",
+     "at": "+0.1"
+    }
+   ]
+  },
+  {
+   "at": "Reid Wiseman",
+   "clip": "hu",
+   "in": 11.6,
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.0
+    ],
+    [
+     0.68,
+     0.45,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "REID WISEMAN",
+     "size": "m",
+     "pos": "bl"
+    }
+   ]
+  },
+  {
+   "at": "Victor Glover",
+   "clip": "hu",
+   "in": 4.8,
+   "move": [
+    [
+     0.55,
+     0.45,
+     1.05
+    ],
+    [
+     0.6,
+     0.4,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "VICTOR GLOVER",
+     "size": "m",
+     "pos": "bl"
+    }
+   ]
+  },
+  {
+   "at": "Christina Koch",
+   "clip": "hu",
+   "in": 6.95,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.42,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "CHRISTINA KOCH",
+     "size": "m",
+     "pos": "bl"
+    }
+   ]
+  },
+  {
+   "at": "Jeremy Hansen",
+   "clip": "hu",
+   "in": 9.7,
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.05
+    ],
+    [
+     0.5,
+     0.35,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "JEREMY HANSEN",
+     "size": "m",
+     "pos": "bl"
+    }
+   ]
+  },
+  {
+   "at": "in a capsule",
+   "clip": "hu",
+   "in": 49.65,
+   "speed": 0.68,
+   "smooth": true,
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.05
+    ],
+    [
+     0.35,
+     0.4,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Artemis Two was never",
+   "clip": "fmoon",
+   "in": 3,
+   "speed": 4
+  },
+  {
+   "at": "It would loop once",
+   "draw": "loop",
+   "args": {
+    "images": [
+     "st_blue",
+     "st_moon"
+    ]
+   }
+  },
+  {
+   "at": "and let gravity",
+   "clip": "hu",
+   "in": 121.1,
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.58,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "But that loop",
+   "still": "st_term",
+   "move": [
+    [
+     0.5,
+     0.3,
+     1.5
+    ],
+    [
+     0.45,
+     0.5,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "three and a half thousand",
+   "globe": "moonmap",
+   "lon": 90,
+   "lat": 0,
+   "spin": 8,
+   "r": 0.42,
+   "text": [
+    {
+     "s": "{} KM",
+     "size": "num",
+     "pos": "bl",
+     "count": {
+      "from": 0,
+      "to": 3474,
+      "dur": 1.4
+     }
+    }
+   ]
+  },
+  {
+   "at": "and radio does not",
+   "draw": "blocked",
+   "args": {
+    "images": [
+     "st_blue",
+     "st_moon"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "tv_static",
+     "gain": -8,
+     "len": 2
+    }
+   ]
+  },
+  {
+   "at": "Behind it",
+   "clip": "mo",
+   "in": 30.0,
+   "speed": 0.48,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.4,
+     0.55,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "For about forty minutes",
+   "still": "st_small",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.66,
+     0.48,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "40 MINUTES",
+     "size": "l",
+     "pos": "c",
+     "at": "forty minutes"
+    }
+   ]
+  },
+  {
+   "at": "With the last minutes",
+   "clip": "mo",
+   "in": 45.95,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.42,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Glover said",
+   "still": "st_glover",
+   "move": [
+    [
+     0.42,
+     0.5,
+     1.0
+    ],
+    [
+     0.56,
+     0.43,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "b1",
+   "clip": "fset",
+   "in": 90,
+   "speed": 2,
+   "text": [
+    {
+     "s": "VICTOR GLOVER, LIVE FROM ORION",
+     "size": "s",
+     "pos": "bl",
+     "at": "+0.3"
+    }
+   ]
+  },
+  {
+   "at": "b1:down there",
+   "clip": "mo",
+   "in": 31.6,
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.0
+    ],
+    [
+     0.45,
+     0.65,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "b1:we love you",
+   "still": "st_ohm",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.05
+    ],
+    [
+     0.47,
+     0.22,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "b1h",
+   "clip": "fcapcom",
+   "in": 8
+  },
+  {
+   "at": "03",
+   "clip": "earthset",
+   "in": 3
+  },
+  {
+   "at": "a thin blue crescent",
+   "still": "st_limb",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.1
+    ],
+    [
+     0.47,
+     0.4,
+     1.45
+    ]
+   ]
+  },
+  {
+   "at": "Everybody you know",
+   "still": "st_earthset",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.1
+    ],
+    [
+     0.46,
+     0.52,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "Three minutes later",
+   "clip": "earthset",
+   "in": 26,
+   "sfx": [
+    {
+     "n": "powerdown",
+     "at": "signal stopped",
+     "gain": -4
+    }
+   ],
+   "text": [
+    {
+     "s": "MINUTE 0",
+     "size": "l",
+     "pos": "bl",
+     "at": "signal stopped"
+    }
+   ]
+  },
+  {
+   "at": "In Houston",
+   "clip": "mer",
+   "in": 100
+  },
+  {
+   "at": "On board",
+   "clip": "hu",
+   "in": 107.55,
+   "speed": 0.94,
+   "move": [
+    [
+     0.4,
+     0.6,
+     1.05
+    ],
+    [
+     0.35,
+     0.6,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "because underneath",
+   "still": "st_shroud",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.1
+    ],
+    [
+     0.42,
+     0.33,
+     1.55
+    ]
+   ]
+  },
+  {
+   "at": "The Moon always shows",
+   "clip": "orbit",
+   "in": 2,
+   "speed": 2.5
+  },
+  {
+   "at": "and the other one",
+   "globe": "moonmap",
+   "lon": 60,
+   "lat": 0,
+   "spin": 40,
+   "r": 0.42
+  },
+  {
+   "at": "People call it",
+   "still": "st_term",
+   "move": [
+    [
+     0.4,
+     0.35,
+     1.1
+    ],
+    [
+     0.65,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "but the Sun shines",
+   "globe": "moonmap",
+   "lon": 150,
+   "lat": 0,
+   "spin": 30,
+   "r": 0.42,
+   "sun": [
+    60,
+    0
+   ]
+  },
+  {
+   "at": "We simply never",
+   "still": "st_far",
+   "move": [
+    [
+     0.8,
+     0.5,
+     1.1
+    ],
+    [
+     0.55,
+     0.6,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "04",
+   "still": "st_near",
+   "move": [
+    [
+     0.3,
+     0.45,
+     1.05
+    ],
+    [
+     0.45,
+     0.5,
+     1.25
+    ]
+   ],
+   "fx": "dissolve"
+  },
+  {
+   "at": "The face we know",
+   "clip": "t_full",
+   "in": 9
+  },
+  {
+   "at": "Those are plains",
+   "globe": "moonmap",
+   "lon": 0,
+   "lat": 5,
+   "spin": 3,
+   "r": 0.42,
+   "text": [
+    {
+     "s": "LAVA PLAINS 30 %",
+     "size": "m",
+     "pos": "bl",
+     "at": "almost a third"
+    }
+   ]
+  },
+  {
+   "at": "On the far side",
+   "globe": "moonmap",
+   "lon": 180,
+   "lat": 0,
+   "spin": 3,
+   "r": 0.42,
+   "text": [
+    {
+     "s": "LAVA PLAINS 2 %",
+     "size": "m",
+     "pos": "bl",
+     "at": "two percent"
+    }
+   ],
+   "fx": "whip"
+  },
+  {
+   "at": "What you get there",
+   "still": "st_spa",
+   "move": [
+    [
+     0.5,
+     0.3,
+     1.3
+    ],
+    [
+     0.8,
+     0.55,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Craters inside craters",
+   "clip": "t_rough",
+   "in": 1
+  },
+  {
+   "at": "Wiseman was looking",
+   "still": "st_vav",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.465,
+     "y": 0.49,
+     "r": 0.085,
+     "text": "VAVILOV",
+     "side": "b",
+     "at": "called Vavilov",
+     "until": "right on the rim"
+    }
+   ]
+  },
+  {
+   "at": "He said it came",
+   "still": "st_vav",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.3
+    ],
+    [
+     0.46,
+     0.49,
+     1.9
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "boom_soft",
+     "at": "slapped",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "at": "Then there was Orientale",
+   "still": "st_orient",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.0
+    ],
+    [
+     0.8,
+     0.55,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "almost a thousand kilometres",
+   "clip": "t_ori",
+   "in": 1,
+   "text": [
+    {
+     "s": "ALMOST 1,000 KM",
+     "size": "m",
+     "pos": "bl",
+     "at": "a thousand kilometres"
+    }
+   ]
+  },
+  {
+   "at": "Not one of the Apollo",
+   "still": "st_term",
+   "move": [
+    [
+     0.4,
+     0.6,
+     1.4
+    ],
+    [
+     0.35,
+     0.65,
+     1.8
+    ]
+   ]
+  },
+  {
+   "at": "One Moon",
+   "compare": [
+    "st_near",
+    "st_far"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.35,
+      0.4,
+      1.1
+     ],
+     [
+      0.35,
+      0.4,
+      1.2
+     ]
+    ],
+    [
+     [
+      0.72,
+      0.55,
+      1.1
+     ],
+     [
+      0.72,
+      0.55,
+      1.2
+     ]
+    ]
+   ],
+   "sfx": [
+    "switch"
+   ]
+  },
+  {
+   "at": "It looks as if",
+   "clip": "ev_bomb",
+   "in": 5
+  },
+  {
+   "at": "It didn't",
+   "still": "st_eclpart",
+   "move": [
+    [
+     0.8,
+     0.4,
+     1.3
+    ],
+    [
+     0.74,
+     0.6,
+     1.5
+    ]
+   ],
+   "grade": {
+    "exposure": 0.5
+   }
+  },
+  {
+   "at": "05",
+   "clip": "sim",
+   "in": 34,
+   "speed": 0.7,
+   "fx": "dip",
+   "text": [
+    {
+     "s": "MINUTE 17",
+     "size": "l",
+     "pos": "bl",
+     "at": "+0.4"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "heartbeat",
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "at": "six and a half",
+   "globe": "moonmap",
+   "lon": 215,
+   "lat": -5,
+   "spin": 3,
+   "r": [
+    0.5,
+    0.95
+   ],
+   "pos": [
+    0.62,
+    0.5
+   ],
+   "sun": [
+    285,
+    0
+   ]
+  },
+  {
+   "at": "The Moon was as big",
+   "clip": "t_south",
+   "in": 1
+  },
+  {
+   "at": "A minute later",
+   "clip": "hu",
+   "in": 114,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.2
+    ],
+    [
+     0.5,
+     0.55,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Four hundred and seven",
+   "still": "st_crescent",
+   "move": [
+    [
+     0.46,
+     0.45,
+     1.2
+    ],
+    [
+     0.45,
+     0.34,
+     2.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "{} KM",
+     "size": "num",
+     "pos": "bl",
+     "count": {
+      "from": 300000,
+      "to": 407000,
+      "dur": 1.6
+     }
+    }
+   ]
+  },
+  {
+   "at": "And somewhere inside",
+   "still": "st_kochgl",
+   "move": [
+    [
+     0.3,
+     0.4,
+     1.2
+    ],
+    [
+     0.75,
+     0.45,
+     1.45
+    ]
+   ]
+  },
+  {
+   "at": "switched on",
+   "clip": "hu",
+   "in": 110.33,
+   "speed": 0.65,
+   "smooth": true,
+   "move": [
+    [
+     0.42,
+     0.6,
+     1.35
+    ],
+    [
+     0.36,
+     0.55,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "She was going to stare",
+   "still": "st_curve",
+   "move": [
+    [
+     0.5,
+     0.35,
+     1.1
+    ],
+    [
+     0.5,
+     0.78,
+     1.55
+    ]
+   ]
+  },
+  {
+   "at": "b2",
+   "clip": "fcabin",
+   "in": 40,
+   "grade": {
+    "exposure": 0.55,
+    "gamma": 1.15
+   },
+   "text": [
+    {
+     "s": "CHRISTINA KOCH, CREW TAPE",
+     "size": "s",
+     "pos": "bl",
+     "at": "+0.3"
+    }
+   ]
+  },
+  {
+   "at": "b2:and probably",
+   "still": "st_crescent",
+   "move": [
+    [
+     0.52,
+     0.6,
+     1.3
+    ],
+    [
+     0.52,
+     0.82,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "b2:unless I",
+   "clip": "hu",
+   "in": 82.0,
+   "speed": 0.7,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.45,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "05b",
+   "still": "st_hertz",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.25,
+     0.56,
+     1.55
+    ]
+   ]
+  },
+  {
+   "at": "She never called",
+   "clip": "mo",
+   "in": 24.6,
+   "speed": 0.62,
+   "smooth": true,
+   "move": [
+    [
+     0.4,
+     0.55,
+     1.1
+    ],
+    [
+     0.33,
+     0.55,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "The Sun was sliding",
+   "clip": "fsun",
+   "in": 2,
+   "sfx": [
+    {
+     "n": "rev_cymbal",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "at": "It is the reason",
+   "still": "st_milky",
+   "move": [
+    [
+     0.38,
+     0.5,
+     1.05
+    ],
+    [
+     0.58,
+     0.45,
+     1.45
+    ]
+   ]
+  },
+  {
+   "at": "A small light could",
+   "clip": "sim",
+   "in": 40,
+   "speed": 0.6
+  },
+  {
+   "at": "06",
+   "clip": "frise",
+   "in": 3.5,
+   "speed": 2,
+   "text": [
+    {
+     "s": "MINUTE 38",
+     "size": "m",
+     "pos": "bl",
+     "at": "+0.4"
+    }
+   ]
+  },
+  {
+   "at": "Earthrise",
+   "still": "st_rise",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.48,
+     1.35
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "riser_str",
+     "at": "the signal",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "at": "b3",
+   "clip": "fmcc",
+   "in": 2,
+   "text": [
+    {
+     "s": "CONTACT",
+     "size": "l",
+     "pos": "bl",
+     "at": "+0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "poweron",
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "at": "b3:great to hear",
+   "still": "st_blue",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.48,
+     0.45,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "06b",
+   "clip": "mer",
+   "in": 140.6
+  },
+  {
+   "at": "But maybe the trouble",
+   "clip": "mo",
+   "in": 56.55,
+   "speed": 0.5,
+   "smooth": true
+  },
+  {
+   "at": "Maybe it was the light",
+   "clip": "fsun",
+   "in": 10
+  },
+  {
+   "at": "As long as the Sun",
+   "clip": "sdo",
+   "in": 2.6,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.62,
+     0.45,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "And you cannot",
+   "still": "st_ecl3",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.6
+    ],
+    [
+     0.48,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "You can only put",
+   "clip": "sim",
+   "in": 44,
+   "speed": 0.8
+  },
+  {
+   "at": "In a little over",
+   "still": "st_eclor",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.7,
+     0.5,
+     1.45
+    ]
+   ]
+  },
+  {
+   "at": "First the ship",
+   "clip": "fhalf",
+   "in": 6,
+   "speed": 2.8
+  },
+  {
+   "at": "For about an hour",
+   "clip": "mo",
+   "in": 53.93,
+   "speed": 0.84,
+   "move": [
+    [
+     0.55,
+     0.62,
+     1.3
+    ],
+    [
+     0.6,
+     0.62,
+     1.45
+    ]
+   ]
+  },
+  {
+   "at": "When it came back",
+   "still": "st_wedge",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.05
+    ],
+    [
+     0.52,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "07",
+   "clip": "feclin",
+   "in": 1,
+   "speed": 1.4,
+   "sfx": [
+    {
+     "n": "sub_drop",
+     "at": "the Sun went out"
+    }
+   ]
+  },
+  {
+   "at": "If you have stood",
+   "still": "st_glass",
+   "move": [
+    [
+     0.35,
+     0.3,
+     1.35
+    ],
+    [
+     0.65,
+     0.68,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "because from here",
+   "clip": "eclipse2",
+   "in": 2,
+   "speed": 3,
+   "grade": {
+    "exposure": 1.2,
+    "gamma": 1.35,
+    "black": 0.16,
+    "sat": 0.45
+   }
+  },
+  {
+   "at": "From up there",
+   "still": "st_ecl",
+   "move": [
+    [
+     0.41,
+     0.5,
+     2.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.0
+    ]
+   ],
+   "ease": "out"
+  },
+  {
+   "at": "It lasted fifty-four",
+   "still": "st_ecl2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "54 MINUTES",
+     "size": "l",
+     "pos": "bl",
+     "at": "fifty-four"
+    }
+   ]
+  },
+  {
+   "at": "That glow around",
+   "clip": "eclipse2",
+   "in": 10,
+   "speed": 8,
+   "grade": {
+    "exposure": 1.2,
+    "gamma": 1.35,
+    "black": 0.16,
+    "sat": 0.45
+   },
+   "move": [
+    [
+     0.52,
+     0.5,
+     1.2
+    ],
+    [
+     0.5,
+     0.5,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "The bright dots",
+   "still": "st_ecl",
+   "move": [
+    [
+     0.55,
+     0.62,
+     1.3
+    ],
+    [
+     0.66,
+     0.7,
+     1.6
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.551,
+     "y": 0.7,
+     "r": 0.012,
+     "at": "bright dots"
+    },
+    {
+     "kind": "ring",
+     "x": 0.7,
+     "y": 0.742,
+     "r": 0.012,
+     "at": "bright dots|0.3"
+    },
+    {
+     "kind": "ring",
+     "x": 0.842,
+     "y": 0.842,
+     "r": 0.012,
+     "at": "bright dots|0.6"
+    }
+   ]
+  },
+  {
+   "at": "And look at the black",
+   "still": "st_ecl2",
+   "move": [
+    [
+     0.66,
+     0.5,
+     1.3
+    ],
+    [
+     0.6,
+     0.46,
+     1.9
+    ]
+   ],
+   "grade": {
+    "gamma": 1.12
+   }
+  },
+  {
+   "at": "That faint light",
+   "still": "st_blue",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.4
+    ],
+    [
+     0.5,
+     0.45,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "bounced to the Moon",
+   "still": "st_eclpart",
+   "move": [
+    [
+     0.8,
+     0.35,
+     1.4
+    ],
+    [
+     0.74,
+     0.6,
+     1.8
+    ]
+   ],
+   "grade": {
+    "exposure": 0.45
+   }
+  },
+  {
+   "at": "up to four people",
+   "clip": "mo",
+   "in": 58.77,
+   "speed": 0.43,
+   "smooth": true,
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "One of them said",
+   "clip": "fcabin",
+   "in": 28,
+   "grade": {
+    "exposure": 0.55,
+    "gamma": 1.15
+   }
+  },
+  {
+   "at": "The glare was gone",
+   "clip": "fecl",
+   "in": 7,
+   "speed": 4
+  },
+  {
+   "at": "And in front of them",
+   "still": "st_ecl",
+   "move": [
+    [
+     0.42,
+     0.5,
+     1.3
+    ],
+    [
+     0.41,
+     0.5,
+     2.4
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "riser",
+     "at": "+0.6",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "at": "It took six",
+   "clip": "eclipse2",
+   "in": 40,
+   "speed": 8,
+   "grade": {
+    "exposure": 1.2,
+    "gamma": 1.35,
+    "black": 0.16,
+    "sat": 0.45
+   },
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.55,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "b4",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      1,
+      0.25
+     ]
+    ],
+    "z": [
+     1.9,
+     2.1
+    ],
+    "at": [
+     0.43,
+     0.56
+    ],
+    "hold": 0.6
+   },
+   "text": [
+    {
+     "s": "REID WISEMAN, CREW TAPE",
+     "size": "s",
+     "pos": "bl",
+     "at": "+0.3"
+    }
+   ]
+  },
+  {
+   "at": "b4:Really",
+   "clip": "fcabin",
+   "in": 47,
+   "grade": {
+    "exposure": 0.55,
+    "gamma": 1.15
+   }
+  },
+  {
+   "at": "b4:+4.2",
+   "still": "st_shroud",
+   "move": [
+    [
+     0.48,
+     0.42,
+     1.2
+    ],
+    [
+     0.41,
+     0.28,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "08",
+   "still": "st_wise",
+   "move": [
+    [
+     0.3,
+     0.45,
+     1.45
+    ],
+    [
+     0.42,
+     0.6,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "when a speck of light",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      1,
+      "speck of light"
+     ]
+    ],
+    "z": [
+     2.6,
+     2.8
+    ],
+    "at": [
+     0.45,
+     0.57
+    ],
+    "hold": 0.8,
+    "ring": true
+   }
+  },
+  {
+   "at": "Ten minutes later",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      2,
+      "there was another"
+     ]
+    ],
+    "z": [
+     1.8,
+     2.0
+    ],
+    "at": [
+     0.41,
+     0.56
+    ],
+    "hold": 0.8,
+    "ring": true
+   }
+  },
+  {
+   "at": "This time Hansen",
+   "still": "st_hansen",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.1
+    ],
+    [
+     0.72,
+     0.7,
+     1.8
+    ]
+   ]
+  },
+  {
+   "at": "A pinprick",
+   "clip": "eclipse2",
+   "in": 60,
+   "speed": 6,
+   "grade": {
+    "exposure": 1.2,
+    "gamma": 1.35,
+    "black": 0.16,
+    "sat": 0.45
+   },
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.5
+    ],
+    [
+     0.55,
+     0.5,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "The best word",
+   "clip": "hu",
+   "in": 104.27,
+   "speed": 0.64,
+   "smooth": true,
+   "move": [
+    [
+     0.4,
+     0.6,
+     1.3
+    ],
+    [
+     0.42,
+     0.6,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "And this time the radio",
+   "clip": "fcapcom",
+   "in": 30
+  },
+  {
+   "at": "The answer was",
+   "clip": "fser",
+   "in": 6
+  },
+  {
+   "at": "the scientists were",
+   "clip": "cheer",
+   "in": 7.1,
+   "sfx": [
+    {
+     "n": "whoosh"
+    }
+   ]
+  },
+  {
+   "at": "But jumping up",
+   "clip": "laugh",
+   "in": 2.4
+  },
+  {
+   "at": "Two people in",
+   "clip": "fcabin",
+   "in": 20,
+   "grade": {
+    "exposure": 0.55,
+    "gamma": 1.15
+   }
+  },
+  {
+   "at": "09",
+   "still": "st_shroud",
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "fx": "dissolve"
+  },
+  {
+   "at": "Out in deep space",
+   "draw": "particle",
+   "args": {
+    "two": false
+   },
+   "sfx": [
+    {
+     "n": "zap",
+     "at": "your eye",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "at": "The Apollo crews",
+   "still": "st_sleep",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "Or it could be",
+   "still": "st_eclor",
+   "move": [
+    [
+     0.3,
+     0.42,
+     1.5
+    ],
+    [
+     0.18,
+     0.58,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "And there was no",
+   "clip": "eclipse2",
+   "in": 100,
+   "grade": {
+    "exposure": 1.2,
+    "gamma": 1.35,
+    "black": 0.16,
+    "sat": 0.45
+   }
+  },
+  {
+   "at": "Telescopes on Earth",
+   "still": "st_near",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.3
+    ],
+    [
+     0.4,
+     0.6,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "So how can anyone",
+   "compare": [
+    "st_wise",
+    "st_hansen"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.25,
+      0.5,
+      1.05
+     ],
+     [
+      0.27,
+      0.5,
+      1.15
+     ]
+    ],
+    [
+     [
+      0.62,
+      0.6,
+      1.05
+     ],
+     [
+      0.64,
+      0.62,
+      1.15
+     ]
+    ]
+   ],
+   "sfx": [
+    "switch"
+   ]
+  },
+  {
+   "at": "A particle that goes",
+   "draw": "particle",
+   "args": {
+    "two": true
+   },
+   "sfx": [
+    {
+     "n": "zap",
+     "at": "Wiseman's",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "at": "and put the same dot",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      2,
+      0.4
+     ]
+    ],
+    "z": [
+     2.2,
+     2.4
+    ],
+    "at": [
+     0.38,
+     0.56
+    ],
+    "hold": 0.9,
+    "ring": true
+   }
+  },
+  {
+   "at": "Afterwards the crew",
+   "still": "st_annot",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.48,
+     0.62,
+     1.6
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "whoosh",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "at": "Anything doubtful",
+   "clip": "fser",
+   "in": 30
+  },
+  {
+   "at": "Five stayed",
+   "still": "st_annot",
+   "move": [
+    [
+     0.5,
+     0.62,
+     1.7
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ],
+   "text": [
+    {
+     "s": "5",
+     "size": "xl",
+     "pos": "tl",
+     "at": "Five stayed",
+     "color": "accent"
+    }
+   ],
+   "sfx": [
+    "boom_soft"
+   ]
+  },
+  {
+   "at": "10",
+   "clip": "hit",
+   "in": 4.75,
+   "speed": 0.36,
+   "smooth": true,
+   "fx": "flash",
+   "sfx": [
+    {
+     "n": "boom",
+     "at": "+1.0"
+    }
+   ]
+  },
+  {
+   "at": "One would sit",
+   "clip": "hit",
+   "in": 0.4,
+   "speed": 0.8,
+   "text": [
+    {
+     "s": "5 CM / 2 IN",
+     "size": "l",
+     "pos": "bl",
+     "at": "palm"
+    }
+   ]
+  },
+  {
+   "at": "But the Moon has no air",
+   "still": "st_limb",
+   "move": [
+    [
+     0.3,
+     0.5,
+     1.4
+    ],
+    [
+     0.6,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Even the slow ones",
+   "clip": "ev_small",
+   "in": 2,
+   "text": [
+    {
+     "s": "{} KM/H",
+     "size": "num",
+     "pos": "bl",
+     "count": {
+      "from": 0,
+      "to": 70000,
+      "dur": 1.6
+     }
+    }
+   ]
+  },
+  {
+   "at": "It stops in an instant",
+   "clip": "hit",
+   "in": 4.83,
+   "speed": 0.38,
+   "smooth": true,
+   "sfx": [
+    {
+     "n": "hit_orch",
+     "at": "instant",
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "at": "Rock melts",
+   "clip": "hit",
+   "in": 5.2,
+   "speed": 0.25,
+   "smooth": true,
+   "move": [
+    [
+     0.57,
+     0.62,
+     1.5
+    ],
+    [
+     0.57,
+     0.64,
+     1.9
+    ]
+   ]
+  },
+  {
+   "at": "That is the flash",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      4,
+      0.35
+     ]
+    ],
+    "z": [
+     2.0,
+     2.2
+    ],
+    "at": [
+     0.42,
+     0.6
+    ],
+    "hold": 1
+   }
+  },
+  {
+   "at": "We know",
+   "clip": "impact13",
+   "in": 0.8
+  },
+  {
+   "at": "In March twenty thirteen",
+   "clip": "flash13",
+   "in": 0.65,
+   "speed": 0.17,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.08
+    ],
+    [
+     0.55,
+     0.52,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "17 MARCH 2013",
+     "size": "s",
+     "pos": "tl",
+     "at": "+0.4"
+    }
+   ]
+  },
+  {
+   "at": "There",
+   "clip": "flash13",
+   "in": 0.08,
+   "speed": 0.16,
+   "smooth": true,
+   "sfx": [
+    "boom_soft"
+   ],
+   "move": [
+    [
+     0.55,
+     0.52,
+     1.15
+    ],
+    [
+     0.74,
+     0.65,
+     1.4
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.79,
+     "y": 0.675,
+     "r": 0.03,
+     "at": "+0.5"
+    }
+   ]
+  },
+  {
+   "at": "and for about a second",
+   "clip": "impact13",
+   "in": 5.2,
+   "speed": 0.6
+  },
+  {
+   "at": "Later, a spacecraft",
+   "clip": "lro",
+   "in": 0,
+   "speed": 0.8
+  },
+  {
+   "at": "This is before",
+   "compare": [
+    "cr_before",
+    "cr_after"
+   ],
+   "wipe": "this is after",
+   "moves": [
+    [
+     [
+      0.5,
+      0.45,
+      1.0
+     ],
+     [
+      0.5,
+      0.45,
+      1.05
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.45,
+      1.0
+     ],
+     [
+      0.5,
+      0.45,
+      1.05
+     ]
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "switch",
+     "at": "this is after"
+    }
+   ],
+   "text": [
+    {
+     "s": "BEFORE",
+     "size": "m",
+     "pos": "tl",
+     "until": "this is after"
+    },
+    {
+     "s": "AFTER",
+     "size": "m",
+     "pos": "tr",
+     "at": "this is after"
+    }
+   ]
+  },
+  {
+   "at": "A new hole",
+   "still": "cr_after",
+   "move": [
+    [
+     0.5,
+     0.48,
+     1.05
+    ],
+    [
+     0.49,
+     0.48,
+     1.5
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.488,
+     "y": 0.49,
+     "r": 0.05,
+     "text": "18 M / 60 FT",
+     "side": "r",
+     "at": "eighteen metres"
+    }
+   ],
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "at": "The stones in April",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      3,
+      0.8
+     ],
+     [
+      5,
+      2.2
+     ]
+    ],
+    "z": [
+     1.35,
+     1.5
+    ],
+    "at": [
+     0.42,
+     0.5
+    ],
+    "hold": 0.7
+   }
+  },
+  {
+   "at": "They may well",
+   "still": "st_kochgl",
+   "move": [
+    [
+     0.75,
+     0.42,
+     1.5
+    ],
+    [
+     0.65,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "It just had to",
+   "still": "st_wedge",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.4
+    ],
+    [
+     0.45,
+     0.35,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "11",
+   "globe": "moonmap",
+   "lon": -10,
+   "lat": 0,
+   "spin": 26,
+   "r": 0.42,
+   "fx": "dissolve"
+  },
+  {
+   "at": "A lot of people",
+   "clip": "mo",
+   "in": 40.4,
+   "speed": 0.75,
+   "smooth": true
+  },
+  {
+   "at": "It doesn't. Seen",
+   "still": "st_earthset",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.47,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "Seen from the Moon",
+   "still": "st_small",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.56,
+     0.49,
+     1.13
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.924,
+     "y": 0.485,
+     "r": 0.035,
+     "at": "a small thing"
+    }
+   ]
+  },
+  {
+   "at": "Both sides have",
+   "clip": "ev_small",
+   "in": 12
+  },
+  {
+   "at": "Ours just covered",
+   "clip": "ev_lava",
+   "in": 8,
+   "speed": 1.8,
+   "move": [
+    [
+     0.5,
+     0.54,
+     1.1
+    ],
+    [
+     0.5,
+     0.54,
+     1.16
+    ]
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": "Those are the dark",
+   "clip": "t_mare",
+   "in": 3
+  },
+  {
+   "at": "On the far side the crust",
+   "draw": "crust"
+  },
+  {
+   "at": "Why it is thicker",
+   "clip": "thick",
+   "in": 4,
+   "move": [
+    [
+     0.54,
+     0.45,
+     1.0
+    ],
+    [
+     0.54,
+     0.47,
+     1.05
+    ]
+   ],
+   "text": [
+    {
+     "s": "RED: THICK CRUST",
+     "size": "s",
+     "pos": "bl",
+     "at": "+0.4"
+    }
+   ]
+  },
+  {
+   "at": "So the face you",
+   "clip": "t_near",
+   "in": 2
+  },
+  {
+   "at": "The far side kept",
+   "still": "st_spa",
+   "move": [
+    [
+     0.8,
+     0.75,
+     1.5
+    ],
+    [
+     0.65,
+     0.4,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "One spacecraft",
+   "clip": "lro",
+   "in": 0,
+   "speed": 0.62,
+   "smooth": true
+  },
+  {
+   "at": "It has found",
+   "clip": "newcraters",
+   "in": 2,
+   "speed": 0.8,
+   "text": [
+    {
+     "s": "1,000+",
+     "size": "num",
+     "pos": "bl",
+     "at": "a thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "pop",
+     "at": "a thousand"
+    }
+   ]
+  },
+  {
+   "at": "12",
+   "clip": "reentry",
+   "in": 8,
+   "speed": 1.5,
+   "text": [
+    {
+     "s": "33 TONNES A DAY",
+     "size": "m",
+     "pos": "tr",
+     "at": "thirty-three"
+    }
+   ],
+   "fx": "dissolve"
+  },
+  {
+   "at": "The difference is",
+   "still": "st_blue",
+   "move": [
+    [
+     0.45,
+     0.42,
+     1.0
+    ],
+    [
+     0.74,
+     0.78,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "The stone burns",
+   "still": "st_meteor",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.55,
+     0.49,
+     1.8
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.554,
+     "y": 0.489,
+     "r": 0.02,
+     "at": "shooting star"
+    }
+   ]
+  },
+  {
+   "at": "It is the same stone",
+   "clip": "hit",
+   "in": 3.4,
+   "speed": 0.7
+  },
+  {
+   "at": "Four days after",
+   "clip": "sep",
+   "in": 2.55,
+   "move": [
+    [
+     0.6,
+     0.45,
+     1.0
+    ],
+    [
+     0.62,
+     0.42,
+     1.12
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "thruster",
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "at": "Orion came home",
+   "clip": "hu",
+   "in": 128.25,
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.62,
+     0.5,
+     1.12
+    ]
+   ]
+  },
+  {
+   "at": "at about forty",
+   "clip": "reentry",
+   "in": 118,
+   "text": [
+    {
+     "s": "{} KM/H",
+     "size": "num",
+     "pos": "tl",
+     "count": {
+      "from": 0,
+      "to": 40000,
+      "dur": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "at": "The air outside",
+   "clip": "reentry",
+   "in": 146,
+   "sfx": [
+    "whoosh_big"
+   ]
+  },
+  {
+   "at": "And nobody had",
+   "clip": "reentry",
+   "in": 173,
+   "speed": 1.3
+  },
+  {
+   "at": "because now the four",
+   "clip": "hu",
+   "in": 131.78,
+   "speed": 0.5,
+   "smooth": true,
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.05
+    ],
+    [
+     0.5,
+     0.6,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "So the next time",
+   "clip": "t_term",
+   "in": 7,
+   "speed": 0.7,
+   "fx": "dip"
+  },
+  {
+   "at": "Somewhere on it",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      1,
+      3.2
+     ],
+     [
+      5,
+      7.5
+     ]
+    ],
+    "z": [
+     1.0,
+     1.12
+    ],
+    "at": [
+     0.45,
+     0.5
+    ],
+    "hold": 0.6
+   }
+  },
+  {
+   "at": "end|0.9",
+   "clip": "earthset",
+   "in": 12,
+   "credits": true,
+   "fx": "dissolve"
+  }
+ ]
+}

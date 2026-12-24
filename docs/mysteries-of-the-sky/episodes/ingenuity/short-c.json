@@ -1,0 +1,436 @@
+{
+ "title": "A Broken Helicopter on Mars Still Has One Job",
+ "format": "short",
+ "accent": "#ff5a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "shadow",
+   "in": 0,
+   "speed": 0.8,
+   "move": [
+    [
+     0.42,
+     0.5,
+     1.05
+    ],
+    [
+     0.47,
+     0.55,
+     1.2
+    ]
+   ],
+   "sfx": "hit_orch",
+   "text": [
+    {
+     "s": "BROKEN ON MARS",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    },
+    {
+     "s": "ONE JOB LEFT",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.225
+     ],
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "with one job",
+   "still": "broken",
+   "move": [
+    [
+     0.88,
+     0.47,
+     1.9
+    ],
+    [
+     0.893,
+     0.46,
+     2.7
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.895,
+     "y": 0.42,
+     "r": 0.02,
+     "at": "+0.2"
+    }
+   ]
+  },
+  {
+   "at": "It was built",
+   "clip": "f54",
+   "in": 17.2,
+   "speed": 1.3,
+   "move": [
+    [
+     0.57,
+     0.7,
+     1.6
+    ],
+    [
+     0.59,
+     0.4,
+     1.5
+    ]
+   ],
+   "sfx": "poweron",
+   "text": [
+    {
+     "s": "PLANNED: 5 FLIGHTS",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "It flew",
+   "clip": "f25",
+   "in": 9,
+   "speed": 1.4,
+   "sfx": "whoosh",
+   "text": [
+    {
+     "s": "{}",
+     "count": {
+      "from": 5,
+      "to": 72,
+      "dur": 1.1
+     },
+     "size": "num",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Then it came down",
+   "still": "ripples70",
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.0
+    ],
+    [
+     0.6,
+     0.6,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "and the blades snapped",
+   "still": "broken72",
+   "move": [
+    [
+     0.7,
+     0.5,
+     1.05
+    ],
+    [
+     0.74,
+     0.4,
+     1.4
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.75,
+     "y": 0.4,
+     "r": 0.1,
+     "at": "+0.2"
+    }
+   ],
+   "fx": "flash",
+   "sfx": "glass_break"
+  },
+  {
+   "at": "It could never",
+   "clip": "shadow",
+   "in": 3.4,
+   "speed": 0.8,
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.2
+    ],
+    [
+     0.55,
+     0.5,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "but its computer",
+   "still": "close",
+   "move": [
+    [
+     0.48,
+     0.5,
+     1.0
+    ],
+    [
+     0.48,
+     0.45,
+     1.25
+    ]
+   ],
+   "sfx": "poweron"
+  },
+  {
+   "at": "So before the rover",
+   "still": "selfie",
+   "move": [
+    [
+     0.62,
+     0.45,
+     1.1
+    ],
+    [
+     0.72,
+     0.45,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "engineers sent one",
+   "clip": "last",
+   "in": 102,
+   "speed": 0.8,
+   "move": [
+    [
+     0.62,
+     0.45,
+     1.0
+    ],
+    [
+     0.66,
+     0.45,
+     1.12
+    ]
+   ],
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "Wake up every",
+   "still": "valinor",
+   "move": [
+    [
+     0.5,
+     0.35,
+     1.0
+    ],
+    [
+     0.6,
+     0.3,
+     1.1
+    ]
+   ],
+   "sfx": "notify",
+   "text": [
+    {
+     "s": "WAKE UP",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Take the temperature",
+   "still": "ground71",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.1
+    ],
+    [
+     0.5,
+     0.4,
+     1.25
+    ]
+   ],
+   "sfx": "notify",
+   "text": [
+    {
+     "s": "TAKE THE TEMPERATURE",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Take one picture",
+   "still": "nav72a",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.2
+    ],
+    [
+     0.45,
+     0.5,
+     1.05
+    ]
+   ],
+   "sfx": "shutter",
+   "text": [
+    {
+     "s": "TAKE ONE PICTURE",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The last we heard",
+   "clip": "f59",
+   "in": 68,
+   "speed": 2,
+   "move": [
+    [
+     0.45,
+     0.4,
+     1.4
+    ],
+    [
+     0.45,
+     0.34,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "Then the rover moved",
+   "still": "sand70",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     1.15
+    ]
+   ],
+   "sfx": "tv_static"
+  },
+  {
+   "at": "Its memory",
+   "still": "airfield64",
+   "move": [
+    [
+     0.3,
+     0.6,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "~20 YEARS OF MEMORY",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "So maybe",
+   "still": "nav72c",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.15
+    ],
+    [
+     0.45,
+     0.45,
+     1.0
+    ]
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "And it will keep",
+   "still": "broken",
+   "move": [
+    [
+     0.893,
+     0.46,
+     2.6
+    ],
+    [
+     0.86,
+     0.46,
+     2.0
+    ]
+   ]
+  },
+  {
+   "at": "until somebody",
+   "clip": "shadow",
+   "in": 0,
+   "speed": 0.7,
+   "move": [
+    [
+     0.47,
+     0.55,
+     1.2
+    ],
+    [
+     0.42,
+     0.5,
+     1.05
+    ]
+   ]
+  }
+ ]
+}

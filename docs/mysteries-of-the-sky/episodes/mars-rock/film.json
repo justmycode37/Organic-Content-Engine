@@ -1,0 +1,1966 @@
+{
+ "title": "NASA Drilled a Spotted Rock on Mars. Now It's Stuck There",
+ "accent": "#ff5a45",
+ "tail": 12,
+ "order": [
+  "01",
+  "b1",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12"
+ ],
+ "pauses": {
+  "01": 0.7,
+  "b1": 0.3,
+  "02": 0.8,
+  "04": 0.8,
+  "05": 1.2,
+  "06": 1.6,
+  "08": 0.9,
+  "09": 1.2,
+  "10": 1.0,
+  "11": 0.9
+ },
+ "bites": {
+  "b1": {
+   "clip": "call",
+   "in": 3.2,
+   "out": 10.4,
+   "say": "Touchdown confirmed. Perseverance safely on the surface of Mars, ready to begin seeking the signs of past life.",
+   "gain": 0
+  }
+ },
+ "music": [
+  {
+   "file": "a",
+   "at": 0
+  },
+  {
+   "file": "b",
+   "at": "03"
+  },
+  {
+   "file": "a",
+   "at": "05"
+  },
+  {
+   "file": "c",
+   "at": "07"
+  },
+  {
+   "file": "d",
+   "at": "10"
+  }
+ ],
+ "credits": [
+  "NASA Drilled a Spotted Rock on Mars. Now It's Stuck There",
+  "Narration: AI voice"
+ ],
+ "shots": [
+  {
+   "clip": "crane",
+   "in": 5.2,
+   "sfx": [
+    {
+     "n": "boom",
+     "gain": -3
+    }
+   ],
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.18
+    ]
+   ]
+  },
+  {
+   "at": "spotted rock on Mars",
+   "still": "spots",
+   "move": [
+    [
+     0.42,
+     0.42,
+     1.05
+    ],
+    [
+     0.4,
+     0.36,
+     2.3
+    ]
+   ],
+   "fx": "zoom",
+   "ease": "out",
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "On Earth spots",
+   "clip": "ozfly",
+   "in": 4.6
+  },
+  {
+   "at": "linked to microbes",
+   "still": "bactube",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.575,
+     0.46,
+     1.75
+    ]
+   ]
+  },
+  {
+   "at": "The piece it cut",
+   "still": "corepic",
+   "move": [
+    [
+     0.5,
+     0.48,
+     1.05
+    ],
+    [
+     0.5,
+     0.47,
+     1.7
+    ]
+   ],
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "stick of chalk",
+   "clip": "handtube",
+   "in": 1.7
+  },
+  {
+   "at": "It is sealed",
+   "clip": "tubecam",
+   "in": 8
+  },
+  {
+   "at": "inside a rover",
+   "clip": "selfie_devil",
+   "loop": true
+  },
+  {
+   "at": "And the mission",
+   "clip": "a_launch",
+   "in": 1,
+   "sfx": "riser"
+  },
+  {
+   "at": "was cancelled|-0.55",
+   "clip": "splash",
+   "in": 2.4,
+   "fx": "flash",
+   "text": [
+    {
+     "s": "CANCELLED",
+     "at": "+0.5",
+     "pos": "c",
+     "size": "xl",
+     "color": "accent"
+    }
+   ],
+   "sfx": "collapse"
+  },
+  {
+   "at": "Nobody has found life|0.5",
+   "clip": "r3",
+   "in": 3
+  },
+  {
+   "at": "potential biosignature",
+   "still": "spots",
+   "move": [
+    [
+     0.36,
+     0.32,
+     1.9
+    ],
+    [
+     0.4,
+     0.42,
+     2.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "POTENTIAL BIOSIGNATURE",
+     "at": "+0",
+     "pos": "bl",
+     "size": "l"
+    },
+    {
+     "s": "NASA, September 2025",
+     "at": "+0.6",
+     "pos": "br",
+     "size": "s"
+    }
+   ],
+   "sfx": "hit_orch"
+  },
+  {
+   "at": "trace of something that lived",
+   "clip": "ozlayers",
+   "in": 1.4
+  },
+  {
+   "at": "or it could be plain",
+   "still": "halos",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "So everything hangs",
+   "still": "work",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.3,
+     0.6,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Could those spots",
+   "still": "spots",
+   "move": [
+    [
+     0.4,
+     0.42,
+     2.0
+    ],
+    [
+     0.352,
+     0.36,
+     2.9
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.3475,
+     "y": 0.362,
+     "r": 0.028,
+     "at": "nothing alive|-0.8"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "braam_soft",
+     "at": "nothing alive"
+    }
+   ]
+  },
+  {
+   "at": "b1",
+   "clip": "fall3",
+   "in": 22,
+   "fx": "cut",
+   "text": [
+    {
+     "s": "18 FEBRUARY 2021",
+     "at": "+0.3",
+     "pos": "bl",
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "+2.4",
+   "clip": "craneup",
+   "in": 4
+  },
+  {
+   "at": "+2.6",
+   "clip": "dust",
+   "in": 8
+  },
+  {
+   "at": "02",
+   "clip": "chute",
+   "in": 7
+  },
+  {
+   "at": "came down in Jezero",
+   "clip": "jezfly",
+   "in": 10.3
+  },
+  {
+   "at": "a crater that held a lake",
+   "still": "lake",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.05
+    ],
+    [
+     0.52,
+     0.5,
+     1.35
+    ]
+   ],
+   "fx": "dissolve"
+  },
+  {
+   "at": "Its job was",
+   "clip": "tracks",
+   "in": 1
+  },
+  {
+   "at": "But it came",
+   "clip": "mastdown",
+   "in": 1
+  },
+  {
+   "at": "It can find",
+   "clip": "j2"
+  },
+  {
+   "at": "It can drill",
+   "clip": "core_devil"
+  },
+  {
+   "at": "fire a laser",
+   "clip": "holes",
+   "in": 2.75,
+   "speed": 0.38,
+   "smooth": true,
+   "sfx": "zap"
+  },
+  {
+   "at": "It was never meant",
+   "clip": "aidrive",
+   "in": 4
+  },
+  {
+   "at": "That is why",
+   "clip": "carousel",
+   "text": [
+    {
+     "s": "{} tubes",
+     "count": {
+      "from": 0,
+      "to": 43,
+      "dur": 1.2
+     },
+     "at": "forty-three",
+     "pos": "br",
+     "size": "num"
+    }
+   ],
+   "sfx": "tape_reel"
+  },
+  {
+   "at": "The best pieces",
+   "clip": "tubein",
+   "in": 1.3,
+   "speed": 0.55,
+   "smooth": true
+  },
+  {
+   "at": "supposed to go to Earth",
+   "clip": "cores"
+  },
+  {
+   "at": "First though",
+   "clip": "d1",
+   "in": 3
+  },
+  {
+   "at": "And three years in",
+   "clip": "hazarm"
+  },
+  {
+   "at": "03",
+   "still": "i894",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.47,
+     2.0
+    ]
+   ]
+  },
+  {
+   "at": "It fires an ultraviolet",
+   "still": "laby",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.7
+    ],
+    [
+     0.36,
+     0.57,
+     1.1
+    ]
+   ],
+   "grade": {
+    "tint": "violet"
+   }
+  },
+  {
+   "at": "looks for carbon",
+   "still": "i320",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.42,
+     0.42,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "On January sixth",
+   "clip": "covergif",
+   "loop": true,
+   "speed": 0.35,
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.0
+    ],
+    [
+     0.5,
+     0.63,
+     1.12
+    ]
+   ],
+   "sfx": "error_beep",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.49,
+     "y": 0.75,
+     "r": 0.15,
+     "at": "froze in front|-0.6",
+     "text": "stuck cover",
+     "side": "r"
+    }
+   ]
+  },
+  {
+   "at": "nearest workshop",
+   "clip": "yard",
+   "in": 2,
+   "speed": 1
+  },
+  {
+   "at": "They warmed it",
+   "clip": "years",
+   "in": 4
+  },
+  {
+   "at": "They tilted it",
+   "clip": "armgif",
+   "in": 1.4,
+   "sfx": "robot_servo"
+  },
+  {
+   "at": "They even ran",
+   "clip": "grind",
+   "in": 2,
+   "text": [
+    {
+     "s": "Drill test on Earth",
+     "at": "+0.2",
+     "pos": "bl",
+     "size": "s"
+    }
+   ],
+   "sfx": "rev_cymbal"
+  },
+  {
+   "at": "but now the instrument",
+   "still": "laby",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.5
+    ],
+    [
+     0.45,
+     0.5,
+     1.65
+    ]
+   ],
+   "grade": {
+    "soft": 0.9
+   }
+  },
+  {
+   "at": "So they used",
+   "clip": "years",
+   "in": 30
+  },
+  {
+   "at": "in steps of",
+   "clip": "hazarm",
+   "in": 2,
+   "sfx": "clock_tick"
+  },
+  {
+   "at": "On June seventeenth",
+   "still": "laby",
+   "move": [
+    [
+     0.39,
+     0.57,
+     2.2
+    ],
+    [
+     0.42,
+     0.55,
+     1.2
+    ]
+   ],
+   "fx": "flash",
+   "sfx": "poweron"
+  },
+  {
+   "at": "The rock they would",
+   "clip": "r1",
+   "in": 3
+  },
+  {
+   "at": "04",
+   "clip": "aidrive",
+   "in": 22
+  },
+  {
+   "at": "the boulders kept",
+   "clip": "boulders",
+   "in": 3.5
+  },
+  {
+   "at": "Drives of more than",
+   "clip": "navdrive",
+   "in": 3,
+   "speed": 1
+  },
+  {
+   "at": "shrank to a few",
+   "clip": "climb",
+   "in": 14,
+   "speed": 1
+  },
+  {
+   "at": "a field of dunes",
+   "clip": "dunefly",
+   "in": 2.05,
+   "speed": 0.42,
+   "smooth": true
+  },
+  {
+   "at": "The planners searched",
+   "clip": "plan2",
+   "in": 0.5
+  },
+  {
+   "at": "found one",
+   "clip": "path"
+  },
+  {
+   "at": "It saved several",
+   "still": "route",
+   "move": [
+    [
+     0.5,
+     0.62,
+     1.9
+    ],
+    [
+     0.3,
+     0.45,
+     2.1
+    ]
+   ]
+  },
+  {
+   "at": "It also put the rover",
+   "still": "i336",
+   "move": [
+    [
+     0.3,
+     0.5,
+     1.0
+    ],
+    [
+     0.7,
+     0.55,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "On the far side",
+   "still": "bapano",
+   "move": [
+    [
+     0.35,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "It was old river mud",
+   "still": "board78",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.2
+    ],
+    [
+     0.6,
+     0.45,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "On Earth mud",
+   "clip": "ozriver",
+   "in": 1
+  },
+  {
+   "at": "If anything ever lived",
+   "still": "bapano",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.5
+    ],
+    [
+     0.45,
+     0.6,
+     2.1
+    ]
+   ],
+   "sfx": "riser_str"
+  },
+  {
+   "at": "05",
+   "clip": "years",
+   "in": 52
+  },
+  {
+   "at": "over a flat slab",
+   "still": "selfie",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.6,
+     1.9
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.483,
+     "y": 0.61,
+     "r": 0.075,
+     "at": "one metre long",
+     "text": "1 metre",
+     "side": "l"
+    }
+   ],
+   "text": [
+    {
+     "s": "CHEYAVA FALLS",
+     "at": "They name it",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "White veins",
+   "still": "spots",
+   "move": [
+    [
+     0.2,
+     0.25,
+     1.7
+    ],
+    [
+     0.62,
+     0.6,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "the rock is rust red",
+   "still": "work",
+   "move": [
+    [
+     0.45,
+     0.35,
+     1.3
+    ],
+    [
+     0.3,
+     0.6,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "And in the red",
+   "still": "spots",
+   "move": [
+    [
+     0.45,
+     0.35,
+     1.15
+    ],
+    [
+     0.352,
+     0.365,
+     3.4
+    ]
+   ],
+   "ease": "in",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.3475,
+     "y": 0.362,
+     "r": 0.028,
+     "at": "each with a dark"
+    }
+   ]
+  },
+  {
+   "at": "The mission's lead",
+   "clip": "d3",
+   "in": 0.5,
+   "text": [
+    {
+     "s": "\"MOST PUZZLING, COMPLEX",
+     "at": "+0.9",
+     "pos": [
+      0.5,
+      0.78
+     ],
+     "size": "m"
+    },
+    {
+     "s": "AND POTENTIALLY IMPORTANT\"",
+     "at": "+1.2",
+     "pos": [
+      0.5,
+      0.86
+     ],
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "On July twenty-first",
+   "clip": "core_devil",
+   "in": 2,
+   "text": [
+    {
+     "s": "21 JULY 2024",
+     "at": "+0",
+     "pos": "bl",
+     "size": "m"
+    },
+    {
+     "s": "Footage: a later core",
+     "pos": "br",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "This is the core",
+   "still": "corepic",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.47,
+     1.5
+    ]
+   ],
+   "fx": "flash",
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "The spots are in there",
+   "clip": "sapphire",
+   "loop": true
+  },
+  {
+   "at": "Then the rover sealed",
+   "clip": "a_inside",
+   "in": 4
+  },
+  {
+   "at": "06",
+   "still": "spots",
+   "move": [
+    [
+     0.45,
+     0.47,
+     2.4
+    ],
+    [
+     0.387,
+     0.42,
+     3.3
+    ]
+   ]
+  },
+  {
+   "at": "The rover went over",
+   "clip": "pixlmove",
+   "in": 2,
+   "sfx": "scanner"
+  },
+  {
+   "at": "The dark ring is",
+   "still": "spots",
+   "move": [
+    [
+     0.36,
+     0.38,
+     3.6
+    ],
+    [
+     0.3475,
+     0.362,
+     4.0
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.3475,
+     "y": 0.362,
+     "r": 0.026,
+     "at": "+0.2",
+     "text": "iron + phosphate",
+     "side": "r"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "at": "Forget the names",
+   "still": "minmap",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.05
+    ],
+    [
+     0.45,
+     0.62,
+     1.6
+    ]
+   ],
+   "text": [
+    {
+     "s": "Mineral map of the rock",
+     "at": "+0.2",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "The first one grows",
+   "still": "seep",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.05
+    ],
+    [
+     0.35,
+     0.6,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "Iron-rich seep, Alaska",
+     "at": "+0.2",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "The second can",
+   "still": "bactube",
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.2
+    ],
+    [
+     0.5,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "And the pale middle used",
+   "still": "spots",
+   "move": [
+    [
+     0.4,
+     0.45,
+     2.2
+    ],
+    [
+     0.405,
+     0.465,
+     3.2
+    ]
+   ]
+  },
+  {
+   "at": "This is rust",
+   "still": "bactube",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.575,
+     0.455,
+     2.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "Iron-eating microbes in the lab",
+     "at": "+0.3",
+     "pos": "bl",
+     "size": "s"
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.575,
+     "y": 0.455,
+     "r": 0.105,
+     "at": "the pale spots"
+    }
+   ]
+  },
+  {
+   "at": "We use oxygen",
+   "clip": "ozriver",
+   "in": 4
+  },
+  {
+   "at": "Deep in the mud",
+   "draw": "grow",
+   "sfx": "heartbeat"
+  },
+  {
+   "at": "What is left",
+   "still": "spots",
+   "move": [
+    [
+     0.36,
+     0.37,
+     3.2
+    ],
+    [
+     0.3475,
+     0.362,
+     4.0
+    ]
+   ],
+   "fx": "dissolve"
+  },
+  {
+   "at": "The laser found",
+   "still": "i320",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.42,
+     0.42,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "And where its signal",
+   "draw": "board",
+   "args": {
+    "images": [
+     "spots",
+     "bactube",
+     "i320"
+    ],
+    "mode": "for"
+   },
+   "sfx": [
+    {
+     "n": "pop",
+     "at": "+0.2"
+    },
+    {
+     "n": "pop",
+     "at": "+0.8"
+    },
+    {
+     "n": "pop",
+     "at": "+1.4"
+    }
+   ]
+  },
+  {
+   "at": "07",
+   "draw": "board",
+   "args": {
+    "images": [
+     "spots",
+     "bactube",
+     "i320"
+    ],
+    "mode": "against"
+   },
+   "sfx": [
+    {
+     "n": "pop",
+     "at": "+0.5"
+    },
+    {
+     "n": "pop",
+     "at": "+1.1"
+    },
+    {
+     "n": "pop",
+     "at": "+1.7"
+    }
+   ]
+  },
+  {
+   "at": "Heat can make",
+   "clip": "gust",
+   "in": 12
+  },
+  {
+   "at": "But it takes",
+   "still": "halos",
+   "move": [
+    [
+     0.7,
+     0.5,
+     1.05
+    ],
+    [
+     0.6,
+     0.5,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "{} °C",
+     "count": {
+      "from": 0,
+      "to": 150,
+      "dur": 1.4
+     },
+     "at": "a hundred and fifty|-0.8",
+     "pos": "br",
+     "size": "num",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "The mud would have",
+   "draw": "buried",
+   "sfx": "riser"
+  },
+  {
+   "at": "The rover looked",
+   "clip": "years",
+   "in": 66
+  },
+  {
+   "at": "Acid can do part",
+   "still": "i336",
+   "move": [
+    [
+     0.2,
+     0.5,
+     1.3
+    ],
+    [
+     0.5,
+     0.6,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "There was no sign",
+   "draw": "board",
+   "args": {
+    "images": [
+     "spots",
+     "bactube",
+     "i320"
+    ],
+    "mode": "trace"
+   },
+   "sfx": [
+    {
+     "n": "stab_str",
+     "at": "+0.4"
+    },
+    {
+     "n": "stab_str",
+     "at": "+1.1"
+    }
+   ]
+  },
+  {
+   "at": "can strip iron",
+   "still": "seep",
+   "move": [
+    [
+     0.3,
+     0.75,
+     2.2
+    ],
+    [
+     0.45,
+     0.6,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "with nothing alive",
+   "clip": "gust",
+   "in": 26
+  },
+  {
+   "at": "It cannot tell",
+   "clip": "r4",
+   "in": 9
+  },
+  {
+   "at": "08",
+   "clip": "r2",
+   "in": 9
+  },
+  {
+   "at": "In nineteen eighty-four",
+   "clip": "icefly",
+   "in": 34,
+   "text": [
+    {
+     "s": "ANTARCTICA",
+     "at": "+0.3",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "picked up a stone",
+   "still": "alh",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.05
+    ],
+    [
+     0.5,
+     0.55,
+     1.45
+    ]
+   ],
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "It turned out to be",
+   "still": "orbit2",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.1
+    ],
+    [
+     0.6,
+     0.55,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "Twelve years later",
+   "still": "alhcarb",
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.1
+    ],
+    [
+     0.55,
+     0.5,
+     1.7
+    ]
+   ],
+   "text": [
+    {
+     "s": "1996",
+     "at": "+0.2",
+     "pos": "br",
+     "size": "num"
+    }
+   ]
+  },
+  {
+   "at": "They had strange",
+   "still": "globules",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.6,
+     0.65,
+     1.8
+    ]
+   ]
+  },
+  {
+   "at": "They even had tiny",
+   "still": "worm",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.42,
+     0.42,
+     1.9
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.44,
+     "y": 0.42,
+     "r": 0.12,
+     "at": "looked like fossils|-0.6"
+    }
+   ],
+   "sfx": "stab_str"
+  },
+  {
+   "at": "Then other laboratories",
+   "still": "ionlab",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.45,
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "for a quarter of a century",
+   "clip": "glove",
+   "in": 3.4,
+   "speed": 0.8,
+   "sfx": "clock_tick"
+  },
+  {
+   "at": "In twenty twenty-two",
+   "still": "alhcarb",
+   "move": [
+    [
+     0.55,
+     0.4,
+     1.7
+    ],
+    [
+     0.4,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "And that was a stone",
+   "compare": [
+    "alh",
+    "corepic"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.5,
+      0.55,
+      1.1
+     ],
+     [
+      0.5,
+      0.55,
+      1.25
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.48,
+      1.1
+     ],
+     [
+      0.5,
+      0.48,
+      1.25
+     ]
+    ]
+   ],
+   "text": [
+    {
+     "s": "On Earth",
+     "pos": [
+      0.25,
+      0.9
+     ],
+     "size": "m"
+    },
+    {
+     "s": "On Mars",
+     "pos": [
+      0.75,
+      0.9
+     ],
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "09",
+   "clip": "d2",
+   "in": 2
+  },
+  {
+   "at": "The paper on",
+   "still": "minmap",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.6,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "In June twenty twenty-six",
+   "clip": "j5",
+   "in": 1
+  },
+  {
+   "at": "The laser had been fired",
+   "clip": "d4",
+   "in": 1.6,
+   "text": [
+    {
+     "s": "{} laser shots",
+     "count": {
+      "from": 0,
+      "to": 1800,
+      "dur": 1.3
+     },
+     "at": "eighteen hundred|-0.6",
+     "pos": "bl",
+     "size": "l"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "at": "But life leaves",
+   "still": "strom",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.55,
+     0.45,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "hot water moving",
+   "still": "halos",
+   "move": [
+    [
+     0.3,
+     0.5,
+     1.4
+    ],
+    [
+     0.45,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "So could the spots",
+   "clip": "cores",
+   "in": 22,
+   "sfx": "riser_str"
+  },
+  {
+   "at": "Yes They could",
+   "still": "spots",
+   "move": [
+    [
+     0.3475,
+     0.362,
+     3.6
+    ],
+    [
+     0.3475,
+     0.362,
+     3.9
+    ]
+   ],
+   "fx": "flash",
+   "text": [
+    {
+     "s": "YES",
+     "at": "+0",
+     "pos": "c",
+     "size": "xl"
+    }
+   ],
+   "sfx": "braam_soft"
+  },
+  {
+   "at": "Nothing on this board",
+   "clip": "ridge"
+  },
+  {
+   "at": "But every lifeless",
+   "draw": "board",
+   "args": {
+    "images": [
+     "spots",
+     "bactube",
+     "i320"
+    ],
+    "mode": "verdict"
+   },
+   "sfx": [
+    {
+     "n": "stab_str",
+     "at": "The heat left"
+    },
+    {
+     "n": "stab_str",
+     "at": "The acid left"
+    }
+   ]
+  },
+  {
+   "at": "And nobody has shown",
+   "clip": "r4",
+   "in": 15
+  },
+  {
+   "at": "The mission's scientists",
+   "clip": "field",
+   "in": 3
+  },
+  {
+   "at": "are now less likely",
+   "still": "spots",
+   "move": [
+    [
+     0.45,
+     0.3,
+     1.5
+    ],
+    [
+     0.42,
+     0.45,
+     1.9
+    ]
+   ],
+   "text": [
+    {
+     "s": "LESS LIKELY",
+     "at": "+0",
+     "pos": "bl",
+     "size": "l"
+    },
+    {
+     "s": "not ruled out",
+     "at": "they cannot be",
+     "pos": "br",
+     "size": "l",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "10",
+   "still": "ionlab",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.6
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Atoms of iron",
+   "draw": "atoms",
+   "args": {
+    "images": [
+     "spots"
+    ]
+   }
+  },
+  {
+   "at": "and the pattern can last",
+   "clip": "ozrock",
+   "in": 1
+  },
+  {
+   "at": "The scientist who led",
+   "clip": "glove",
+   "in": 3.45,
+   "speed": 0.55,
+   "smooth": true
+  },
+  {
+   "at": "The same scientist",
+   "clip": "tubefall",
+   "in": 0.85,
+   "speed": 0.52,
+   "smooth": true
+  },
+  {
+   "at": "There was a plan",
+   "clip": "drop",
+   "in": 0.9,
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "A lander would",
+   "still": "mav2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.55,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "A small rocket would",
+   "clip": "a_launch",
+   "in": 7.0,
+   "speed": 0.5,
+   "smooth": true,
+   "sfx": "whoosh"
+  },
+  {
+   "at": "A spacecraft in orbit",
+   "clip": "a_launch",
+   "in": 9.8,
+   "speed": 0.9
+  },
+  {
+   "at": "Then the price",
+   "clip": "tower",
+   "in": 1.8,
+   "speed": 0.62,
+   "smooth": true,
+   "text": [
+    {
+     "s": "${} billion",
+     "count": {
+      "from": 3,
+      "to": 11,
+      "dur": 1.3
+     },
+     "at": "eleven billion|-0.9",
+     "pos": "bl",
+     "size": "num",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "with the rocks arriving",
+   "clip": "splash",
+   "in": 2.3
+  },
+  {
+   "at": "In January twenty",
+   "clip": "dropwide",
+   "in": 1.75,
+   "speed": 0.85,
+   "sfx": "powerdown"
+  },
+  {
+   "at": "There is a backup",
+   "clip": "a_leave",
+   "in": 5
+  },
+  {
+   "at": "the rover finished laying",
+   "still": "i340",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.56,
+     2.0
+    ]
+   ]
+  },
+  {
+   "at": "A later mission",
+   "still": "depot",
+   "move": [
+    [
+     0.55,
+     0.55,
+     1.2
+    ],
+    [
+     0.45,
+     0.4,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Its tube is not",
+   "still": "i663",
+   "move": [
+    [
+     0.35,
+     0.55,
+     1.3
+    ],
+    [
+     0.5,
+     0.55,
+     1.9
+    ]
+   ]
+  },
+  {
+   "at": "It is inside the rover",
+   "clip": "tubecam",
+   "in": 20,
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "11",
+   "clip": "record",
+   "in": 1
+  },
+  {
+   "at": "And on October",
+   "clip": "dust",
+   "in": 2,
+   "sfx": "tv_static"
+  },
+  {
+   "at": "The computer on board",
+   "still": "selfie",
+   "move": [
+    [
+     0.62,
+     0.3,
+     2.0
+    ],
+    [
+     0.6,
+     0.35,
+     2.4
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "heartbeat",
+     "at": "like a heartbeat|-0.3"
+    }
+   ]
+  },
+  {
+   "at": "It missed",
+   "clip": "fall1",
+   "in": 11,
+   "text": [
+    {
+     "s": "{} s of silence",
+     "count": {
+      "from": 0,
+      "to": 100,
+      "dur": 2.2
+     },
+     "at": "+0.9",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "and waited for Earth",
+   "clip": "r3",
+   "in": 11.5,
+   "speed": 0.8,
+   "smooth": true
+  },
+  {
+   "at": "On December first",
+   "clip": "aidrive",
+   "in": 34,
+   "sfx": "poweron"
+  },
+  {
+   "at": "This machine has",
+   "clip": "record",
+   "in": 8,
+   "text": [
+    {
+     "s": "{} km",
+     "count": {
+      "from": 0,
+      "to": 45,
+      "dur": 1.5
+     },
+     "at": "forty-five|-0.8",
+     "pos": "bl",
+     "size": "num"
+    }
+   ]
+  },
+  {
+   "at": "It was built to",
+   "clip": "wheel",
+   "in": 3.3,
+   "speed": 0.55
+  },
+  {
+   "at": "12",
+   "clip": "testrover",
+   "in": 3.6,
+   "speed": 0.7
+  },
+  {
+   "at": "a year of work",
+   "clip": "plan1",
+   "in": 1.45,
+   "speed": 0.55
+  },
+  {
+   "at": "China plans",
+   "clip": "fall2",
+   "in": 4
+  },
+  {
+   "at": "But it is not expected",
+   "clip": "j1",
+   "in": 0.8
+  },
+  {
+   "at": "So the tube keeps",
+   "clip": "climb",
+   "in": 34
+  },
+  {
+   "at": "Inside it are",
+   "still": "corepic",
+   "move": [
+    [
+     0.5,
+     0.48,
+     1.2
+    ],
+    [
+     0.5,
+     0.47,
+     1.9
+    ]
+   ]
+  },
+  {
+   "at": "with pale spots",
+   "still": "spots",
+   "move": [
+    [
+     0.4,
+     0.42,
+     2.2
+    ],
+    [
+     0.36,
+     0.38,
+     3.0
+    ]
+   ]
+  },
+  {
+   "at": "We may already have",
+   "still": "selfie",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.6
+    ],
+    [
+     0.55,
+     0.5,
+     1.05
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "piano_low",
+     "at": "We just left"
+    }
+   ]
+  },
+  {
+   "at": "end",
+   "clip": "r3",
+   "in": 8,
+   "fx": "dissolve",
+   "credits": true
+  }
+ ]
+}

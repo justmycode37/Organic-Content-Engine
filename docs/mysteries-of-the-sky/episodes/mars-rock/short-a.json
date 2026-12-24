@@ -1,0 +1,292 @@
+{
+ "format": "short",
+ "title": "This Tube Is Stranded on Mars",
+ "accent": "#ff5a45",
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "tail": 0.9,
+ "shots": [
+  {
+   "clip": "sapphire",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.15
+    ],
+    [
+     0.5,
+     0.5,
+     1.4
+    ]
+   ],
+   "loop": true,
+   "text": [
+    {
+     "s": "STRANDED",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "ON MARS",
+     "pos": [
+      0.5,
+      0.23
+     ],
+     "size": "xl"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "at": "the best clue",
+   "still": "spots",
+   "move": [
+    [
+     0.4,
+     0.42,
+     1.4
+    ],
+    [
+     0.36,
+     0.38,
+     1.9
+    ]
+   ],
+   "sfx": "pop"
+  },
+  {
+   "at": "and nobody can",
+   "clip": "selfie_devil",
+   "loop": true,
+   "move": [
+    [
+     0.72,
+     0.5,
+     1.1
+    ],
+    [
+     0.72,
+     0.5,
+     1.3
+    ]
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "at": "Inside is a",
+   "still": "corepic",
+   "move": [
+    [
+     0.5,
+     0.48,
+     1.1
+    ],
+    [
+     0.5,
+     0.47,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "a stick of chalk",
+   "clip": "handtube",
+   "in": 1.7,
+   "sfx": "pop"
+  },
+  {
+   "at": "A rover drilled",
+   "clip": "core_devil",
+   "sfx": "rev_cymbal"
+  },
+  {
+   "at": "It has pale spots",
+   "still": "spots",
+   "move": [
+    [
+     0.38,
+     0.42,
+     1.2
+    ],
+    [
+     0.352,
+     0.37,
+     2.3
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.3475,
+     "y": 0.362,
+     "r": 0.03,
+     "at": "dark rings"
+    }
+   ],
+   "sfx": "riser"
+  },
+  {
+   "at": "On Earth spots",
+   "still": "bactube",
+   "move": [
+    [
+     0.55,
+     0.46,
+     1.05
+    ],
+    [
+     0.575,
+     0.455,
+     1.6
+    ]
+   ],
+   "text": [
+    {
+     "s": "Microbes in rust, Earth",
+     "pos": [
+      0.5,
+      0.09
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "They could also",
+   "still": "halos",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "A lab on Earth",
+   "clip": "glove",
+   "in": 3.4
+  },
+  {
+   "at": "But the flight home",
+   "clip": "a_launch",
+   "in": 1,
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.0
+    ],
+    [
+     0.66,
+     0.5,
+     1.1
+    ]
+   ],
+   "sfx": "riser"
+  },
+  {
+   "at": "As much as eleven",
+   "clip": "tower",
+   "in": 1.8,
+   "text": [
+    {
+     "s": "${} billion",
+     "count": {
+      "from": 3,
+      "to": 11,
+      "dur": 1.0
+     },
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "size": "xl",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": "So in January",
+   "clip": "splash",
+   "in": 2.3,
+   "text": [
+    {
+     "s": "CANCELLED",
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "size": "xl",
+     "at": "it was cancelled|-0.1",
+     "color": "accent"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "collapse",
+     "at": "it was cancelled"
+    }
+   ]
+  },
+  {
+   "at": "The tube is still",
+   "clip": "tubecam",
+   "in": 8,
+   "move": [
+    [
+     0.61,
+     0.53,
+     1.1
+    ],
+    [
+     0.61,
+     0.53,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "being driven",
+   "clip": "record",
+   "in": 2
+  },
+  {
+   "at": "No date",
+   "clip": "r3",
+   "in": 4,
+   "sfx": "stab_str"
+  },
+  {
+   "at": "No way home",
+   "clip": "sapphire",
+   "loop": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.4
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "sfx": "sub_drop"
+  }
+ ]
+}

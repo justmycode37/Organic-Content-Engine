@@ -1,0 +1,3 @@
+## 01 · She Let Go of Hubble's Broken Wing. It Flapped
+
+An astronaut held a broken wing of the Hubble telescope, and let it go. It was a solar panel. It should have rolled up like a window blind, for the ride home. But its frame was bent, and it jammed after about a third. In sunlight, it would start to make electricity. So Kathryn Thornton had to work in the dark, on the end of a robot arm, holding it by one handle. Just before sunrise, she opened her hand. For a moment, it hung there. Then the shuttle fired its jets to back away. The gas hit the panel, and it began to beat, like a giant bird. The other wing rolled up perfectly, and it went home in the cargo bay. Only the broken one got to fly.

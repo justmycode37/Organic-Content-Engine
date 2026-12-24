@@ -1,0 +1,2644 @@
+{
+ "title": "NASA's Mars Helicopter Lost the Ground. Then All Four Blades Broke",
+ "accent": "#ff5a4f",
+ "tail": 12,
+ "pauses": {
+  "01": 0.9,
+  "03": 1.0,
+  "05": 0.9,
+  "06": 1.0,
+  "08": 1.2,
+  "09": 1.4,
+  "10": 1.2,
+  "11": 1.0
+ },
+ "order": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "b1",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12"
+ ],
+ "bites": {
+  "b1": {
+   "clip": "reel",
+   "in": 137.3,
+   "out": 146.95,
+   "say": "Altimeter data confirms that Ingenuity has performed its first flight, first flight of a powered aircraft on another planet",
+   "gain": 0
+  }
+ },
+ "music": [
+  {
+   "file": "a",
+   "at": 0
+  },
+  {
+   "file": "b",
+   "at": "04"
+  },
+  {
+   "file": "c",
+   "at": "07"
+  },
+  {
+   "file": "d",
+   "at": "11"
+  }
+ ],
+ "credits": [
+  "NASA's Mars Helicopter Lost the Ground",
+  "Narration: AI voice"
+ ],
+ "shots": [
+  {
+   "clip": "reel",
+   "in": 43.0,
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.42,
+     1.1
+    ]
+   ],
+   "sfx": "braam_soft"
+  },
+  {
+   "at": "all four of its",
+   "clip": "shadow",
+   "in": 0,
+   "move": [
+    [
+     0.4,
+     0.5,
+     1
+    ],
+    [
+     0.45,
+     0.55,
+     1.12
+    ]
+   ],
+   "speed": 0.9,
+   "sfx": "stab_str"
+  },
+  {
+   "at": "and nobody saw",
+   "clip": "f54",
+   "in": 18,
+   "move": [
+    [
+     0.52,
+     0.7,
+     1.6
+    ],
+    [
+     0.55,
+     0.35,
+     1.5
+    ]
+   ],
+   "speed": 1.6,
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "The first clue came",
+   "still": "nav72b",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.1
+    ],
+    [
+     0.35,
+     0.55,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "when it sent home",
+   "still": "blade",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.6,
+     0.45,
+     1.25
+    ]
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "The tip of the blade",
+   "still": "broken72",
+   "move": [
+    [
+     0.72,
+     0.5,
+     1.15
+    ],
+    [
+     0.75,
+     0.42,
+     1.7
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.75,
+     "y": 0.4,
+     "r": 0.09,
+     "at": "+0.3"
+    }
+   ],
+   "sfx": "glass_break"
+  },
+  {
+   "at": "At first the answer",
+   "clip": "f25",
+   "in": 8.5,
+   "speed": 1.3
+  },
+  {
+   "at": "The blades must have",
+   "still": "ripples70",
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.1
+    ],
+    [
+     0.55,
+     0.62,
+     1.6
+    ]
+   ],
+   "sfx": "riser"
+  },
+  {
+   "at": "But when investigators",
+   "still": "trough72",
+   "move": [
+    [
+     0.7,
+     0.5,
+     1.4
+    ],
+    [
+     0.35,
+     0.55,
+     1.15
+    ]
+   ],
+   "fx": "flash"
+  },
+  {
+   "at": "they found no mark",
+   "still": "broken",
+   "move": [
+    [
+     0.72,
+     0.47,
+     1.7
+    ],
+    [
+     0.6,
+     0.47,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "So what breaks four",
+   "clip": "shadow",
+   "in": 5.0,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.12
+    ],
+    [
+     0.55,
+     0.5,
+     1
+    ]
+   ],
+   "speed": 0.8,
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "if they never touched",
+   "clip": "reel",
+   "in": 44.5,
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.1
+    ],
+    [
+     0.5,
+     0.4,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "The helicopter is called",
+   "still": "close",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.48,
+     0.4,
+     1.2
+    ]
+   ],
+   "fx": "dip",
+   "text": [
+    {
+     "s": "INGENUITY",
+     "pos": "br",
+     "size": "xl",
+     "at": "called Ingenuity"
+    }
+   ]
+  },
+  {
+   "at": "On the eighteenth of January",
+   "still": "aerial",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.05
+    ],
+    [
+     0.6,
+     0.5,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "18 JANUARY 2024",
+     "pos": "bl",
+     "size": "l"
+    },
+    {
+     "s": "FLIGHT 72",
+     "pos": "tr",
+     "size": "m",
+     "at": "its seventy-second"
+    }
+   ]
+  },
+  {
+   "at": "a short hop",
+   "clip": "f54",
+   "in": 20.5,
+   "move": [
+    [
+     0.54,
+     0.45,
+     1.5
+    ],
+    [
+     0.55,
+     0.25,
+     1.5
+    ]
+   ],
+   "speed": 1.3
+  },
+  {
+   "at": "Then its radio went dead",
+   "still": "valinor",
+   "move": [
+    [
+     0.35,
+     0.36,
+     1.5
+    ],
+    [
+     0.45,
+     0.36,
+     1.6
+    ]
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "at": "The nearest camera",
+   "still": "selfie",
+   "move": [
+    [
+     0.66,
+     0.45,
+     1.2
+    ],
+    [
+     0.7,
+     0.36,
+     1.8
+    ]
+   ]
+  },
+  {
+   "at": "one kilometre away",
+   "still": "sight",
+   "move": [
+    [
+     0.62,
+     0.45,
+     1.0
+    ],
+    [
+     0.6,
+     0.42,
+     1.25
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.585,
+     "y": 0.395,
+     "r": 0.03,
+     "at": "+0.2",
+     "text": "HELICOPTER",
+     "side": "t"
+    }
+   ]
+  },
+  {
+   "at": "It took the rover",
+   "still": "site",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.45
+    ],
+    [
+     0.47,
+     0.5,
+     1.5
+    ],
+    [
+     0.503,
+     0.51,
+     3.2
+    ]
+   ],
+   "ease": "soft",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.505,
+     "y": 0.512,
+     "r": 0.012,
+     "at": "a clear view"
+    }
+   ]
+  },
+  {
+   "at": "And there it was",
+   "still": "broken",
+   "move": [
+    [
+     0.83,
+     0.44,
+     2.2
+    ],
+    [
+     0.82,
+     0.44,
+     2.1
+    ],
+    [
+     0.42,
+     0.49,
+     2.0
+    ]
+   ],
+   "fx": "zoom",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.895,
+     "y": 0.42,
+     "r": 0.016,
+     "at": "+0.6",
+     "until": "Most of one"
+    },
+    {
+     "kind": "ring",
+     "x": 0.395,
+     "y": 0.5,
+     "r": 0.014,
+     "at": "about fifteen",
+     "text": "BLADE",
+     "side": "b"
+    }
+   ],
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "When running an accident",
+   "clip": "last",
+   "in": 10.55,
+   "speed": 0.6,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "you don't have any",
+   "clip": "last",
+   "in": 101.6,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "What they did have",
+   "still": "nav72a",
+   "move": [
+    [
+     0.55,
+     0.45,
+     1.12
+    ],
+    [
+     0.5,
+     0.45,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "02",
+   "clip": "last",
+   "in": 33,
+   "speed": 0.8,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "and the camera under",
+   "clip": "shadow",
+   "in": 0,
+   "speed": 0.55,
+   "smooth": true,
+   "sfx": "robot_servo"
+  },
+  {
+   "at": "One blade was missing",
+   "still": "nav72c",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.12
+    ],
+    [
+     0.5,
+     0.42,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "The other three",
+   "still": "nav72b",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.25,
+     0.58,
+     1.15
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.1,
+     "y": 0.64,
+     "r": 0.07,
+     "at": "+0.3"
+    }
+   ]
+  },
+  {
+   "at": "And all of them",
+   "still": "nav72a",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.56,
+     0.35,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "A blade that hits",
+   "clip": "animflight",
+   "in": 10.5,
+   "speed": 0.34,
+   "smooth": true
+  },
+  {
+   "at": "and it should throw",
+   "still": "ripples70",
+   "move": [
+    [
+     0.6,
+     0.75,
+     1.25
+    ],
+    [
+     0.35,
+     0.6,
+     1.1
+    ]
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "at": "In all the pictures",
+   "still": "ground71",
+   "move": [
+    [
+     0.3,
+     0.6,
+     1.4
+    ],
+    [
+     0.6,
+     0.45,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "Whatever broke this",
+   "still": "rotor",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.6,
+     1.3
+    ]
+   ],
+   "fx": "dip",
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "03",
+   "clip": "last",
+   "in": 97,
+   "speed": 0.8,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "While it flies",
+   "still": "airfield64",
+   "move": [
+    [
+     0.35,
+     0.6,
+     1.0
+    ],
+    [
+     0.22,
+     0.72,
+     1.5
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.17,
+     "y": 0.785,
+     "r": 0.04,
+     "at": "+0.5"
+    }
+   ]
+  },
+  {
+   "at": "Take-off",
+   "draw": "descent",
+   "args": {
+    "images": [
+     "heli"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "error_beep",
+     "at": "not enough search"
+    }
+   ]
+  },
+  {
+   "at": "In plain words",
+   "clip": "f25",
+   "in": 28.2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "speed": 0.7
+  },
+  {
+   "at": "The warning repeats",
+   "draw": "descent",
+   "args": {
+    "images": [
+     "heli"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "error_beep",
+     "at": "+0.2"
+    },
+    {
+     "n": "heartbeat",
+     "at": "By then it is"
+    },
+    {
+     "n": "powerdown",
+     "at": "It never came"
+    }
+   ]
+  },
+  {
+   "at": "So this much was",
+   "clip": "f54",
+   "in": 36.4,
+   "move": [
+    [
+     0.57,
+     0.45,
+     1.6
+    ],
+    [
+     0.57,
+     0.68,
+     1.7
+    ]
+   ],
+   "speed": 0.6,
+   "smooth": true
+  },
+  {
+   "at": "To see how that",
+   "clip": "f25",
+   "in": 30,
+   "reverse": true,
+   "speed": 4,
+   "sfx": "riser",
+   "text": [
+    {
+     "s": "FLIGHT {}",
+     "pos": "c",
+     "size": "xl",
+     "count": {
+      "from": 72,
+      "to": 1,
+      "dur": 2.6
+     }
+    }
+   ]
+  },
+  {
+   "at": "04",
+   "clip": "reel",
+   "in": 21.0,
+   "move": [
+    [
+     0.54,
+     0.5,
+     1.5
+    ],
+    [
+     0.54,
+     0.55,
+     1.6
+    ]
+   ],
+   "speed": 0.95,
+   "fx": "flash"
+  },
+  {
+   "at": "It weighed less",
+   "clip": "build",
+   "in": 53.5
+  },
+  {
+   "at": "and it was built",
+   "clip": "reel",
+   "in": 35.5,
+   "speed": 0.6,
+   "smooth": true,
+   "text": [
+    {
+     "s": "5 FLIGHTS PLANNED",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "Even one was",
+   "clip": "gantry",
+   "in": 30,
+   "move": [
+    [
+     0.5,
+     0.35,
+     1.4
+    ],
+    [
+     0.5,
+     0.35,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "The air on Mars",
+   "clip": "anim24",
+   "in": 6.58,
+   "text": [
+    {
+     "s": "1 % OF EARTH'S AIR",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "so there is almost",
+   "clip": "animflight",
+   "in": 6.3,
+   "speed": 0.9
+  },
+  {
+   "at": "The first small model",
+   "clip": "test",
+   "in": 22.4
+  },
+  {
+   "at": "test chamber in California",
+   "clip": "test",
+   "in": 35.9,
+   "sfx": [
+    {
+     "n": "collapse",
+     "at": "and crashed"
+    }
+   ]
+  },
+  {
+   "at": "The answer was speed",
+   "clip": "test",
+   "in": 54,
+   "move": [
+    [
+     0.5,
+     0.65,
+     1.5
+    ],
+    [
+     0.5,
+     0.7,
+     1.7
+    ]
+   ],
+   "sfx": "poweron"
+  },
+  {
+   "at": "more than two thousand",
+   "clip": "test",
+   "in": 151.1,
+   "move": [
+    [
+     0.55,
+     0.7,
+     1.7
+    ],
+    [
+     0.55,
+     0.65,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "2,000+ TURNS A MINUTE",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "Because no human",
+   "clip": "last",
+   "in": 108,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "By the time you",
+   "clip": "test",
+   "in": 39.9,
+   "speed": 0.57,
+   "smooth": true,
+   "sfx": "collapse"
+  },
+  {
+   "at": "b1",
+   "clip": "reel",
+   "in": 62,
+   "move": [
+    [
+     0.5,
+     0.7,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "fx": "dip",
+   "text": [
+    {
+     "s": "FLIGHT 1",
+     "pos": "tr",
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "+3.2",
+   "clip": "reel",
+   "in": 142.02,
+   "speed": 0.6,
+   "smooth": true
+  },
+  {
+   "at": "+3.5",
+   "clip": "reel",
+   "in": 155.45,
+   "speed": 0.65,
+   "smooth": true
+  },
+  {
+   "at": "05",
+   "clip": "reel",
+   "in": 73,
+   "move": [
+    [
+     0.45,
+     0.6,
+     1.5
+    ],
+    [
+     0.47,
+     0.6,
+     1.7
+    ]
+   ],
+   "text": [
+    {
+     "s": "19 APRIL 2021",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "And this is how",
+   "clip": "f25",
+   "in": 12
+  },
+  {
+   "at": "A small black-and-white",
+   "still": "firstshadow",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.55,
+     1.12
+    ]
+   ]
+  },
+  {
+   "at": "In each one",
+   "draw": "pebbles"
+  },
+  {
+   "at": "That is all it has",
+   "clip": "f25",
+   "in": 21
+  },
+  {
+   "at": "It worked so well",
+   "clip": "f3",
+   "in": 16.5,
+   "move": [
+    [
+     0.35,
+     0.5,
+     1.45
+    ],
+    [
+     0.55,
+     0.5,
+     1.45
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "at": "One single picture",
+   "clip": "f6nav",
+   "in": 2.6,
+   "text": [
+    {
+     "s": "FLIGHT 6",
+     "pos": "tr",
+     "size": "m"
+    }
+   ],
+   "fx": "flash",
+   "sfx": "tv_static"
+  },
+  {
+   "at": "After that, every",
+   "clip": "f6nav",
+   "in": 4.2
+  },
+  {
+   "at": "It swung more than",
+   "clip": "f6nav",
+   "in": 7.4,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "TILT: 20°+",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "It got down safely",
+   "clip": "f6nav",
+   "in": 18.5,
+   "speed": 0.75
+  },
+  {
+   "at": "When the eye is",
+   "clip": "f6nav",
+   "in": 12.5
+  },
+  {
+   "at": "06",
+   "clip": "f4snd",
+   "in": 119.6,
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.4
+    ],
+    [
+     0.6,
+     0.45,
+     1.4
+    ]
+   ],
+   "ease": "linear",
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "It scouted the road",
+   "still": "roverabove",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.4,
+     0.42,
+     1.6
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.365,
+     "y": 0.4,
+     "r": 0.035,
+     "at": "+0.6",
+     "text": "ROVER",
+     "side": "r"
+    }
+   ]
+  },
+  {
+   "at": "It crossed seven hundred",
+   "clip": "f25",
+   "in": 6.2,
+   "speed": 1.3,
+   "text": [
+    {
+     "s": "704 m IN ONE FLIGHT",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "and climbed as high",
+   "clip": "f59",
+   "in": 84,
+   "move": [
+    [
+     0.48,
+     0.254,
+     1.0
+    ],
+    [
+     0.48,
+     0.232,
+     1.1
+    ]
+   ],
+   "speed": 1.5
+  },
+  {
+   "at": "In its first Martian winter",
+   "clip": "reel",
+   "in": 297.2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.35
+    ],
+    [
+     0.5,
+     0.55,
+     1.45
+    ]
+   ],
+   "grade": {
+    "exposure": -0.3,
+    "temp": -0.25
+   }
+  },
+  {
+   "at": "more than three hundred",
+   "still": "site",
+   "move": [
+    [
+     0.47,
+     0.5,
+     1.6
+    ],
+    [
+     0.42,
+     0.5,
+     1.45
+    ]
+   ],
+   "text": [
+    {
+     "s": "{}+ FREEZES",
+     "pos": "bl",
+     "size": "l",
+     "count": {
+      "from": 0,
+      "to": 300,
+      "dur": 1.6
+     }
+    }
+   ],
+   "grade": {
+    "exposure": -0.35,
+    "temp": -0.3
+   }
+  },
+  {
+   "at": "Once it dropped behind",
+   "clip": "f47",
+   "in": 2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.04
+    ],
+    [
+     0.48,
+     0.5,
+     1.1
+    ]
+   ],
+   "speed": 1.5,
+   "text": [
+    {
+     "s": "{} DAYS OF SILENCE",
+     "pos": "bl",
+     "size": "l",
+     "at": "nothing for",
+     "count": {
+      "from": 0,
+      "to": 63,
+      "dur": 1.4
+     }
+    }
+   ]
+  },
+  {
+   "at": "Five planned flights",
+   "clip": "f54",
+   "in": 16.5,
+   "move": [
+    [
+     0.52,
+     0.75,
+     1.5
+    ],
+    [
+     0.55,
+     0.3,
+     1.5
+    ]
+   ],
+   "speed": 1.5,
+   "text": [
+    {
+     "s": "FLIGHT {}",
+     "pos": "tr",
+     "size": "m",
+     "count": {
+      "from": 5,
+      "to": 70,
+      "dur": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "By January twenty",
+   "still": "aerial",
+   "move": [
+    [
+     0.65,
+     0.4,
+     1.35
+    ],
+    [
+     0.4,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "so its cameras",
+   "still": "selfie",
+   "move": [
+    [
+     0.6,
+     0.42,
+     1.3
+    ],
+    [
+     0.52,
+     0.38,
+     2.0
+    ]
+   ]
+  },
+  {
+   "at": "The rover would not",
+   "still": "belly",
+   "move": [
+    [
+     0.53,
+     0.45,
+     1.5
+    ],
+    [
+     0.53,
+     0.47,
+     1.56
+    ]
+   ]
+  },
+  {
+   "at": "And the only way",
+   "still": "chmap",
+   "move": [
+    [
+     0.6,
+     0.42,
+     1.15
+    ],
+    [
+     0.4,
+     0.45,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "07",
+   "still": "ripples70",
+   "move": [
+    [
+     0.3,
+     0.5,
+     1.0
+    ],
+    [
+     0.7,
+     0.55,
+     1.1
+    ]
+   ],
+   "ease": "linear",
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "Ridge after ridge",
+   "still": "airfield64",
+   "move": [
+    [
+     0.6,
+     0.4,
+     1.0
+    ],
+    [
+     0.45,
+     0.6,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "And for this helicopter",
+   "clip": "f25",
+   "in": 26.5,
+   "speed": 0.8,
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "Here is a real",
+   "still": "dots1",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.4,
+     1.1
+    ]
+   ],
+   "fx": "flash",
+   "text": [
+    {
+     "s": "FLIGHT 70",
+     "pos": "tr",
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "Every dot is",
+   "still": "dots5",
+   "move": [
+    [
+     0.5,
+     0.35,
+     1.1
+    ],
+    [
+     0.6,
+     0.3,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Green means it",
+   "still": "dots2",
+   "move": [
+    [
+     0.35,
+     0.35,
+     1.5
+    ],
+    [
+     0.4,
+     0.3,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Red means it",
+   "still": "dots3",
+   "move": [
+    [
+     0.8,
+     0.5,
+     1.5
+    ],
+    [
+     0.8,
+     0.6,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Most of them",
+   "still": "dots4",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.2
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "It had seen warnings",
+   "clip": "f3",
+   "in": 52,
+   "move": [
+    [
+     0.6,
+     0.45,
+     1.45
+    ],
+    [
+     0.35,
+     0.5,
+     1.45
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "at": "So the team planned",
+   "clip": "last",
+   "in": 19.4,
+   "speed": 0.8,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "08",
+   "clip": "f25",
+   "in": 26,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "speed": 0.9,
+   "sfx": "riser",
+   "text": [
+    {
+     "s": "DETAILS FOLLOWED: 0",
+     "pos": "bl",
+     "size": "l",
+     "at": "fell to zero"
+    }
+   ]
+  },
+  {
+   "at": "The helicopter gave up",
+   "clip": "animflight",
+   "in": 1.4,
+   "speed": 0.9
+  },
+  {
+   "at": "It hit the ground",
+   "clip": "f54",
+   "in": 36.2,
+   "move": [
+    [
+     0.57,
+     0.4,
+     1.5
+    ],
+    [
+     0.57,
+     0.66,
+     1.5
+    ]
+   ],
+   "speed": 0.5,
+   "smooth": true,
+   "text": [
+    {
+     "s": "2.5 m/s SIDEWAYS",
+     "pos": "tl",
+     "size": "l",
+     "at": "two and a half"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "boom",
+     "at": "hit the ground"
+    }
+   ]
+  },
+  {
+   "at": "and five times",
+   "clip": "test",
+   "in": 226,
+   "move": [
+    [
+     0.55,
+     0.75,
+     1.8
+    ],
+    [
+     0.55,
+     0.75,
+     1.6
+    ]
+   ],
+   "text": [
+    {
+     "s": "LEGS BUILT FOR 0.5 m/s",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "This is the shadow",
+   "still": "blade71",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.42,
+     1.05
+    ],
+    [
+     0.5,
+     0.27,
+     1.5
+    ]
+   ],
+   "fx": "flash",
+   "sfx": "shutter",
+   "text": [
+    {
+     "s": "AFTER FLIGHT 71",
+     "pos": "bl",
+     "size": "l"
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.49,
+     "y": 0.18,
+     "r": 0.07,
+     "at": "It is whole"
+    }
+   ]
+  },
+  {
+   "at": "But now nobody knew",
+   "still": "chmap",
+   "move": [
+    [
+     0.45,
+     0.4,
+     1.0
+    ],
+    [
+     0.45,
+     0.38,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "They could wait for",
+   "still": "roverabove",
+   "move": [
+    [
+     0.4,
+     0.42,
+     2.0
+    ],
+    [
+     0.45,
+     0.45,
+     1.4
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.365,
+     "y": 0.4,
+     "r": 0.035,
+     "at": "+0.2"
+    }
+   ]
+  },
+  {
+   "at": "Or they could go",
+   "clip": "f54",
+   "in": 17.5,
+   "move": [
+    [
+     0.52,
+     0.7,
+     1.5
+    ],
+    [
+     0.55,
+     0.3,
+     1.5
+    ]
+   ],
+   "speed": 1.7
+  },
+  {
+   "at": "and come straight back",
+   "clip": "f54",
+   "in": 35.6,
+   "move": [
+    [
+     0.57,
+     0.35,
+     1.5
+    ],
+    [
+     0.57,
+     0.66,
+     1.5
+    ]
+   ],
+   "speed": 0.9
+  },
+  {
+   "at": "It was flight seventy-two",
+   "clip": "f25",
+   "in": 5.0,
+   "move": [
+    [
+     0.35,
+     0.45,
+     1.0
+    ],
+    [
+     0.35,
+     0.45,
+     1.1
+    ]
+   ],
+   "speed": 0.5,
+   "smooth": true,
+   "text": [
+    {
+     "s": "FLIGHT 72",
+     "pos": "tr",
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "09",
+   "still": "broken72",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.1
+    ]
+   ],
+   "fx": "dip"
+  },
+  {
+   "at": "There is no mark",
+   "still": "blade",
+   "move": [
+    [
+     0.62,
+     0.32,
+     1.7
+    ],
+    [
+     0.38,
+     0.3,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "But there is this",
+   "still": "broken72",
+   "move": [
+    [
+     0.35,
+     0.55,
+     1.3
+    ],
+    [
+     0.27,
+     0.55,
+     1.9
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.28,
+     "y": 0.55,
+     "r": 0.06,
+     "at": "a deep groove"
+    }
+   ],
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "with sand sprayed",
+   "still": "trough72",
+   "move": [
+    [
+     0.3,
+     0.65,
+     1.1
+    ],
+    [
+     0.15,
+     0.6,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "A flight that should",
+   "clip": "f54",
+   "in": 36,
+   "move": [
+    [
+     0.57,
+     0.42,
+     1.6
+    ],
+    [
+     0.57,
+     0.68,
+     1.6
+    ]
+   ],
+   "speed": 0.55,
+   "smooth": true
+  },
+  {
+   "at": "A foot dug in",
+   "draw": "trip",
+   "args": {
+    "images": [
+     "heli"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "collapse",
+     "at": "+0.1",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "And above it, two",
+   "clip": "rotor24",
+   "in": 5.3,
+   "speed": 0.66,
+   "smooth": true
+  },
+  {
+   "at": "Anything that spins",
+   "clip": "test",
+   "in": 116,
+   "move": [
+    [
+     0.5,
+     0.75,
+     1.8
+    ],
+    [
+     0.5,
+     0.78,
+     2.0
+    ]
+   ]
+  },
+  {
+   "at": "You can feel it",
+   "clip": "rotor24",
+   "in": 2.27,
+   "speed": 0.55,
+   "smooth": true
+  },
+  {
+   "at": "spin it",
+   "clip": "test",
+   "in": 58,
+   "move": [
+    [
+     0.5,
+     0.7,
+     1.7
+    ],
+    [
+     0.5,
+     0.7,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Now do that in",
+   "clip": "reel",
+   "in": 43.6,
+   "speed": 0.7,
+   "smooth": true,
+   "sfx": "riser"
+  },
+  {
+   "at": "They bend",
+   "still": "modelbend",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ],
+   "fit": "contain",
+   "sfx": "glass_break"
+  },
+  {
+   "at": "where they give way",
+   "still": "model",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     1.0
+    ]
+   ],
+   "fit": "contain",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.39,
+     "y": 0.4,
+     "r": 0.07,
+     "at": "the carbon gets thin"
+    }
+   ],
+   "sfx": "scanner"
+  },
+  {
+   "at": "It is the very",
+   "still": "broken72",
+   "move": [
+    [
+     0.72,
+     0.5,
+     1.1
+    ],
+    [
+     0.75,
+     0.4,
+     1.9
+    ]
+   ],
+   "fx": "zoom",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.75,
+     "y": 0.4,
+     "r": 0.09,
+     "at": "+0.5"
+    }
+   ],
+   "sfx": "hit_orch"
+  },
+  {
+   "at": "The blades never hit",
+   "clip": "shadow",
+   "in": 0,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.4,
+     0.55,
+     1
+    ]
+   ],
+   "speed": 0.7,
+   "smooth": true
+  },
+  {
+   "at": "Mars tripped the",
+   "still": "graphic",
+   "move": [
+    [
+     0.68,
+     0.66,
+     1.5
+    ],
+    [
+     0.68,
+     0.68,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "The rotor, out of",
+   "clip": "rotor24",
+   "in": 8.35,
+   "speed": 0.3,
+   "smooth": true
+  },
+  {
+   "at": "The final report",
+   "still": "trough72",
+   "move": [
+    [
+     0.6,
+     0.4,
+     1.1
+    ],
+    [
+     0.4,
+     0.55,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "FINAL REPORT, JUNE 2026",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "But it calls this",
+   "compare": [
+    "blade71",
+    "broken72"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.5,
+      0.3,
+      1.0
+     ],
+     [
+      0.5,
+      0.3,
+      1.05
+     ]
+    ],
+    [
+     [
+      0.74,
+      0.5,
+      1.0
+     ],
+     [
+      0.74,
+      0.48,
+      1.05
+     ]
+    ]
+   ],
+   "text": [
+    {
+     "s": "FLIGHT 71",
+     "pos": [
+      0.25,
+      0.9
+     ],
+     "size": "m"
+    },
+    {
+     "s": "FLIGHT 72",
+     "pos": [
+      0.75,
+      0.9
+     ],
+     "size": "m"
+    }
+   ],
+   "sfx": "taiko"
+  },
+  {
+   "at": "10",
+   "still": "aerial",
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.1
+    ],
+    [
+     0.6,
+     0.5,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "Go back to the frame",
+   "still": "dots2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.6,
+     1.3
+    ],
+    [
+     0.42,
+     0.74,
+     2.6
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.425,
+     "y": 0.75,
+     "r": 0.045,
+     "at": "little knot"
+    }
+   ]
+  },
+  {
+   "at": "That dark patch",
+   "still": "dots4",
+   "move": [
+    [
+     0.43,
+     0.73,
+     3.0
+    ],
+    [
+     0.43,
+     0.72,
+     2.4
+    ]
+   ]
+  },
+  {
+   "at": "It is the helicopter's",
+   "still": "airfield64",
+   "move": [
+    [
+     0.25,
+     0.7,
+     1.6
+    ],
+    [
+     0.18,
+     0.78,
+     2.6
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.17,
+     "y": 0.785,
+     "r": 0.035,
+     "at": "+0.4"
+    }
+   ],
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "On empty sand",
+   "clip": "f25",
+   "in": 30.6,
+   "speed": 0.7,
+   "smooth": true
+  },
+  {
+   "at": "And a shadow moves",
+   "clip": "f6nav",
+   "in": 14
+  },
+  {
+   "at": "If you steer by",
+   "clip": "f25",
+   "in": 22
+  },
+  {
+   "at": "The report can't show",
+   "clip": "last",
+   "in": 57.6,
+   "speed": 0.8,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "If so, then in",
+   "clip": "reel",
+   "in": 226,
+   "move": [
+    [
+     0.53,
+     0.5,
+     1.4
+    ],
+    [
+     0.49,
+     0.6,
+     1.52
+    ]
+   ]
+  },
+  {
+   "at": "Ingenuity was following",
+   "clip": "f25",
+   "in": 4.6,
+   "move": [
+    [
+     0.3,
+     0.45,
+     1.2
+    ],
+    [
+     0.3,
+     0.45,
+     1.0
+    ]
+   ],
+   "speed": 0.35,
+   "smooth": true,
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "11",
+   "clip": "skygif5",
+   "in": 0,
+   "move": [
+    [
+     0.315,
+     0.4,
+     1.6
+    ],
+    [
+     0.315,
+     0.45,
+     1.66
+    ]
+   ],
+   "speed": 0.42,
+   "smooth": true,
+   "sfx": "whoosh_big",
+   "fx": "dip"
+  },
+  {
+   "at": "The next mission",
+   "still": "skytrio",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.45,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "SKYFALL",
+     "pos": "bl",
+     "size": "l",
+     "at": "called SkyFall"
+    }
+   ]
+  },
+  {
+   "at": "let go in the",
+   "still": "sky4",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.3
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "with no lander",
+   "still": "sky2",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     0.5,
+     0.55,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "In March twenty",
+   "still": "mach2",
+   "move": [
+    [
+     0.45,
+     0.45,
+     1.0
+    ],
+    [
+     0.45,
+     0.4,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "MARCH 2026",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "engineers spun new",
+   "still": "mach1",
+   "move": [
+    [
+     0.7,
+     0.4,
+     1.0
+    ],
+    [
+     0.72,
+     0.3,
+     1.25
+    ]
+   ],
+   "text": [
+    {
+     "s": "FASTER THAN SOUND",
+     "pos": "bl",
+     "size": "l",
+     "at": "sound barrier"
+    }
+   ]
+  },
+  {
+   "at": "That autumn, the",
+   "still": "tunnel1",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "Launch is planned",
+   "clip": "skygif4",
+   "in": 1.5,
+   "move": [
+    [
+     0.6,
+     0.42,
+     1.5
+    ],
+    [
+     0.62,
+     0.42,
+     1.7
+    ]
+   ],
+   "speed": 0.6,
+   "smooth": true,
+   "text": [
+    {
+     "s": "LATE 2028",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "And the crash report",
+   "clip": "last",
+   "in": 21.65,
+   "speed": 0.75,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "Give it better eyes",
+   "still": "skyart",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Teach it to ignore",
+   "clip": "f6nav",
+   "in": 9.5
+  },
+  {
+   "at": "And this time",
+   "clip": "build",
+   "in": 66
+  },
+  {
+   "at": "12",
+   "still": "close",
+   "move": [
+    [
+     0.48,
+     0.35,
+     1.25
+    ],
+    [
+     0.48,
+     0.5,
+     1.0
+    ]
+   ],
+   "fx": "dip"
+  },
+  {
+   "at": "Then the rover drove",
+   "clip": "f59",
+   "in": 118,
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.0
+    ],
+    [
+     0.5,
+     0.6,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "Before that, the team",
+   "clip": "last",
+   "in": 105,
+   "speed": 0.8,
+   "grade": {
+    "exposure": 0.45,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "Wake up every",
+   "still": "valinor",
+   "move": [
+    [
+     0.6,
+     0.36,
+     1.6
+    ],
+    [
+     0.6,
+     0.36,
+     1.5
+    ]
+   ],
+   "sfx": "notify",
+   "grade": {
+    "exposure": 0.1,
+    "temp": 0.15
+   }
+  },
+  {
+   "at": "Take the temperature",
+   "still": "ground71",
+   "move": [
+    [
+     0.7,
+     0.6,
+     1.3
+    ],
+    [
+     0.55,
+     0.45,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "Take one picture",
+   "still": "blade",
+   "move": [
+    [
+     0.6,
+     0.6,
+     1.0
+    ],
+    [
+     0.6,
+     0.6,
+     1.1
+    ]
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "There is room in",
+   "still": "site",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.45
+    ],
+    [
+     0.47,
+     0.5,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "{} YEARS OF MEMORY",
+     "pos": "bl",
+     "size": "l",
+     "count": {
+      "from": 0,
+      "to": 20,
+      "dur": 1.8
+     }
+    }
+   ],
+   "ease": "linear"
+  },
+  {
+   "at": "But if it is",
+   "still": "valinor",
+   "move": [
+    [
+     0.35,
+     0.36,
+     1.5
+    ],
+    [
+     0.5,
+     0.36,
+     1.6
+    ]
+   ],
+   "ease": "linear",
+   "grade": {
+    "temp": 0.2
+   }
+  },
+  {
+   "at": "a broken helicopter",
+   "still": "broken",
+   "move": [
+    [
+     0.8,
+     0.46,
+     2.0
+    ],
+    [
+     0.875,
+     0.43,
+     3.0
+    ]
+   ]
+  },
+  {
+   "at": "looked down at the",
+   "still": "nav72c",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.12
+    ],
+    [
+     0.5,
+     0.45,
+     1.0
+    ]
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "and saved the picture",
+   "still": "broken72",
+   "move": [
+    [
+     0.72,
+     0.45,
+     1.35
+    ],
+    [
+     0.55,
+     0.5,
+     1.0
+    ]
+   ]
+  },
+  {
+   "at": "end",
+   "clip": "f59",
+   "in": 20,
+   "speed": 0.6,
+   "smooth": true,
+   "fx": "dissolve",
+   "credits": true
+  }
+ ]
+}

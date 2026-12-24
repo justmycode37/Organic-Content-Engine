@@ -1,0 +1,427 @@
+{
+"title": "They Called His Sun Theory Utter Nonsense",
+"format": "short",
+"accent": "#ffb23e",
+"tail": 1,
+"music": [
+{
+"file": "s",
+"at": 0
+}
+],
+"shots": [
+{
+"clip": "uturn",
+"in": 5,
+"at": "01",
+"speed": 2,
+"move": [
+[
+0.4,
+0.5,
+1.0
+],
+[
+0.45,
+0.5,
+1.1
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"sfx": "boom",
+"text": [
+{
+"s": "HIS SUN THEORY?",
+"pos": [
+0.5,
+0.14
+],
+"size": "l",
+"until": "So NASA"
+},
+{
+"s": "\"UTTER NONSENSE\"",
+"pos": [
+0.5,
+0.195
+],
+"size": "l",
+"color": "#F2332B",
+"until": "So NASA"
+}
+]
+},
+{
+"still": "gene2",
+"at": "utter nonsense",
+"move": [
+[
+0.62,
+0.45,
+1.0
+],
+[
+0.66,
+0.42,
+1.15
+]
+]
+},
+{
+"clip": "swing",
+"in": 4,
+"at": "So NASA flew",
+"speed": 1,
+"move": [
+[
+0.35,
+0.45,
+1.0
+],
+[
+0.4,
+0.45,
+1.2
+]
+],
+"sfx": "whoosh_big"
+},
+{
+"clip": "uturn",
+"in": 2.2,
+"at": "into the Suns",
+"speed": 2,
+"move": [
+[
+0.4,
+0.5,
+1.0
+],
+[
+0.45,
+0.5,
+1.1
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+}
+},
+{
+"still": "gene1",
+"at": "In nineteen fifty-eight",
+"move": [
+[
+0.5,
+0.55,
+1.0
+],
+[
+0.6,
+0.55,
+1.3
+]
+],
+"text": [
+{
+"s": "EUGENE PARKER",
+"pos": [
+0.5,
+0.14
+],
+"size": "m",
+"at": "+0.1"
+}
+]
+},
+{
+"clip": "year5",
+"in": 85,
+"at": "said a wind",
+"speed": 1,
+"move": [
+[
+0.5,
+0.5,
+1.0
+],
+[
+0.6,
+0.5,
+1.0
+]
+]
+},
+{
+"clip": "phoenix",
+"in": 29,
+"at": "faster than sound",
+"speed": 1,
+"move": [
+[
+0.45,
+0.5,
+1.0
+],
+[
+0.55,
+0.5,
+1.1
+]
+]
+},
+{
+"still": "gene0",
+"at": "A reviewer told him",
+"move": [
+[
+0.4,
+0.5,
+1.0
+],
+[
+0.45,
+0.5,
+1.4
+]
+],
+"text": [
+{
+"s": "\"Go to the library\"",
+"pos": [
+0.5,
+0.14
+],
+"size": "m",
+"at": "+0.6"
+}
+],
+"sfx": "stab_str"
+},
+{
+"clip": "year5",
+"in": 154,
+"at": "and read up",
+"speed": 1,
+"move": [
+[
+0.45,
+0.5,
+1.0
+],
+[
+0.5,
+0.5,
+1.1
+]
+]
+},
+{
+"clip": "year5",
+"in": 188,
+"at": "The editor found",
+"speed": 1,
+"move": [
+[
+0.5,
+0.5,
+1.0
+],
+[
+0.55,
+0.5,
+1.1
+]
+]
+},
+{
+"still": "mariner",
+"at": "Four years later",
+"move": [
+[
+0.45,
+0.5,
+1.0
+],
+[
+0.55,
+0.5,
+1.0
+]
+],
+"text": [
+{
+"s": "1962",
+"pos": [
+0.5,
+0.14
+],
+"size": "xl",
+"at": "+0.1"
+}
+]
+},
+{
+"clip": "swind",
+"in": 2.6,
+"at": "felt that wind",
+"speed": 1,
+"move": [
+[
+0.5,
+0.45,
+1.1
+],
+[
+0.62,
+0.4,
+1.3
+]
+]
+},
+{
+"still": "fire2",
+"at": "In twenty eighteen",
+"move": [
+[
+0.4,
+0.5,
+1.0
+],
+[
+0.4,
+0.45,
+1.15
+]
+],
+"text": [
+{
+"s": "2018",
+"pos": [
+0.5,
+0.14
+],
+"size": "xl",
+"at": "+0.1"
+}
+],
+"sfx": "riser"
+},
+{
+"clip": "pull",
+"in": 0,
+"at": "to see where",
+"speed": 1,
+"move": [
+[
+0.6,
+0.5,
+1.0
+],
+[
+0.5,
+0.5,
+1.0
+]
+]
+},
+{
+"still": "chip",
+"at": "They named it",
+"move": [
+[
+0.5,
+0.45,
+1.0
+],
+[
+0.5,
+0.48,
+1.5
+]
+]
+},
+{
+"still": "gene0",
+"at": "He was ninety-one",
+"move": [
+[
+0.45,
+0.5,
+1.2
+],
+[
+0.45,
+0.48,
+1.5
+]
+]
+},
+{
+"clip": "uturn",
+"in": 29,
+"at": "And this is what",
+"speed": 1.2,
+"move": [
+[
+0.4,
+0.55,
+1.0
+],
+[
+0.45,
+0.55,
+1.1
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"sfx": "boom_soft"
+},
+{
+"clip": "w22",
+"in": 0.2,
+"at": "That is his wind",
+"speed": 0.6,
+"smooth": true,
+"move": [
+[
+0.4,
+0.55,
+1.0
+],
+[
+0.45,
+0.55,
+1.15
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+}
+},
+{
+"still": "gene2",
+"at": "Utter nonsense",
+"move": [
+[
+0.69,
+0.38,
+1.35
+],
+[
+0.62,
+0.45,
+1.0
+]
+]
+}
+]
+}

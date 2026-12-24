@@ -1,0 +1,480 @@
+{
+ "title": "She was looking for a star",
+ "format": "short",
+ "accent": "#ff6a3c",
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "plume_nh",
+   "move": [
+    [
+     0.44,
+     0.3,
+     1.0
+    ],
+    [
+     0.42,
+     0.24,
+     1.4
+    ]
+   ],
+   "loop": true,
+   "speed": 0.8,
+   "smooth": true,
+   "text": {
+    "s": "SHE WAS LOOKING\nFOR A STAR",
+    "pos": [
+     0.5,
+     0.5
+    ],
+    "size": "l"
+   },
+   "sfx": "impact_deep"
+  },
+  {
+   "at": "an engineer who",
+   "still": "frame_up",
+   "move": [
+    [
+     0.28,
+     0.5,
+     1.0
+    ],
+    [
+     0.3,
+     0.5,
+     1.5
+    ]
+   ],
+   "grade": {
+    "exposure": 0.8,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "March nineteen",
+   "clip": "m_voy3",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "in": 30,
+   "text": {
+    "s": "MARCH 1979",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "m"
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "at": "has just passed Jupiter",
+   "clip": "blue",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "loop": true,
+   "speed": 0.12,
+   "smooth": true,
+   "in": 0.42
+  },
+  {
+   "at": "and Linda Morabito",
+   "still": "frame_dim",
+   "move": [
+    [
+     0.29,
+     0.5,
+     1.0
+    ],
+    [
+     0.24,
+     0.52,
+     1.7
+    ]
+   ],
+   "text": {
+    "s": "LINDA MORABITO",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "m",
+    "at": "+0.2"
+   }
+  },
+  {
+   "at": "of the moon Io",
+   "still": "disc0",
+   "move": [
+    [
+     0.36,
+     0.5,
+     1.0
+    ],
+    [
+     0.34,
+     0.5,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "She needs two",
+   "still": "nav1",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "to work out where",
+   "clip": "m_voy",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "in": 15
+  },
+  {
+   "at": "One is too dim",
+   "still": "frame_up",
+   "move": [
+    [
+     0.4,
+     0.3,
+     1.2
+    ],
+    [
+     0.38,
+     0.35,
+     1.7
+    ]
+   ],
+   "grade": {
+    "exposure": 1.3,
+    "contrast": 1.1
+   },
+   "sfx": "heartbeat"
+  },
+  {
+   "at": "So she turns up",
+   "draw": "contrast",
+   "args": {
+    "knob": false,
+    "start": 0.1,
+    "over": 1.9,
+    "fx0": 0.33,
+    "fx": 0.27,
+    "fy": 0.4,
+    "z0": 1.0,
+    "z1": 1.6
+   },
+   "sfx": {
+    "n": "riser_str",
+    "at": "a bump",
+    "gain": -3
+   }
+  },
+  {
+   "at": "grows out of",
+   "still": "disc4",
+   "move": [
+    [
+     0.265,
+     0.38,
+     1.6
+    ],
+    [
+     0.262,
+     0.37,
+     2.4
+    ]
+   ],
+   "mark": {
+    "kind": "ring",
+    "x": 0.256,
+    "y": 0.385,
+    "r": 0.045,
+    "at": "+0.1"
+   },
+   "sfx": "boom"
+  },
+  {
+   "at": "Another moon",
+   "clip": "redspot",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "loop": true,
+   "speed": 0.6,
+   "smooth": true,
+   "text": {
+    "s": "ANOTHER MOON?",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "m"
+   }
+  },
+  {
+   "at": "too big to miss",
+   "still": "newyear",
+   "move": [
+    [
+     0.2,
+     0.45,
+     1.0
+    ],
+    [
+     0.1,
+     0.42,
+     1.5
+    ]
+   ],
+   "text": {
+    "s": "NO",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l",
+    "color": "accent"
+   }
+  },
+  {
+   "at": "A camera fault",
+   "still": "empty",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.1
+    ],
+    [
+     0.6,
+     0.6,
+     1.4
+    ]
+   ],
+   "text": {
+    "s": "CAMERA FAULT?",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "m"
+   }
+  },
+  {
+   "at": "and this is bright",
+   "still": "disc3",
+   "move": [
+    [
+     0.28,
+     0.39,
+     1.3
+    ],
+    [
+     0.265,
+     0.37,
+     2.0
+    ]
+   ],
+   "text": {
+    "s": "NO",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l",
+    "color": "accent"
+   }
+  },
+  {
+   "at": "It's a volcano",
+   "still": "pele",
+   "move": [
+    [
+     0.82,
+     0.18,
+     1.0
+    ],
+    [
+     0.8,
+     0.17,
+     1.5
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   },
+   "sfx": "braam_soft"
+  },
+  {
+   "at": "and its cloud",
+   "still": "disc4",
+   "move": [
+    [
+     0.3,
+     0.42,
+     1.2
+    ],
+    [
+     0.265,
+     0.38,
+     2.0
+    ]
+   ],
+   "text": {
+    "s": "260 KM HIGH",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l",
+    "at": "two hundred"
+   }
+  },
+  {
+   "at": "Then the scientists",
+   "clip": "approach",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 1.0,
+   "speed": 1.0
+  },
+  {
+   "at": "volcanoes all over",
+   "still": "heart",
+   "move": [
+    [
+     0.25,
+     0.45,
+     1.0
+    ],
+    [
+     0.2,
+     0.42,
+     1.5
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "One had been",
+   "still": "erupt373",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.47,
+     0.51,
+     1.6
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   },
+   "mark": {
+    "kind": "ring",
+    "x": 0.485,
+    "y": 0.51,
+    "r": 0.1,
+    "at": "+0.3"
+   }
+  },
+  {
+   "at": "And the star",
+   "still": "frame_up",
+   "move": [
+    [
+     0.6,
+     0.38,
+     1.4
+    ],
+    [
+     0.29,
+     0.5,
+     1.0
+    ]
+   ],
+   "grade": {
+    "exposure": 0.9,
+    "contrast": 1.1
+   }
+  }
+ ]
+}

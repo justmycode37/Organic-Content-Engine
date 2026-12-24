@@ -1,0 +1,33 @@
+{
+ "format": "short",
+ "title": "Three Washers Helped Blur the Hubble Telescope",
+ "accent": "#ff5a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {"clip": "hi", "in": 38, "text": [{"s": "3 WASHERS", "pos": [0.5, 0.16], "size": "xl", "color": "accent"}, {"s": "BLURRED HUBBLE", "pos": [0.5, 0.24], "size": "l"}], "sfx": "boom_soft"},
+  {"at": "blur the Hubble", "clip": "hi", "in": 154},
+  {"at": "To shape its mirror", "still": "polish", "move": [[0.35, 0.5, 1.0], [0.6, 0.5, 1.1]]},
+  {"at": "a lens had to", "still": "al_null", "move": [[0.5, 0.3, 1.05], [0.5, 0.6, 1.15]]},
+  {"at": "to within a tenth", "draw": "hair", "args": {"mode": "tenth"}, "sfx": "shimmer"},
+  {"at": "A laser measured the", "still": "al_rod", "move": [[0.5, 0.3, 1.0], [0.45, 0.6, 1.2]], "sfx": "zap"},
+  {"at": "But it probably hit", "still": "al_cap", "move": [[0.5, 0.5, 1.05], [0.5, 0.51, 1.4]]},
+  {"at": "a bare patch", "still": "al_cap", "move": [[0.51, 0.505, 1.9], [0.51, 0.505, 2.5]], "mark": {"kind": "ring", "x": 0.51, "y": 0.507, "r": 0.05, "at": "+0.2"}, "sfx": "pop"},
+  {"at": "So the lens looked", "still": "al_null", "move": [[0.5, 0.65, 1.3], [0.5, 0.4, 1.15]]},
+  {"at": "would not move any", "still": "mirror3", "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.12]]},
+  {"at": "Instead of stopping", "draw": "washers", "sfx": [{"n": "snap", "at": "three household"}]},
+  {"at": "It ended up one", "draw": "hair", "args": {"mode": "thirteen"}, "sfx": "stab_str"},
+  {"at": "Then they polished", "still": "grind", "move": [[0.4, 0.5, 1.0], [0.6, 0.5, 1.12]]},
+  {"at": "and it came out", "still": "mirror", "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.15]]},
+  {"at": "Perfectly wrong", "clip": "drift", "in": 46, "sfx": "sub_drop"},
+  {"at": "NASA put it", "clip": "dep_launch", "in": 26, "fx": "flash", "sfx": "rumble"},
+  {"at": "and every star", "still": "al_star2", "move": [[0.5, 0.5, 1.5], [0.5, 0.5, 1.9]], "sfx": "sub_drop", "grade": {"tint": "ice"}},
+  {"at": "looked like this", "still": "al_ring", "move": [[0.5, 0.5, 1.2], [0.5, 0.5, 1.5]], "grade": {"tint": "ice"}},
+  {"at": "That is what can", "still": "al_cap", "move": [[0.51, 0.505, 2.5], [0.5, 0.5, 1.1]]},
+  {"at": "a bit of paint", "clip": "hi", "in": 48}
+ ]}

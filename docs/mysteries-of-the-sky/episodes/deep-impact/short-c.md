@@ -1,0 +1,3 @@
+## 01 · Eight hours
+
+This spacecraft had to be late, or it would miss the hole NASA shot in a comet. It was called Stardust, and it had one pass. No second try. But the comet turns once every forty-one hours, and it doesn't keep good time. Every trip past the Sun, jets of gas change its spin. So astronomers went back through thirteen years of observations, and worked out which side would be facing the camera, a year ahead. The answer: you're coming too early. Stardust fired its engine for twenty-three minutes, just to be late. Eight hours and twenty minutes late. A year later it flew past, took seventy-two pictures, and there it was. The hole, right in front of the camera.

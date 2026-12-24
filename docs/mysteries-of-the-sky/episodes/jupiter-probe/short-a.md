@@ -1,0 +1,3 @@
+## 01 · It turned into gas
+
+A NASA probe fell so deep into Jupiter that it turned into gas. In nineteen ninety-five it hit the planet at a hundred and six thousand miles an hour. The air around it got twice as hot as the surface of the Sun, and it lived. Then it hung from a parachute and radioed for fifty-eight minutes, until the heat killed the radio. But Jupiter has no ground, so it just kept falling. The parachute melted. Hours later, the aluminum was vapor. Then the titanium shell went too. By the next morning, NASA figures, nothing solid was left. And it's still in there, floating around as a trace of metal.

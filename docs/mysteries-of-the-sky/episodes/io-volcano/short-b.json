@@ -1,0 +1,165 @@
+{
+ "title": "Turn up the contrast",
+ "format": "short",
+ "accent": "#ff6a3c",
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "draw": "contrast",
+   "args": {
+    "knob": false,
+    "start": 99,
+    "over": 1,
+    "fx0": 0.34,
+    "fx": 0.31,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3
+   },
+   "text": {
+    "s": "FIND THE\nVOLCANO",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l"
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "at": "Now turn up",
+   "draw": "contrast",
+   "args": {
+    "knob": false,
+    "start": 0.1,
+    "over": 1.7,
+    "fx0": 0.31,
+    "fx": 0.27,
+    "fy": 0.42,
+    "z0": 1.3,
+    "z1": 1.6
+   },
+   "text": {
+    "s": "FIND THE\nVOLCANO",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l"
+   },
+   "sfx": {
+    "n": "riser",
+    "at": "That bump",
+    "gain": -3
+   }
+  },
+  {
+   "at": "That bump",
+   "still": "disc4",
+   "move": [
+    [
+     0.265,
+     0.38,
+     1.5
+    ],
+    [
+     0.262,
+     0.37,
+     2.2
+    ]
+   ],
+   "mark": {
+    "kind": "ring",
+    "x": 0.256,
+    "y": 0.385,
+    "r": 0.045,
+    "at": "+0.1"
+   },
+   "text": {
+    "s": "THERE",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l",
+    "color": "accent"
+   },
+   "sfx": "boom"
+  },
+  {
+   "at": "erupting in space",
+   "clip": "plume_nh",
+   "move": [
+    [
+     0.5,
+     0.25,
+     1.0
+    ],
+    [
+     0.5,
+     0.2,
+     1.4
+    ]
+   ],
+   "loop": true,
+   "speed": 0.8,
+   "smooth": true
+  },
+  {
+   "at": "Mount Everest",
+   "draw": "tall",
+   "args": {
+    "images": [
+     "disc4"
+    ]
+   },
+   "sfx": {
+    "n": "boom_soft",
+    "at": "two hundred"
+   }
+  },
+  {
+   "at": "It was the first",
+   "still": "disc3",
+   "move": [
+    [
+     0.32,
+     0.42,
+     1.0
+    ],
+    [
+     0.28,
+     0.4,
+     1.3
+    ]
+   ],
+   "text": {
+    "s": "8 MARCH 1979",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "m"
+   }
+  },
+  {
+   "at": "and it was hiding",
+   "draw": "contrast",
+   "args": {
+    "knob": false,
+    "start": 99,
+    "over": 1,
+    "fx0": 0.29,
+    "fx": 0.33,
+    "fy": 0.5,
+    "z0": 1.3,
+    "z1": 1.0
+   }
+  }
+ ]
+}

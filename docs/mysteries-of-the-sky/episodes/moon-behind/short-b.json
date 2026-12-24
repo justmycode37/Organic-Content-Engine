@@ -1,0 +1,189 @@
+{
+ "format": "short",
+ "title": "This Dot Is a Rock Hitting the Moon",
+ "accent": "#ff5a4f",
+ "tail": 0.7,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "flash13",
+   "in": 0.1,
+   "speed": 0.26,
+   "smooth": true,
+   "shake": 8,
+   "move": [
+    [
+     0.72,
+     0.6,
+     1.0
+    ],
+    [
+     0.79,
+     0.67,
+     1.6
+    ]
+   ],
+   "text": [
+    {
+     "s": "A ROCK JUST\nHIT THE MOON",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.24
+     ]
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.793,
+     "y": 0.675,
+     "r": 0.04
+    }
+   ],
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "at": "It was only",
+   "clip": "impact13",
+   "in": 4.6,
+   "speed": 0.6,
+   "text": [
+    {
+     "s": "30-40 CM WIDE",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "at": "This is the ground",
+   "still": "cr_before",
+   "move": [
+    [
+     0.5,
+     0.48,
+     1.0
+    ],
+    [
+     0.5,
+     0.48,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "BEFORE",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "at": "And this is after",
+   "still": "cr_after",
+   "move": [
+    [
+     0.5,
+     0.48,
+     1.2
+    ],
+    [
+     0.49,
+     0.48,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "AFTER",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "color": "accent"
+    }
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "fx": "flash"
+  },
+  {
+   "at": "A new hole",
+   "still": "cr_after",
+   "move": [
+    [
+     0.49,
+     0.48,
+     1.35
+    ],
+    [
+     0.488,
+     0.49,
+     2.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "18 M / 60 FT",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.488,
+     "y": 0.49,
+     "r": 0.05
+    }
+   ]
+  },
+  {
+   "at": "And the flash was",
+   "clip": "flash13",
+   "in": 0.1,
+   "speed": 0.18,
+   "smooth": true,
+   "move": [
+    [
+     0.79,
+     0.67,
+     1.5
+    ],
+    [
+     0.79,
+     0.67,
+     1.8
+    ]
+   ],
+   "sfx": [
+    "hit_orch"
+   ]
+  },
+  {
+   "at": "you could have seen",
+   "clip": "impact13",
+   "in": 5.3,
+   "speed": 0.4
+  }
+ ]
+}

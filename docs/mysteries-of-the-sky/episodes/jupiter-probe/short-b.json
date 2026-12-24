@@ -1,0 +1,194 @@
+{
+ "title": "Same Hole in Jupiter, Seen Two Ways",
+ "format": "short",
+ "accent": "#ff9a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "credits": [],
+ "shots": [
+  {
+   "still": "ir299",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.33,
+     0.41,
+     1.75
+    ]
+   ],
+   "text": [
+    {
+     "s": "A HOLE IN",
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "size": "xl",
+     "until": "and here it is|+0.2"
+    },
+    {
+     "s": "JUPITER",
+     "pos": [
+      0.5,
+      0.215
+     ],
+     "size": "xl",
+     "until": "and here it is|+0.2"
+    }
+   ],
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "and here it is twice",
+   "compare": [
+    "ir300",
+    "vishs"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.52,
+      0.66,
+      1.0
+     ],
+     [
+      0.52,
+      0.66,
+      1.2
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.6,
+      1.0
+     ],
+     [
+      0.5,
+      0.6,
+      1.15
+     ]
+    ]
+   ]
+  },
+  {
+   "at": "In normal light",
+   "still": "vis300",
+   "move": [
+    [
+     0.35,
+     0.5,
+     1.05
+    ],
+    [
+     0.6,
+     0.5,
+     1.25
+    ]
+   ],
+   "text": [
+    {
+     "s": "VISIBLE LIGHT",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    }
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "In infrared",
+   "still": "ir300",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.0
+    ],
+    [
+     0.52,
+     0.67,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "INFRARED",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l",
+     "color": "accent"
+    }
+   ],
+   "sfx": "scanner"
+  },
+  {
+   "at": "because heat from deep",
+   "clip": "hotspots",
+   "in": 70.5
+  },
+  {
+   "at": "NASA has dropped one",
+   "clip": "fireball2",
+   "in": 0.2,
+   "sfx": "boom"
+  },
+  {
+   "at": "It came down at",
+   "clip": "chute2",
+   "in": 5.5
+  },
+  {
+   "at": "found almost no water",
+   "clip": "fade1",
+   "in": 3,
+   "text": [
+    {
+     "s": "ALMOST NO WATER",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    }
+   ],
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "and made the whole",
+   "clip": "fly22",
+   "in": 14,
+   "speed": 1.5
+  },
+  {
+   "at": "look like a desert",
+   "still": "sahara1",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.2
+    ],
+    [
+     0.4,
+     0.5,
+     1.5
+    ]
+   ]
+  }
+ ]
+}

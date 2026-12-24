@@ -1,0 +1,324 @@
+{
+ "format": "short",
+ "title": "A Stuck Lens Cap Almost Blinded This Mars Rover",
+ "accent": "#ff5a45",
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "tail": 0.9,
+ "shots": [
+  {
+   "clip": "covergif",
+   "loop": true,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.55,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "THIS LENS CAP",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "l"
+    },
+    {
+     "s": "GOT STUCK",
+     "pos": [
+      0.5,
+      0.19
+     ],
+     "size": "l",
+     "color": "accent"
+    }
+   ],
+   "sfx": "error_beep"
+  },
+  {
+   "at": "just before",
+   "clip": "years",
+   "in": 2,
+   "sfx": "whoosh"
+  },
+  {
+   "at": "January",
+   "clip": "armgif"
+  },
+  {
+   "at": "The cover on",
+   "clip": "covergif",
+   "loop": true,
+   "move": [
+    [
+     0.45,
+     0.55,
+     1.5
+    ],
+    [
+     0.45,
+     0.6,
+     1.8
+    ]
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "at": "Nobody can",
+   "clip": "r1",
+   "in": 3
+  },
+  {
+   "at": "So the engineers",
+   "clip": "plan1",
+   "in": 1.8
+  },
+  {
+   "at": "They tilt",
+   "clip": "armgif",
+   "in": 1.0,
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     1.0
+    ]
+   ],
+   "sfx": "robot_servo"
+  },
+  {
+   "at": "They shake",
+   "clip": "years",
+   "in": 30,
+   "sfx": "robot_servo"
+  },
+  {
+   "at": "They even switch",
+   "clip": "grind",
+   "in": 3,
+   "text": [
+    {
+     "s": "Drill test on Earth",
+     "pos": [
+      0.5,
+      0.09
+     ],
+     "size": "s"
+    }
+   ],
+   "sfx": "rev_cymbal"
+  },
+  {
+   "at": "After two months",
+   "still": "i894",
+   "move": [
+    [
+     0.45,
+     0.45,
+     1.05
+    ],
+    [
+     0.5,
+     0.46,
+     1.7
+    ]
+   ],
+   "text": [
+    {
+     "s": "OPEN",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "xl",
+     "at": "swings open"
+    },
+    {
+     "s": "Photo from before launch",
+     "pos": [
+      0.5,
+      0.19
+     ],
+     "size": "m"
+    }
+   ],
+   "grade": {
+    "exposure": -0.8
+   },
+   "sfx": [
+    {
+     "n": "poweron",
+     "at": "swings open"
+    }
+   ]
+  },
+  {
+   "at": "But now the laser",
+   "still": "laby",
+   "move": [
+    [
+     0.39,
+     0.57,
+     1.4
+    ],
+    [
+     0.4,
+     0.55,
+     1.5
+    ]
+   ],
+   "grade": {
+    "soft": 0.9
+   }
+  },
+  {
+   "at": "So they move",
+   "clip": "hazarm",
+   "sfx": "clock_tick"
+  },
+  {
+   "at": "a quarter of a",
+   "clip": "years",
+   "in": 46,
+   "text": [
+    {
+     "s": "0.25 mm AT A TIME",
+     "pos": [
+      0.5,
+      0.09
+     ],
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "until it is sharp",
+   "still": "laby",
+   "move": [
+    [
+     0.39,
+     0.57,
+     1.5
+    ],
+    [
+     0.39,
+     0.57,
+     1.7
+    ]
+   ],
+   "fx": "flash",
+   "sfx": "poweron"
+  },
+  {
+   "at": "One month later",
+   "clip": "aidrive",
+   "in": 4
+  },
+  {
+   "at": "rolls up to this",
+   "still": "spots",
+   "move": [
+    [
+     0.45,
+     0.4,
+     1.05
+    ],
+    [
+     0.352,
+     0.37,
+     2.5
+    ]
+   ],
+   "fx": "flash",
+   "sfx": "braam_soft"
+  },
+  {
+   "at": "and carbon in",
+   "still": "i320",
+   "move": [
+    [
+     0.42,
+     0.45,
+     1.1
+    ],
+    [
+     0.42,
+     0.42,
+     1.4
+    ]
+   ],
+   "sfx": "zap"
+  },
+  {
+   "at": "It might be",
+   "still": "corepic",
+   "move": [
+    [
+     0.5,
+     0.48,
+     1.1
+    ],
+    [
+     0.5,
+     0.47,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "It might not",
+   "still": "halos",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "And the instrument",
+   "clip": "hazarm",
+   "in": 3.7
+  },
+  {
+   "at": "the one with",
+   "clip": "covergif",
+   "loop": true,
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.35
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ],
+   "sfx": "switch"
+  }
+ ]
+}

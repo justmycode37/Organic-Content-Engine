@@ -1,0 +1,262 @@
+{
+ "title": "Two Crossed Wires Nearly Killed NASA's Jupiter Probe",
+ "format": "short",
+ "accent": "#ff9a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "credits": [],
+ "shots": [
+  {
+   "clip": "fireball2",
+   "in": 0.3,
+   "text": [
+    {
+     "s": "THE PARACHUTE",
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "size": "l",
+     "until": "Ten seconds"
+    },
+    {
+     "s": "DIDN'T OPEN",
+     "pos": [
+      0.5,
+      0.205
+     ],
+     "size": "xl",
+     "color": "#F2332B",
+     "until": "Ten seconds"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "at": "and its parachute didn't",
+   "clip": "streak3",
+   "in": 0.2
+  },
+  {
+   "at": "Ten seconds late",
+   "clip": "dive",
+   "in": 9,
+   "speed": 2,
+   "text": [
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 0,
+      "to": 53,
+      "dur": 3.4
+     },
+     "size": "num",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "at": "Fifty-three seconds late",
+   "clip": "juno27",
+   "in": 80,
+   "speed": 2.5
+  },
+  {
+   "at": "it finally opened",
+   "clip": "chute2",
+   "in": 5,
+   "sfx": "parachute"
+  },
+  {
+   "at": "and the mission was",
+   "clip": "cheer1",
+   "in": 0.3
+  },
+  {
+   "at": "The reason was tiny",
+   "still": "module",
+   "move": [
+    [
+     0.3,
+     0.3,
+     1.0
+    ],
+    [
+     0.33,
+     0.2,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "Two switches that",
+   "still": "model82",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.2
+    ],
+    [
+     0.5,
+     0.5,
+     1.7
+    ]
+   ],
+   "text": [
+    {
+     "s": "CROSS-WIRED",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "xl",
+     "at": "cross-wired",
+     "color": "#F2332B"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "zap",
+     "at": "cross-wired"
+    }
+   ]
+  },
+  {
+   "at": "You'd think nobody",
+   "clip": "control",
+   "in": 0.4
+  },
+  {
+   "at": "Nine years later",
+   "clip": "genlaunch",
+   "in": 0.5,
+   "text": [
+    {
+     "s": "GENESIS",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "carrying pieces of the",
+   "clip": "genentry",
+   "in": 0.35,
+   "speed": 0.85
+  },
+  {
+   "at": "Its braking switches",
+   "clip": "genplan",
+   "in": 0.5,
+   "text": [
+    {
+     "s": "BACKWARDS",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "xl",
+     "at": "backwards",
+     "color": "#F2332B"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "zap",
+     "at": "backwards"
+    }
+   ]
+  },
+  {
+   "at": "And this time",
+   "clip": "genplan",
+   "in": 6
+  },
+  {
+   "at": "It hit the Utah",
+   "clip": "gencrash",
+   "in": 0.2,
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.3
+    ]
+   ],
+   "sfx": "impact_deep"
+  },
+  {
+   "at": "at a hundred and ninety-three",
+   "clip": "genwreck",
+   "in": 0.3,
+   "text": [
+    {
+     "s": "193 MPH",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "xl",
+     "at": "+0.1"
+    }
+   ]
+  },
+  {
+   "at": "Some of the samples",
+   "clip": "genlab",
+   "in": 0.2
+  },
+  {
+   "at": "Now NASA teaches",
+   "compare": [
+    "model82",
+    "gencrash"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.6,
+      0.4,
+      1.2
+     ],
+     [
+      0.6,
+      0.4,
+      1.4
+     ]
+    ],
+    [
+     [
+      0.45,
+      0.5,
+      1.1
+     ],
+     [
+      0.45,
+      0.5,
+      1.3
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "title": "This NASA Probe Turned Into Gas Inside Jupiter",
+ "format": "short",
+ "accent": "#ff9a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "credits": [],
+ "shots": [
+  {
+   "clip": "fireball2",
+   "in": 0.3,
+   "text": [
+    {
+     "s": "IT TURNED",
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "size": "xl",
+     "until": "so deep into Jupiter|+0.6"
+    },
+    {
+     "s": "INTO GAS",
+     "pos": [
+      0.5,
+      0.215
+     ],
+     "size": "xl",
+     "color": "#F2332B",
+     "until": "so deep into Jupiter|+0.6"
+    }
+   ],
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "so deep into Jupiter",
+   "clip": "fly22",
+   "in": 9,
+   "speed": 1.5
+  },
+  {
+   "at": "In nineteen ninety-five",
+   "clip": "probeshop",
+   "in": 0.3,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "it hit the planet",
+   "clip": "streak2",
+   "in": 5
+  },
+  {
+   "at": "at a hundred and six",
+   "clip": "fireball",
+   "in": 0.5,
+   "sfx": "boom",
+   "text": [
+    {
+     "s": "106,000 MPH",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "xl",
+     "at": "+0.1"
+    }
+   ]
+  },
+  {
+   "at": "The air around it",
+   "clip": "hayabusa",
+   "in": 2,
+   "move": [
+    [
+     0.62,
+     0.7,
+     1.4
+    ],
+    [
+     0.68,
+     0.72,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "Real capsule, Earth, 2010",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "as the surface of",
+   "clip": "arcjet",
+   "in": 5.2,
+   "speed": 0.8,
+   "text": [
+    {
+     "s": "Heat shield test on Earth",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "and it lived",
+   "clip": "chute1",
+   "in": 0.2
+  },
+  {
+   "at": "Then it hung",
+   "clip": "chute2",
+   "in": 5.2,
+   "sfx": "parachute"
+  },
+  {
+   "at": "for fifty-eight minutes",
+   "clip": "descent2",
+   "in": 1.5,
+   "text": [
+    {
+     "s": "58 MINUTES",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "at": "until the heat killed",
+   "clip": "fade1",
+   "in": 3.8,
+   "sfx": "signal_lost"
+  },
+  {
+   "at": "But Jupiter has no",
+   "clip": "juno27",
+   "in": 66,
+   "speed": 2
+  },
+  {
+   "at": "so it just kept",
+   "clip": "dive",
+   "in": 9,
+   "speed": 1.6
+  },
+  {
+   "at": "The parachute melted",
+   "clip": "chute3",
+   "in": 0.5,
+   "grade": {
+    "temp": 0.3
+   },
+   "sfx": "lava"
+  },
+  {
+   "at": "Hours later, the aluminum",
+   "still": "atjpl",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.3
+    ],
+    [
+     0.5,
+     0.5,
+     1.6
+    ]
+   ],
+   "grade": {
+    "temp": 0.4,
+    "contrast": 1.2
+   }
+  },
+  {
+   "at": "Then the titanium",
+   "draw": "melt",
+   "sfx": "riser"
+  },
+  {
+   "at": "By the next morning",
+   "clip": "fade2",
+   "in": 3
+  },
+  {
+   "at": "And it's still in",
+   "clip": "vortex",
+   "in": 9,
+   "speed": 1.5
+  },
+  {
+   "at": "floating around",
+   "clip": "juno27",
+   "in": 90,
+   "speed": 1.5
+  }
+ ]
+}

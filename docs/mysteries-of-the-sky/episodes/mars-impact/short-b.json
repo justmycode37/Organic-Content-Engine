@@ -1,0 +1,20 @@
+{
+ "format": "short",
+ "title": "Watch This Ice on Mars Disappear",
+ "accent": "#ff6a55",
+ "tail": 0.35,
+ "music": [{"file": "s", "at": 0}],
+ "shots": [
+  {"clip": "flyover", "in": 26, "speed": 1.2, "grade": {"exposure": 0.12, "contrast": 1.16, "sat": 1.25}, "move": [[0.56, 0.5, 1.0], [0.53, 0.56, 1.2]], "text": {"s": "THIS ICE IS VANISHING", "pos": [0.5, 0.2], "size": "l"}, "sfx": ["whoosh_big"]},
+  {"at": "A rock dug", "still": "ice1", "move": [[0.62, 0.4, 1.0], [0.72, 0.33, 1.5]], "ease": "out", "grade": {"contrast": 1.2, "sat": 1.35}, "mark": [{"x": 0.704, "y": 0.28, "r": 0.06}], "sfx": [{"n": "pop", "gain": -5}]},
+  {"at": "This is February", "still": "ice1", "move": [[0.74, 0.36, 1.5], [0.74, 0.36, 1.56]], "grade": {"contrast": 1.2, "sat": 1.35}, "text": {"s": "FEB 2022", "pos": [0.5, 0.17], "size": "l"}, "sfx": ["shutter"]},
+  {"at": "Same spot", "still": "ice3", "move": [[0.74, 0.36, 1.5], [0.74, 0.36, 1.56]], "grade": {"contrast": 1.2, "sat": 1.35}, "text": {"s": "DEC 2022", "pos": [0.5, 0.17], "size": "l"}, "sfx": ["shutter"]},
+  {"at": "More than half", "compare": ["ice1", "ice3"], "wipe": "half of", "move": [[0.74, 0.36, 1.5], [0.74, 0.36, 1.56]], "grade": {"contrast": 1.2, "sat": 1.35}, "text": {"s": "−60 %", "pos": [0.5, 0.17], "size": "xl", "color": "#a9e6ff", "at": "half of"}, "sfx": [{"n": "powerdown", "at": "half of", "gain": -5}]},
+  {"at": "And this is", "still": "ice5", "move": [[0.74, 0.36, 1.5], [0.74, 0.36, 1.56]], "grade": {"contrast": 1.2, "sat": 1.35}, "text": {"s": "24 DEC 2024", "pos": [0.5, 0.17], "size": "l"}, "sfx": ["shutter"]},
+  {"at": "No white", "still": "ice5", "move": [[0.74, 0.36, 1.56], [0.7, 0.4, 1.1]], "grade": {"contrast": 1.2, "sat": 1.35}, "sfx": [{"n": "sub_drop", "gain": -2}]},
+  {"at": "It never melted", "compare": ["phxA", "phxB"], "wipe": "The air on", "move": [[0.5, 0.45, 1.0], [0.5, 0.43, 1.2]], "grade": {"exposure": 0.12, "contrast": 1.16, "sat": 1.25}, "text": {"s": "Phoenix lander, 4 days apart", "pos": [0.5, 0.17], "size": "m"}, "sfx": [{"n": "pop", "at": "The air on", "gain": -5}]},
+  {"at": "so thin", "clip": "sunset", "in": 2, "grade": {"exposure": 0.25, "contrast": 1.2, "sat": 0.45, "temp": 0.15, "black": 0.025}},
+  {"at": "straight into", "compare": ["ice1", "ice5"], "wipe": "gas", "move": [[0.74, 0.36, 1.5], [0.74, 0.36, 1.56]], "grade": {"contrast": 1.2, "sat": 1.35}, "sfx": [{"n": "whoosh", "at": "gas", "gain": -3}]},
+  {"at": "So look", "still": "ice1", "move": [[0.72, 0.35, 1.6], [0.62, 0.42, 1.05]], "grade": {"contrast": 1.2, "sat": 1.35}}
+ ]
+}

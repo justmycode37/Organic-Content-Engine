@@ -1,0 +1,28 @@
+{
+ "format": "short",
+ "title": "Mars Had a Giant Quake. Everyone Looked for the Hole",
+ "accent": "#ff6a55",
+ "tail": 0.5,
+ "music": [{"file": "s", "at": 0}],
+ "shots": [
+  {"clip": "quake5", "in": 7, "speed": 3, "move": [[0.5, 0.5, 1.45], [0.5, 0.5, 1.7]], "fit": "contain", "shake": 10, "text": {"s": "MAGNITUDE 4.7", "pos": [0.5, 0.2], "size": "l"}, "sfx": ["sub_drop", {"n": "collapse", "gain": -5}]},
+  {"at": "strongest quake", "still": "shield", "move": [[0.45, 0.42, 1.0], [0.45, 0.4, 1.3]], "shake": 18, "grade": {"exposure": 0.25, "contrast": 1.15, "sat": 1.2}, "sfx": [{"n": "taiko", "gain": -3}]},
+  {"at": "and then everybody", "clip": "descent", "in": 30, "speed": 4, "grade": {"exposure": -0.08, "contrast": 1.5, "sat": 1.3}, "text": {"s": "WHERE IS THE HOLE?", "pos": [0.5, 0.2], "size": "l"}, "sfx": ["whoosh"]},
+  {"at": "It was May", "globe": "viking", "lon": 135, "lat": 5, "spin": 8, "r": [0.26, 0.32], "pos": [0.5, 0.4], "rim": "#ff8a5c", "grade": {"contrast": 1.15, "sat": 1.1}, "text": {"s": "4 May 2022", "pos": [0.5, 0.13], "size": "l"}},
+  {"at": "The ground shook", "still": "lastimg", "move": [[0.45, 0.35, 1.2], [0.45, 0.35, 1.4]], "shake": 18, "shakefall": 0.3, "grade": {"contrast": 1.15}},
+  {"at": "Five months", "clip": "flyover", "in": 24, "grade": {"exposure": 0.12, "contrast": 1.16, "sat": 1.25}, "fx": "flash", "move": [[0.7, 0.48, 1.0], [0.7, 0.48, 1.15]], "sfx": ["boom_soft"]},
+  {"at": "and that quake", "still": "debris", "move": [[0.62, 0.3, 1.0], [0.66, 0.34, 1.2]]},
+  {"at": "So somewhere", "clip": "descent", "in": 52, "speed": 2.2, "grade": {"exposure": -0.08, "contrast": 1.5, "sat": 1.3}, "mark": [{"x": 0.5, "y": 0.5, "r": 0.11, "text": "1,000 feet?", "side": "b", "at": "a thousand"}], "sfx": [{"n": "pop", "at": "a thousand", "gain": -4}]},
+  {"at": "NASA looked", "still": "mroart", "move": [[0.45, 0.5, 1.0], [0.5, 0.45, 1.2]], "sfx": [{"n": "switch", "gain": -4}]},
+  {"at": "Europe looked", "clip": "marciweek", "in": 12, "speed": 1.4, "move": [[0.42, 0.5, 1.0], [0.42, 0.5, 1.15]], "grade": {"sat": 1.4, "contrast": 1.2}, "text": [{"s": "Europe", "pos": [0.5, 0.13], "size": "l", "at": "Europe"}, {"s": "China", "pos": [0.5, 0.2], "size": "l", "at": "China"}, {"s": "India", "pos": [0.5, 0.27], "size": "l", "at": "India"}, {"s": "UAE", "pos": [0.5, 0.34], "size": "l", "at": "United Arab"}], "sfx": [{"n": "switch", "at": "Europe", "gain": -4}, {"n": "switch", "at": "China", "gain": -4}, {"n": "switch", "at": "India", "gain": -4}, {"n": "switch", "at": "United Arab", "gain": -4}]},
+  {"at": "They searched", "clip": "descent", "in": 22, "speed": 5, "grade": {"exposure": -0.08, "contrast": 1.5, "sat": 1.3}, "sfx": [{"n": "clock_tick", "gain": -6, "len": 1.6}]},
+  {"at": "and found nothing", "still": "marciA", "move": [[0.6, 0.6, 1.5], [0.6, 0.55, 1.2]], "grade": {"tint": "mars", "contrast": 1.2}, "text": {"s": "NOTHING", "pos": [0.5, 0.2], "size": "xl"}, "sfx": [{"n": "powerdown", "gain": -2}]},
+  {"at": "Because nothing", "still": "sep5c", "move": [[0.5, 0.5, 1.4], [0.5, 0.48, 1.05]], "grade": {"exposure": 0.12, "contrast": 1.16, "sat": 1.25}},
+  {"at": "The quake came", "globe": "viking", "lon": 120, "lat": 0, "spin": 6, "r": [0.3, 0.42], "pos": [0.5, 0.4], "rim": "#ff8a5c", "grade": {"contrast": 1.15, "sat": 1.1}, "sfx": [{"n": "sub_drop", "gain": -2}]},
+  {"at": "from old strain", "still": "crack", "move": [[0.3, 0.35, 1.0], [0.6, 0.6, 1.35]], "grade": {"sat": 0.45, "contrast": 1.2, "temp": 0.15}, "sfx": [{"n": "collapse", "at": "letting go", "gain": -4}]},
+  {"at": "Mars looks dead", "still": "pano", "move": [[0.62, 0.38, 1.25], [0.55, 0.38, 1.25]], "grade": {"exposure": 0.12, "contrast": 1.16, "sat": 1.25}},
+  {"at": "But it still", "still": "crack", "move": [[0.6, 0.6, 1.9], [0.5, 0.5, 1.2]], "grade": {"sat": 0.45, "contrast": 1.2, "temp": 0.15}, "ease": "out", "shake": 12, "sfx": [{"n": "boom_soft", "gain": -2}]},
+  {"at": "And the one", "still": "selfie2", "move": [[0.52, 0.42, 1.0], [0.5, 0.4, 1.3]], "grade": {"exposure": 0.12, "contrast": 1.16, "sat": 1.25}},
+  {"at": "went silent", "clip": "sunset", "in": 3.6, "speed": 0.5, "smooth": true, "grade": {"exposure": -0.04999999999999999, "contrast": 1.2, "sat": 0.45, "temp": 0.15, "black": 0.025}, "sfx": [{"n": "powerdown", "gain": -3}]}
+ ]
+}

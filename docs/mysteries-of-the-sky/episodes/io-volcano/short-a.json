@@ -1,0 +1,345 @@
+{
+ "title": "6x every power plant on Earth",
+ "format": "short",
+ "accent": "#ff6a3c",
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "ir_erupt",
+   "move": [
+    [
+     0.56,
+     0.48,
+     1.15
+    ],
+    [
+     0.6,
+     0.46,
+     1.7
+    ]
+   ],
+   "in": 1,
+   "speed": 0.6,
+   "smooth": true,
+   "grade": "none",
+   "text": {
+    "s": "6× EVERY\nPOWER PLANT\nON EARTH",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l"
+   },
+   "sfx": "impact_deep"
+  },
+  {
+   "at": "every power",
+   "globe": "night",
+   "lon": -85,
+   "lat": 30,
+   "spin": 16,
+   "r": [
+    0.3,
+    0.34
+   ],
+   "pos": [
+    0.5,
+    0.45
+   ],
+   "sun": [
+    -85,
+    20
+   ],
+   "rim": "#5c8cff",
+   "grade": {
+    "exposure": 1.0,
+    "sat": 1.3
+   },
+   "text": {
+    "s": "6× EVERY\nPOWER PLANT\nON EARTH",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l"
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "at": "That white spot",
+   "still": "hot27",
+   "move": [
+    [
+     0.585,
+     0.48,
+     1.1
+    ],
+    [
+     0.59,
+     0.48,
+     2.0
+    ]
+   ],
+   "grade": "none",
+   "mark": {
+    "kind": "ring",
+    "x": 0.59,
+    "y": 0.48,
+    "r": 0.05,
+    "at": "+0.3"
+   }
+  },
+  {
+   "at": "It's lava",
+   "clip": "lake_spat2",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 10,
+   "text": {
+    "s": "LAVA IN HAWAII",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "s"
+   },
+   "sfx": "lava"
+  },
+  {
+   "at": "on Io a moon",
+   "still": "io_full",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "The glowing area",
+   "still": "hot27",
+   "move": [
+    [
+     0.59,
+     0.48,
+     1.8
+    ],
+    [
+     0.59,
+     0.48,
+     3.0
+    ]
+   ],
+   "grade": "none",
+   "text": {
+    "s": "BIGGER THAN\nWEST VIRGINIA",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "l"
+   },
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "Two months earlier",
+   "still": "south_oct",
+   "move": [
+    [
+     0.6,
+     0.72,
+     1.3
+    ],
+    [
+     0.6,
+     0.72,
+     1.6
+    ]
+   ],
+   "grade": {
+    "exposure": 0.4
+   },
+   "text": {
+    "s": "OCTOBER 2024",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "m"
+   }
+  },
+  {
+   "at": "Then the spacecraft",
+   "still": "juno_art",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.52,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "and the light was",
+   "clip": "ir_erupt",
+   "move": [
+    [
+     0.58,
+     0.46,
+     1.5
+    ],
+    [
+     0.62,
+     0.48,
+     2.4
+    ]
+   ],
+   "in": 4.5,
+   "speed": 0.6,
+   "smooth": true,
+   "grade": "none",
+   "sfx": {
+    "n": "braam_soft",
+    "at": "blinded"
+   }
+  },
+  {
+   "at": "Volcanoes two hundred",
+   "still": "hot27",
+   "move": [
+    [
+     0.6,
+     0.47,
+     2.6
+    ],
+    [
+     0.6,
+     0.47,
+     1.9
+    ]
+   ],
+   "grade": "none",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.608,
+     "y": 0.385,
+     "r": 0.02,
+     "at": "+0.4"
+    },
+    {
+     "kind": "ring",
+     "x": 0.622,
+     "y": 0.523,
+     "r": 0.02,
+     "at": "+1.0"
+    }
+   ]
+  },
+  {
+   "at": "as if somebody",
+   "clip": "fountain3",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.5,
+     1.15
+    ]
+   ],
+   "in": 0.5,
+   "text": {
+    "s": "LAVA IN HAWAII",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "s"
+   },
+   "sfx": {
+    "n": "switch",
+    "at": "switch"
+   }
+  },
+  {
+   "at": "It's the most powerful",
+   "clip": "ir_erupt",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.9
+    ],
+    [
+     0.58,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 5.5,
+   "speed": 0.6,
+   "smooth": true,
+   "grade": "none",
+   "text": {
+    "s": "27 DECEMBER 2024",
+    "pos": [
+     0.5,
+     0.17
+    ],
+    "size": "m"
+   },
+   "sfx": "boom"
+  },
+  {
+   "at": "And you'd never",
+   "clip": "juno_io",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.7
+    ],
+    [
+     0.5,
+     0.5,
+     1.0
+    ]
+   ],
+   "in": 15
+  }
+ ]
+}

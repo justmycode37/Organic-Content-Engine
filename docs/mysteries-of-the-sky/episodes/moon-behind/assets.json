@@ -1,0 +1,742 @@
+{
+ "eclipse2": {
+  "url": "https://images-assets.nasa.gov/video/art002m1200970119/art002m1200970119~large.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002m1200970119"
+ },
+ "orbit": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004709/orbit_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4709",
+  "sim": true
+ },
+ "cr_before": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011800/a011806/March_17_crater_before.png",
+  "credit": "NASA/GSFC/ASU",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/11806"
+ },
+ "cr_after": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011800/a011806/March_17_crater_after.png",
+  "credit": "NASA/GSFC/ASU",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/11806"
+ },
+ "moonmap": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_16bit_srgb_16k.tif",
+  "kind": "map",
+  "credit": "NASA/GSFC/ASU, LRO",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4720"
+ },
+ "st_earthset": {
+  "url": "https://images-assets.nasa.gov/image/art002e009288/art002e009288~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009288"
+ },
+ "st_limb": {
+  "url": "https://images-assets.nasa.gov/image/art002e021278/art002e021278~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e021278"
+ },
+ "st_crescent": {
+  "url": "https://images-assets.nasa.gov/image/art002e015231/art002e015231~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e015231"
+ },
+ "st_ecl": {
+  "url": "https://images-assets.nasa.gov/image/art002e009301/art002e009301~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009301"
+ },
+ "st_wedge": {
+  "url": "https://images-assets.nasa.gov/image/art002e010782/art002e010782~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e010782"
+ },
+ "st_ecl2": {
+  "url": "https://images-assets.nasa.gov/image/art002e009573/art002e009573~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009573"
+ },
+ "st_eclor": {
+  "url": "https://images-assets.nasa.gov/image/art002e009566/art002e009566~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009566"
+ },
+ "st_ohm": {
+  "url": "https://images-assets.nasa.gov/image/art002e009289/art002e009289~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009289"
+ },
+ "st_orient": {
+  "url": "https://images-assets.nasa.gov/image/art002e009279/art002e009279~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009279"
+ },
+ "st_vav": {
+  "url": "https://images-assets.nasa.gov/image/art002e009282/art002e009282~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009282"
+ },
+ "st_hertz": {
+  "url": "https://images-assets.nasa.gov/image/art002e012093/art002e012093~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e012093"
+ },
+ "st_term": {
+  "url": "https://images-assets.nasa.gov/image/art002e010208/art002e010208~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e010208"
+ },
+ "st_spa": {
+  "url": "https://images-assets.nasa.gov/image/art002e009283/art002e009283~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009283"
+ },
+ "st_far": {
+  "url": "https://images-assets.nasa.gov/image/art002e009281/art002e009281~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009281"
+ },
+ "st_glover": {
+  "url": "https://images-assets.nasa.gov/image/art002e016198/art002e016198~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e016198"
+ },
+ "st_hansen": {
+  "url": "https://images-assets.nasa.gov/image/art002e016136/art002e016136~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e016136"
+ },
+ "st_kochgl": {
+  "url": "https://images-assets.nasa.gov/image/art002e009293/art002e009293~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009293"
+ },
+ "st_glass": {
+  "url": "https://images-assets.nasa.gov/image/art002e009302/art002e009302~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009302"
+ },
+ "st_annot": {
+  "url": "https://images-assets.nasa.gov/image/art002e016252_impactflash_annotation_cropped/art002e016252_impactflash_annotation_cropped~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e016252_impactflash_annotation_cropped"
+ },
+ "st_eclpart": {
+  "url": "https://images-assets.nasa.gov/image/art002e009298/art002e009298~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009298"
+ },
+ "st_ecl3": {
+  "url": "https://images-assets.nasa.gov/image/art002e009299/art002e009299~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009299"
+ },
+ "st_small": {
+  "url": "https://images-assets.nasa.gov/image/art002e009284/art002e009284~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009284"
+ },
+ "st_curve": {
+  "url": "https://images-assets.nasa.gov/image/art002e012632/art002e012632~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e012632"
+ },
+ "st_rise": {
+  "url": "https://images-assets.nasa.gov/image/art002e009280b/art002e009280b~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009280b"
+ },
+ "st_wise": {
+  "url": "https://images-assets.nasa.gov/image/art002e009275/art002e009275~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009275"
+ },
+ "st_shroud": {
+  "url": "https://images-assets.nasa.gov/image/art002e009295/art002e009295~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e009295"
+ },
+ "st_milky": {
+  "url": "https://images-assets.nasa.gov/image/art002e012588/art002e012588~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e012588"
+ },
+ "st_near": {
+  "url": "https://images-assets.nasa.gov/image/art002e012028/art002e012028~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e012028"
+ },
+ "st_blue": {
+  "url": "https://images-assets.nasa.gov/image/art002e000192/art002e000192~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002e000192"
+ },
+ "st_moon": {
+  "url": "https://images-assets.nasa.gov/image/PIA14011/PIA14011~orig.jpg",
+  "credit": "NASA/GSFC/ASU, LRO",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/PIA14011"
+ },
+ "sci_room": {
+  "url": "https://images-assets.nasa.gov/image/jsc2026e020490/jsc2026e020490~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026e020490"
+ },
+ "earthset": {
+  "url": "https://images-assets.nasa.gov/video/art002m1200962241_Goodnight-Earth_mp4/art002m1200962241_Goodnight-Earth_mp4~orig.mp4",
+  "from": 8,
+  "to": 53,
+  "rotate": 90,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002m1200962241_Goodnight-Earth_mp4"
+ },
+ "earthset_v": {
+  "url": "https://images-assets.nasa.gov/video/art002m1200962241_Goodnight-Earth_mp4/art002m1200962241_Goodnight-Earth_mp4~orig.mp4",
+  "from": 8,
+  "to": 53,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/art002m1200962241_Goodnight-Earth_mp4"
+ },
+ "st_sleep": {
+  "url": "https://images-assets.nasa.gov/image/as17-162-24049/as17-162-24049~orig.jpg",
+  "credit": "NASA, Apollo 17",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/as17-162-24049"
+ },
+ "st_meteor": {
+  "url": "https://images-assets.nasa.gov/image/iss028e024847/iss028e024847~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/iss028e024847"
+ },
+ "a1set": {
+  "url": "https://images-assets.nasa.gov/video/ART-DL-1_2022_325_1209_SHARED_art001m1013251209/ART-DL-1_2022_325_1209_SHARED_art001m1013251209~orig.mp4",
+  "from": 850,
+  "to": 1008,
+  "credit": "NASA, Artemis I",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ART-DL-1_2022_325_1209_SHARED_art001m1013251209"
+ },
+ "launchslow": {
+  "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-FMX01-Artemis_II_Liftoff_Slowmotion_WON_M19827_1/KSC-20260401-MH-FMX01-Artemis_II_Liftoff_Slowmotion_WON_M19827_1~orig.mp4",
+  "from": 20,
+  "to": 72,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/KSC-20260401-MH-FMX01-Artemis_II_Liftoff_Slowmotion_WON_M19827_1"
+ },
+ "mer": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000346/jsc2026m000346~large.mp4",
+  "from": 0,
+  "to": 240,
+  "crop": [
+   0,
+   0.13,
+   1,
+   0.87
+  ],
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000346"
+ },
+ "reentry": {
+  "url": "https://images-assets.nasa.gov/video/GOPR1149/GOPR1149~large.mp4",
+  "from": 500,
+  "to": 709,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/GOPR1149"
+ },
+ "fmoon": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 924,
+  "to": 972,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fcapcom": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1014,
+  "to": 1082,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fhalf": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1142,
+  "to": 1172,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fset": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1198,
+  "to": 1340,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fmcc": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1384,
+  "to": 1410,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "frise": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1468,
+  "to": 1495,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fcabin": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1498,
+  "to": 1578,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "feclin": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1717,
+  "to": 1830,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fsci": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1906,
+  "to": 1930,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fser": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 1931,
+  "to": 1979,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fmcc2": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 2030,
+  "to": 2115,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fecl": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 2144,
+  "to": 2205,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "fsun": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~large.mp4",
+  "from": 2206,
+  "to": 2229,
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds"
+ },
+ "cheer": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015100/a015103/ImpactFlashes_Horizontal.mp4",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/15103",
+  "from": 42.5,
+  "to": 52.6
+ },
+ "hit": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015100/a015103/ImpactFlashes_Horizontal.mp4",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/15103",
+  "from": 62.2,
+  "to": 69.9,
+  "art": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.9
+  ]
+ },
+ "laugh": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015100/a015103/ImpactFlashes_Horizontal.mp4",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/15103",
+  "from": 80.5,
+  "to": 90
+ },
+ "ev_melt": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010900/a010930/evol_and_tour_no_sfx_youtube_1080.mov",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/10930",
+  "from": 28,
+  "to": 41,
+  "art": true,
+  "crop": [
+   0,
+   0.17,
+   1,
+   0.92
+  ]
+ },
+ "ev_spa": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010900/a010930/evol_and_tour_no_sfx_youtube_1080.mov",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/10930",
+  "from": 43,
+  "to": 56,
+  "art": true,
+  "crop": [
+   0,
+   0.17,
+   1,
+   0.92
+  ]
+ },
+ "ev_bomb": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010900/a010930/evol_and_tour_no_sfx_youtube_1080.mov",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/10930",
+  "from": 62,
+  "to": 84,
+  "art": true,
+  "crop": [
+   0,
+   0.17,
+   1,
+   0.92
+  ]
+ },
+ "ev_lava": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010900/a010930/evol_and_tour_no_sfx_youtube_1080.mov",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/10930",
+  "from": 80,
+  "to": 106,
+  "art": true,
+  "crop": [
+   0,
+   0.04,
+   1,
+   0.83
+  ]
+ },
+ "ev_small": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010900/a010930/evol_and_tour_no_sfx_youtube_1080.mov",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/10930",
+  "from": 109,
+  "to": 136,
+  "art": true,
+  "crop": [
+   0,
+   0.04,
+   1,
+   0.83
+  ]
+ },
+ "lro": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010900/a010930/evol_and_tour_no_sfx_youtube_1080.mov",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/10930",
+  "from": 22.5,
+  "to": 27.8,
+  "art": true,
+  "crop": [
+   0,
+   0.05,
+   1,
+   0.95
+  ]
+ },
+ "t_near": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 10,
+  "to": 24.5,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "t_ori": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 22,
+  "to": 29.5,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "t_south": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 42,
+  "to": 53,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "t_rough": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 76,
+  "to": 88,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "t_term": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 105,
+  "to": 122.5,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "t_mare": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 168,
+  "to": 193,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "t_high": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 228,
+  "to": 240,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "t_full": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004600/a004619/moontour_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4619",
+  "from": 262,
+  "to": 281,
+  "sim": true,
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ]
+ },
+ "thick": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004000/a004014/boug_thick_1080p30.mov",
+  "credit": "NASA/GSFC/MIT, GRAIL",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4014",
+  "from": 0,
+  "to": 20,
+  "sim": true,
+  "crop": [
+   0.51,
+   0.15,
+   1,
+   0.9
+  ]
+ },
+ "flash13": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011800/a011806/Lunar_Bright_Flash_March_17_2013.mov",
+  "credit": "NASA/MSFC",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/11806",
+  "crop": [
+   0.125,
+   0.16,
+   0.875,
+   1
+  ]
+ },
+ "impact13": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004242/from_earth_1080p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4242",
+  "sim": true
+ },
+ "newcraters": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004200/a004242/new_craters_720p30.mp4",
+  "credit": "NASA/GSFC/ASU",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/4242",
+  "sim": true
+ },
+ "sim": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a005600/a005633/mission_1min_2160p30.mp4",
+  "credit": "NASA SVS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/5633",
+  "sim": true
+ },
+ "au_koch": {
+  "url": "https://www.nasa.gov/wp-content/uploads/2026/10/art002a000014.mp3",
+  "kind": "audio",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://www.nasa.gov/artemisaudio/"
+ },
+ "au_flash": {
+  "url": "https://www.nasa.gov/wp-content/uploads/2026/10/art002a000052-alt.mp3",
+  "kind": "audio",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://www.nasa.gov/artemisaudio/",
+  "from": 600,
+  "to": 1500
+ },
+ "au_los": {
+  "url": "https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-los.wav",
+  "kind": "audio",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://www.nasa.gov/artemisaudio/"
+ },
+ "au_contact": {
+  "url": "https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-we-will-explore.wav",
+  "kind": "audio",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://www.nasa.gov/artemisaudio/",
+  "from": 0,
+  "to": 40
+ },
+ "mo": {
+  "url": "https://images-assets.nasa.gov/video/jsc2026m000089_Artemis%20II%20Moments%20Around%20the%20Moon_1080p_AVAIL/jsc2026m000089_Artemis%20II%20Moments%20Around%20the%20Moon_1080p_AVAIL~orig.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/jsc2026m000089_Artemis%20II%20Moments%20Around%20the%20Moon_1080p_AVAIL",
+  "from": 0,
+  "to": 107
+ },
+ "hu": {
+  "url": "https://images-assets.nasa.gov/video/Artemis%20II%20For%20All%20Humanity/Artemis%20II%20For%20All%20Humanity~orig.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/Artemis%20II%20For%20All%20Humanity",
+  "from": 12,
+  "to": 170
+ },
+ "sdo": {
+  "url": "https://images-assets.nasa.gov/video/ArtemisIIEclipseVideo/ArtemisIIEclipseVideo~orig.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/ArtemisIIEclipseVideo",
+  "from": 116,
+  "to": 124
+ },
+ "sep": {
+  "url": "https://images-assets.nasa.gov/video/_art002m1201002333A_SHARED_ART-SAW1_2026_100_2333A/_art002m1201002333A_SHARED_ART-SAW1_2026_100_2333A~large.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/_art002m1201002333A_SHARED_ART-SAW1_2026_100_2333A"
+ }
+}

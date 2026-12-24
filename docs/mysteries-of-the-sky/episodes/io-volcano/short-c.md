@@ -1,0 +1,3 @@
+## 01 · The missing star
+
+The first volcano beyond Earth was found by an engineer who was looking for a star. March nineteen seventy-nine. Voyager One has just passed Jupiter, and Linda Morabito gets a leftover picture of the moon Io. She needs two faint stars, to work out where the spacecraft is. One is too dim to see. So she turns up the contrast, and a bump grows out of the moon. Another moon? It would be far too big to miss. A camera fault? The known one is dark, and this is bright. It's a volcano, and its cloud is two hundred and sixty kilometres high. Then the scientists check their own pictures, and find volcanoes all over the place. One had been in the files all week. And the star? She never remembered seeing it.

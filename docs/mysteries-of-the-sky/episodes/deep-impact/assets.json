@@ -1,0 +1,786 @@
+{
+ "pov": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02125/PIA02125.mov",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02125"
+ },
+ "oneway": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02135/PIA02135.mov",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02135"
+ },
+ "flashmri": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02130/PIA02130.mov",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02130"
+ },
+ "flashhri": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02134/PIA02134.mov",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02134"
+ },
+ "journey": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02117/PIA02117.mov",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02117"
+ },
+ "swoop": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia13/pia13867/PIA13867_swoops20110217-1280.m4v",
+  "credit": "NASA/JPL-Caltech/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13867"
+ },
+ "hartmap": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia13/pia13546/PIA13546_491425main.mov",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13546"
+ },
+ "stream": {
+  "url": "https://deepimpact.astro.umd.edu/gallery/video/local_version/122129main_Stream.mov",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://deepimpact.astro.umd.edu/gallery/animation.html"
+ },
+ "launchv": {
+  "url": "https://deepimpact.astro.umd.edu/gallery/video/050112d311launchfull.mov",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://deepimpact.astro.umd.edu/gallery/animation.html"
+ },
+ "alive": {
+  "url": "https://images-assets.nasa.gov/image/PIA02137/PIA02137~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02137"
+ },
+ "map5": {
+  "url": "https://images-assets.nasa.gov/image/PIA02142/PIA02142~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02142"
+ },
+ "s20": {
+  "url": "https://images-assets.nasa.gov/image/PIA02138/PIA02138~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02138"
+ },
+ "m5": {
+  "url": "https://images-assets.nasa.gov/image/PIA02127/PIA02127~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02127"
+ },
+ "s90": {
+  "url": "https://images-assets.nasa.gov/image/PIA02128/PIA02128~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02128"
+ },
+ "s60": {
+  "url": "https://images-assets.nasa.gov/image/PIA02120/PIA02120~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02120"
+ },
+ "flash13": {
+  "url": "https://images-assets.nasa.gov/image/PIA02123/PIA02123~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02123"
+ },
+ "moment": {
+  "url": "https://images-assets.nasa.gov/image/PIA02131/PIA02131~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02131"
+ },
+ "first": {
+  "url": "https://images-assets.nasa.gov/image/PIA02141/PIA02141~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02141"
+ },
+ "lookback": {
+  "url": "https://images-assets.nasa.gov/image/PIA02133/PIA02133~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02133"
+ },
+ "jets": {
+  "url": "https://images-assets.nasa.gov/image/PIA02126/PIA02126~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02126"
+ },
+ "cyber": {
+  "url": "https://images-assets.nasa.gov/image/PIA02136/PIA02136~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02136"
+ },
+ "sep": {
+  "url": "https://images-assets.nasa.gov/image/PIA02115/PIA02115~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02115"
+ },
+ "nucleus": {
+  "url": "https://images-assets.nasa.gov/image/PIA02119/PIA02119~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02119"
+ },
+ "silh": {
+  "url": "https://images-assets.nasa.gov/image/PIA02139/PIA02139~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02139"
+ },
+ "fade": {
+  "url": "https://images-assets.nasa.gov/image/PIA02140/PIA02140~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02140"
+ },
+ "opnav": {
+  "url": "https://images-assets.nasa.gov/image/PIA07880/PIA07880~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA07880"
+ },
+ "ltwo": {
+  "url": "https://images-assets.nasa.gov/image/PIA13629/PIA13629~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13629"
+ },
+ "first11": {
+  "url": "https://images-assets.nasa.gov/image/PIA13853/PIA13853~orig.jpg",
+  "credit": "NASA/JPL-Caltech/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13853"
+ },
+ "worlds": {
+  "url": "https://images-assets.nasa.gov/image/PIA13943/PIA13943~orig.jpg",
+  "credit": "NASA/JPL-Caltech/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13943"
+ },
+ "stereo": {
+  "url": "https://images-assets.nasa.gov/image/PIA13871/PIA13871~orig.jpg",
+  "credit": "NASA/JPL-Caltech/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13871"
+ },
+ "hubble2": {
+  "url": "https://images-assets.nasa.gov/image/PIA02122/PIA02122~orig.jpg",
+  "credit": "NASA/ESA/STScI/JHU-APL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02122"
+ },
+ "nextart": {
+  "url": "https://images-assets.nasa.gov/image/PIA13847/PIA13847~orig.jpg",
+  "credit": "NASA/JPL-Caltech/LMSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13847",
+  "art": true
+ },
+ "k_imp": {
+  "url": "https://images-assets.nasa.gov/image/05pd0114/05pd0114~orig.jpg",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/05pd0114"
+ },
+ "k_test": {
+  "url": "https://images-assets.nasa.gov/image/05pd0116/05pd0116~orig.jpg",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/05pd0116"
+ },
+ "k_lift": {
+  "url": "https://images-assets.nasa.gov/image/05pd0135/05pd0135~orig.jpg",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/05pd0135"
+ },
+ "maas640": {
+  "url": "https://archive.org/download/CHAN-899/dimpact_lg.mpg",
+  "credit": "NASA/JPL-Caltech/Maas Digital",
+  "license": "PD",
+  "page": "https://archive.org/details/CHAN-899",
+  "art": true
+ },
+ "p05": {
+  "url": "https://images-assets.nasa.gov/image/PIA13873/PIA13873~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13873",
+  "crop": [
+   0.0305,
+   0.043,
+   0.4765,
+   0.934
+  ]
+ },
+ "p11": {
+  "url": "https://images-assets.nasa.gov/image/PIA13873/PIA13873~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13873",
+  "crop": [
+   0.5135,
+   0.043,
+   0.9595,
+   0.934
+  ]
+ },
+ "p11a": {
+  "url": "https://images-assets.nasa.gov/image/PIA13855/PIA13855~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13855",
+  "crop": [
+   0.511,
+   0.204,
+   0.878,
+   0.801
+  ]
+ },
+ "cl05": {
+  "url": "https://images-assets.nasa.gov/image/PIA13863/PIA13863~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13863",
+  "crop": [
+   0.384,
+   0.016,
+   0.981,
+   0.499
+  ]
+ },
+ "cl11": {
+  "url": "https://images-assets.nasa.gov/image/PIA13863/PIA13863~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13863",
+  "crop": [
+   0.382,
+   0.512,
+   0.981,
+   0.976
+  ]
+ },
+ "eff": {
+  "url": "https://images-assets.nasa.gov/image/PIA13858/PIA13858~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13858",
+  "crop": [
+   0.517,
+   0.188,
+   0.965,
+   0.794
+  ]
+ },
+ "bz": {
+  "url": "https://images-assets.nasa.gov/image/PIA13868/PIA13868~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13868",
+  "crop": [
+   0.403,
+   0.517,
+   0.729,
+   0.927
+  ]
+ },
+ "bz1": {
+  "url": "https://images-assets.nasa.gov/image/PIA13868/PIA13868~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13868",
+  "crop": [
+   0.075,
+   0.517,
+   0.397,
+   0.927
+  ]
+ },
+ "last": {
+  "url": "https://images-assets.nasa.gov/image/PIA13868/PIA13868~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13868",
+  "crop": [
+   0.735,
+   0.6,
+   0.948,
+   0.86
+  ]
+ },
+ "wild": {
+  "url": "https://images-assets.nasa.gov/image/PIA13943/PIA13943~orig.jpg",
+  "credit": "NASA/JPL-Caltech/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13943",
+  "crop": [
+   0.27,
+   0.36,
+   0.58,
+   0.78
+  ]
+ },
+ "t11": {
+  "url": "https://images-assets.nasa.gov/image/PIA13943/PIA13943~orig.jpg",
+  "credit": "NASA/JPL-Caltech/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13943",
+  "crop": [
+   0.63,
+   0.34,
+   0.95,
+   0.8
+  ]
+ },
+ "four2": {
+  "url": "https://images-assets.nasa.gov/image/PIA13860/PIA13860~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13860",
+  "crop": [
+   0.5,
+   0.0,
+   1,
+   0.5
+  ]
+ },
+ "four3": {
+  "url": "https://images-assets.nasa.gov/image/PIA13860/PIA13860~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13860",
+  "crop": [
+   0.0,
+   0.5,
+   0.5,
+   1
+  ]
+ },
+ "four4": {
+  "url": "https://images-assets.nasa.gov/image/PIA13860/PIA13860~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13860",
+  "crop": [
+   0.52,
+   0.5,
+   1,
+   1
+  ]
+ },
+ "terr1": {
+  "url": "https://images-assets.nasa.gov/image/PIA13861/PIA13861~orig.jpg",
+  "credit": "NASA/JPL-Caltech/UMD/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13861",
+  "crop": [
+   0,
+   0,
+   0.45,
+   0.52
+  ]
+ },
+ "tracks": {
+  "url": "https://images-assets.nasa.gov/image/PIA02188/PIA02188~orig.jpg",
+  "credit": "NASA/JPL-Caltech/University of Washington",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/PIA02188"
+ },
+ "hst1": {
+  "url": "https://images-assets.nasa.gov/image/s125e012033/s125e012033~orig.jpg",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/s125e012033"
+ },
+ "sd_room": {
+  "url": "https://images-assets.nasa.gov/image/KSC-99pc0121/KSC-99pc0121~orig.jpg",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/KSC-99pc0121"
+ },
+ "sd_build": {
+  "url": "https://images-assets.nasa.gov/image/KSC-98pc1864/KSC-98pc1864~orig.jpg",
+  "credit": "NASA/KSC",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/KSC-98pc1864"
+ },
+ "wildart": {
+  "url": "https://images-assets.nasa.gov/image/PIA03183/PIA03183~orig.jpg",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA03183",
+  "art": true
+ },
+ "gun": {
+  "url": "http://web.archive.org/web/20080925064713id_/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "credit": "NASA/JPL-Caltech/P. H. Schultz, Brown University",
+  "license": "PD",
+  "page": "http://web.archive.org/web/20080925064713/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "from": 14.5,
+  "to": 22.5,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "bagA": {
+  "url": "http://web.archive.org/web/20080925064713id_/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "credit": "NASA/JPL-Caltech/P. H. Schultz, Brown University",
+  "license": "PD",
+  "page": "http://web.archive.org/web/20080925064713/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "from": 31.5,
+  "to": 55,
+  "crop": [
+   0.02,
+   0.13,
+   0.97,
+   0.98
+  ]
+ },
+ "bagB": {
+  "url": "http://web.archive.org/web/20080925064713id_/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "credit": "NASA/JPL-Caltech/P. H. Schultz, Brown University",
+  "license": "PD",
+  "page": "http://web.archive.org/web/20080925064713/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "from": 74,
+  "to": 106,
+  "crop": [
+   0.02,
+   0.13,
+   0.97,
+   0.98
+  ]
+ },
+ "bagC": {
+  "url": "http://web.archive.org/web/20080925064713id_/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "credit": "NASA/JPL-Caltech/P. H. Schultz, Brown University",
+  "license": "PD",
+  "page": "http://web.archive.org/web/20080925064713/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "from": 114.5,
+  "to": 121,
+  "crop": [
+   0.02,
+   0.13,
+   0.97,
+   0.98
+  ]
+ },
+ "tray": {
+  "url": "http://web.archive.org/web/20080925064713id_/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "credit": "NASA/JPL-Caltech/P. H. Schultz, Brown University",
+  "license": "PD",
+  "page": "http://web.archive.org/web/20080925064713/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "from": 137.5,
+  "to": 144.5,
+  "crop": [
+   0.01,
+   0.02,
+   0.99,
+   0.98
+  ]
+ },
+ "pete": {
+  "url": "http://web.archive.org/web/20080925064713id_/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "credit": "NASA/JPL-Caltech/P. H. Schultz, Brown University",
+  "license": "PD",
+  "page": "http://web.archive.org/web/20080925064713/http://jpl.nasa.gov/videos/deepimpact/050630-simulation-320cc.mov",
+  "from": 145.5,
+  "to": 152.5,
+  "crop": [
+   0.01,
+   0.03,
+   0.99,
+   0.98
+  ]
+ },
+ "ahearn": {
+  "url": "http://web.archive.org/web/20080925064735id_/http://jpl.nasa.gov/videos/deepimpact/050614-thescience-cc.mov",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "http://web.archive.org/web/20080925064735/http://jpl.nasa.gov/videos/deepimpact/050614-thescience-cc.mov",
+  "from": 86.5,
+  "to": 99,
+  "crop": [
+   0.02,
+   0.16,
+   0.98,
+   0.84
+  ]
+ },
+ "room": {
+  "url": "https://archive.org/download/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby/NASA_Spacecraft_Completes_Comet_Flyby.HD.mov",
+  "credit": "NASA TV",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby",
+  "from": 33,
+  "to": 41,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "cheer": {
+  "url": "https://archive.org/download/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby/NASA_Spacecraft_Completes_Comet_Flyby.HD.mov",
+  "credit": "NASA TV",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby",
+  "from": 56,
+  "to": 68.5,
+  "crop": [
+   0,
+   0.12,
+   1,
+   1
+  ]
+ },
+ "simu": {
+  "url": "https://archive.org/download/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby/NASA_Spacecraft_Completes_Comet_Flyby.HD.mov",
+  "credit": "NASA TV",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby",
+  "from": 0,
+  "to": 33,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "sim": true
+ },
+ "callA": {
+  "url": "https://archive.org/download/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby/NASA_Spacecraft_Completes_Comet_Flyby.HD.mov",
+  "credit": "NASA TV",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_Spacecraft_Completes_Comet_Flyby",
+  "from": 0,
+  "to": 41,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "nx": {
+  "url": "https://archive.org/download/stardustnext20110216-1280-i/stardustnext20110216-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardustnext20110216-1280-i",
+  "from": 2,
+  "to": 16,
+  "crop": [
+   0,
+   0,
+   1,
+   0.74
+  ],
+  "art": true
+ },
+ "nxhit": {
+  "url": "https://archive.org/download/stardustnext20110216-1280-i/stardustnext20110216-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardustnext20110216-1280-i",
+  "from": 82.5,
+  "to": 92,
+  "crop": [
+   0,
+   0.3,
+   1,
+   1
+  ],
+  "art": true
+ },
+ "nx3": {
+  "url": "https://archive.org/download/stardustnext20110216-1280-i/stardustnext20110216-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardustnext20110216-1280-i",
+  "from": 96,
+  "to": 107,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "art": true
+ },
+ "dotc": {
+  "url": "https://archive.org/download/stardustnext20110216-1280-i/stardustnext20110216-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardustnext20110216-1280-i",
+  "from": 18.5,
+  "to": 29.5,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "coma": {
+  "url": "https://archive.org/download/stardustnext20110216-1280-i/stardustnext20110216-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardustnext20110216-1280-i",
+  "from": 57,
+  "to": 68,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "art": true
+ },
+ "drop": {
+  "url": "https://archive.org/download/stardust201101225-1280-i/stardust201101225-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardust201101225-1280-i",
+  "from": 39,
+  "to": 43.8,
+  "crop": [
+   0.16,
+   0,
+   0.745,
+   0.86
+  ]
+ },
+ "land": {
+  "url": "https://archive.org/download/stardust201101225-1280-i/stardust201101225-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardust201101225-1280-i",
+  "from": 44,
+  "to": 48.5,
+  "crop": [
+   0,
+   0.02,
+   0.73,
+   1
+  ]
+ },
+ "orbA": {
+  "url": "https://archive.org/download/stardust201101225-1280-i/stardust201101225-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardust201101225-1280-i",
+  "from": 48.5,
+  "to": 60,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "art": true
+ },
+ "sdc": {
+  "url": "https://archive.org/download/stardustnext20110204-1280-i/stardustnext20110204-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/stardustnext20110204-1280-i",
+  "from": 94,
+  "to": 113,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "art": true
+ },
+ "hz": {
+  "url": "https://archive.org/download/hartley20101101-1280-i/hartley20101101-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/hartley20101101-1280-i",
+  "from": 7.4,
+  "to": 17.6,
+  "crop": [
+   0,
+   0.13,
+   0.49,
+   1
+  ]
+ },
+ "panel": {
+  "url": "https://archive.org/download/nasa_tv-NASA_Briefs_Media_on_Comet_Flyby/NASA_Briefs_Media_on_Comet_Flyby.mp4",
+  "credit": "NASA TV",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_Briefs_Media_on_Comet_Flyby",
+  "from": 590,
+  "to": 602,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "joke": {
+  "url": "https://archive.org/download/nasa_tv-NASA_Briefs_Media_on_Comet_Flyby/NASA_Briefs_Media_on_Comet_Flyby.mp4",
+  "credit": "NASA TV",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_Briefs_Media_on_Comet_Flyby",
+  "from": 814,
+  "to": 828,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "saw": {
+  "url": "https://archive.org/download/nasa_tv-NASA_Briefs_Media_on_Comet_Flyby/NASA_Briefs_Media_on_Comet_Flyby.mp4",
+  "credit": "NASA TV",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_Briefs_Media_on_Comet_Flyby",
+  "from": 922,
+  "to": 934,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ "mound2": {
+  "url": "https://images-assets.nasa.gov/image/PIA13856/PIA13856~orig.jpg",
+  "credit": "NASA/JPL-Caltech/Cornell",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13856",
+  "crop": [
+   0.505,
+   0.2,
+   0.88,
+   0.8
+  ]
+ }
+}

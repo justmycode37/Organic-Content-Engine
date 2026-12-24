@@ -1,0 +1,3 @@
+## 01 · The mosquito
+
+These are the last pictures this probe ever took. It's about to hit a comet at thirty-seven thousand kilometres an hour, and it's filming the whole way in. NASA did this on purpose. They wanted to see what's under the skin. Then, this. No explosives. Just a lump of copper and a lot of speed. For the comet, one scientist said, it was like an airliner running into a mosquito. But look at the dust. This stuff was finer than sand, and weaker than snow. So much of it came out that the hole disappeared behind it. NASA had to send another spacecraft, almost six years later, just to see what this probe had done.
