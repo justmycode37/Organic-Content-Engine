@@ -1,11 +1,11 @@
-// Renders "draw" shots: draw.mjs <EP> <unit> <jobs.json>. Each job calls an exported function of src/diagrams.js per frame.
+// Renders "draw" shots: draw.mjs <EP> <jobs.json>. Each job calls an exported function of src/diagrams.js per frame.
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
-const [EP, unit, spec] = process.argv.slice(2), here = dirname(fileURLToPath(import.meta.url));
+const [EP, spec] = process.argv.slice(2), here = dirname(fileURLToPath(import.meta.url));
 const lib = process.env.SKY_LIB || '/content/mots/_lib', jobs = JSON.parse(readFileSync(spec, 'utf8'));
 const url = (p, m) => `data:${m};base64,` + readFileSync(p).toString('base64');
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME || '/usr/bin/chromium', args: ['--no-sandbox', '--disable-gpu'] });
@@ -17,14 +17,14 @@ const js = (s) => 'data:text/javascript;base64,' + Buffer.from(s).toString('base
 const kit = js(readFileSync(join(here, 'kit.js'), 'utf8'));
 const src = readFileSync(join(EP, 'src/diagrams.js'), 'utf8').replace(/(['"])\.?\.?\/?kit\.js\1/g, `'${kit}'`);
 await page.evaluate(async ([k, s]) => { window.kit = await import(k); window.film = await import(s); }, [kit, js(src)]);
-const used = [...new Set([...src.matchAll(/img\(\s*['"]([\w-]+)['"]/g)].map((m) => m[1]).concat(jobs.flatMap((j) => j.args.images || [])))];
+const used = [...new Set(jobs.flatMap((j) => j.images))];
 for (const id of used) {
   const p = ['.jpg', '.png'].map((e) => join(EP, 'assets', id + e)).find(existsSync);
   if (!p) { console.log(`diagrams.js: picture "${id}" has not been fetched`); process.exit(1); }
   await page.evaluate(([id, u]) => window.kit.addImage(id, u), [id, url(p, p.endsWith('png') ? 'image/png' : 'image/jpeg')]);
 }
 for (const j of jobs) {
-  const out = join(EP, 'draw', unit, String(j.n).padStart(3, '0') + '.mp4'), tmp = out.replace('.mp4', '.part.mp4'), n = Math.ceil(j.dur * j.fps);
+  const out = j.out, tmp = out.replace('.mp4', `.${process.pid}.part.mp4`), n = Math.ceil(j.dur * j.fps);
   const ok = await page.evaluate((j) => window.kit.start(j, window.film), j);
   if (ok !== true) { console.log(`shot ${j.n}: ${ok}`); process.exit(1); }
   const enc = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(j.fps), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-g', '15', '-colorspace', 'bt709', '-color_range', 'tv', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });

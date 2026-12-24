@@ -22,14 +22,14 @@ for cid, title, body in sections(md):
     if not p.exists(): print(cid, 'no take'); bad += 1; continue
     pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], check=True, capture_output=True).stdout, np.float32)
     S, _ = M.transcribe(pcm, language='en', condition_on_previous_text=False, word_timestamps=True); S = list(S); wj = p.with_suffix('.words.json')
-    if not wj.exists() or wj.stat().st_mtime < p.stat().st_mtime: wj.write_text(json.dumps([[w.word.strip(), round(min(w.start + .06, w.end - .02), 3), round(w.end, 3)] for s in S for w in s.words]))
+    if not wj.exists(): wj = EP / 'heard' / unit / wj.name; wj.parent.mkdir(parents=True, exist_ok=True); wj.write_text(json.dumps([[w.word.strip(), round(max(0, min(w.start + .06, w.end - .02)), 3), round(w.end, 3)] for s in S for w in s.words]))
     got = ' '.join(s.text for s in S); a, b = nrm(body), nrm(got); out = []
     for op, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if op == 'equal': continue
         w, h = a[i:j], b[k:l]; n = all(x in NUM or x.isdigit() for x in w + h) and (w or h)
         if ''.join(w) == ''.join(h): continue
         out.append(f'{"(number) " if n else ""}script "{" ".join(a[max(0, i - 2):j + 1])}" / heard "{" ".join(b[max(0, k - 2):l + 1])}"')
-    raw = json.loads(p.with_suffix('.words.json').read_text()); raw = [[w['text'], w['start'], w['end']] for w in raw['words'] if w.get('type', 'word') == 'word'] if isinstance(raw, dict) else raw; W = spoken(body, raw)
+    raw = json.loads(wj.read_text()); raw = [[w['text'], w['start'], w['end']] for w in raw['words'] if w.get('type', 'word') == 'word'] if isinstance(raw, dict) else raw; W = spoken(body, raw)
     for x, y in zip(W, W[1:]):
         if y[1] - x[2] > .85 and not re.search(r'[.!?:;,…"”]$', x[0]): out.append(f'silence of {y[1] - x[2]:.1f} s after "{x[0]}"')
         if x[2] - x[1] > .5 + .1 * len(x[0]) and not re.search(r'\d|[.!?]$', x[0]): out.append(f'"{x[0]}" lasts {x[2] - x[1]:.1f} s')

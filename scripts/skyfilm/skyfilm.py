@@ -8,7 +8,7 @@
 
 EP = /content/mots/<slug> with src/ (docs folder), voice/<unit>/, assets/.  unit = film | short-a | ...
 The edit list format is documented in README.md next to this file."""
-import hashlib, json, math, os, re, subprocess, sys, difflib
+import atexit, hashlib, json, math, os, re, shutil, subprocess, sys, time, difflib
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from functools import lru_cache
 from pathlib import Path
@@ -17,8 +17,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 Image.MAX_IMAGE_PIXELS = None
 cv2.setNumThreads(1)
 
-VERSION = 8
+VERSION = 10
 FPS = 30
+KEYS = set('n t f0 f1 dur at clip still globe compare draw color args in speed smooth reverse loop sound move ease tilt fit shake shakefall grade grades moves ins split wipe lon lat spin r pos sun rim stars text mark sfx fx fxlen credits nocredit note'.split())
 HERE = Path(__file__).resolve().parent
 FONT = os.environ.get('SKY_FONT', '/content/mots/_lib/fonts/Archivo.ttf')
 LIB = Path(os.environ.get('SKY_LIB', '/content/mots/_lib'))
@@ -30,6 +31,13 @@ def run(*a, **k):
 
 def probe(p, what='format=duration'):
     return run('ffprobe', '-v', 'error', '-show_entries', what, '-of', 'csv=p=0', p).decode().strip().split('\n')[0]
+
+
+def signature(a, src):
+    """What an asset was made from. fetch.py stores it; a different value means the file is out of date."""
+    q = [a.get(k) for k in ('url', 'from', 'to', 'crop', 'max', 'kind', 'page_no', 'deinterlace', 'rotate')]
+    if a['url'].startswith('src:'): p = Path(src) / a['url'][4:]; q.append(hashlib.sha1(p.read_bytes()).hexdigest() if p.exists() else 'missing')
+    return hashlib.sha1(json.dumps(q).encode()).hexdigest()
 
 
 # ------------------------------------------------------------------ timeline
@@ -68,7 +76,8 @@ def spoken(text, words):
 class Film:
     def __init__(self, ep, unit):
         self.ep, self.unit = Path(ep), unit
-        src = self.ep / 'src'
+        self.root = Path(os.environ.get('SKY_SNAP') or ep)   # a render works on a frozen copy of src, voice, music and assets
+        src = self.root / 'src'
         self.j = json.loads((src / f'{unit}.json').read_text())
         self.assets = json.loads((src / 'assets.json').read_text())
         self.short = self.j.get('format') == 'short'
@@ -95,7 +104,7 @@ class Film:
                     ws = b['say'].split(); self.words += [[w, t + d * i / len(ws), t + d * (i + 1) / len(ws), cid] for i, w in enumerate(ws)]
                 t += d + pause; continue
             if cid not in text: raise SystemExit(f'chapter {cid} is not in the narration')
-            title, body = text[cid]; v = self.ep / 'voice' / self.unit / f'{cid}.mp3'
+            title, body = text[cid]; v = self.root / 'voice' / self.unit / f'{cid}.mp3'
             wj = v.with_suffix('.words.json')
             if v.exists() and wj.exists():
                 d = float(probe(v)); raw = json.loads(wj.read_text())
@@ -122,6 +131,7 @@ class Film:
         else: phrase, lo, hi = spec, after - .05, 1e9; cid = None
         if m := re.fullmatch(r'\+(\d+(\.\d+)?)', phrase.strip()): return self.ch[cid]['start'] + float(m[1]) + shift
         toks = [norm(w) for w in phrase.split() if norm(w)]
+        if not toks: self.bad(f'EMPTY CUE "{spec}"'); return None
         pool = [w for w in self.words if lo <= w[1] <= hi and norm(w[0])]
         for start in ([after - .05, lo] if cid else [lo]):
             for i, w in enumerate(pool):
@@ -138,6 +148,8 @@ class Film:
             s['t'] = t; last = t; shots.append(s)
         for a, b in zip(shots, shots[1:] + [dict(t=self.total)]):
             a['f0'], a['f1'] = round(a['t'] * FPS), round(b['t'] * FPS); a['dur'] = (a['f1'] - a['f0']) / FPS
+            if a['dur'] <= 0: self.bad(f'shot {a["n"]} starts after the end of the film'); a['f1'] = a['f0'] + 1; a['dur'] = 1 / FPS
+            if odd := set(a) - KEYS: self.bad(f'shot {a["n"]}: unknown key {sorted(odd)}')
         # the credits need the film's end: a shot may start on "end"
         for s in shots:
             for k in ('text', 'mark', 'sfx'):
@@ -155,14 +167,52 @@ class Film:
             for i in ids:
                 if i not in self.assets: self.bad(f'shot {s["n"]}: asset "{i}" is not in assets.json')
                 elif not self.asset(i): self.bad(f'shot {s["n"]}: asset "{i}" has not been fetched')
+                else: self.fresh(i)
             if not ids and not s.get('draw') and not s.get('credits') and 'color' not in s: self.bad(f'shot {s["n"]} shows nothing')
-            s['ids'] = ids
+            s['ids'] = ids; s['cred'] = ids + [i for i in ([s['stars']] if s.get('stars') else []) + self.drawn(s) if i in self.assets]
+            for i in s['cred'][len(ids):]: self.fresh(i)
+            if s.get('compare') and not s.get('split'): w = self.when(s.get('wipe', '+1.0'), s['t'], s['t']); s['_wipe'] = (w if w is not None else s['t'] + 1) - s['t']
+            for x in s['sfx']:
+                if not self.effect(x['n']): self.bad(f'shot {s["n"]}: no sound effect "{x["n"]}"')
+                if x['a'] > s['dur'] + .3: self.bad(f'shot {s["n"]}: sound effect "{x["n"]}" lands {x["a"] - s["dur"]:.1f} s after its shot (the cue words come later, or were said before the shot began)')
+        for a, b in zip(shots, shots[1:]):
+            a['_next'] = b.get('fx', 'cut') if b.get('fx') == 'dip' else None; a['_tail'] = float(b.get('fxlen', FXLEN.get(b.get('fx'), 0))) if b.get('fx') in ('dissolve', 'whip', 'zoom', 'mosaic') else 0
+        if not self.short and not any(s.get('credits') for s in shots): self.bad('no end credits: the last shot needs "credits": true')
+        self.music = []
+        for m in self.j.get('music') or []:
+            t = self.when(m.get('at', 0.0), -1, 0); z = self.when(m['until'], t or 0, t or 0) if m.get('until') else None; self.music.append(dict(m, t0=max(0, t or 0), t1=z))
+            if not self.tune(m['file']): self.bad(f'NO MUSIC {m["file"]}')
+        for i in {b['clip'] for b in self.j.get('bites', {}).values()}:
+            if i not in self.assets: self.bad(f'bite: asset "{i}" is not in assets.json')
         self.shots = shots
         self.nframes = shots[-1]['f1']
 
+    def fresh(self, i):
+        m = self.ep / 'raw' / f'{i}.sig'
+        if not m.exists() or m.read_text() != signature(self.assets[i], self.root / 'src'): self.bad(f'asset "{i}" changed in assets.json: run sky fetch')
+
+    def drawn(self, s):
+        """Pictures a drawing uses (k.img / k.pic / k.disc in its function, or args.images)."""
+        if not s.get('draw'): return []
+        js = self.root / 'src' / 'diagrams.js'; m = re.search(r'export function ' + re.escape(s['draw']) + r'\b.*?(?=\nexport |\Z)', js.read_text() if js.exists() else '', re.S)
+        if not m: self.bad(f'shot {s["n"]}: diagrams.js has no "{s["draw"]}"'); return []
+        return list(dict.fromkeys(re.findall(r'\b(?:img|pic|disc)\(\s*[\'"]([\w-]+)[\'"]', m[0]) + list(s.get('args', {}).get('images', []))))
+
+    def drawing(self, s):
+        """Job and file of a drawn shot; the file name says everything it depends on."""
+        ws = [[w, round(a - s['t'], 2)] for w, a, e, c in self.words if s['t'] - .2 <= a <= s['t'] + s['dur'] + .2]
+        q = dict(name=s['draw'], images=self.drawn(s), args=s.get('args', {}), dur=round(s['dur'] + 1.0, 3), W=self.W, H=self.H, fps=FPS, words=ws, accent='#%02x%02x%02x' % self.accent)
+        pics = [[p.name, p.stat().st_size, int(p.stat().st_mtime)] for i in self.drawn(s) if (p := self.asset(i))]
+        h = hashlib.sha1((json.dumps([q, pics], sort_keys=True) + (self.root / 'src' / 'diagrams.js').read_text() + ''.join((HERE / x).read_text() for x in ('draw.mjs', 'kit.js'))).encode()).hexdigest()[:20]
+        return q, self.ep / 'draw' / self.unit / f'{h}.mp4'
+
+    def effect(self, n): return next((q for q in (LIB / 'sfx' / f'{n}.mp3', self.root / 'assets' / f'{n}.mp3') if q.exists()), None)
+
+    def tune(self, n): return next((q for q in (self.root / 'music' / f'{n}.mp3', LIB / 'music' / f'{n}.mp3') if q.exists()), None)
+
     def asset(self, i):
         for e in ('.mp4', '.jpg', '.png'):
-            p = self.ep / 'assets' / (i + e)
+            p = self.root / 'assets' / (i + e)
             if p.exists(): return p
 
 
@@ -207,7 +257,8 @@ def grade(img, g):
 
 
 def eased(u, kind):
-    u = min(1, max(0, u))
+    if u > 1: return 1 + (u - 1) * {'linear': 1, 'out': 0, 'in': 2.2}.get(kind, .45)   # keeps drifting under the next shot's transition
+    u = max(0, u)
     if kind == 'linear': return u
     if kind == 'out': return 1 - (1 - u) ** 2.4
     if kind == 'in': return u ** 2.2
@@ -217,10 +268,10 @@ def eased(u, kind):
 def camera(s, u):
     m = s.get('move') or [[.5, .5, 1.03], [.5, .5, 1.12]]
     if not isinstance(m[0], (list, tuple)): m = [m, [m[0], m[1], m[2] * 1.07]]
-    p = eased(u, s.get('ease', 'soft')) * (len(m) - 1); i = min(len(m) - 2, int(p)); f = p - i
+    e = eased(u, s.get('ease', 'soft')); p = e * (len(m) - 1); i = min(len(m) - 2, int(p)); f = p - i
     a, b = m[i], m[i + 1]; z = a[2] * (b[2] / a[2]) ** f
     k = f if abs(a[2] - b[2]) < 1e-3 else (1 / a[2] - 1 / z) / (1 / a[2] - 1 / b[2])  # keeps the focus path straight while zooming
-    return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, z, (s.get('tilt') or [0, 0])[0] * (1 - f) + (s.get('tilt') or [0, 0])[1] * f
+    return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, z, (s.get('tilt') or [0, 0])[0] * (1 - e) + (s.get('tilt') or [0, 0])[1] * e
 
 
 def matrix(s, u, iw, ih, W, H, t=0):
@@ -267,7 +318,7 @@ class Clip:
         sp = float(s.get('speed', 1)); vf = f'setpts=(PTS-STARTPTS)/{sp}'
         vf += f',minterpolate=fps={FPS}:mi_mode=blend' if s.get('smooth') else f',fps={FPS}'
         if s.get('reverse'): vf = 'reverse,' + vf
-        self.cmd = ['ffmpeg', '-v', 'error', '-threads', '2', '-ss', str(s.get('in', 0)), *(['-t', str((s['dur'] + 2.5) * sp)] if s.get('reverse') else []), *(['-stream_loop', '-1'] if s.get('loop') else []), '-i', str(self.p), '-an', '-sn',
+        self.cmd = ['ffmpeg', '-v', 'error', '-threads', '2', '-ss', str(s.get('in', 0)), *(['-t', str((s['dur'] + s.get('_tail', 0) + .04) * sp)] if s.get('reverse') else []), *(['-stream_loop', '-1'] if s.get('loop') else []), '-i', str(self.p), '-an', '-sn',
                     '-vf', vf + ',scale=in_color_matrix=bt709:in_range=tv:out_range=pc', '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-']
         self.proc = None; self.i = -1; self.cur = None; self.ran_out = None; self.cached = None
 
@@ -328,7 +379,7 @@ class Compare:
     """compare: [left, right]; the second picture wipes over the first (wipe: cue) or both stand side by side (split: true)."""
     def __init__(self, f, s, ids):
         self.f, self.s = f, s; self.split = s.get('split'); g = s.get('grades') or [s.get('grade')] * 2; mv = s.get('moves') or [s.get('move')] * 2
-        self.w = f.when(s.get('wipe', '+1.0'), s['t'], s['t']) - s['t'] if not self.split else 0
+        self.w = s.get('_wipe', 0)
         class V: pass
         v = V(); v.W, v.H, v.asset = (f.W // 2 if self.split and not f.short else f.W), (f.H // 2 if self.split and f.short else f.H), f.asset
         self.v = v; self.src = [(Still if str(f.asset(i)).endswith('jpg') else Clip)(v, dict(s, grade=g[k], move=mv[k], **{'in': (s.get('ins') or [0, 0])[k]}), i) for k, i in enumerate(ids)]
@@ -349,7 +400,7 @@ class Compare:
 
 def source(f, s):
     if s.get('compare'): return Compare(f, s, s['compare'])
-    if s.get('draw'): return Clip(f, s, None, f.ep / 'draw' / f.unit / f'{s["n"]:03}.mp4')
+    if s.get('draw'): return Clip(f, s, None, f.drawing(s)[1])
     if s.get('clip'): return Clip(f, s, s['clip'])
     if s.get('still'): return Still(f, s, s['still'])
     if s.get('globe'): return Globe(f, s, s['globe'])
@@ -400,7 +451,7 @@ class Overlay:
                 it['L'] = lettering(txt, size, wt, wd, col)
             it['font'] = (size, wt, wd, col); self.items.append(it)
         self.credit = None
-        ids = s['ids']; A = [f.assets.get(i, {}) for i in ids]
+        ids = s['cred']; A = [f.assets.get(i, {}) for i in ids]
         if A and not s.get('nocredit'):
             tag = "Artist's impression · " if any(a.get('art') for a in A) else 'Simulation · ' if any(a.get('sim') for a in A) else 'Real map on a globe · ' if s.get('globe') else 'Re-creation · ' if any(a.get('recreation') for a in A) else ''
             first = s.get('_first'); cr = ' / '.join(dict.fromkeys(a.get('credit', '') for a in A if a.get('credit')))
@@ -464,7 +515,7 @@ class Captions:
     def draw(self, img, T):
         f = self.f
         for i, g in enumerate(self.groups):
-            end = min(g[-1][2] + .35, self.groups[i + 1][0][1]) if i + 1 < len(self.groups) else g[-1][2] + .4
+            end = min(g[-1][2] + .35, self.groups[i + 1][0][1] - .04) if i + 1 < len(self.groups) else g[-1][2] + .4
             if not g[0][1] - .04 <= T < end: continue
             cur = max([k for k, w in enumerate(g) if w[1] - .04 <= T], default=0); key = i, cur
             if key not in self.cache:
@@ -485,14 +536,16 @@ def finish(W, H):
     return cv2.merge([(v * 255).astype(np.uint8)] * 3), cv2.merge([g] * 3)
 
 
-FXLEN = dict(dissolve=.6, flash=.3, whip=.34, zoom=.36, dip=.7, mosaic=.9)
+FXLEN = dict(dissolve=.6, flash=.3, whip=.34, zoom=.36, dip=.5, mosaic=.9)
 
 
 def credits_roll(f, img, t, dur):
     if not hasattr(f, 'roll'):
         rows = f.j.get('credits') or []; seen = {}
         for s in f.shots:
-            for i in s['ids']: a = f.assets[i]; seen.setdefault(a.get('credit', ''), a.get('license', ''))
+            for i in s['cred']: a = f.assets[i]; seen.setdefault(a.get('credit', ''), a.get('license', ''))
+        for i in [b['clip'] for b in f.j.get('bites', {}).values()] + [x['n'] for s in f.shots for x in s['sfx']]:
+            if i in f.assets: seen.setdefault(f.assets[i].get('credit', ''), f.assets[i].get('license', ''))
         f.roll = [lettering(r, 34 if k else 48, 500 if k else 750, 100, (235, 236, 242)) for k, r in enumerate(rows)]
         cr = [f'{c}' + (f' ({l})' if l and l != 'PD' else '') for c, l in seen.items() if c]; line, lines = '', []
         for c in cr:
@@ -504,17 +557,24 @@ def credits_roll(f, img, t, dur):
     paste(img, f.src, 160 - 46, f.H - f.src[1].shape[0] - 30, a)
 
 
+def frame_of(src, s, f):
+    size = getattr(src, 'size', (f.W, f.H)); return getattr(src, 'M', np.eye(3)[:2]), getattr(getattr(src, 'src', [None, None])[1], 'size', size) if s.get('compare') else size
+
+
 def compose(f, shots, i, srcs, over, caps, t):
     """Finished picture of shot i at its local time t."""
-    s = shots[i]; img = srcs[i](t)
+    s = shots[i]; img = srcs[i](t); vig, gr = finish(f.W, f.H)
+    shaded = lambda a, x: a if x.get('draw') else cv2.multiply(a, vig, scale=1 / 255)
+    img = shaded(img, s)
     if img.flags.writeable is False or img is getattr(srcs[i], 'cached', None): img = img.copy()
     fx = s.get('fx', 'cut'); d = float(s.get('fxlen', FXLEN.get(fx, 0)))
     if fx != 'cut' and t < d and i:
         u = t / d; e = u * u * (3 - 2 * u); W, H = f.W, f.H
         if fx == 'flash': img = cv2.addWeighted(img, 1, np.full_like(img, 255), (1 - u) ** 2 * .85, 0)
-        elif fx == 'dip': img = (img * max(0, (u - .4) / .6)).astype(np.uint8)
+        elif fx == 'dip': img = (img * max(0, (u - .15) / .85)).astype(np.uint8)
         else:
-            p = srcs[i - 1](shots[i - 1]['dur'] + t).copy()
+            q = shots[i - 1]; p = shaded(srcs[i - 1](q['dur'] + t), q).copy()
+            if i - 1 in over: over[i - 1].draw(p, q['dur'] + t, *frame_of(srcs[i - 1], q, f))
             if fx == 'dissolve': img = cv2.addWeighted(img, e, p, 1 - e, 0)
             elif fx == 'whip':
                 x = int(W * e); a = np.concatenate([p, img], 1)[:, x:x + W]; b = max(3, int(260 * math.sin(math.pi * u)) | 1); img = cv2.blur(a, (b, 1))
@@ -525,12 +585,11 @@ def compose(f, shots, i, srcs, over, caps, t):
             elif fx == 'mosaic':
                 n = 20 if W > H else 12; q = W / n; rows = math.ceil(H / q); r = np.random.default_rng(7).random((rows, n)).astype(np.float32)
                 m = cv2.resize(r, (n * 64, rows * 64), interpolation=cv2.INTER_NEAREST); m = cv2.resize(m, (W, int(rows * q)), interpolation=cv2.INTER_NEAREST)[:H]; m = m < e * 1.02; o = p; o[m] = img[m]; img = o
-    img = np.ascontiguousarray(img); vig, gr = finish(f.W, f.H)
-    if not s.get('draw'): img = cv2.multiply(img, vig, scale=1 / 255)
+    if s.get('_next') == 'dip' and s['dur'] - t < .28: img = (img * max(0, (s['dur'] - t) / .28)).astype(np.uint8)
+    img = np.ascontiguousarray(img)
     if s.get('credits'): credits_roll(f, img, t, s['dur'])
-    M = getattr(srcs[i], 'M', np.eye(3)[:2]); size = getattr(srcs[i], 'size', (f.W, f.H)); size = getattr(getattr(srcs[i], 'src', [None, None])[1], 'size', size) if s.get('compare') else size
-    over[i].draw(img, t, M, size)
-    n = s['f0'] + int(round(t * FPS)); rx, ry = (n * 37) % 64, (n * 23) % 64
+    over[i].draw(img, t, *frame_of(srcs[i], s, f))
+    n = int(round(t * FPS)); rx, ry = (n * 37) % 64, (n * 23) % 64
     img = cv2.addWeighted(img, 1, gr[ry:ry + f.H, rx:rx + f.W], 1, -128)
     if caps: caps.draw(img, s['t'] + t)
     if i == len(shots) - 1 and not f.short and s['dur'] - t < .8: img = (img * max(0, (s['dur'] - t) / .8)).astype(np.uint8)
@@ -539,18 +598,22 @@ def compose(f, shots, i, srcs, over, caps, t):
 
 def prepare(f):
     seen = set()
-    for s in f.shots: s['_first'] = any(i not in seen for i in s['ids']); seen.update(s['ids'])
+    for s in f.shots: s['_first'] = any(i not in seen for i in s['cred']); seen.update(s['cred'])
 
 
 def key(f, i):
-    s = f.shots[i]; q = [VERSION, f.W, FPS, f.accent, s, i == len(f.shots) - 1]
-    if s.get('fx', 'cut') not in ('cut', 'flash', 'dip') and i: q.append({k: v for k, v in f.shots[i - 1].items() if k not in ('text', 'mark', 'sfx')})
-    q += [[p.name, p.stat().st_size, int(p.stat().st_mtime)] for x in s['ids'] if (p := f.asset(x))]
-    if s.get('draw'): p = f.ep / 'draw' / f.unit / f'{s["n"]:03}.mp4'; q.append(p.stat().st_mtime if p.exists() else 0)
-    if s.get('credits'): q.append([f.j.get('credits'), f.assets])
-    if f.short: q.append([w for w in f.words if s['t'] - 1 < w[1] < s['t'] + s['dur'] + 1])
-    q += [f.assets.get(x) for x in s['ids']]
-    return hashlib.sha1(json.dumps(q, sort_keys=True, default=str).encode()).hexdigest()[:16]
+    """Everything a finished shot depends on. Its place in the film is left out, so moving a shot does not make it again."""
+    def part(s, prev=False):
+        drop = {'n', 't', 'at', 'f0', 'f1', 'sfx', 'sound'} | set()
+        ids = [*s['ids'], *([s['stars']] if s.get('stars') else [])]
+        return [{k: [{a: b for a, b in x.items() if a not in ('at', 'until')} for x in v] if k in ('text', 'mark') else v for k, v in s.items() if k not in drop},
+                [[p.name, p.stat().st_size, int(p.stat().st_mtime)] for x in ids if (p := f.asset(x))], f.drawing(s)[1].name if s.get('draw') else 0]
+    s = f.shots[i]; q = [VERSION, f.W, FPS, f.accent, part(s), i == len(f.shots) - 1, s['f1'] - s['f0'], [f.assets.get(x) for x in s['cred']]]
+    if s.get('fx', 'cut') not in ('cut', 'flash', 'dip') and i: q.append(part(f.shots[i - 1], True))
+    if s.get('credits'): q.append([f.j.get('credits'), [f.assets[x] for x in sorted({x for t in f.shots for x in t['cred']})], [f.assets.get(b['clip']) for b in f.j.get('bites', {}).values()], [f.assets[x] for x in sorted({x['n'] for t in f.shots for x in t['sfx']} & set(f.assets))]])
+    if f.short: q.append([f.j.get('caption_y'), [[w[0], round(w[1] - s['t'], 2), round(w[2] - s['t'], 2)] for w in f.words if s['t'] - 1.5 < w[1] < s['t'] + s['dur'] + 1.5]])
+    tidy = lambda x: round(x, 3) if isinstance(x, float) else {k: tidy(v) for k, v in x.items()} if isinstance(x, dict) else [tidy(v) for v in x] if isinstance(x, (list, tuple)) else x
+    return hashlib.sha1(json.dumps(tidy(q), sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
 def shot_job(ep, unit, i):
@@ -559,7 +622,7 @@ def shot_job(ep, unit, i):
     dst.parent.mkdir(parents=True, exist_ok=True); tmp = dst.with_suffix(f'.{os.getpid()}.part.mp4')
     srcs = {i: source(f, s)}
     if i and s.get('fx', 'cut') not in ('cut', 'flash', 'dip'): srcs[i - 1] = source(f, f.shots[i - 1])
-    over = {i: Overlay(f, s)}; caps = Captions(f) if f.short else None
+    over = {k: Overlay(f, f.shots[k]) for k in srcs}; caps = Captions(f) if f.short else None
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{f.W}x{f.H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-threads', '2', '-preset', 'medium', '-crf', '19',
                             '-maxrate', '12M', '-bufsize', '18M', '-g', '60', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-video_track_timescale', '30000', str(tmp)], stdin=subprocess.PIPE)
     n = s['f1'] - s['f0']; prev = None; still = 0; worst = 0; dark = 0; ks = []
@@ -584,6 +647,11 @@ def pcm(path, *extra, af=None, ch=2):
     return np.frombuffer(b, np.float32).reshape(-1, ch).copy()
 
 
+def level(a):
+    """Loudness for matching levels; near-silent sound is not blown up."""
+    return max(lufs(a), -46)
+
+
 def lufs(a):
     import pyloudnorm
     if len(a) < SR * .5: a = np.concatenate([a] * (int(SR * .5 / max(1, len(a))) + 1))
@@ -605,32 +673,32 @@ def sound(f, dst):
     for cid, c in f.ch.items():
         if c.get('file'):
             a = pcm(c['file'], af='highpass=f=65,acompressor=threshold=-21dB:ratio=2:attack=8:release=140,lowpass=f=16000'); a = a[:int((c['dur'] + .1) * SR)]
-            a *= db(-19 - lufs(a)); q = int(.012 * SR); a[:q] *= np.linspace(0, 1, q)[:, None]; a[-q:] *= np.linspace(1, 0, q)[:, None]; put(voice, a, c['start'])
+            a *= db(-19 - level(a)); q = int(.012 * SR); a[:q] *= np.linspace(0, 1, q)[:, None]; a[-q:] *= np.linspace(1, 0, q)[:, None]; put(voice, a, c['start'])
         elif c.get('bite'):
-            b = c['bite']; a = pcm(f.asset(b['clip']) or f.ep / 'assets' / (b['clip'] + '.mp3'), '-ss', b['in'], '-t', c['dur'], af='highpass=f=90'); a *= db(-20 + b.get('gain', 0) - lufs(a))
+            b = c['bite']; a = pcm(f.asset(b['clip']) or f.root / 'assets' / (b['clip'] + '.mp3'), '-ss', b['in'], '-t', c['dur'], af='highpass=f=90'); a *= db(-20 + b.get('gain', 0) - level(a))
             q = int(.06 * SR); a[:q] *= np.linspace(0, 1, q)[:, None]; a[-q:] *= np.linspace(1, 0, q)[:, None]; put(voice, a, c['start'])
         for w, s, e in c['words'] or [['', 0, c['dur']]]: talk[int((c['start'] + s) * SR):int((c['start'] + e) * SR)] = 1
     log = []
     for s in f.shots:
         if s.get('sound') is not None and s.get('clip'):
-            try: a = pcm(f.asset(s['clip']), '-ss', s.get('in', 0), '-t', s['dur'] + .3); a *= db(-20 + float(s['sound']) - lufs(a)); q = min(len(a) // 3, int(.25 * SR)); a[:q] *= np.linspace(0, 1, q)[:, None]; a[-q:] *= np.linspace(1, 0, q)[:, None]; put(fx, a, s['t'])
+            sp = float(s.get('speed', 1)); af = ','.join((['areverse'] if s.get('reverse') else []) + ([f'asetrate={SR}*{sp},aresample={SR}'] if sp != 1 else [])) or None
+            try: a = pcm(f.asset(s['clip']), *(['-stream_loop', '-1'] if s.get('loop') else []), '-ss', s.get('in', 0), '-t', (s['dur'] + .3) * sp, af=f'aresample={SR},{af}' if af else None); a *= db(-20 + float(s['sound']) - level(a)); q = min(len(a) // 3, int(.25 * SR)); a[:q] *= np.linspace(0, 1, q)[:, None]; a[-q:] *= np.linspace(1, 0, q)[:, None]; put(fx, a, s['t'])
             except subprocess.CalledProcessError: f.bad(f'shot {s["n"]}: clip has no sound')
         for x in s['sfx']:
-            p = next((q for q in (LIB / 'sfx' / (x['n'] + '.mp3'), f.ep / 'assets' / (x['n'] + '.mp3')) if q.exists()), None)
-            if not p: f.bad(f'shot {s["n"]}: no sound effect "{x["n"]}"'); continue
-            a = pcm(p); a /= max(1e-4, np.abs(a).max()); t = s['t'] + x['a']
+            a = pcm(f.effect(x['n']))
+            if x.get('len') and x['len'] * SR < len(a): a = a[:int(x['len'] * SR)]; q = min(len(a) // 3, int(.08 * SR)); a[-q:] *= np.linspace(1, 0, q)[:, None]
+            a /= max(1e-4, np.abs(a).max()); t = s['t'] + x['a']
             if x['n'].startswith(('riser', 'rev_')): t -= np.abs(a).max(1).argmax() / SR   # a riser peaks on its cue
-            g = db(-15 + x.get('gain', 0)); a = a[:int(x['len'] * SR)] if x.get('len') else a; put(fx, a, t, g); log.append([round(t, 2), x['n'], round(-15 + x.get('gain', 0), 1)])
-    ms = f.j.get('music') or []
+            g = db(-15 + x.get('gain', 0)); put(fx, a, t, g); log.append([round(t, 2), x['n'], round(-15 + x.get('gain', 0), 1)])
+    ms = f.music
     for i, m in enumerate(ms):
-        p = next((q for q in (f.ep / 'music' / (m['file'] + '.mp3'), LIB / 'music' / (m['file'] + '.mp3')) if q.exists()), None)
-        if not p: f.bad(f'no music "{m["file"]}"'); continue
-        t0 = (f.when(m.get('at', 0.0), -1, 0) or 0) if i else 0.0; t1 = f.when(ms[i + 1]['at'], -1, 0) + 1.6 if i + 1 < len(ms) else N / SR
-        if m.get('until'): t1 = f.when(m['until'], t0, t0)
-        a = pcm(p, '-ss', m.get('in', 0)); a *= db(-20 - lufs(a)); L = int((t1 - t0) * SR); x = int(4 * SR); o = np.zeros((L, 2), np.float32); k = 0
+        p = f.tune(m['file']); t0 = m['t0']; t1 = m['t1'] or (ms[i + 1]['t0'] + 1.6 if i + 1 < len(ms) else N / SR)
+        a = pcm(p, '-ss', m.get('in', 0)); a *= db(-20 - level(a)); L = int((t1 - t0) * SR); x = int(4 * SR); o = np.zeros((L, 2), np.float32); k = 0
+        if len(a) < SR or L < SR // 2: f.bad(f'music "{m["file"]}": nothing to play from {m.get("in", 0)} s'); continue
         while k < L:   # loops with a 4 s equal-power crossfade
             seg = a.copy(); w = min(x, len(seg) // 3)
             if k: seg[:w] *= np.sin(np.linspace(0, np.pi / 2, w))[:, None]
+            if k + len(seg) >= L: o[k:] += seg[:L - k]; break
             seg[-w:] *= np.cos(np.linspace(0, np.pi / 2, w))[:, None]; n = min(len(seg), L - k); o[k:k + n] += seg[:n]; k += len(a) - w
         q = min(L // 3, int((2.2 if i else .05) * SR)); o[:q] *= np.linspace(0, 1, q)[:, None]; q = min(L // 3, int(2.4 * SR)); o[-q:] *= np.linspace(1, 0, q)[:, None] ** 1.5; put(music, o, t0, db(m.get('gain', 0)))
     # duck: bed sits well under speech and swells in the pauses
@@ -649,7 +717,7 @@ def sound(f, dst):
 
 
 # ------------------------------------------------------------------ output
-def stamp(t, c=','): t = max(0, t); return f'{int(t // 3600):02}:{int(t // 60 % 60):02}:{int(t % 60):02}{c}{int(round(t % 1 * 1000)) % 1000:03}'
+def stamp(t, c=','): m = max(0, round(t * 1000)); return f'{m // 3600000:02}:{m // 60000 % 60:02}:{m // 1000 % 60:02}{c}{m % 1000:03}'
 
 
 def srt(f, p):
@@ -684,27 +752,36 @@ def still_job(ep, unit, i):
 def draws(f, only=None):
     jobs = [s for s in f.shots if s.get('draw') and (not only or s['n'] in only)]
     if not jobs: return
-    d = f.ep / 'draw' / f.unit; d.mkdir(parents=True, exist_ok=True); src = f.ep / 'src' / 'diagrams.js'; spec = []
+    d = f.ep / 'draw' / f.unit; d.mkdir(parents=True, exist_ok=True); spec = {}
     for s in jobs:
-        ws = [[w, round(a - s['t'], 3)] for w, a, e, c in f.words if s['t'] - .2 <= a <= s['t'] + s['dur'] + .2]
-        q = dict(n=s['n'], name=s['draw'], args=s.get('args', {}), dur=round(s['dur'] + 1.0, 3), W=f.W, H=f.H, fps=FPS, words=ws, accent='#%02x%02x%02x' % f.accent)
-        h = hashlib.sha1((json.dumps(q, sort_keys=True) + src.read_text() + (HERE / 'draw.mjs').read_text()).encode()).hexdigest(); mark = d / f'{s["n"]:03}.sha'
-        if mark.exists() and mark.read_text() == h and (d / f'{s["n"]:03}.mp4').exists(): continue
-        spec.append((q, mark, h))
+        q, p = f.drawing(s)
+        if not p.exists(): spec[p.name] = dict(q, n=s['n'], out=str(p))
     if not spec: return
-    n = max(1, min(4, os.cpu_count() // 2, len(spec))); procs = []
+    spec = list(spec.values()); n = max(1, min(4, os.cpu_count() // 2, len(spec))); procs = []
     for k in range(n):
-        part = spec[k::n]; p = d / f'part{k}.json'; p.write_text(json.dumps([q for q, _, _ in part]))
-        procs.append((part, subprocess.Popen(['node', str(HERE / 'draw.mjs'), str(f.ep), f.unit, str(p)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
-    for part, p in procs:
-        out = p.communicate()[0]
-        if p.returncode: print('DRAWING FAILED\n' + out[-2500:]); raise SystemExit(1)
-        if out.strip(): print(out.strip()[-1500:])
-        for _, m, h in part: m.write_text(h)
+        p = d / f'part{os.getpid()}-{k}.json'; p.write_text(json.dumps(spec[k::n])); procs.append((p, subprocess.Popen(['node', str(HERE / 'draw.mjs'), str(f.root), str(p)], stdout=open(p.with_suffix('.log'), 'w'), stderr=subprocess.STDOUT)))
+    bad = ''
+    for p, x in procs:
+        if bad: x.kill()
+        x.wait(); out = p.with_suffix('.log').read_text().strip()
+        if x.returncode and not bad: bad = out or 'drawing failed'
+        elif out: print(out[-1500:])
+        p.unlink(); p.with_suffix('.log').unlink()
+    if bad: raise SystemExit('DRAWING FAILED\n' + bad[-2500:])
+
+
+def freeze(ep):
+    """Hard-linked copy of everything a render reads: edits and new takes that arrive meanwhile cannot mix in."""
+    d = Path(ep) / 'snap' / f'{os.getpid()}'; d.mkdir(parents=True); atexit.register(shutil.rmtree, d, True)
+    for x in ('src', 'voice', 'music', 'assets'):
+        if (Path(ep) / x).exists(): subprocess.run(['cp', '-al', str(Path(ep) / x), str(d)], check=True)
+    os.environ['SKY_SNAP'] = str(d)
 
 
 def main():
-    cmd, ep, unit, *rest = sys.argv[1:]; f = Film(ep, unit); prepare(f); workers = int(os.environ.get('SKY_WORKERS', max(1, os.cpu_count())))
+    cmd, ep, unit, *rest = sys.argv[1:]; ep = str(Path(ep).resolve())
+    if cmd in ('render', 'stills'): freeze(ep)
+    f = Film(ep, unit); prepare(f); workers = int(os.environ.get('SKY_WORKERS', max(1, os.cpu_count())))
     lens = [s['dur'] for s in f.shots]; cuts = len(lens) - 1; med = float(np.median(lens)); spoken_to = max((c['end'] for c in f.ch.values()), default=0)
     head = f'{unit}: {mmss(f.nframes / FPS)} ({f.nframes / FPS:.1f} s), {len(f.words)} words, {len(lens)} shots, {cuts / max(1, spoken_to) * 600:.0f} cuts per 10 min, median shot {med:.1f} s'
     if cmd == 'check':
@@ -717,7 +794,7 @@ def main():
         t0, t1, n = float(rest[0]), float(rest[1]), int(rest[2]) if len(rest) > 2 else 20; c = cv2.VideoCapture(str(f.out / 'film.mp4')); fr = []
         for t in np.linspace(t0, t1, n): c.set(cv2.CAP_PROP_POS_FRAMES, int(t * FPS)); ok, a = c.read(); fr.append((mmss(t), a)) if ok else None
         sheet(fr, f.out / f'frames-{t0:g}-{t1:g}.jpg', 5 if not f.short else 8, 384 if not f.short else 230); return
-    hard = [p for p in f.problems if not p.startswith('NO VOICE')]
+    hard = [p for p in f.problems if not p.startswith(('NO VOICE', 'NO MUSIC'))]
     if cmd == 'stills':
         only = [int(x) for r in rest for x in (range(int(r.split('-')[0]), int(r.split('-')[1]) + 1) if '-' in r else [r])]; draws(f, only); ids = [i for i in range(len(f.shots)) if not only or i + 1 in only]
         for old in f.out.glob('stills-*.jpg'): old.unlink()
@@ -727,15 +804,19 @@ def main():
         print(head); [print('  !', p) for p in f.problems]; return
     print(head, flush=True)
     if hard or f.problems: [print('  !', p) for p in f.problems]; raise SystemExit('fix these before a full render')
-    draws(f); R = {}
+    film = f.out / 'film.mp4'; film.unlink(missing_ok=True); draws(f); R = {}
     with ProcessPoolExecutor(workers) as ex:
         order = sorted(range(len(f.shots)), key=lambda i: -f.shots[i]['dur']); fut = [ex.submit(shot_job, ep, unit, i) for i in order]
         for q in as_completed(fut): i, r = q.result(); R[i] = r
-    lv = sound(f, f.out / 'mix.m4a'); lst = f.out / 'list.txt'; lst.write_text(''.join(f"file '{f.ep / 'shots' / unit / (key(f, i) + '.mp4')}'\n" for i in range(len(f.shots))))
+    lv = sound(f, f.out / 'mix.m4a'); parts = [f.ep / 'shots' / unit / (key(f, i) + '.mp4') for i in range(len(f.shots))]
+    if gone := [p.name for p in parts if not p.exists()]: raise SystemExit(f'finished shots are missing: {gone[:5]}')
+    lst = f.out / 'list.txt'; lst.write_text(''.join(f"file '{p}'\n" for p in parts))
     srt(f, f.out / 'film.srt'); marks = [(c['title'], c['start']) for c in f.ch.values() if c.get('title')]; marks[0] = (marks[0][0], 0.0)
     ends = [m[1] for m in marks[1:]] + [f.nframes / FPS]; (f.out / 'meta.txt').write_text(';FFMETADATA1\ntitle=' + f.j.get('title', '') + '\n' + ''.join(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(a * 1000)}\nEND={int(b * 1000)}\ntitle={t}\n' for (t, a), b in zip(marks, ends)))
-    run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', f.out / 'mix.m4a', '-i', f.out / 'meta.txt', '-map', '0:v', '-map', '1:a', '-map_metadata', '2', *(['-map_chapters', '2'] if not f.short else ['-map_chapters', '-1']), '-c', 'copy', '-movflags', '+faststart', f.out / 'film.mp4')
-    n = int(probe(f.out / 'film.mp4', 'stream=nb_frames').split(',')[0]); q = []
+    run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', f.out / 'mix.m4a', '-i', f.out / 'meta.txt', '-map', '0:v', '-map', '1:a', '-map_metadata', '2', *(['-map_chapters', '2'] if not f.short else ['-map_chapters', '-1']), '-c', 'copy', '-movflags', '+faststart', f.out / 'film.part.mp4')
+    n = int(probe(f.out / 'film.part.mp4', 'stream=nb_frames').split(',')[0]); q = []
+    if n != f.nframes: raise SystemExit(f'the film has {n} pictures, expected {f.nframes}')
+    (f.out / 'film.part.mp4').rename(film)
     for i, r in sorted(R.items()):
         s = f.shots[i]; w = f'shot {i + 1} at {mmss(s["t"])} ({(s["ids"] or [s.get("draw") or "-"])[0]}): '
         if r['scale'] > (1.6 if not f.short else 2.6): q.append(w + f'picture enlarged {r["scale"]}x its pixels (soft)')
@@ -747,7 +828,9 @@ def main():
     for s in f.shots:
         for x in s['ids']: use.setdefault(x, []).append(s['n'])
     q += [f'asset {x} used {len(v)} times (shots {v})' for x, v in use.items() if len(v) > 3]
-    if n != f.nframes: q.append(f'frame count {n}, expected {f.nframes}')
+    keep = {p.stem for p in parts}
+    for p in (f.ep / 'shots' / unit).glob('*'):
+        if p.stem.split('.')[0] not in keep and time.time() - p.stat().st_mtime > 7200: p.unlink()
     draw_s = sum(s['dur'] for s in f.shots if s.get('draw')); moving = sum(s['dur'] for s in f.shots if s.get('clip'))
     qa = dict(summary=head, seconds=f.nframes / FPS, cuts=cuts, median=med, diagrams_pct=round(100 * draw_s / f.total), footage_pct=round(100 * moving / f.total), loudness={k: v for k, v in lv.items() if k != 'sfx'}, warnings=q + f.problems,
               shots=[dict(n=s['n'], t=round(s['t'], 2), dur=round(s['dur'], 2), show=(s['ids'] or [s.get('draw') or '-'])[0], fx=s.get('fx', 'cut')) for s in f.shots], sfx=lv['sfx'], chapters=[[t, round(a, 1)] for t, a in marks])
