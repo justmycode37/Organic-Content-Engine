@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2, numpy as np
 sys.path.insert(0, str(Path(__file__).parent)); from skyfilm import signature
 from PIL import Image; Image.MAX_IMAGE_PIXELS = None
-EP = Path(sys.argv[1]); only = set(sys.argv[2:]); A = json.loads((EP / 'src/assets.json').read_text()); UA = 'Mozilla/5.0 (compatible; MysteriesOfTheSky/1.0; educational video)'
+EP = Path(sys.argv[1]); only = set(sys.argv[2:]); A = json.loads((EP / 'src/assets.json').read_text()); UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'
 for d in ('raw', 'assets', 'look'): (EP / d).mkdir(exist_ok=True)
 GPU = bool(shutil.which('nvidia-smi'))
 @contextlib.contextmanager
@@ -46,6 +46,7 @@ def one(i):
         c = a.get('crop')  # [left, top, right, bottom] as fractions: cuts off burned-in labels and logos
         if kind == 'clip':
             cut = ['-ss', str(a['from'])] if a.get('from') else []; dur = ['-t', str(a['to'] - a.get('from', 0))] if a.get('to') else []; vf = ['yadif'] if a.get('deinterlace') else []
+            vf.append('scale=trunc(iw*sar/2)*2:ih,setsar=1')   # tape and DVD pictures have non-square pixels
             if c: vf.append(f'crop=iw*{c[2] - c[0]:.5f}:ih*{c[3] - c[1]:.5f}:iw*{c[0]:.5f}:ih*{c[1]:.5f}')
             if a.get('rotate'): vf.append({90: 'transpose=1', -90: 'transpose=2', 180: 'hflip,vflip'}[a['rotate']])
             space, h = (run('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_space,height', '-of', 'csv=p=0:nk=0', raw).strip().split('\n')[0].split(',') + ['', ''])[:2]; d = dict(x.split('=') for x in (space, h) if '=' in x)
