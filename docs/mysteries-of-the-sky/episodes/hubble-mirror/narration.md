@@ -24,11 +24,11 @@ But the mistake was a precise one, and that was the way out. If you know exactly
 
 ## 07 · Eight Fingers
 
-Somebody still had to carry it in. The plan needed five spacewalks in a row, and nobody had ever done that. The four spacewalkers spent more than seven hundred hours training under water. Then, in May nineteen ninety-three, Story Musgrave climbed into a vacuum chamber in Houston, to try the tools in the cold of space. The cold came through the gloves. Musgrave got frostbite in eight fingers, seven months before launch. The gloves were redesigned, and Musgrave stayed on the crew. Meanwhile, Hubble was wearing out. Three of its six gyroscopes were dead. One newspaper called the repair the must-win mission. On December second, before dawn, they went.
+Somebody still had to carry it in. The plan needed five spacewalks in a row, and nobody had ever done that. The four spacewalkers spent more than seven hundred hours training under water. Then, in May nineteen ninety-three, Story Musgrave climbed into a vacuum chamber in Houston, to try the tools in the cold of space. The cold came through the gloves. Musgrave got frostbite in eight fingers, six months before launch. The gloves were redesigned, and Musgrave stayed on the crew. Meanwhile, Hubble was wearing out. Three of its six gyroscopes were dead. One newspaper called the repair the must-win mission. On December second, before dawn, they went.
 
 ## 07b ·  
 
-Two days later, a small bright dot grew into a telescope.
+Two days later, they caught up with the telescope.
 
 ## 08 · The Doors
 

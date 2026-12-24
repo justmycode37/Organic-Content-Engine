@@ -26,12 +26,13 @@ All opened on 2026-12-24.
 | 04 | Needed to be right within 10 µm; was off by 1.3 mm | AR | hair taken as about 0.1 mm: a tenth, and about thirteen |
 | 05 | Rod, cap, missing coating | AR | "most likely"; coating "broken away" near the hole; records missing |
 | 05 | Three washers | NYI | "three ordinary household washers", flattened, "$1 million null corrector" |
+| 05 | Three washers in the drawing | own drawing | AR: spacers went in between the field lens and the lower mirror's mounting plate; the lens basket is held by bolts. That each of three bolts got one washer is our simplification |
 | 05 | Two other tests showed the error and were discounted | AR | D-1 (Feb 1982, reflective null corrector: straight), D-2 (May 1981, refractive: curved), D-3 (Feb 1981, inverse: curved). Dismissed as less accurate |
 | 05 | Kodak spare | AR p. 4-6 | "the Board has every reason to believe it is the correct hyperboloidal shape" |
 | 06 | Crocker's shower, meeting near Munich, Sept 1990 | NYI | strategy panel, Garching, 3-4 Sept 1990 |
 | 06 | Phone booth; 5,300 moving parts | SM1, NYI | "telephone booth-sized"; 5,300 moving parts |
 | 07 | More than 700 hours under water | NYI | 738 hours in the two tanks |
-| 07 | Musgrave: frostbite, eight fingers, May 1993 | NYI | gloves redesigned |
+| 07 | Musgrave: frostbite, eight fingers, May 1993, six months before launch | NYI | gloves redesigned; launch 2 Dec 1993 |
 | 07 | Three of six gyroscopes failed | NYI | third failure Nov 1992 |
 | 07 | "The Must-Win Mission" | NYI | USA Today headline |
 | 07 | Launch 2 Dec 1993, 4:27 a.m. EST | H61 | |
@@ -39,7 +40,7 @@ All opened on 2026-12-24.
 | 08 | Doors would not line up; strap; force allowed; needed closed for the telescope to work | NYI | "refused to line up"; "brute force"; "come along" with belts and clamps |
 | 08 | Almost eight hours | H61 | 7 hours 54 minutes |
 | 09 | Panel rolled up only about a third | MR | "only retracted about 30 percent" |
-| 09 | Held in the dark, released just before sunrise; the other panel came home | H61, NYI, MR | "working only at night since the array generated electricity when exposed to sunlight" |
+| 09 | Held in the dark, released after sunrise, so that it could be tracked; the other panel rolled up and came home | H61, MR; NASA footage of 6 Dec 1993 (Flight Day 5) | "working only at night since the array generated electricity when exposed to sunlight". NYI says "just before sunrise", but in NASA's film the Earth behind the panel is already in full daylight at "no hands", so the script says after |
 | 10 | Panel flaps | H61 | "causing it to flap like a giant bird" |
 | 10 | Camera on spacewalk 3 (Hoffman), COSTAR on spacewalk 4 (Thornton, Akers) | H61 | |
 | 10 | First image about 1 a.m., 18 Dec 1993, Baltimore; Burrows checked it himself | NYI | star AGK+81°266, WFPC2 |
@@ -55,5 +56,11 @@ All opened on 2026-12-24.
 
 **Real recordings in the film** (all from NASA's Hubble archive tapes, https://science.nasa.gov/svs/hubble-archive-servicing-mission-1-sts-61/, public domain, no music on the tapes): the launch commentary of 2 Dec 1993; "firm handshake … smiles galore down here", 4 Dec 1993; "go for release … no hands" and "It looks like a bird, Tom", 6 Dec 1993; the room in Baltimore when the first sharp star came up ("First Light" footage). The red screen after the star pair is that monitor, filmed in the same room.
 
+**Who speaks in "firm handshake":** Endeavour (commander Richard Covey) reports it; after a pause Houston answers, and "Covey" is the person addressed. The first word of the answer cannot be made out, so the caption starts at "Copy that, Covey".
+
+**Pictures whose credit line is given in full:** star pair "NASA, ESA, and the COSTAR Team"; first picture "NASA, ESA, and STScI" (the ground image beside it, Las Campanas, is not used); Deep Field "Robert Williams and the Hubble Deep Field Team (STScI) and NASA". Terms: STScI claims no copyright on this material and lets it be used "as in the public domain" (https://www.stsci.edu/copyright), with credit. The gold test mirror photographed by Drew Noel was taken out: its page does not say that it is public domain.
+
 **Not said on purpose:** that COSTAR fixed the M100 picture; that a full test would have been cheap (AR: an end-to-end test would have cost about as much as the optics); that the laser explanation is certain.
 **Known conflict:** NASA's optics page gives "less than one millionth of a meter" for the flaw; the 2.2 µm of SM1 fits the failure report and is used here.
+
+**Picture work (stage 2).** M100 before/after now comes from NASA/MSFC 9408670 (https://images.nasa.gov/details/9408670), a 3000-pixel scan of the same 1994 comparison; the two halves were cut out and laid exactly over each other (scale 3 %, small shift), and one dust speck was removed. From three photographs of the 1990 failure report (measuring tool, rod, cap) the printed labels and pointer lines were removed; nothing else was changed.
