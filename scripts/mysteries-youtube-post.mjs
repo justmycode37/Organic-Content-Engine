@@ -25,7 +25,7 @@ if (existsSync(receipt)) {
 }
 
 async function call(path, init = {}) {
-  const r = await fetch(api + path, { ...init, headers: { ...init.headers, Authorization: key }, signal: AbortSignal.timeout(600000) });
+  const r = await fetch(api + path, { ...init, headers: { ...init.headers, Authorization: key }, signal: AbortSignal.timeout(path === '/upload' ? 3600000 : 600000) });
   const text = await r.text();
   if (!r.ok) throw new Error(`Postiz ${path} failed (${r.status}): ${text.slice(0, 300)}`);
   return JSON.parse(text);
