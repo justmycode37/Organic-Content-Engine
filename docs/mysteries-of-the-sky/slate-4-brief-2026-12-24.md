@@ -76,6 +76,7 @@ Two 1280×720 pictures, `thumb-a.png` (with words) and `thumb-b.png` (the same i
 - **Stage 3:** reviews come back; fix what holds up.
 - All heavy work runs on Colab through `sky`. On the Mac run only light things: no local ffmpeg encodes, no downloads of big files. Do not start, stop or configure Colab machines. If `sky` fails twice for the same reason, report it.
 - Write only inside your episode folder and `~/.cache/mots-tools/s4/SLUG/`. Do not commit, do not touch other episodes or the engine (tell the lead about engine bugs, with the exact message). Do not delete files you did not make.
+- Keep the Mac's disk free: nothing big in your work folder, delete your own downloads, virtual environments and test files when you no longer need them.
 - No name, email or project of the owner in any request; a generic User-Agent if one is needed.
 - Do the work yourself; start no agents.
 
