@@ -18,7 +18,7 @@ Ingenuity was never meant to be here this long. It weighed less than two kilos, 
 
 ## 05 · The eye
 
-That first flight lasted thirty-nine seconds, on the nineteenth of April, twenty twenty-one. And this is how the helicopter knew where it was. A small black-and-white camera looks straight down and takes thirty pictures a second. In each one, the computer picks out little details, a pebble, a crack, the edge of a rock, and watches which way they slide. If the pebbles slide left, the helicopter is drifting right. That is all it has. No satellites to guide it, only stones. It worked so well that people forgot how fragile it was, until flight six. One single picture went missing. After that, every picture carried the wrong time, and the helicopter began correcting mistakes it had never made. It swung more than twenty degrees, back and forth, far above the rocks. It got down safely. But the lesson was plain. When the eye is wrong, the body obeys.
+That first flight lasted thirty-nine seconds, on the nineteenth of April, twenty twenty-one. And this is how the helicopter knew where it was. A small black-and-white camera looks straight down and takes thirty pictures a second. In each one, the computer picks out little details, a pebble, a crack, the edge of a rock, and watches which way they slide. If the pebbles slide left, the helicopter is drifting right. No satellites to guide it, only stones. It worked so well that people forgot how fragile it was, until flight six. One single picture went missing. After that, every picture carried the wrong time, and the helicopter began correcting mistakes it had never made. It swung more than twenty degrees, back and forth, far above the rocks. It got down safely. But the lesson was plain. When the eye is wrong, the body obeys.
 
 ## 06 · Sixty-seven extra
 
@@ -38,7 +38,7 @@ So look again at the sand under the broken helicopter. There is no mark from a b
 
 ## 10 · Its own shadow
 
-There is one more thing in those last pictures. Go back to the frame from flight seventy, and look at this tight little knot of green. That dark patch is not a rock. It is the helicopter's own shadow. On empty sand, the sharpest thing in sight was itself. And a shadow moves when you move. If you steer by it, you will believe you are standing still while you slide away. The report can't show that this happened on the last flight. It says it may have. If so, then in its final seconds, Ingenuity was following itself.
+Go back to the frame from flight seventy, and look at this tight little knot of green. That dark patch is not a rock. It is the helicopter's own shadow. On empty sand, the sharpest thing in sight was itself. And a shadow moves when you move. If you steer by it, you will believe you are standing still while you slide away. The report can't show that this happened on the last flight. It says it may have.
 
 ## 11 · Three more
 

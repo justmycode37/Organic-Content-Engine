@@ -48,6 +48,9 @@ All opened on 2026-12-24.
 | 09 | tilt of a spinning rotor breaks the blades; all four tips broke "approximately two-thirds of the distance from root to tip", at the structurally weakest point, where the spar cap thins to one ply | R p.14, 16, 80; A "about a third of the way from the tip" |
 | 09 | imbalance, blade thrown off, power gone; most likely of three scenarios; no ground contact in any | R p.7, 14-16 |
 | 10 | tracked points on its own shadow; "may have played a role"; "inconclusive" | R p.58, 59, 94 |
+| 10 | sideways: the shadow stays fixed in the picture whatever the horizontal speed; on descent the false drift points at the shadow and the controller pushes away from it (on-screen drawing) | R p.59, sec. 9.4 and fig. 51 |
+| 05 | it also feels tilt and measures height (on-screen text) | R p.59: IMU senses acceleration; LRF (laser altimeter) p.45, 60 |
+| 01 | on-screen: next day it answers again | R p.45 ff.: contact "re-established with Ingenuity on Sol-1037"; E: "The following day, communications were reestablished" |
 | 11 | three helicopters, mid-air release, no lander, launch late 2028 | S, S2 |
 | 11 | tips past Mach 1 in March 2026, JPL 25-Foot Space Simulator | M |
 | 11 | wind tunnel at Langley, Virginia, October and November 2026 | S2 |

@@ -55,7 +55,7 @@
  },
  "f4snd": {
   "url": "https://images-assets.nasa.gov/video/JPL-20210506-Listen%20to%20NASA%E2%80%99s%20Ingenuity%20Helicopter%20as%20it%20Flies%20on%20Mars-1080/JPL-20210506-Listen%20to%20NASA%E2%80%99s%20Ingenuity%20Helicopter%20as%20it%20Flies%20on%20Mars-1080~orig.mp4",
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
+  "credit": "NASA/JPL-Caltech/ASU/MSSS/LANL/CNES/CNRS/ISAE-SUPAERO",
   "license": "PD",
   "page": "https://images.nasa.gov/details/JPL-20210506-Listen%20to%20NASA%E2%80%99s%20Ingenuity%20Helicopter%20as%20it%20Flies%20on%20Mars-1080"
  },
@@ -110,13 +110,6 @@
   "credit": "NASA/JPL-Caltech",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26049"
- },
- "skyart": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26760/PIA26760.jpg",
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26760",
-  "art": true
  },
  "graphic": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26482/PIA26482.jpg",
@@ -375,13 +368,13 @@
  },
  "selfie": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24542/PIA24542.jpg",
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
+  "credit": "NASA/JPL-Caltech/MSSS",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24542"
  },
  "close": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24547/PIA24547.jpg",
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
+  "credit": "NASA/JPL-Caltech/ASU",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24547"
  },
@@ -393,13 +386,13 @@
  },
  "seitah": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24801/PIA24801.jpg",
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
+  "credit": "NASA/JPL-Caltech",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24801"
  },
  "belly": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24441/PIA24441.jpg",
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
+  "credit": "NASA/JPL-Caltech/MSSS",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24441"
  },
@@ -483,5 +476,39 @@
    1,
    1
   ]
+ },
+ "grip": {
+  "url": "https://images-assets.nasa.gov/image/PIA24591/PIA24591~orig.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24591"
+ },
+ "sky3": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/missions/skyfall/Skyfall%20-%203.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://science.nasa.gov/mission/skyfall/",
+  "art": true
+ },
+ "sky5": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/missions/skyfall/Skyfall%20-%205.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://science.nasa.gov/mission/skyfall/",
+  "art": true
+ },
+ "ground1": {
+  "url": "src:r-ground1.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24584"
+ },
+ "shadow1": {
+  "url": "src:r-shadow1.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24584"
  }
 }
