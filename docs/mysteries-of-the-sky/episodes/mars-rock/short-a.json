@@ -11,53 +11,85 @@
  "tail": 0.9,
  "shots": [
   {
-   "clip": "sapphire",
+   "clip": "handtube",
+   "in": 1.75,
    "move": [
     [
+     0.46,
      0.5,
-     0.5,
-     1.15
+     1.0
     ],
     [
-     0.5,
-     0.5,
-     1.4
+     0.46,
+     0.42,
+     1.35
     ]
    ],
-   "loop": true,
+   "grade": {
+    "exposure": -0.35
+   },
    "text": [
     {
-     "s": "STRANDED",
+     "s": "ROCK SAMPLE",
      "pos": [
       0.5,
-      0.16
+      0.12
      ],
-     "size": "xl"
+     "size": "l"
     },
     {
-     "s": "ON MARS",
+     "s": "STRANDED ON MARS",
      "pos": [
       0.5,
-      0.23
+      0.17
      ],
-     "size": "xl"
+     "size": "l"
+    },
+    {
+     "s": "Test tube on Earth",
+     "pos": [
+      0.5,
+      0.225
+     ],
+     "size": "m"
     }
    ],
    "sfx": "boom"
   },
   {
    "at": "the best clue",
-   "still": "spots",
+   "clip": "sapphire",
+   "speed": 0.7,
+   "text": [
+    {
+     "s": "ROCK SAMPLE",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "l",
+     "at": "+0|-0.4"
+    },
+    {
+     "s": "STRANDED ON MARS",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "l",
+     "at": "+0|-0.4"
+    }
+   ],
    "move": [
     [
-     0.4,
-     0.42,
-     1.4
+     0.5,
+     0.5,
+     1.1
     ],
     [
-     0.36,
-     0.38,
-     1.9
+     0.5,
+     0.5,
+     1.4
     ]
    ],
    "sfx": "pop"
@@ -98,13 +130,59 @@
   },
   {
    "at": "a stick of chalk",
-   "clip": "handtube",
-   "in": 1.7,
+   "clip": "tubefall",
+   "in": 1.45,
+   "speed": 0.6,
+   "smooth": true,
+   "move": [
+    [
+     0.31,
+     0.5,
+     1.0
+    ],
+    [
+     0.29,
+     0.52,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "Drop test on Earth",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "m"
+    }
+   ],
    "sfx": "pop"
   },
   {
    "at": "A rover drilled",
    "clip": "core_devil",
+   "move": [
+    [
+     0.36,
+     0.5,
+     1.0
+    ],
+    [
+     0.36,
+     0.48,
+     1.12
+    ]
+   ],
+   "text": [
+    {
+     "s": "Footage: a later core",
+     "pos": [
+      0.5,
+      0.13
+     ],
+     "size": "m"
+    }
+   ],
    "sfx": "rev_cymbal"
   },
   {
@@ -112,14 +190,14 @@
    "still": "spots",
    "move": [
     [
-     0.38,
      0.42,
-     1.2
+     0.42,
+     1.0
     ],
     [
-     0.352,
-     0.37,
-     2.3
+     0.36,
+     0.38,
+     1.35
     ]
    ],
    "mark": [
@@ -127,7 +205,7 @@
      "kind": "ring",
      "x": 0.3475,
      "y": 0.362,
-     "r": 0.03,
+     "r": 0.034,
      "at": "dark rings"
     }
    ],
@@ -138,24 +216,24 @@
    "still": "bactube",
    "move": [
     [
-     0.55,
+     0.56,
      0.46,
-     1.05
+     1.0
     ],
     [
      0.575,
      0.455,
-     1.6
+     1.15
     ]
    ],
    "text": [
     {
-     "s": "Microbes in rust, Earth",
+     "s": "Microbes in rust, on Earth",
      "pos": [
       0.5,
-      0.09
+      0.2
      ],
-     "size": "s"
+     "size": "m"
     }
    ]
   },
@@ -173,12 +251,35 @@
      0.5,
      1.2
     ]
+   ],
+   "grade": {
+    "exposure": -0.5
+   },
+   "text": [
+    {
+     "s": "Another Mars rock, Gale crater",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "m"
+    }
    ]
   },
   {
    "at": "A lab on Earth",
    "clip": "glove",
-   "in": 3.4
+   "in": 3.4,
+   "text": [
+    {
+     "s": "Test tube on Earth",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "m"
+    }
+   ]
   },
   {
    "at": "But the flight home",
@@ -216,6 +317,14 @@
      ],
      "size": "xl",
      "color": "accent"
+    },
+    {
+     "s": "Test on Earth",
+     "pos": [
+      0.5,
+      0.25
+     ],
+     "size": "m"
     }
    ]
   },
@@ -233,6 +342,14 @@
      "size": "xl",
      "at": "it was cancelled|-0.1",
      "color": "accent"
+    },
+    {
+     "s": "Test on Earth",
+     "pos": [
+      0.5,
+      0.25
+     ],
+     "size": "m"
     }
    ],
    "sfx": [
@@ -245,24 +362,38 @@
   {
    "at": "The tube is still",
    "clip": "tubecam",
-   "in": 8,
+   "in": 10,
    "move": [
     [
-     0.61,
-     0.53,
-     1.1
+     0.52,
+     0.5,
+     1.0
     ],
     [
-     0.61,
-     0.53,
-     1.35
+     0.54,
+     0.5,
+     1.1
     ]
+   ],
+   "text": [
+    {
+     "s": "Another tube, 2021",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "m"
+    }
    ]
   },
   {
    "at": "being driven",
    "clip": "record",
-   "in": 2
+   "in": 2,
+   "grade": {
+    "exposure": 0.4,
+    "contrast": 1.1
+   }
   },
   {
    "at": "No date",
@@ -273,7 +404,7 @@
   {
    "at": "No way home",
    "clip": "sapphire",
-   "loop": true,
+   "speed": 0.52,
    "move": [
     [
      0.5,

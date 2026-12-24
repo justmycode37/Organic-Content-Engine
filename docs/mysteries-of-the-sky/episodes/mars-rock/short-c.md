@@ -1,4 +1,4 @@
-# A Stuck Lens Cap Almost Blinded This Mars Rover
+# A Stuck Lens Cap Nearly Cost NASA Its Mars Laser
 
 ## 01 · The lens cap
 

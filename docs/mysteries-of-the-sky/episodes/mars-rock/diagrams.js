@@ -31,29 +31,29 @@ function glyph(k, kind, x, y, w, h) {
   c.restore();
 }
 
-function card(k, d, x, y, u, tilt, stamp = 0) {
+function card(k, d, x, y, u, tilt, stamp = 0, word = 'NO TRACE') {
   if (u <= 0) return; const { c } = k, w = 262, h = 336;
   c.save(); c.globalAlpha = Math.min(1, u * 1.6); c.translate(x + w / 2, y + h / 2 - (1 - u) * 90); c.rotate(tilt + (1 - u) * 0.14); c.scale(1 + (1 - u) * 0.22, 1 + (1 - u) * 0.22); c.translate(-w / 2, -h / 2);
   c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 34; c.shadowOffsetY = 14; c.fillStyle = '#f2ece0'; c.fillRect(0, 0, w, h); c.shadowColor = 'transparent';
   if (d.pic) k.pic(d.pic[0], 14, 14, w - 28, 244, d.pic[1], d.pic[2], d.pic[3]); else glyph(k, d.draw, 14, 14, w - 28, 244);
   c.font = '750 28px Archivo'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(d.label, w / 2, 297);
   k.disc && (c.fillStyle = k.accent, c.beginPath(), c.arc(w / 2, 4, 11, 0, k.tau), c.fill());
-  if (stamp > 0) { c.translate(w / 2, 140); c.rotate(-0.2); const s = 1 + (1 - stamp) * 0.9; c.scale(s, s); c.globalAlpha *= stamp; c.fillStyle = 'rgba(13,16,24,.84)'; c.fillRect(-124, -34, 248, 68); c.strokeStyle = '#fff'; c.lineWidth = 4; c.strokeRect(-124, -34, 248, 68); c.font = '800 36px Archivo'; c.fillStyle = '#fff'; c.fillText('NO TRACE', 0, 3); }
+  if (stamp > 0) { c.translate(w / 2, 140); c.rotate(-0.2); const s = 1 + (1 - stamp) * 0.9; c.scale(s, s); c.globalAlpha *= stamp; c.fillStyle = 'rgba(13,16,24,.84)'; c.fillRect(-124, -34, 248, 68); c.strokeStyle = '#fff'; c.lineWidth = 4; c.strokeRect(-124, -34, 248, 68); c.font = '800 36px Archivo'; c.fillStyle = '#fff'; c.fillText(word, 0, 3, 232); }
   c.restore();
 }
 
 /** args.mode: "for" (three clues land), "against" (three recipes land), "trace" (heat and acid are stamped), "verdict" (everything) */
 export function board(k) {
-  const m = k.args.mode, { c } = k; backdrop(k, 0.78); c.save(); k.push(1, 1.05);
+  const m = k.args.mode, { c } = k; backdrop(k, 0.78); c.save(); k.push(0.95, 0.99);
   const at = (p, d) => { const t = k.cue(p); return t === Infinity ? d : t; };
-  const L = m === 'for' ? [0.15, 0.75, 1.35] : m === 'against' ? [-9, -9, -9] : [-9, -9, -9], R = m === 'for' ? null : m === 'against' ? [0.5, 1.1, 1.7] : [-9, -9, -9];
+  const L = m === 'for' ? [0.15, 0.75, 1.35] : m === 'against' ? [-9, -9, -9] : [-9, -9, -9], R = m === 'for' ? null : m === 'against' ? [0.1, 0.6, 1.1] : [-9, -9, -9];
   k.text('COULD BE LIFE', 480, 290, { size: 56, weight: 800, align: 'center', color: PALE });
   k.text('COULD BE CHEMISTRY', 1440, 290, { size: 56, weight: 800, align: 'center', color: PALE, alpha: m === 'for' ? 0.35 : 1 });
   k.line([[960, 240], [960, 850]], 'rgba(255,255,255,.35)', 3);
   FOR.forEach((d, i) => card(k, d, 62 + i * 292, 410 + (i % 2) * 34, k.out(k.t, L[i], 0.45), [-0.05, 0.03, -0.02][i]));
   if (R) AGAINST.forEach((d, i) => {
-    const s = i < 2 && (m === 'trace' || m === 'verdict') ? (m === 'verdict' ? k.out(k.t, at(['heat left', 'acid left'][i], 0.4 + i), 0.3) : k.out(k.t, 0.4 + i * 0.7, 0.3)) : 0;
-    card(k, d, 1022 + i * 292, 444 - (i % 2) * 34, k.out(k.t, R[i], 0.45), [0.04, -0.03, 0.05][i], s);
+    const s = (i < 2 && m === 'trace') || m === 'verdict' ? (m === 'verdict' ? k.out(k.t, at(['heat left', 'acid left', 'the last one works'][i], [0.4, 1.4, 99][i]), 0.3) : k.out(k.t, 0.4 + i * 0.7, 0.3)) : 0;
+    card(k, d, 1022 + i * 292, 444 - (i % 2) * 34, k.out(k.t, R[i], 0.45), [0.04, -0.03, 0.05][i], s, i === 2 ? 'NOT SHOWN' : 'NO TRACE');
   });
   c.restore();
 }

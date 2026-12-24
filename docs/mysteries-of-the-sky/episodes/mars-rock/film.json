@@ -18,16 +18,18 @@
   "12"
  ],
  "pauses": {
-  "01": 0.7,
-  "b1": 0.3,
+  "01": 1.0,
+  "b1": 1.1,
   "02": 0.8,
-  "04": 0.8,
-  "05": 1.2,
-  "06": 1.6,
-  "08": 0.9,
-  "09": 1.2,
-  "10": 1.0,
-  "11": 0.9
+  "03": 0.7,
+  "04": 1.0,
+  "05": 1.9,
+  "06": 1.8,
+  "07": 0.7,
+  "08": 1.2,
+  "09": 1.5,
+  "10": 1.5,
+  "11": 1.2
  },
  "bites": {
   "b1": {
@@ -66,25 +68,27 @@
  ],
  "shots": [
   {
-   "clip": "crane",
-   "in": 5.2,
+   "clip": "selfie_devil",
+   "in": 0.2,
+   "speed": 1.6,
+   "loop": true,
+   "move": [
+    [
+     0.62,
+     0.45,
+     1.15
+    ],
+    [
+     0.7,
+     0.47,
+     1.6
+    ]
+   ],
    "sfx": [
     {
      "n": "boom",
      "gain": -3
     }
-   ],
-   "move": [
-    [
-     0.5,
-     0.5,
-     1.0
-    ],
-    [
-     0.5,
-     0.5,
-     1.18
-    ]
    ]
   },
   {
@@ -98,8 +102,8 @@
     ],
     [
      0.4,
-     0.36,
-     2.3
+     0.38,
+     2.0
     ]
    ],
    "fx": "zoom",
@@ -108,23 +112,26 @@
   },
   {
    "at": "On Earth spots",
-   "clip": "ozfly",
-   "in": 4.6
-  },
-  {
-   "at": "linked to microbes",
    "still": "bactube",
    "move": [
     [
      0.5,
      0.5,
-     1.1
+     1.0
     ],
     [
-     0.575,
+     0.56,
      0.46,
-     1.75
+     1.3
     ]
+   ],
+   "text": [
+    {
+     "s": "Microbes in rust, on Earth",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "m"
+    }
    ]
   },
   {
@@ -152,12 +159,33 @@
   {
    "at": "It is sealed",
    "clip": "tubecam",
-   "in": 8
+   "in": 10,
+   "fit": "contain",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "Another tube, 2021",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "inside a rover",
-   "clip": "selfie_devil",
-   "loop": true
+   "clip": "mastdown",
+   "in": 4.4
   },
   {
    "at": "And the mission",
@@ -177,6 +205,12 @@
      "pos": "c",
      "size": "xl",
      "color": "accent"
+    },
+    {
+     "s": "Test on Earth",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
     }
    ],
    "sfx": "collapse"
@@ -188,19 +222,22 @@
   },
   {
    "at": "potential biosignature",
-   "still": "spots",
+   "still": "work",
    "move": [
     [
-     0.36,
-     0.32,
+     0.62,
+     0.34,
      1.9
     ],
     [
-     0.4,
+     0.52,
      0.42,
-     2.3
+     2.7
     ]
    ],
+   "grade": {
+    "exposure": -0.45
+   },
    "text": [
     {
      "s": "POTENTIAL BIOSIGNATURE",
@@ -220,7 +257,15 @@
   {
    "at": "trace of something that lived",
    "clip": "ozlayers",
-   "in": 1.4
+   "in": 1.4,
+   "text": [
+    {
+     "s": "Ancient rock, Australia",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "or it could be plain",
@@ -236,46 +281,54 @@
      0.5,
      1.3
     ]
+   ],
+   "text": [
+    {
+     "s": "Another Mars rock, Gale crater",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "s"
+    }
    ]
   },
   {
    "at": "So everything hangs",
-   "still": "work",
+   "still": "slab",
    "move": [
     [
-     0.5,
-     0.5,
+     0.6,
+     0.45,
      1.0
     ],
     [
-     0.3,
-     0.6,
-     1.5
+     0.74,
+     0.62,
+     1.7
     ]
    ]
   },
   {
    "at": "Could those spots",
-   "still": "spots",
+   "still": "close",
    "move": [
     [
-     0.4,
-     0.42,
-     2.0
+     0.6,
+     0.55,
+     1.0
     ],
     [
-     0.352,
-     0.36,
-     2.9
+     0.5,
+     0.49,
+     1.12
     ]
    ],
    "mark": [
     {
      "kind": "ring",
-     "x": 0.3475,
-     "y": 0.362,
-     "r": 0.028,
-     "at": "nothing alive|-0.8"
+     "x": 0.462,
+     "y": 0.477,
+     "r": 0.08,
+     "at": "nothing alive|-0.6"
     }
    ],
    "sfx": [
@@ -300,14 +353,15 @@
    ]
   },
   {
-   "at": "+2.4",
+   "at": "+2.3",
    "clip": "craneup",
    "in": 4
   },
   {
-   "at": "+2.6",
-   "clip": "dust",
-   "in": 8
+   "at": "+2.2",
+   "clip": "crane",
+   "in": 13.4,
+   "sfx": "boom_soft"
   },
   {
    "at": "02",
@@ -316,22 +370,17 @@
   },
   {
    "at": "came down in Jezero",
-   "clip": "jezfly",
-   "in": 10.3
-  },
-  {
-   "at": "a crater that held a lake",
    "still": "lake",
    "move": [
     [
      0.45,
      0.5,
-     1.05
+     1.0
     ],
     [
      0.52,
      0.5,
-     1.35
+     1.4
     ]
    ],
    "fx": "dissolve"
@@ -347,25 +396,17 @@
    "in": 1
   },
   {
-   "at": "It can find",
-   "clip": "j2"
-  },
-  {
    "at": "It can drill",
    "clip": "core_devil"
   },
   {
-   "at": "fire a laser",
-   "clip": "holes",
-   "in": 2.75,
-   "speed": 0.38,
-   "smooth": true,
-   "sfx": "zap"
-  },
-  {
    "at": "It was never meant",
    "clip": "aidrive",
-   "in": 4
+   "in": 4,
+   "grade": {
+    "exposure": 0.4,
+    "contrast": 1.1
+   }
   },
   {
    "at": "That is why",
@@ -378,9 +419,15 @@
       "to": 43,
       "dur": 1.2
      },
-     "at": "forty-three",
+     "at": "forty-three|-0.9",
      "pos": "br",
      "size": "num"
+    },
+    {
+     "s": "Before launch",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
     }
    ],
    "sfx": "tape_reel"
@@ -394,7 +441,20 @@
   },
   {
    "at": "supposed to go to Earth",
-   "clip": "cores"
+   "clip": "cores",
+   "speed": 0.85,
+   "move": [
+    [
+     0.52,
+     0.53,
+     1.0
+    ],
+    [
+     0.52,
+     0.53,
+     1.15
+    ]
+   ]
   },
   {
    "at": "First though",
@@ -419,26 +479,23 @@
      0.47,
      2.0
     ]
-   ]
+   ],
+   "text": [
+    {
+     "s": "Before launch",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ],
+   "grade": {
+    "exposure": -0.45
+   }
   },
   {
    "at": "It fires an ultraviolet",
-   "still": "laby",
-   "move": [
-    [
-     0.5,
-     0.5,
-     1.7
-    ],
-    [
-     0.36,
-     0.57,
-     1.1
-    ]
-   ],
-   "grade": {
-    "tint": "violet"
-   }
+   "clip": "hazarm",
+   "in": 4.2
   },
   {
    "at": "looks for carbon",
@@ -447,17 +504,31 @@
     [
      0.5,
      0.5,
-     1.05
+     1.0
     ],
     [
-     0.42,
-     0.42,
-     1.6
+     0.43,
+     0.43,
+     1.5
     ]
    ]
   },
   {
    "at": "On January sixth",
+   "clip": "armgif",
+   "speed": 0.8,
+   "text": [
+    {
+     "s": "23 January 2024: the cover does not respond",
+     "at": "+0.2",
+     "pos": "bl",
+     "size": "m"
+    }
+   ],
+   "sfx": "error_beep"
+  },
+  {
+   "at": "A little motor",
    "clip": "covergif",
    "loop": true,
    "speed": 0.35,
@@ -473,15 +544,22 @@
      1.12
     ]
    ],
-   "sfx": "error_beep",
+   "text": [
+    {
+     "s": "Cover test, May 2024",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "s"
+    }
+   ],
    "mark": [
     {
      "kind": "ring",
      "x": 0.49,
      "y": 0.75,
      "r": 0.15,
-     "at": "froze in front|-0.6",
-     "text": "stuck cover",
+     "at": "+0.25",
+     "text": "the cover",
      "side": "r"
     }
    ]
@@ -490,17 +568,20 @@
    "at": "nearest workshop",
    "clip": "yard",
    "in": 2,
-   "speed": 1
-  },
-  {
-   "at": "They warmed it",
-   "clip": "years",
-   "in": 4
+   "speed": 1,
+   "text": [
+    {
+     "s": "Twin rover, California",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "They tilted it",
-   "clip": "armgif",
-   "in": 1.4,
+   "clip": "years",
+   "in": 10,
    "sfx": "robot_servo"
   },
   {
@@ -519,33 +600,32 @@
   },
   {
    "at": "but now the instrument",
-   "still": "laby",
+   "still": "labyblur",
    "move": [
     [
      0.4,
      0.5,
-     1.5
+     1.2
     ],
     [
      0.45,
      0.5,
-     1.65
+     1.35
     ]
    ],
-   "grade": {
-    "soft": 0.9
-   }
+   "text": [
+    {
+     "s": "Test target, blur added",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "m"
+    }
+   ]
   },
   {
    "at": "So they used",
    "clip": "years",
    "in": 30
-  },
-  {
-   "at": "in steps of",
-   "clip": "hazarm",
-   "in": 2,
-   "sfx": "clock_tick"
   },
   {
    "at": "On June seventeenth",
@@ -554,7 +634,7 @@
     [
      0.39,
      0.57,
-     2.2
+     1.95
     ],
     [
      0.42,
@@ -563,7 +643,15 @@
     ]
    ],
    "fx": "flash",
-   "sfx": "poweron"
+   "sfx": "poweron",
+   "text": [
+    {
+     "s": "Test target, seen on Mars",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "The rock they would",
@@ -573,18 +661,24 @@
   {
    "at": "04",
    "clip": "aidrive",
-   "in": 22
+   "in": 22,
+   "grade": {
+    "exposure": 0.4,
+    "contrast": 1.1
+   }
   },
   {
    "at": "the boulders kept",
    "clip": "boulders",
-   "in": 3.5
-  },
-  {
-   "at": "Drives of more than",
-   "clip": "navdrive",
-   "in": 3,
-   "speed": 1
+   "in": 3.7,
+   "text": [
+    {
+     "s": "Enhanced colour",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "shrank to a few",
@@ -606,23 +700,8 @@
   },
   {
    "at": "found one",
-   "clip": "path"
-  },
-  {
-   "at": "It saved several",
-   "still": "route",
-   "move": [
-    [
-     0.5,
-     0.62,
-     1.9
-    ],
-    [
-     0.3,
-     0.45,
-     2.1
-    ]
-   ]
+   "clip": "path",
+   "speed": 0.75
   },
   {
    "at": "It also put the rover",
@@ -654,28 +733,38 @@
      0.5,
      1.3
     ]
+   ],
+   "text": [
+    {
+     "s": "Enhanced colour",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
    ]
   },
   {
    "at": "It was old river mud",
-   "still": "board78",
+   "still": "slab",
    "move": [
     [
-     0.4,
-     0.4,
-     1.2
+     0.32,
+     0.6,
+     1.7
     ],
     [
-     0.6,
-     0.45,
-     1.5
+     0.42,
+     0.5,
+     1.35
     ]
    ]
   },
   {
    "at": "On Earth mud",
    "clip": "ozriver",
-   "in": 1
+   "in": 1.95,
+   "speed": 0.7,
+   "smooth": true
   },
   {
    "at": "If anything ever lived",
@@ -692,7 +781,15 @@
      2.1
     ]
    ],
-   "sfx": "riser_str"
+   "sfx": "riser_str",
+   "text": [
+    {
+     "s": "Enhanced colour",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "05",
@@ -724,11 +821,27 @@
      "text": "1 metre",
      "side": "l"
     }
+   ]
+  },
+  {
+   "at": "They name it",
+   "still": "slab",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.66,
+     0.5,
+     1.45
+    ]
    ],
    "text": [
     {
      "s": "CHEYAVA FALLS",
-     "at": "They name it",
+     "at": "+0",
      "pos": "bl",
      "size": "l"
     }
@@ -736,49 +849,34 @@
   },
   {
    "at": "White veins",
-   "still": "spots",
-   "move": [
-    [
-     0.2,
-     0.25,
-     1.7
-    ],
-    [
-     0.62,
-     0.6,
-     1.7
-    ]
-   ]
-  },
-  {
-   "at": "the rock is rust red",
    "still": "work",
    "move": [
     [
-     0.45,
-     0.35,
-     1.3
+     0.75,
+     0.28,
+     2.3
     ],
     [
-     0.3,
-     0.6,
-     1.6
+     0.36,
+     0.42,
+     2.3
     ]
-   ]
+   ],
+   "ease": "linear"
   },
   {
    "at": "And in the red",
    "still": "spots",
    "move": [
     [
-     0.45,
-     0.35,
-     1.15
+     0.5,
+     0.42,
+     1.0
     ],
     [
      0.352,
      0.365,
-     3.4
+     2.05
     ]
    ],
    "ease": "in",
@@ -847,65 +945,83 @@
     [
      0.5,
      0.47,
-     1.5
+     1.75
     ]
    ],
    "fx": "flash",
    "sfx": "boom_soft"
   },
   {
-   "at": "The spots are in there",
-   "clip": "sapphire",
-   "loop": true
-  },
-  {
    "at": "Then the rover sealed",
    "clip": "a_inside",
-   "in": 4
+   "in": 4,
+   "grade": {
+    "exposure": 0.5
+   }
   },
   {
-   "at": "06",
-   "still": "spots",
+   "at": "and named it",
+   "clip": "sapphire",
+   "speed": 0.3,
    "move": [
     [
-     0.45,
-     0.47,
-     2.4
+     0.5,
+     0.5,
+     1.0
     ],
     [
-     0.387,
-     0.42,
-     3.3
+     0.5,
+     0.5,
+     1.25
     ]
+   ],
+   "text": [
+    {
+     "s": "SAPPHIRE CANYON",
+     "at": "+0.3",
+     "pos": "bl",
+     "size": "l"
+    }
    ]
   },
   {
-   "at": "The rover went over",
+   "at": "06",
    "clip": "pixlmove",
    "in": 2,
-   "sfx": "scanner"
+   "sfx": "scanner",
+   "text": [
+    {
+     "s": "Instrument test on Earth",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "The dark ring is",
-   "still": "spots",
+   "still": "close",
    "move": [
     [
-     0.36,
-     0.38,
-     3.6
+     0.5,
+     0.48,
+     1.0
     ],
     [
-     0.3475,
-     0.362,
-     4.0
+     0.466,
+     0.477,
+     1.25
     ]
    ],
+   "grade": {
+    "exposure": -0.4
+   },
    "mark": [
     {
      "kind": "ring",
-     "x": 0.3475,
-     "y": 0.362,
-     "r": 0.026,
+     "x": 0.462,
+     "y": 0.477,
+     "r": 0.075,
      "at": "+0.2",
      "text": "iron + phosphate",
      "side": "r"
@@ -914,27 +1030,61 @@
    "sfx": "pop"
   },
   {
-   "at": "Forget the names",
+   "at": "The pale middle holds",
    "still": "minmap",
    "move": [
     [
      0.5,
-     0.45,
-     1.05
+     0.65,
+     1.0
     ],
     [
-     0.45,
+     0.5,
      0.62,
-     1.6
+     1.1
     ]
    ],
    "text": [
     {
      "s": "Mineral map of the rock",
-     "at": "+0.2",
-     "pos": "bl",
+     "at": "+0.15",
+     "pos": "tr",
      "size": "s"
+    },
+    {
+     "s": "pink: iron + phosphate",
+     "at": "+0.5",
+     "pos": "bl",
+     "size": "m",
+     "color": "#ff9ae6"
     }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.65,
+     "y": 0.52,
+     "r": 0.045,
+     "at": "iron and sulphur|-0.5",
+     "text": "yellow-green: iron + sulphur",
+     "side": "b"
+    }
+   ]
+  },
+  {
+   "at": "Forget the names",
+   "still": "close",
+   "move": [
+    [
+     0.7,
+     0.4,
+     1.0
+    ],
+    [
+     0.62,
+     0.5,
+     1.12
+    ]
    ]
   },
   {
@@ -963,18 +1113,26 @@
   },
   {
    "at": "The second can",
-   "still": "bactube",
+   "still": "strom",
    "move": [
     [
-     0.4,
-     0.45,
-     1.2
+     0.5,
+     0.6,
+     1.35
     ],
     [
      0.5,
      0.5,
-     1.5
+     1.1
     ]
+   ],
+   "text": [
+    {
+     "s": "Fossil microbe mats, Australia",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "s"
+    }
    ]
   },
   {
@@ -982,36 +1140,37 @@
    "still": "spots",
    "move": [
     [
-     0.4,
-     0.45,
-     2.2
+     0.62,
+     0.6,
+     2.0
     ],
     [
-     0.405,
-     0.465,
-     3.2
+     0.46,
+     0.38,
+     1.15
     ]
-   ]
+   ],
+   "ease": "out"
   },
   {
-   "at": "This is rust",
+   "at": "there are microbes",
    "still": "bactube",
    "move": [
     [
      0.5,
      0.5,
-     1.05
+     1.0
     ],
     [
-     0.575,
-     0.455,
-     2.1
+     0.56,
+     0.46,
+     1.3
     ]
    ],
    "text": [
     {
      "s": "Iron-eating microbes in the lab",
-     "at": "+0.3",
+     "at": "This is rust",
      "pos": "bl",
      "size": "s"
     }
@@ -1029,26 +1188,34 @@
   {
    "at": "We use oxygen",
    "clip": "ozriver",
-   "in": 4
+   "in": 6.2
   },
   {
    "at": "Deep in the mud",
    "draw": "grow",
-   "sfx": "heartbeat"
+   "sfx": "heartbeat",
+   "text": [
+    {
+     "s": "Drawing",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "What is left",
-   "still": "spots",
+   "still": "close",
    "move": [
     [
-     0.36,
-     0.37,
-     3.2
+     0.462,
+     0.477,
+     1.25
     ],
     [
-     0.3475,
-     0.362,
-     4.0
+     0.5,
+     0.5,
+     1.0
     ]
    ],
    "fx": "dissolve"
@@ -1060,12 +1227,12 @@
     [
      0.5,
      0.5,
-     1.05
+     1.0
     ],
     [
-     0.42,
-     0.42,
-     1.6
+     0.43,
+     0.43,
+     1.5
     ]
    ]
   },
@@ -1093,10 +1260,34 @@
      "n": "pop",
      "at": "+1.4"
     }
+   ],
+   "text": [
+    {
+     "s": "Drawing",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
    ]
   },
   {
    "at": "07",
+   "still": "work",
+   "move": [
+    [
+     0.25,
+     0.6,
+     1.9
+    ],
+    [
+     0.35,
+     0.55,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "Heat can make",
    "draw": "board",
    "args": {
     "images": [
@@ -1109,38 +1300,30 @@
    "sfx": [
     {
      "n": "pop",
-     "at": "+0.5"
+     "at": "+0.1"
+    },
+    {
+     "n": "pop",
+     "at": "+0.6"
     },
     {
      "n": "pop",
      "at": "+1.1"
-    },
+    }
+   ],
+   "text": [
     {
-     "n": "pop",
-     "at": "+1.7"
+     "s": "Drawing",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
     }
    ]
   },
   {
-   "at": "Heat can make",
-   "clip": "gust",
-   "in": 12
-  },
-  {
    "at": "But it takes",
-   "still": "halos",
-   "move": [
-    [
-     0.7,
-     0.5,
-     1.05
-    ],
-    [
-     0.6,
-     0.5,
-     1.4
-    ]
-   ],
+   "clip": "ridge",
+   "in": 5.5,
    "text": [
     {
      "s": "{} °C",
@@ -1159,7 +1342,15 @@
   {
    "at": "The mud would have",
    "draw": "buried",
-   "sfx": "riser"
+   "sfx": "riser",
+   "text": [
+    {
+     "s": "Drawing",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "The rover looked",
@@ -1202,6 +1393,14 @@
      "n": "stab_str",
      "at": "+1.1"
     }
+   ],
+   "text": [
+    {
+     "s": "Drawing",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
    ]
   },
   {
@@ -1222,13 +1421,32 @@
   },
   {
    "at": "with nothing alive",
-   "clip": "gust",
-   "in": 26
+   "clip": "j1",
+   "in": 3.6,
+   "text": [
+    {
+     "s": "Enhanced colour",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "It cannot tell",
-   "clip": "r4",
-   "in": 9
+   "still": "i320",
+   "move": [
+    [
+     0.46,
+     0.6,
+     1.45
+    ],
+    [
+     0.42,
+     0.46,
+     1.1
+    ]
+   ]
   },
   {
    "at": "08",
@@ -1253,14 +1471,14 @@
    "still": "alh",
    "move": [
     [
-     0.5,
-     0.55,
-     1.05
+     0.4,
+     0.48,
+     1.28
     ],
     [
-     0.5,
-     0.55,
-     1.45
+     0.42,
+     0.45,
+     1.75
     ]
    ],
    "sfx": "boom_soft"
@@ -1279,21 +1497,29 @@
      0.55,
      1.6
     ]
+   ],
+   "text": [
+    {
+     "s": "False colour: minerals",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
    ]
   },
   {
    "at": "Twelve years later",
-   "still": "alhcarb",
+   "still": "alh",
    "move": [
     [
-     0.4,
-     0.45,
-     1.1
+     0.33,
+     0.33,
+     3.2
     ],
     [
-     0.55,
-     0.5,
-     1.7
+     0.4,
+     0.4,
+     1.9
     ]
    ],
    "text": [
@@ -1312,13 +1538,25 @@
     [
      0.5,
      0.5,
-     1.05
+     0.9
     ],
     [
-     0.6,
-     0.65,
-     1.8
+     0.5,
+     0.5,
+     0.97
     ]
+   ],
+   "fit": "contain",
+   "grade": {
+    "exposure": 0.5
+   },
+   "text": [
+    {
+     "s": "Carbonate grains, microscope view",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "s"
+    }
    ]
   },
   {
@@ -1328,14 +1566,15 @@
     [
      0.5,
      0.5,
-     1.05
+     1.0
     ],
     [
-     0.42,
-     0.42,
-     1.9
+     0.5,
+     0.5,
+     1.1
     ]
    ],
+   "fit": "contain",
    "mark": [
     {
      "kind": "ring",
@@ -1349,45 +1588,54 @@
   },
   {
    "at": "Then other laboratories",
-   "still": "ionlab",
-   "move": [
-    [
-     0.5,
-     0.5,
-     1.05
-    ],
-    [
-     0.45,
-     0.5,
-     1.4
-    ]
-   ]
-  },
-  {
-   "at": "for a quarter of a century",
-   "clip": "glove",
-   "in": 3.4,
-   "speed": 0.8,
-   "sfx": "clock_tick"
-  },
-  {
-   "at": "In twenty twenty-two",
    "still": "alhcarb",
    "move": [
     [
-     0.55,
-     0.4,
-     1.7
+     0.5,
+     0.5,
+     0.88
     ],
     [
-     0.4,
      0.5,
-     1.1
+     0.5,
+     0.98
     ]
-   ]
+   ],
+   "fit": "contain",
+   "grade": {
+    "exposure": 0.7
+   }
+  },
+  {
+   "at": "In twenty twenty-two",
+   "still": "globules",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fit": "contain",
+   "grade": {
+    "exposure": 0.5
+   }
   },
   {
    "at": "And that was a stone",
+   "grades": [
+    {
+     "exposure": -0.1
+    },
+    {
+     "exposure": -0.5
+    }
+   ],
    "compare": [
     "alh",
     "corepic"
@@ -1396,14 +1644,14 @@
    "moves": [
     [
      [
-      0.5,
-      0.55,
-      1.1
+      0.36,
+      0.45,
+      1.25
      ],
      [
-      0.5,
-      0.55,
-      1.25
+      0.38,
+      0.45,
+      1.45
      ]
     ],
     [
@@ -1424,7 +1672,7 @@
      "s": "On Earth",
      "pos": [
       0.25,
-      0.9
+      0.8
      ],
      "size": "m"
     },
@@ -1432,7 +1680,7 @@
      "s": "On Mars",
      "pos": [
       0.75,
-      0.9
+      0.8
      ],
      "size": "m"
     }
@@ -1448,29 +1696,50 @@
    "still": "minmap",
    "move": [
     [
-     0.45,
-     0.5,
-     1.1
+     0.46,
+     0.62,
+     1.08
     ],
     [
-     0.5,
-     0.6,
-     1.7
+     0.52,
+     0.66,
+     1.08
     ]
+   ],
+   "ease": "linear",
+   "text": [
+    {
+     "s": "Mineral map of the rock",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
    ]
   },
   {
    "at": "In June twenty twenty-six",
    "clip": "j5",
-   "in": 1
+   "in": 1,
+   "text": [
+    {
+     "s": "Enhanced colour",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "The laser had been fired",
    "clip": "d4",
    "in": 1.6,
+   "speed": 0.72,
+   "grade": {
+    "exposure": -0.45
+   },
    "text": [
     {
-     "s": "{} laser shots",
+     "s": "{} laser points",
      "count": {
       "from": 0,
       "to": 1800,
@@ -1497,46 +1766,61 @@
      0.45,
      1.6
     ]
-   ]
-  },
-  {
-   "at": "hot water moving",
-   "still": "halos",
-   "move": [
-    [
-     0.3,
-     0.5,
-     1.4
-    ],
-    [
-     0.45,
-     0.5,
-     1.1
-    ]
+   ],
+   "text": [
+    {
+     "s": "Fossil microbe mats, Australia",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
    ]
   },
   {
    "at": "So could the spots",
    "clip": "cores",
-   "in": 22,
+   "in": 22.55,
+   "text": [
+    {
+     "s": "Other cores, seen on Mars",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ],
+   "move": [
+    [
+     0.52,
+     0.53,
+     1.0
+    ],
+    [
+     0.52,
+     0.53,
+     1.2
+    ]
+   ],
    "sfx": "riser_str"
   },
   {
    "at": "Yes They could",
-   "still": "spots",
+   "still": "close",
    "move": [
     [
-     0.3475,
-     0.362,
-     3.6
+     0.6,
+     0.5,
+     1.12
     ],
     [
-     0.3475,
-     0.362,
-     3.9
+     0.55,
+     0.5,
+     1.0
     ]
    ],
    "fx": "flash",
+   "grade": {
+    "exposure": -0.4
+   },
    "text": [
     {
      "s": "YES",
@@ -1552,7 +1836,7 @@
    "clip": "ridge"
   },
   {
-   "at": "But every lifeless",
+   "at": "has a problem with",
    "draw": "board",
    "args": {
     "images": [
@@ -1570,13 +1854,20 @@
     {
      "n": "stab_str",
      "at": "The acid left"
+    },
+    {
+     "n": "stab_str",
+     "at": "the last one works"
+    }
+   ],
+   "text": [
+    {
+     "s": "Drawing",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
     }
    ]
-  },
-  {
-   "at": "And nobody has shown",
-   "clip": "r4",
-   "in": 15
   },
   {
    "at": "The mission's scientists",
@@ -1585,19 +1876,22 @@
   },
   {
    "at": "are now less likely",
-   "still": "spots",
+   "still": "work",
    "move": [
     [
-     0.45,
      0.3,
-     1.5
+     0.38,
+     2.4
     ],
     [
-     0.42,
-     0.45,
-     1.9
+     0.6,
+     0.36,
+     1.6
     ]
    ],
+   "grade": {
+    "exposure": -0.5
+   },
    "text": [
     {
      "s": "LESS LIKELY",
@@ -1606,11 +1900,10 @@
      "size": "l"
     },
     {
-     "s": "not ruled out",
+     "s": "NOT RULED OUT",
      "at": "they cannot be",
      "pos": "br",
-     "size": "l",
-     "color": "accent"
+     "size": "l"
     }
    ]
   },
@@ -1628,6 +1921,14 @@
      0.5,
      1.2
     ]
+   ],
+   "text": [
+    {
+     "s": "NASA ion probe, Houston",
+     "at": "+0.05",
+     "pos": "bl",
+     "size": "m"
+    }
    ]
   },
   {
@@ -1637,47 +1938,124 @@
     "images": [
      "spots"
     ]
-   }
+   },
+   "text": [
+    {
+     "s": "Drawing",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "and the pattern can last",
    "clip": "ozrock",
-   "in": 1
+   "in": 1,
+   "speed": 0.8,
+   "text": [
+    {
+     "s": "Ancient rock, Australia",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "The scientist who led",
-   "clip": "glove",
-   "in": 3.45,
-   "speed": 0.55,
-   "smooth": true
+   "clip": "cores",
+   "in": 13.2,
+   "speed": 0.85,
+   "move": [
+    [
+     0.52,
+     0.53,
+     1.0
+    ],
+    [
+     0.52,
+     0.53,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "Other cores, seen on Mars",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "The same scientist",
    "clip": "tubefall",
-   "in": 0.85,
-   "speed": 0.52,
-   "smooth": true
+   "in": 1.45,
+   "speed": 0.48,
+   "smooth": true,
+   "grade": {
+    "exposure": -0.9
+   },
+   "text": [
+    {
+     "s": "Drop test on Earth",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    },
+    {
+     "s": "\"I don't think we're ever going",
+     "at": "+0",
+     "pos": [
+      0.5,
+      0.4
+     ],
+     "size": "l"
+    },
+    {
+     "s": "to make that determination",
+     "at": "+0",
+     "pos": [
+      0.5,
+      0.49
+     ],
+     "size": "l"
+    },
+    {
+     "s": "without that sample in our hands.\"",
+     "at": "+0",
+     "pos": [
+      0.5,
+      0.58
+     ],
+     "size": "l"
+    },
+    {
+     "s": "Joel Hurowitz, lead author",
+     "at": "+0",
+     "pos": [
+      0.5,
+      0.68
+     ],
+     "size": "m"
+    }
+   ]
   },
   {
    "at": "There was a plan",
    "clip": "drop",
-   "in": 0.9,
-   "sfx": "boom_soft"
-  },
-  {
-   "at": "A lander would",
-   "still": "mav2",
-   "move": [
-    [
-     0.5,
-     0.5,
-     1.05
-    ],
-    [
-     0.5,
-     0.55,
-     1.35
-    ]
+   "in": 0.6,
+   "speed": 0.6,
+   "smooth": true,
+   "sfx": "boom_soft",
+   "text": [
+    {
+     "s": "Lander test on Earth",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
    ]
   },
   {
@@ -1690,9 +2068,8 @@
   },
   {
    "at": "A spacecraft in orbit",
-   "clip": "a_launch",
-   "in": 9.8,
-   "speed": 0.9
+   "clip": "a_orbit",
+   "in": 1.6
   },
   {
    "at": "Then the price",
@@ -1700,6 +2077,18 @@
    "in": 1.8,
    "speed": 0.62,
    "smooth": true,
+   "move": [
+    [
+     0.44,
+     0.45,
+     1.12
+    ],
+    [
+     0.44,
+     0.45,
+     1.17
+    ]
+   ],
    "text": [
     {
      "s": "${} billion",
@@ -1709,23 +2098,54 @@
       "dur": 1.3
      },
      "at": "eleven billion|-0.9",
-     "pos": "bl",
+     "pos": [
+      0.245,
+      0.3
+     ],
      "size": "num",
      "color": "accent"
+    },
+    {
+     "s": "Test on Earth",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
     }
    ]
   },
   {
    "at": "with the rocks arriving",
    "clip": "splash",
-   "in": 2.3
+   "in": 2.3,
+   "text": [
+    {
+     "s": "Test on Earth",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "In January twenty",
    "clip": "dropwide",
-   "in": 1.75,
-   "speed": 0.85,
-   "sfx": "powerdown"
+   "in": 1.95,
+   "speed": 0.5,
+   "smooth": true,
+   "sfx": "powerdown",
+   "text": [
+    {
+     "s": "Test on Earth",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "The mission was over",
+   "clip": "years",
+   "in": 67.2
   },
   {
    "at": "There is a backup",
@@ -1733,18 +2153,18 @@
    "in": 5
   },
   {
-   "at": "the rover finished laying",
+   "at": "the rover finished laying|+1.3",
    "still": "i340",
    "move": [
     [
      0.5,
      0.5,
-     1.05
+     1.0
     ],
     [
      0.5,
      0.56,
-     2.0
+     1.5
     ]
    ]
   },
@@ -1783,35 +2203,69 @@
   {
    "at": "It is inside the rover",
    "clip": "tubecam",
-   "in": 20,
+   "in": 19.55,
+   "speed": 0.78,
+   "fit": "contain",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "Another tube, 2021",
+     "at": "+0.1",
+     "pos": "bl",
+     "size": "s"
+    }
+   ],
    "sfx": "sub_drop"
   },
   {
    "at": "11",
    "clip": "record",
-   "in": 1
+   "in": 1,
+   "grade": {
+    "exposure": 0.4,
+    "contrast": 1.1
+   }
   },
   {
    "at": "And on October",
-   "clip": "dust",
-   "in": 2,
-   "sfx": "tv_static"
+   "still": "radio",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.35
+    ]
+   ],
+   "sfx": "tv_static",
+   "text": [
+    {
+     "s": "This type of radio, before launch",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "m"
+    }
+   ]
   },
   {
    "at": "The computer on board",
-   "still": "selfie",
-   "move": [
-    [
-     0.62,
-     0.3,
-     2.0
-    ],
-    [
-     0.6,
-     0.35,
-     2.4
-    ]
-   ],
+   "clip": "tracks",
+   "in": 1,
    "sfx": [
     {
      "n": "heartbeat",
@@ -1821,21 +2275,37 @@
   },
   {
    "at": "It missed",
-   "clip": "fall1",
-   "in": 11,
+   "still": "selfie",
+   "move": [
+    [
+     0.6,
+     0.32,
+     1.9
+    ],
+    [
+     0.55,
+     0.5,
+     1.0
+    ]
+   ],
    "text": [
     {
      "s": "{} s of silence",
      "count": {
       "from": 0,
       "to": 100,
-      "dur": 2.2
+      "dur": 1.2
      },
      "at": "+0.9",
      "pos": "bl",
      "size": "l"
     }
    ]
+  },
+  {
+   "at": "The rover switched",
+   "clip": "mastdown",
+   "in": 2.5
   },
   {
    "at": "and waited for Earth",
@@ -1845,13 +2315,25 @@
    "smooth": true
   },
   {
-   "at": "On December first",
+   "at": "On December first|-0.2",
    "clip": "aidrive",
    "in": 34,
-   "sfx": "poweron"
+   "sfx": "poweron",
+   "text": [
+    {
+     "s": "MAIN RADIO BACK: 9 DECEMBER 2026",
+     "at": "+0.5",
+     "pos": "bl",
+     "size": "l"
+    }
+   ],
+   "grade": {
+    "exposure": 0.4,
+    "contrast": 1.1
+   }
   },
   {
-   "at": "This machine has",
+   "at": "This machine has|+1.1",
    "clip": "record",
    "in": 8,
    "text": [
@@ -1866,7 +2348,11 @@
      "pos": "bl",
      "size": "num"
     }
-   ]
+   ],
+   "grade": {
+    "exposure": 0.4,
+    "contrast": 1.1
+   }
   },
   {
    "at": "It was built to",
@@ -1877,24 +2363,74 @@
   {
    "at": "12",
    "clip": "testrover",
-   "in": 3.6,
-   "speed": 0.7
+   "in": 3.4,
+   "speed": 0.64,
+   "smooth": true,
+   "text": [
+    {
+     "s": "Twin rover, California",
+     "at": "+0.15",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "a year of work",
-   "clip": "plan1",
-   "in": 1.45,
-   "speed": 0.55
+   "clip": "plan2",
+   "in": 2.75,
+   "speed": 0.9
+  },
+  {
+   "at": "There is no spacecraft",
+   "clip": "a_lander",
+   "in": 0.1
   },
   {
    "at": "China plans",
-   "clip": "fall2",
-   "in": 4
+   "still": "orbit2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.42,
+     0.42,
+     1.45
+    ]
+   ],
+   "grade": {
+    "exposure": -0.35
+   },
+   "text": [
+    {
+     "s": "CHINA: LAUNCH 2028, RETURN ABOUT 2031",
+     "at": "+0.3",
+     "pos": "bl",
+     "size": "l"
+    },
+    {
+     "s": "Jezero crater, false colour",
+     "at": "+0.3",
+     "pos": "tr",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "But it is not expected",
    "clip": "j1",
-   "in": 0.8
+   "in": 1.1,
+   "text": [
+    {
+     "s": "Enhanced colour",
+     "at": "+0.15",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
   },
   {
    "at": "So the tube keeps",
@@ -1922,14 +2458,14 @@
    "still": "spots",
    "move": [
     [
-     0.4,
-     0.42,
-     2.2
+     0.55,
+     0.5,
+     1.3
     ],
     [
-     0.36,
-     0.38,
-     3.0
+     0.4,
+     0.4,
+     1.8
     ]
    ]
   },

@@ -14,36 +14,6 @@
    0.835
   ]
  },
- "fall1": {
-  "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars~orig.mp4",
-  "from": 62,
-  "to": 84,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars",
-  "max": 2560,
-  "crop": [
-   0.225,
-   0.005,
-   0.805,
-   0.83
-  ]
- },
- "fall2": {
-  "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars~orig.mp4",
-  "from": 104,
-  "to": 128,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars",
-  "max": 2560,
-  "crop": [
-   0.225,
-   0.005,
-   0.805,
-   0.83
-  ]
- },
  "fall3": {
   "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars~orig.mp4",
   "from": 130,
@@ -87,21 +57,6 @@
    0.005,
    0.43,
    0.505
-  ]
- },
- "dust": {
-  "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars~orig.mp4",
-  "from": 165,
-  "to": 183,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars",
-  "max": 2560,
-  "crop": [
-   0.482,
-   0.145,
-   0.94,
-   0.795
   ]
  },
  "call": {
@@ -173,14 +128,6 @@
    0.885
   ]
  },
- "jezfly": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia22/pia22905/PIA22905.mp4",
-  "credit": "NASA/JPL-Caltech/University of Arizona",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA22905",
-  "from": 0,
-  "to": 60
- },
  "record": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26810/animations/PIA26810.mp4",
   "credit": "NASA/JPL-Caltech",
@@ -248,20 +195,6 @@
    0.11,
    1,
    0.885
-  ]
- },
- "gust": {
-  "url": "https://images-assets.nasa.gov/video/JPL-20210721-M2020f-0001-NASAs%20Perseverance%20Rover%20to%20Acquire%20First%20Sample%20VF/JPL-20210721-M2020f-0001-NASAs%20Perseverance%20Rover%20to%20Acquire%20First%20Sample%20VF~orig.mp4",
-  "from": 182,
-  "to": 226,
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20210721-M2020f-0001-NASAs%20Perseverance%20Rover%20to%20Acquire%20First%20Sample%20VF",
-  "crop": [
-   0,
-   0.26,
-   1,
-   0.73
   ]
  },
  "grind": {
@@ -421,14 +354,6 @@
   "license": "PD",
   "page": "https://images.nasa.gov/details/JPL-20221026-0001-MSRf-How%20to%20Bring%20Mars%20Sample%20Tubes%20Safely%20to%20Earth"
  },
- "holes": {
-  "url": "https://images-assets.nasa.gov/video/JPL-20221026-0001-MSRf-How%20to%20Bring%20Mars%20Sample%20Tubes%20Safely%20to%20Earth/JPL-20221026-0001-MSRf-How%20to%20Bring%20Mars%20Sample%20Tubes%20Safely%20to%20Earth~orig.mp4",
-  "from": 134,
-  "to": 141,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20221026-0001-MSRf-How%20to%20Bring%20Mars%20Sample%20Tubes%20Safely%20to%20Earth"
- },
  "testrover": {
   "url": "https://images-assets.nasa.gov/video/JPL-20220915-M2020s-0002-NASAs_Perseverance_Rover_Investigates_Geologically_Rich_Mars_Terrain_VF/JPL-20220915-M2020s-0002-NASAs_Perseverance_Rover_Investigates_Geologically_Rich_Mars_Terrain_VF~orig.mp4",
   "from": 144,
@@ -463,20 +388,6 @@
    0,
    1,
    0.86
-  ]
- },
- "j2": {
-  "url": "https://images-assets.nasa.gov/video/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover~large.mp4",
-  "from": 39,
-  "to": 48,
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover",
-  "crop": [
-   0,
-   0,
-   1,
-   0.92
   ]
  },
  "j5": {
@@ -563,7 +474,8 @@
   "to": 5,
   "credit": "NASA/JPL-Caltech",
   "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20240710-Perseverance_Rover_Spots_an_Unusual_Rock_in_Ancient_River_Channel_Mars_Report"
+  "page": "https://images.nasa.gov/details/JPL-20240710-Perseverance_Rover_Spots_an_Unusual_Rock_in_Ancient_River_Channel_Mars_Report",
+  "sim": true
  },
  "path": {
   "url": "https://images-assets.nasa.gov/video/JPL-20240710-Perseverance_Rover_Spots_an_Unusual_Rock_in_Ancient_River_Channel_Mars_Report/JPL-20240710-Perseverance_Rover_Spots_an_Unusual_Rock_in_Ancient_River_Channel_Mars_Report~large.mp4",
@@ -577,7 +489,8 @@
    0.26,
    1,
    1
-  ]
+  ],
+  "sim": true
  },
  "boulders": {
   "url": "https://images-assets.nasa.gov/video/JPL-20240710-Perseverance_Rover_Spots_an_Unusual_Rock_in_Ancient_River_Channel_Mars_Report/JPL-20240710-Perseverance_Rover_Spots_an_Unusual_Rock_in_Ancient_River_Channel_Mars_Report~large.mp4",
@@ -586,14 +499,6 @@
   "credit": "NASA/JPL-Caltech/ASU/MSSS",
   "license": "PD",
   "page": "https://images.nasa.gov/details/JPL-20240710-Perseverance_Rover_Spots_an_Unusual_Rock_in_Ancient_River_Channel_Mars_Report"
- },
- "plan1": {
-  "url": "https://images-assets.nasa.gov/video/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc~orig.mp4",
-  "from": 21,
-  "to": 27,
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc"
  },
  "plan2": {
   "url": "https://images-assets.nasa.gov/video/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc~orig.mp4",
@@ -626,14 +531,6 @@
   "credit": "NASA/JPL-Caltech/ASU/MSSS",
   "license": "PD",
   "page": "https://images.nasa.gov/details/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc"
- },
- "ozfly": {
-  "url": "https://images-assets.nasa.gov/video/The%20Australian%20Outback%20&%20NASA%27s%20Search%20for%20Life%20on%20Mars/The%20Australian%20Outback%20&%20NASA%27s%20Search%20for%20Life%20on%20Mars~large.mp4",
-  "from": 30,
-  "to": 48,
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/The%20Australian%20Outback%20%26%20NASA%27s%20Search%20for%20Life%20on%20Mars"
  },
  "ozrock": {
   "url": "https://images-assets.nasa.gov/video/The%20Australian%20Outback%20&%20NASA%27s%20Search%20for%20Life%20on%20Mars/The%20Australian%20Outback%20&%20NASA%27s%20Search%20for%20Life%20on%20Mars~large.mp4",
@@ -714,7 +611,7 @@
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26344"
  },
  "spots": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26368/PIA26368.jpg",
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26368/PIA26368.tif",
   "credit": "NASA/JPL-Caltech/MSSS",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26368",
@@ -723,7 +620,8 @@
    0.005,
    0.988,
    0.985
-  ]
+  ],
+  "kind": "still"
  },
  "bapano": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26369/PIA26369.jpg",
@@ -767,18 +665,6 @@
    0.93
   ]
  },
- "board78": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26378/PIA26378.jpg",
-  "credit": "NASA/JPL-Caltech/ASU/MSSS",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26378",
-  "crop": [
-   0.16,
-   0.06,
-   0.9,
-   0.5
-  ]
- },
  "i336": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26336/PIA26336.jpg",
   "credit": "NASA/JPL-Caltech",
@@ -814,12 +700,6 @@
   "credit": "NASA/JPL-Caltech",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24240"
- },
- "route": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26334/PIA26334.jpg",
-  "credit": "NASA/JPL-Caltech/University of Arizona",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26334"
  },
  "worm": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00288/PIA00288.jpg",
@@ -862,13 +742,6 @@
    0.47,
    0.49
   ]
- },
- "mav2": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25277/PIA25277.jpg",
-  "credit": "NASA/JPL-Caltech",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25277",
-  "art": true
  },
  "orbit2": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23239/PIA23239.jpg",
@@ -921,12 +794,62 @@
   "license": "PD",
   "page": "https://science.nasa.gov/mission/mars-2020-perseverance/mars-rock-samples/",
   "crop": [
-   0.31,
-   0.12,
-   0.69,
+   0.3328,
+   0.188,
+   0.6786,
    0.8
   ],
   "from": 42.4,
-  "to": 44.4
+  "to": 43.6
+ },
+ "close": {
+  "url": "src:spots-close.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26368"
+ },
+ "slab": {
+  "url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/01218/ids/edr/browse/shrlc/SIF_1218_0775069830_578EBY_N0560000SRLC07021_0000LMJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/SIF_1218_0775069830_578EBY_N0560000SRLC07021_0000LMJ01",
+  "crop": [
+   0.02,
+   0.01,
+   0.98,
+   0.985
+  ]
+ },
+ "a_lander": {
+  "url": "https://images-assets.nasa.gov/video/Mars%20Sample%20Return%20Media%20Reel/Mars%20Sample%20Return%20Media%20Reel~orig.mp4",
+  "from": 214.3,
+  "to": 218,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/Mars%20Sample%20Return%20Media%20Reel",
+  "art": true
+ },
+ "a_orbit": {
+  "url": "https://images-assets.nasa.gov/video/Mars%20Sample%20Return%20Media%20Reel/Mars%20Sample%20Return%20Media%20Reel~orig.mp4",
+  "from": 278.8,
+  "to": 284.6,
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/Mars%20Sample%20Return%20Media%20Reel",
+  "art": true
+ },
+ "radio": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26820/PIA26820.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26820"
+ },
+ "labyblur": {
+  "url": "src:laby-blur.jpg",
+  "kind": "still",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26337"
  }
 }

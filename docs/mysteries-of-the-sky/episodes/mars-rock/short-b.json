@@ -19,35 +19,51 @@
    "moves": [
     [
      [
-      0.4,
-      0.55,
-      1.1
+      0.36,
+      0.42,
+      1.5
      ],
      [
-      0.5,
-      0.55,
-      1.35
+      0.46,
+      0.44,
+      2.1
      ]
     ],
     [
      [
-      0.5,
+      0.4,
       0.5,
       1.1
      ],
      [
+      0.56,
       0.5,
-      0.5,
-      1.35
+      1.5
      ]
     ]
+   ],
+   "grades": [
+    {
+     "exposure": -0.1
+    },
+    {
+     "exposure": -0.45
+    }
    ],
    "text": [
     {
      "s": "2 ROCKS FROM MARS",
      "pos": [
       0.5,
-      0.07
+      0.1
+     ],
+     "size": "l"
+    },
+    {
+     "s": "ONE IS OUT OF REACH",
+     "pos": [
+      0.5,
+      0.15
      ],
      "size": "l"
     },
@@ -63,28 +79,38 @@
      "s": "ON MARS",
      "pos": [
       0.5,
-      0.54
+      0.56
      ],
-     "size": "l",
-     "color": "accent"
+     "size": "l"
     }
    ],
    "sfx": "boom"
   },
   {
-   "at": "Both raised one",
+   "at": "question life",
    "still": "worm",
    "move": [
     [
+     0.46,
      0.5,
-     0.5,
-     1.05
+     1.0
     ],
     [
-     0.42,
-     0.42,
-     1.7
+     0.45,
+     0.46,
+     1.15
     ]
+   ],
+   "text": [
+    {
+     "s": "LIFE?",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "xl",
+     "at": "+0|-0.4"
+    }
    ]
   },
   {
@@ -113,19 +139,22 @@
   },
   {
    "at": "Scientists tested it",
-   "still": "ionlab",
+   "still": "alhcarb",
    "move": [
     [
-     0.4,
      0.5,
-     1.1
+     0.5,
+     1.0
     ],
     [
+     0.45,
      0.5,
-     0.5,
-     1.35
+     1.15
     ]
    ],
+   "grade": {
+    "exposure": 0.4
+   },
    "sfx": "clock_tick",
    "text": [
     {
@@ -140,19 +169,22 @@
   },
   {
    "at": "and explained its",
-   "still": "alhcarb",
+   "still": "globules",
    "move": [
     [
-     0.45,
-     0.45,
-     1.1
+     0.5,
+     0.5,
+     1.0
     ],
     [
+     0.6,
      0.55,
-     0.5,
-     1.5
+     1.15
     ]
    ],
+   "grade": {
+    "exposure": 0.4
+   },
    "text": [
     {
      "s": "NO LIFE NEEDED",
@@ -169,16 +201,19 @@
    "still": "spots",
    "move": [
     [
-     0.38,
      0.42,
-     1.2
+     0.42,
+     1.0
     ],
     [
-     0.352,
-     0.37,
-     2.3
+     0.36,
+     0.38,
+     1.35
     ]
    ],
+   "grade": {
+    "exposure": -0.45
+   },
    "text": [
     {
      "s": "ROCK 2",
@@ -204,14 +239,14 @@
    "still": "bactube",
    "move": [
     [
-     0.55,
+     0.56,
      0.46,
-     1.1
+     1.0
     ],
     [
      0.575,
      0.455,
-     1.5
+     1.15
     ]
    ],
    "text": [
@@ -219,9 +254,17 @@
      "s": "LIFE?",
      "pos": [
       0.5,
-      0.16
+      0.14
      ],
      "size": "xl"
+    },
+    {
+     "s": "Microbes in rust, on Earth",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "size": "m"
     }
    ],
    "sfx": "pop"
@@ -241,14 +284,25 @@
      1.2
     ]
    ],
+   "grade": {
+    "exposure": -0.5
+   },
    "text": [
     {
      "s": "CHEMISTRY?",
      "pos": [
       0.5,
-      0.16
+      0.14
      ],
      "size": "xl"
+    },
+    {
+     "s": "Another Mars rock, Gale crater",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "size": "m"
     }
    ],
    "sfx": "pop"
@@ -336,7 +390,7 @@
   {
    "at": "One we can't",
    "clip": "sapphire",
-   "loop": true,
+   "speed": 0.45,
    "move": [
     [
      0.5,
@@ -349,6 +403,9 @@
      1.1
     ]
    ],
+   "grade": {
+    "exposure": -0.4
+   },
    "text": [
     {
      "s": "OUT OF REACH",
@@ -356,8 +413,7 @@
       0.5,
       0.16
      ],
-     "size": "l",
-     "color": "accent"
+     "size": "l"
     }
    ],
    "sfx": "sub_drop"
