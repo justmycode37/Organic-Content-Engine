@@ -58,6 +58,7 @@ def one(i):
                     if not GPU: raise RuntimeError
                     run('ffmpeg', '-v', 'error', '-y', '-hwaccel', 'cuda', '-threads', '2', *cut, '-i', raw, *dur, '-vf', ','.join(vf), '-c:v', 'h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '17', '-b:v', '0', '-g', '15', *color, tmp)
                 except Exception: run('ffmpeg', '-v', 'error', '-y', *cut, '-i', raw, *dur, '-vf', ','.join(vf), '-c:v', 'libx264', '-threads', '4', '-preset', 'veryfast', '-crf', '15', '-g', '15', *color, tmp)
+            if not run('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-read_intervals', '%+#1', '-of', 'csv=p=0', tmp).strip(): tmp.unlink(); raise RuntimeError(f'{i}: the cut has no picture (start it a little earlier: a key frame is missing)')
             tmp.rename(dst)
             v = run('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,avg_frame_rate:format=duration', '-of', 'csv=p=0', dst).split(); au = run('ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0', dst).strip()
             sheet(dst, EP / 'look' / f'{i}.jpg'); msg = f'{i}: clip {" ".join(v)} s {"with sound" if au else "silent"}'

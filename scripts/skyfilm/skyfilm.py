@@ -803,6 +803,12 @@ def main():
         if 'v' in rest: [print(f'{s["n"]:>4} {mmss(s["t"])} {s["dur"]:5.1f}s {(s["ids"] or [s.get("draw") or "-"])[0]:24} {s.get("fx", "")}') for s in f.shots]
         gaps = [f'{s["n"]} ({s["dur"]:.1f} s)' for s in f.shots if s['dur'] > (4.5 if f.short else 8) and not s.get('credits')]
         if gaps: print('  long shots:', ', '.join(gaps))
+        D = {}
+        for s in f.shots:   # clips that end before their shot does
+            if not s.get('clip') or s.get('loop') or not (p := f.asset(s['clip'])): continue
+            if s['clip'] not in D: D[s['clip']] = float(probe(p) or 0)
+            end = float(s.get('in', 0)) + (s['dur'] + s.get('_tail', 0)) * float(s.get('speed', 1))
+            if end > D[s['clip']] + .05: print(f'  ! shot {s["n"]} at {mmss(s["t"])}: clip "{s["clip"]}" is {end - D[s["clip"]]:.1f} s too short (needs up to {end:.1f}, has {D[s["clip"]]:.1f})')
         return
     if cmd == 'frames':
         t0, t1, n = float(rest[0]), float(rest[1]), int(rest[2]) if len(rest) > 2 else 20; c = cv2.VideoCapture(str(f.out / 'film.mp4')); fr = []
