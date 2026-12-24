@@ -31,7 +31,7 @@ All pages opened on 24 December 2026.
 - Launch 12 Aug 2018, 3:31 a.m. EDT, plaque "Let's see what lies ahead": https://www.nasa.gov/news-release/nasa-ula-launch-parker-solar-probe-on-historic-journey-to-touch-sun/
 
 ## Venus, corona, dust
-- Night side of Venus glows through the clouds, highlands darker because cooler, first aimed at cloud speeds: https://www.nasa.gov/general/parker-solar-probe-captures-its-first-images-of-venus-surface-in-visible-light-confirmed/
+- Pictures of Venus shown during the flybys (fourth flyby, February 2021): https://www.nasa.gov/general/parker-solar-probe-captures-its-first-images-of-venus-surface-in-visible-light-confirmed/
 - Sideways speed, energy needed to reach the Sun: https://svs.gsfc.nasa.gov/13017/
 - 28 April 2021, 18.8 solar radii, 8.1 million miles above the surface, streamers above and below: https://www.nasa.gov/solar-system/nasa-enters-the-solar-atmosphere-for-the-first-time-bringing-new-discoveries/
 - 5 Sept 2022 eruption, one of the most powerful recorded, dust cleared to about 6 million miles, refilled almost at once, predicted in 2003: https://www.jhuapl.edu/news/news-releases/230914b-parker-sees-sun-sweep-up-interplanetary-dust
@@ -41,9 +41,16 @@ All pages opened on 24 December 2026.
 - Total eclipse (`corona`): 21 August 2017, NASA/Aubrey Gemignani.
 - Parker watching the launch (`gene0` to `gene2`): NASA/Glenn Benson, August 2018. He was 91; the pictures are never shown as 1958.
 - Voice in the film ("we do have detection of beacon tone one"): original control room sound, 26 December 2024, in https://svs.gsfc.nasa.gov/14741/ ; no music under it.
-- Antenna signal of the 5 November 2018 hit (`streakfig`): Malaspina et al. 2022, Figure 1, CC BY 4.0.
-- Venus: fourth flyby, February 2021. The still `venus0` is the first frame of the released film.
+- Antenna signal of the 5 November 2018 hit: own drawing (`jolt`) traced from Malaspina et al. 2022, Figure 1a, CC BY 4.0; small wiggles are not exact.
+- Orbit drawings (`orbitMiss`, `orbitFall`, `orbitLoop`): own, Kepler orbits, sizes not to scale. Final orbit: closest 0.046, farthest 0.73 Earth distances, about 88 days.
 - On 24 December 2026 svs.gsfc.nasa.gov began to redirect to science.nasa.gov/svs; the page addresses in assets.json still lead to the same pages.
+
+- Eruption labelled "An earlier eruption, 2012": 31 August 2012, NASA/SDO, https://svs.gsfc.nasa.gov/11095/ . It stands in for eruptions in general, not for the storm of September 2022.
+- Gas falling back (`uturn`): the arrow marks a blob that moves towards the Sun from picture to picture (left edge, middle height). NASA's page describes such blobs after this storm but does not mark this one; choosing it is our own reading. The drawing after it (`inflow`) is ours and simplified: number, size and speed of the blobs are not data.
+- Streamers: marked in pictures from the pass of December 2024 (`uturn`, labelled "Another pass, 2024"), because the pictures of April 2021 are full of scratches there.
+- September 2022 storm (`cmegif`): shown brighter than released. The picture does not show the missing dust, so nothing on screen claims it.
+- `fanArrow`: real frame of 6 April 2019 with our colour; the shield and the arrow are drawn in and the shield stands closer than it really is.
+- `cometTail`, `grain`, `hit`, `sensors`: own drawings, not to scale.
 
 ## Unknown or uncertain
 - That the debris blinded the star trackers is the authors' presumption; the script says "probably".

@@ -1,11 +1,23 @@
 {
 "title": "NASA Flew a Probe Into the Sun's Atmosphere. Something Kept Hitting It",
 "accent": "#ffb23e",
-"tail": 12,
+"text": "narration-cut.md",
+"tail": 17,
 "pauses": {
-"01": 0.9,
-"08": 1.2,
-"11": 0.8
+"01": 2.6,
+"02": 0.7,
+"03": 0.6,
+"04": 3.4,
+"05": 0.8,
+"05b": 0.9,
+"06": 3.1,
+"06b": 3.4,
+"08": 1.5,
+"08b": 2.0,
+"09": 0.8,
+"10": 2.4,
+"11": 0.8,
+"12": 1.6
 },
 "order": [
 "01",
@@ -13,19 +25,23 @@
 "03",
 "04",
 "05",
+"05b",
 "06",
+"06b",
 "07",
 "08",
+"08b",
 "09",
 "10",
 "11",
 "b1",
-"12"
+"12",
+"12b"
 ],
 "bites": {
 "b1": {
 "clip": "beacon",
-"in": 57.0,
+"in": 56.6,
 "out": 68.8,
 "say": "Yes, Nick. I believe we do have detection of beacon tone one."
 }
@@ -119,7 +135,7 @@
 ]
 ],
 "grade": {
-"tint": "ember",
+"tint": "gold",
 "contrast": 1.15
 },
 "sfx": "boom",
@@ -158,6 +174,14 @@
 "tint": "gold",
 "contrast": 1.15
 },
+"text": [
+{
+"s": "Colour added",
+"pos": "bl",
+"size": "s",
+"at": "+0.2"
+}
+],
 "speed": 0.6,
 "smooth": true,
 "move": [
@@ -178,19 +202,20 @@
 "at": "The small dots",
 "move": [
 [
-0.5,
-0.5,
-1.3
+0.45,
+0.35,
+1.5
 ],
 [
-0.6,
-0.55,
-1.5
+0.35,
+0.3,
+2.0
 ]
 ],
 "grade": {
 "tint": "steel",
-"contrast": 1.1
+"contrast": 1.05,
+"exposure": 1.5
 }
 },
 {
@@ -288,6 +313,14 @@
 "clip": "year5",
 "at": "or the spacecraft burns",
 "in": 103,
+"text": [
+{
+"s": "Ultraviolet light, false colour",
+"pos": "bl",
+"size": "s",
+"at": "+0.2"
+}
+],
 "sfx": "riser_str"
 },
 {
@@ -333,6 +366,29 @@
 "sfx": "sub_drop"
 },
 {
+"clip": "uturn",
+"at": "02|-2.45",
+"in": 22.3,
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+},
+"sfx": "sub_drop",
+"speed": 1,
+"move": [
+[
+0.42,
+0.5,
+1.1
+],
+[
+0.38,
+0.55,
+1.28
+]
+]
+},
+{
 "clip": "launch",
 "at": "02",
 "in": 84,
@@ -352,58 +408,60 @@
 },
 {
 "still": "gene2",
-"at": "told to go to the library",
+"at": "who was once told",
 "move": [
 [
-0.65,
-0.45,
-1.05
+0.7,
+0.43,
+1.62
 ],
 [
-0.68,
-0.38,
-1.35
+0.715,
+0.4,
+1.8
 ]
 ],
 "text": [
 {
-"s": "Eugene Parker",
-"pos": "bl",
+"s": "Eugene Parker, 2018",
+"pos": "br",
 "size": "m",
-"at": "+0.2"
+"at": "+0.1"
 }
 ]
 },
 {
-"still": "gene1",
+"clip": "decade",
 "at": "In nineteen fifty-eight",
+"in": 62,
+"fx": "dissolve",
+"speed": 1,
 "move": [
 [
-0.55,
 0.5,
-1.05
+0.45,
+1.25
 ],
 [
-0.6,
 0.5,
-1.3
+0.45,
+1.4
 ]
-],
-"fx": "dissolve"
+]
 },
 {
 "still": "neowise",
-"at": "A comets tail",
+"at": "puzzling over|-0.7",
 "move": [
 [
 0.42,
-0.25,
-1.8
+0.22,
+2.2
 ],
 [
-0.365,
-0.13,
-4.2
+0.366,
+0.135,
+4.0
 ]
 ],
 "mark": [
@@ -414,7 +472,18 @@
 "r": 0.035,
 "side": "r",
 "text": "comet",
-"at": "+1.6"
+"at": "+0.7"
+}
+]
+},
+{
+"draw": "cometTail",
+"at": "A comets tail",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
 }
 ],
 "fx": "dissolve"
@@ -438,91 +507,67 @@
 ]
 },
 {
-"clip": "year5",
+"clip": "may24",
 "at": "Parker did the mathematics",
-"in": 188,
+"in": 3,
 "text": [
 {
-"s": "1958",
+"s": "His calculation, 1958",
 "pos": "tl",
-"size": "num",
+"size": "l",
 "at": "+0.2"
 }
+],
+"speed": 1,
+"move": [
+[
+0.28,
+0.42,
+1.5
+],
+[
+0.32,
+0.45,
+1.75
+]
 ]
 },
 {
 "clip": "year5",
 "at": "The outer atmosphere of the Sun",
-"in": 85
-},
-{
-"clip": "uturn",
-"at": "It pours off into space",
-"in": 26,
-"grade": {
-"tint": "gold",
-"contrast": 1.15
-},
-"speed": 1.6,
-"move": [
-[
-0.45,
-0.5,
-1.0
-],
-[
-0.55,
-0.5,
-1.15
-]
-]
+"in": 85.7
 },
 {
 "clip": "alfven",
-"at": "A wind from a star",
-"in": 26,
+"at": "It pours off into space",
+"in": 27.6,
 "text": [
 {
 "s": "SOLAR WIND",
 "pos": "bl",
-"size": "m",
-"at": "+0.3"
+"size": "l",
+"at": "A wind"
 }
 ]
 },
 {
-"clip": "decade",
+"clip": "year5",
 "at": "He sent the idea",
-"in": 62,
-"speed": 1,
-"move": [
-[
-0.5,
-0.45,
-1.25
-],
-[
-0.5,
-0.45,
-1.32
-]
-]
+"in": 178
 },
 {
-"still": "gene0",
+"clip": "rain",
 "at": "The first reviewer",
-"move": [
-[
-0.45,
-0.5,
-1.05
+"in": 118,
+"text": [
+{
+"s": "\"Go to the library\"",
+"pos": "bl",
+"size": "l",
+"at": "go to the library"
+}
 ],
-[
-0.47,
-0.5,
-1.5
-]
-]
+"speed": 2
 },
 {
 "clip": "year5",
@@ -530,7 +575,7 @@
 "in": 154,
 "text": [
 {
-"s": "\"utter nonsense\"",
+"s": "\"Utter nonsense\"",
 "pos": "bl",
 "size": "l",
 "color": "#F2332B",
@@ -540,9 +585,9 @@
 "sfx": "stab_str"
 },
 {
-"clip": "phoenix",
+"clip": "cme12",
 "at": "The editor could not",
-"in": 50
+"in": 14
 },
 {
 "still": "mariner",
@@ -588,44 +633,28 @@
 ]
 },
 {
-"clip": "may24",
+"clip": "decade",
 "at": "Parker had been right",
-"in": 0,
+"in": 75,
 "sfx": "boom_soft",
 "speed": 1,
 "move": [
 [
-0.3,
+0.5,
 0.45,
-1.3
+1.35
 ],
 [
-0.35,
+0.5,
 0.45,
-1.45
+1.5
 ]
 ]
 },
 {
 "clip": "year5",
-"at": "But how does the wind",
-"in": 178
-},
-{
-"clip": "swing",
-"at": "To find out",
-"in": 3.4,
-"sfx": "riser"
-},
-{
-"clip": "cme12",
 "at": "03",
-"in": 14
-},
-{
-"clip": "year5",
-"at": "The gas around the Sun",
-"in": 131,
+"in": 133,
 "text": [
 {
 "s": "1,000,000 °C",
@@ -639,6 +668,14 @@
 "clip": "rain",
 "at": "Nothing we can build",
 "in": 48,
+"text": [
+{
+"s": "Ultraviolet light, false colour",
+"pos": "bl",
+"size": "s",
+"at": "+0.2"
+}
+],
 "speed": 2
 },
 {
@@ -659,9 +696,21 @@
 },
 {
 "clip": "torch",
-"at": "until it glows",
-"in": 57.5,
-"fx": "zoom"
+"at": "until it glows|-0.7",
+"in": 57.2,
+"speed": 1,
+"move": [
+[
+0.76,
+0.55,
+1.95
+],
+[
+0.78,
+0.57,
+2.05
+]
+]
 },
 {
 "clip": "torch",
@@ -703,31 +752,85 @@
 "in": 0,
 "text": [
 {
-"s": "900 °C",
-"pos": "bl",
-"size": "num",
-"at": "hot enough"
-}
-]
+"s": "SHIELD",
+"pos": [
+0.4,
+0.735
+],
+"size": "m",
+"at": "+0.4"
 },
 {
-"clip": "mate",
-"at": "Behind it",
-"in": 16,
-"text": [
-{
-"s": "30 °C",
-"pos": "bl",
-"size": "num",
-"at": "room temperature"
+"s": "about 900 °C",
+"pos": [
+0.4,
+0.82
+],
+"size": "l",
+"at": "+0.4"
 }
 ],
-"speed": 3
+"speed": 0.9,
+"smooth": true
+},
+{
+"clip": "antglow",
+"at": "Behind it",
+"in": 2.9,
+"text": [
+{
+"s": "BEHIND IT",
+"pos": [
+0.18,
+0.735
+],
+"size": "m",
+"at": "+0.3"
+},
+{
+"s": "about 30 °C",
+"pos": [
+0.18,
+0.82
+],
+"size": "l",
+"color": "#9fd8ff",
+"at": "+0.3"
+}
+],
+"speed": 0.9,
+"smooth": true,
+"move": [
+[
+0.66,
+0.5,
+1.3
+],
+[
+0.7,
+0.5,
+1.42
+]
+]
 },
 {
 "clip": "year5",
 "at": "But that is still",
-"in": 61
+"in": 62.85,
+"speed": 0.45,
+"smooth": true,
+"move": [
+[
+0.45,
+0.6,
+1.15
+],
+[
+0.45,
+0.6,
+1.22
+]
+]
 },
 {
 "clip": "arrays",
@@ -737,28 +840,53 @@
 {
 "draw": "oven",
 "at": "Think of an oven",
+"sfx": "switch",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+]
+},
+{
+"draw": "ovenWater",
+"at": "Water is packed",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+]
+},
+{
+"draw": "ovenAir",
+"at": "Hot air has far",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+],
 "sfx": "switch"
 },
 {
-"clip": "w22",
+"clip": "may24",
 "at": "Around the Sun",
-"in": 4,
-"grade": {
-"tint": "gold",
-"contrast": 1.15
-},
-"speed": 0.5,
-"smooth": true,
+"in": 5,
+"speed": 1,
 "move": [
 [
-0.4,
-0.6,
-1.2
+0.88,
+0.62,
+2.0
 ],
 [
-0.5,
+0.9,
 0.6,
-1.35
+2.2
 ]
 ]
 },
@@ -769,7 +897,14 @@
 },
 {
 "draw": "thin",
-"at": "What really heats"
+"at": "What really heats",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+]
 },
 {
 "clip": "arrays",
@@ -784,7 +919,7 @@
 {
 "clip": "alfven",
 "at": "A radio message",
-"in": 3,
+"in": 8.15,
 "text": [
 {
 "s": "8 minutes",
@@ -802,10 +937,28 @@
 {
 "draw": "sensors",
 "at": "So small light sensors",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+]
+},
+{
+"draw": "sensorsClose",
+"at": "If sunlight",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+],
 "sfx": [
 {
 "n": "scanner",
-"at": "If sunlight",
+"at": "+0.1",
 "gain": -4
 },
 {
@@ -839,34 +992,62 @@
 ]
 },
 {
-"still": "gene1",
+"clip": "launch",
 "at": "And somewhere in the crowd",
+"in": 44.5,
+"speed": 1,
 "move": [
 [
-0.45,
 0.5,
-1.0
+0.55,
+1.9
 ],
 [
-0.6,
-0.55,
-1.35
+0.5,
+0.5,
+2.1
 ]
 ]
 },
 {
 "still": "gene2",
-"at": "He was the first",
+"at": "stood Eugene",
 "move": [
 [
-0.6,
-0.5,
+0.715,
+0.41,
+1.8
+],
+[
+0.7,
+0.43,
+1.62
+]
+],
+"text": [
+{
+"s": "Eugene Parker, 2018",
+"pos": "br",
+"size": "m",
+"at": "+0.1"
+}
+]
+},
+{
+"clip": "mate",
+"at": "He was the first",
+"in": 29.6,
+"speed": 1,
+"move": [
+[
+0.45,
+0.4,
 1.0
 ],
 [
-0.68,
-0.42,
-1.25
+0.45,
+0.35,
+1.12
 ]
 ]
 },
@@ -889,8 +1070,9 @@
 },
 {
 "clip": "launch",
-"at": "05",
+"at": "05|-3.15",
 "in": 116,
+"sfx": "rumble",
 "speed": 1,
 "move": [
 [
@@ -901,75 +1083,55 @@
 [
 0.5,
 0.5,
-1.2
+1.25
 ]
-]
+],
+"fx": "dissolve"
 },
 {
-"clip": "orbit",
-"at": "Everything that leaves",
-"in": 24,
-"grade": {
-"exposure": 0.8
-},
+"clip": "launch",
+"at": "05",
+"in": 136.3,
 "speed": 1,
 "move": [
 [
-0.6,
-0.45,
-1.5
-],
-[
-0.62,
-0.46,
-1.6
-]
-]
-},
-{
-"clip": "orbit",
-"at": "To fall inwards",
-"in": 210,
-"grade": {
-"exposure": 0.8
-},
-"speed": 3,
-"move": [
-[
-0.45,
-0.4,
-1.5
-],
-[
 0.5,
-0.45,
-1.6
+0.42,
+1.2
+],
+[
+0.52,
+0.42,
+1.35
 ]
 ]
 },
 {
-"clip": "arrays",
-"at": "So it flew past Venus",
-"in": 8.2,
+"draw": "orbitMiss",
+"at": "Everything that leaves",
 "text": [
 {
-"s": "7 × Venus",
+"s": "Drawing",
 "pos": "bl",
-"size": "m",
-"at": "seven times"
+"size": "s"
 }
-],
-"speed": 0.7,
-"smooth": true
+]
 },
 {
-"clip": "antglow",
-"at": "On the way",
-"in": 3
+"draw": "orbitFall",
+"at": "To fall inwards",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+],
+"sfx": "whoosh"
 },
 {
 "clip": "venusgif",
-"at": "This is the night side",
+"at": "So it flew past Venus",
 "in": 0,
 "grade": {
 "tint": "gold",
@@ -977,120 +1139,97 @@
 },
 "text": [
 {
-"s": "Venus, night side",
+"s": "7 × Venus",
 "pos": "bl",
-"size": "m",
-"at": "+0.4"
+"size": "l",
+"at": "+1.1"
 }
 ],
 "sfx": "sub_drop",
 "speed": 0.38,
 "move": [
 [
-0.5,
+0.43,
 0.45,
-1.0
+1.18
 ],
 [
-0.5,
+0.42,
 0.45,
-1.06
+1.24
 ]
 ]
 },
 {
-"still": "venus0",
-"at": "But the ground is so hot",
+"clip": "venusgif",
+"at": "and Venus took",
+"in": 1.35,
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"speed": 0.35,
 "move": [
 [
-0.6,
-0.4,
+0.35,
+0.5,
+1.15
+],
+[
+0.45,
+0.5,
 1.3
-],
-[
-0.5,
-0.4,
-1.1
 ]
-],
-"grade": {
-"tint": "ember",
-"contrast": 1.15
-}
-},
-{
-"still": "venus0",
-"at": "The dark patches",
-"move": [
-[
-0.5,
-0.5,
-1.0
-],
-[
-0.4,
-0.55,
-1.2
-]
-],
-"grade": {
-"tint": "ember",
-"contrast": 1.15
-},
-"mark": [
-{
-"kind": "ring",
-"x": 0.195,
-"y": 0.42,
-"r": 0.08,
-"side": "r",
-"text": "cooler highlands",
-"at": "+0.3"
-}
 ]
 },
 {
 "clip": "swing",
-"at": "And after each pass",
+"at": "05b|-0.7",
 "in": 5,
 "sfx": "riser"
 },
 {
 "clip": "w8w",
 "at": "06",
-"in": 0,
+"in": 0.6,
 "grade": {
 "tint": "gold",
-"contrast": 1.5,
-"exposure": -0.35
+"contrast": 1.05,
+"exposure": -0.55
 },
 "text": [
 {
 "s": "28 April 2021",
 "pos": "bl",
 "size": "m",
-"at": "+0.3"
+"at": "+0.2"
 }
 ],
-"speed": 0.3,
+"speed": 0.14,
 "smooth": true,
 "move": [
 [
-0.4,
+0.69,
 0.5,
-1.0
+1.24
 ],
 [
+0.7,
 0.5,
-0.5,
-1.08
+1.32
 ]
 ]
 },
 {
 "clip": "alfven",
+"at": "it crossed a border",
+"in": 10.6,
+"speed": 1
+},
+{
+"clip": "alfven",
 "at": "Thirteen million",
-"in": 13.5,
+"in": 13.4,
 "text": [
 {
 "s": "13 million km",
@@ -1098,7 +1237,25 @@
 "size": "num",
 "at": "+0.1"
 }
+],
+"speed": 1,
+"move": [
+[
+0.62,
+0.42,
+1.3
+],
+[
+0.6,
+0.42,
+1.4
 ]
+]
+},
+{
+"clip": "year5",
+"at": "the Suns magnetism",
+"in": 128.5
 },
 {
 "clip": "alfven",
@@ -1116,97 +1273,124 @@
 1.0
 ],
 [
-0.5,
-0.47,
-1.25
+0.6,
+0.36,
+1.75
 ]
 ],
 "fx": "dip"
 },
 {
-"still": "corona",
-"at": "Those rays",
-"move": [
-[
-0.6,
-0.4,
-1.7
-],
-[
-0.62,
-0.35,
-2.0
-]
-]
-},
-{
-"clip": "w9w",
+"clip": "uturn",
 "at": "And this is what they",
-"in": 0.5,
+"in": 29.17,
 "grade": {
 "tint": "gold",
-"contrast": 1.5,
-"exposure": -0.35
+"contrast": 1.15
 },
+"text": [
+{
+"s": "Another pass, 2024. Colour added",
+"pos": "bl",
+"size": "s",
+"at": "+0.2"
+}
+],
+"mark": [
+{
+"kind": "ring",
+"x": 0.17,
+"y": 0.72,
+"r": 0.085,
+"side": "r",
+"color": "white",
+"text": "streamer",
+"at": "+0.4"
+}
+],
 "sfx": "whoosh",
-"speed": 0.25,
+"speed": 0.38,
 "smooth": true,
 "move": [
 [
-0.35,
-0.5,
-1.05
+0.42,
+0.6,
+1.0
 ],
 [
-0.35,
-0.5,
+0.36,
+0.66,
 1.2
 ]
 ]
 },
 {
 "clip": "uturn",
-"at": "Some slide by",
-"in": 29,
+"at": "06b|-2.9",
+"in": 14.95,
 "grade": {
 "tint": "gold",
 "contrast": 1.15
 },
-"speed": 1.2,
+"speed": 0.6,
+"smooth": true,
 "move": [
 [
-0.45,
-0.55,
-1.0
+0.4,
+0.3,
+1.25
 ],
 [
-0.45,
-0.6,
-1.15
+0.4,
+0.42,
+1.1
+]
+]
+},
+{
+"clip": "uturn",
+"at": "Some slide by",
+"in": 24.1,
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"speed": 0.55,
+"smooth": true,
+"move": [
+[
+0.36,
+0.24,
+1.55
+],
+[
+0.36,
+0.72,
+1.55
 ]
 ]
 },
 {
 "clip": "w9w",
 "at": "The Milky Way",
-"in": 2.6,
+"in": 2.95,
 "grade": {
 "tint": "gold",
-"contrast": 1.5,
-"exposure": -0.35
+"contrast": 1.05,
+"exposure": -0.55
 },
 "speed": 0.4,
 "smooth": true,
 "move": [
 [
-0.68,
-0.45,
-1.15
+0.7,
+0.5,
+1.24
 ],
 [
-0.7,
-0.45,
-1.25
+0.71,
+0.5,
+1.32
 ]
 ]
 },
@@ -1220,34 +1404,15 @@
 1.05
 ],
 [
-0.4,
-0.32,
-1.5
-]
-],
-"grade": {
-"tint": "steel",
-"contrast": 1.1
-}
-},
-{
-"still": "earth21",
-"at": "This one is Jupiter",
-"move": [
-[
-0.4,
-0.32,
-1.5
-],
-[
 0.37,
 0.29,
-1.9
+1.8
 ]
 ],
 "grade": {
 "tint": "steel",
-"contrast": 1.1
+"contrast": 1.1,
+"exposure": 0.7
 },
 "mark": [
 {
@@ -1257,7 +1422,7 @@
 "r": 0.018,
 "side": "l",
 "text": "Jupiter",
-"at": "+0.1"
+"at": "This one is Jupiter"
 },
 {
 "kind": "ring",
@@ -1298,28 +1463,31 @@
 "sfx": "hit_orch"
 },
 {
-"still": "fan18",
-"at": "07",
-"move": [
-[
-0.6,
-0.5,
-1.35
-],
-[
-0.5,
-0.5,
-1.0
-]
-],
+"clip": "uturn",
+"at": "07|-2.6",
+"in": 4.6,
 "grade": {
 "tint": "ember",
 "contrast": 1.15
-}
+},
+"speed": 0.8,
+"smooth": true,
+"move": [
+[
+0.45,
+0.55,
+1.05
+],
+[
+0.5,
+0.55,
+1.18
+]
+]
 },
 {
 "still": "earth21",
-"at": "The first suspects",
+"at": "07",
 "move": [
 [
 0.6,
@@ -1329,22 +1497,22 @@
 [
 0.65,
 0.6,
-1.5
+1.6
 ]
 ],
 "grade": {
 "tint": "steel",
-"contrast": 1.1
+"contrast": 1.1,
+"exposure": 0.9
 },
 "text": [
 {
 "s": "Stars?",
 "pos": "bl",
 "size": "l",
-"at": "+0.3"
+"at": "The first suspects|+0.3"
 }
-],
-"fx": "dissolve"
+]
 },
 {
 "clip": "cmegif",
@@ -1352,27 +1520,26 @@
 "in": 5.4,
 "grade": {
 "tint": "steel",
-"exposure": 1.1
+"exposure": 1.6
 },
 "speed": 0.4,
-"smooth": true,
 "move": [
 [
-0.6,
+0.5,
 0.5,
 1.1
 ],
 [
-0.65,
+0.55,
 0.5,
-1.15
+1.18
 ]
 ]
 },
 {
-"clip": "cme12",
+"clip": "year5",
 "at": "The next are particles",
-"in": 35,
+"in": 231.3,
 "text": [
 {
 "s": "Particles from the Sun?",
@@ -1421,21 +1588,30 @@
 "tint": "gold",
 "contrast": 1.15
 },
-"mark": [
+"text": [
 {
-"kind": "arrow",
-"x": 0.07,
-"y": 0.45,
-"r": 0.02,
-"from": 0,
-"text": "all from here",
-"at": "all came from"
+"s": "Colour added",
+"pos": "bl",
+"size": "s",
+"at": "+0.2"
 }
 ]
 },
 {
+"draw": "fanArrow",
+"at": "as if they all",
+"text": [
+{
+"s": "Colour and shield drawn in",
+"pos": "br",
+"size": "s"
+}
+],
+"sfx": "whoosh"
+},
+{
 "clip": "antglow",
-"at": "And in that direction",
+"at": "sits the probes",
 "in": 3.8
 },
 {
@@ -1448,9 +1624,9 @@
 1.0
 ],
 [
-0.4,
-0.4,
-1.3
+0.35,
+0.42,
+1.35
 ]
 ],
 "grade": {
@@ -1461,9 +1637,11 @@
 "mark": [
 {
 "kind": "ring",
-"x": 0.33,
-"y": 0.33,
-"r": 0.1,
+"x": 0.3,
+"y": 0.38,
+"r": 0.13,
+"color": "white",
+"text": "bent",
 "at": "Some scratches bend"
 }
 ]
@@ -1486,21 +1664,32 @@
 "grade": {
 "tint": "gold",
 "contrast": 1.15
+},
+"mark": [
+{
+"kind": "ring",
+"x": 0.322,
+"y": 0.934,
+"r": 0.06,
+"color": "white",
+"text": "flickering",
+"at": "+0.2"
 }
+]
 },
 {
 "still": "bend18",
 "at": "And many are blurred",
 "move": [
 [
-0.7,
-0.45,
-1.5
-],
-[
-0.75,
+0.72,
 0.45,
 1.6
+],
+[
+0.32,
+0.7,
+1.5
 ]
 ],
 "grade": {
@@ -1510,12 +1699,21 @@
 },
 {
 "draw": "chips",
-"at": "From that blur"
+"at": "Not millions",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+]
 },
 {
 "clip": "whoosh",
 "at": "08",
-"in": 4.6
+"in": 4.0,
+"speed": 0.6,
+"smooth": true
 },
 {
 "still": "hit18a",
@@ -1527,14 +1725,15 @@
 1.0
 ],
 [
-0.45,
-0.45,
-1.15
+0.36,
+0.5,
+1.25
 ]
 ],
 "grade": {
 "tint": "gold",
-"contrast": 1.15
+"contrast": 1.15,
+"exposure": 0.8
 },
 "text": [
 {
@@ -1542,37 +1741,21 @@
 "pos": "tl",
 "size": "m",
 "at": "+0.2"
+},
+{
+"s": "Colour added, brightness adjusted",
+"pos": "tr",
+"size": "s",
+"at": "+0.2"
+},
+{
+"s": "00:25",
+"pos": "br",
+"size": "num",
+"at": "Twenty-five minutes"
 }
 ],
 "fx": "dip"
-},
-{
-"still": "hit18a",
-"at": "Twenty-five minutes",
-"move": [
-[
-0.35,
-0.45,
-1.2
-],
-[
-0.3,
-0.5,
-1.35
-]
-],
-"grade": {
-"tint": "gold",
-"contrast": 1.15
-},
-"text": [
-{
-"s": "00:25",
-"pos": "bl",
-"size": "num",
-"at": "+0.1"
-}
-]
 },
 {
 "clip": "antglow",
@@ -1580,10 +1763,10 @@
 "in": 1,
 "text": [
 {
-"s": "00:33:17",
+"s": "00:33",
 "pos": "bl",
 "size": "num",
-"at": "feel a sudden"
+"at": "+0.3"
 }
 ],
 "sfx": [
@@ -1607,23 +1790,15 @@
 ]
 },
 {
-"still": "streakfig",
+"draw": "jolt",
 "at": "And about ten seconds",
-"move": [
-[
-0.2,
-0.085,
-2.65
+"text": [
+{
+"s": "Drawing after Malaspina et al. 2022, CC BY 4.0",
+"pos": "bl",
+"size": "s"
+}
 ],
-[
-0.23,
-0.085,
-2.75
-]
-],
-"grade": {
-"exposure": -0.9
-},
 "sfx": "riser"
 },
 {
@@ -1631,25 +1806,31 @@
 "at": "and takes this",
 "move": [
 [
-0.45,
-0.45,
+0.5,
+0.5,
 1.0
 ],
 [
-0.3,
-0.42,
-1.3
+0.36,
+0.5,
+1.25
 ]
 ],
 "grade": {
-"tint": "ember",
+"tint": "gold",
 "contrast": 1.15
 },
 "fx": "flash",
 "text": [
 {
-"s": "00:33:25",
-"pos": "bl",
+"s": "Colour added, brightness adjusted",
+"pos": "tr",
+"size": "s",
+"at": "+0.2"
+},
+{
+"s": "00:33",
+"pos": "br",
 "size": "num",
 "at": "+0.3"
 }
@@ -1657,28 +1838,55 @@
 "sfx": "boom"
 },
 {
-"still": "hit18c",
-"at": "Another eight minutes",
+"still": "hit18b",
+"at": "Bright lines",
 "move": [
 [
-0.4,
-0.45,
-1.05
+0.72,
+0.62,
+1.75
 ],
 [
-0.35,
-0.45,
-1.2
+0.4,
+0.55,
+1.5
 ]
 ],
 "grade": {
 "tint": "gold",
 "contrast": 1.15
+}
+},
+{
+"still": "hit18c",
+"at": "Another eight minutes",
+"move": [
+[
+0.5,
+0.5,
+1.0
+],
+[
+0.36,
+0.5,
+1.25
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 0.8
 },
 "text": [
 {
+"s": "Colour added, brightness adjusted",
+"pos": "tr",
+"size": "s",
+"at": "+0.1"
+},
+{
 "s": "00:41",
-"pos": "bl",
+"pos": "br",
 "size": "num",
 "at": "+0.1"
 }
@@ -1714,6 +1922,13 @@
 {
 "draw": "grain",
 "at": "and most of these grains",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+],
 "sfx": [
 {
 "n": "boom",
@@ -1742,27 +1957,24 @@
 }
 },
 {
-"clip": "uturn",
+"still": "bend18",
 "at": "That is what",
-"in": 4.6,
+"move": [
+[
+0.6,
+0.6,
+1.4
+],
+[
+0.45,
+0.45,
+1.05
+]
+],
 "grade": {
 "tint": "gold",
 "contrast": 1.15
-},
-"speed": 0.8,
-"smooth": true,
-"move": [
-[
-0.55,
-0.4,
-1.05
-],
-[
-0.6,
-0.4,
-1.2
-]
-]
+}
 },
 {
 "still": "hit18b",
@@ -1780,7 +1992,7 @@
 ]
 ],
 "grade": {
-"tint": "ember",
+"tint": "gold",
 "contrast": 1.15
 },
 "sfx": "braam_soft"
@@ -1808,87 +2020,13 @@
 "fx": "zoom"
 },
 {
-"still": "bend18",
+"still": "day21b",
 "at": "They look like bullets",
 "move": [
 [
-0.6,
-0.6,
-1.4
-],
-[
-0.45,
-0.45,
-1.05
-]
-],
-"grade": {
-"tint": "gold",
-"contrast": 1.15
-}
-},
-{
-"clip": "uturn",
-"at": "Most of them drift",
-"in": 12.9,
-"grade": {
-"tint": "gold",
-"contrast": 1.15
-},
-"speed": 0.6,
-"smooth": true,
-"move": [
-[
-0.65,
-0.55,
-1.3
-],
-[
-0.7,
-0.55,
-1.45
-]
-]
-},
-{
-"still": "fan19b",
-"at": "The camera just kept",
-"move": [
-[
 0.3,
-0.35,
+0.75,
 1.6
-],
-[
-0.6,
-0.35,
-1.5
-]
-],
-"grade": {
-"tint": "gold",
-"contrast": 1.15
-}
-},
-{
-"draw": "trackers",
-"at": "09",
-"sfx": [
-{
-"n": "error_beep",
-"at": "lost their bearings",
-"gain": -4
-}
-]
-},
-{
-"still": "day21b",
-"at": "Probably there was",
-"move": [
-[
-0.3,
-0.4,
-1.5
 ],
 [
 0.5,
@@ -1897,7 +2035,106 @@
 ]
 ],
 "grade": {
+"tint": "gold",
+"contrast": 1.15
+}
+},
+{
+"still": "bend18a",
+"at": "Most of them drift",
+"move": [
+[
+0.3,
+0.5,
+1.5
+],
+[
+0.4,
+0.5,
+1.2
+]
+],
+"grade": {
 "tint": "ember",
+"contrast": 1.15
+}
+},
+{
+"still": "fan18b",
+"at": "09|-1.9",
+"move": [
+[
+0.3,
+0.8,
+1.5
+],
+[
+0.35,
+0.75,
+1.3
+]
+],
+"grade": {
+"tint": "steel",
+"contrast": 1.1,
+"exposure": 0.8
+}
+},
+{
+"still": "fan19b",
+"at": "09",
+"move": [
+[
+0.3,
+0.35,
+1.6
+],
+[
+0.55,
+0.35,
+1.4
+]
+],
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+}
+},
+{
+"draw": "trackers",
+"at": "The probe finds",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+],
+"sfx": [
+{
+"n": "error_beep",
+"at": "lost their bearings|-0.4",
+"gain": -4
+}
+]
+},
+{
+"still": "hit18b",
+"at": "Probably there was",
+"move": [
+[
+0.45,
+0.65,
+1.5
+],
+[
+0.35,
+0.45,
+1.1
+]
+],
+"grade": {
+"tint": "gold",
 "contrast": 1.15
 }
 },
@@ -1920,27 +2157,47 @@
 ]
 },
 {
-"clip": "arrays",
+"clip": "cmegif",
 "at": "Within minutes",
-"in": 4,
-"speed": 1,
+"in": 4.6,
+"grade": {
+"tint": "steel",
+"exposure": 1.6
+},
+"speed": 0.5,
 "move": [
 [
+0.54,
 0.5,
-0.5,
-1.1
+1.18
 ],
 [
+0.55,
 0.5,
-0.5,
-1.2
+1.26
 ]
 ]
 },
 {
-"clip": "alfven",
+"still": "day21a",
 "at": "In its first eight",
-"in": 19,
+"move": [
+[
+0.4,
+0.5,
+1.0
+],
+[
+0.6,
+0.5,
+1.25
+]
+],
+"grade": {
+"tint": "steel",
+"contrast": 1.1,
+"exposure": 0.6
+},
 "text": [
 {
 "s": "12 dropouts",
@@ -1951,27 +2208,24 @@
 ]
 },
 {
-"clip": "w22",
+"still": "bend18",
 "at": "But the dust kept",
-"in": 4.9,
-"grade": {
-"tint": "ember",
-"contrast": 1.15
-},
-"speed": 0.4,
-"smooth": true,
 "move": [
 [
-0.5,
-0.45,
-1.0
+0.7,
+0.6,
+1.5
 ],
 [
 0.45,
-0.45,
-1.15
+0.5,
+1.1
 ]
-]
+],
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+}
 },
 {
 "compare": [
@@ -2019,42 +2273,52 @@
 "sfx": "whoosh"
 },
 {
-"still": "bend18",
+"clip": "mate",
 "at": "The laboratory that",
-"move": [
-[
-0.35,
-0.75,
-1.5
-],
-[
-0.5,
-0.55,
-1.1
-]
-],
-"grade": {
-"tint": "ember",
-"contrast": 1.15
-}
+"in": 40,
+"speed": 2.2
 },
 {
 "clip": "year5",
 "at": "10",
-"in": 222,
+"in": 223.7,
 "text": [
 {
-"s": "5 September 2022",
+"s": "Ultraviolet light, false colour",
 "pos": "bl",
-"size": "m",
-"at": "In September"
+"size": "s",
+"at": "+0.2"
 }
 ]
 },
 {
 "clip": "cme12",
 "at": "The Sun threw out",
-"in": 38,
+"in": 20.4,
+"text": [
+{
+"s": "An earlier eruption, 2012",
+"pos": [
+0.19,
+0.86
+],
+"size": "m",
+"at": "+0.2"
+}
+],
+"speed": 1,
+"move": [
+[
+0.5,
+0.5,
+1.0
+],
+[
+0.46,
+0.5,
+1.06
+]
+],
 "fx": "flash"
 },
 {
@@ -2077,74 +2341,61 @@
 ]
 },
 {
-"clip": "e13o",
+"clip": "cmegif",
 "at": "This is the view",
-"in": 16.9,
+"in": 0.05,
 "grade": {
 "tint": "gold",
-"contrast": 0.95,
-"exposure": -0.5
+"contrast": 1.05,
+"exposure": 0.2
 },
+"text": [
+{
+"s": "5 September 2022",
+"pos": "bl",
+"size": "m",
+"at": "+0.2"
+}
+],
 "sfx": "collapse",
 "speed": 0.5,
-"smooth": true,
 "move": [
 [
-0.48,
 0.5,
-1.04
+0.5,
+1.1
 ],
 [
-0.45,
-0.5,
-1.12
+0.48,
+0.55,
+1.22
 ]
 ]
 },
 {
-"clip": "cmegif",
-"at": "The storm rolled",
-"in": 0.9,
-"grade": {
-"tint": "ember",
-"contrast": 1.7,
-"exposure": -0.3
-},
-"speed": 0.4,
-"smooth": true,
-"move": [
-[
-0.5,
-0.55,
-1.0
-],
-[
-0.45,
-0.6,
-1.15
-]
-]
+"clip": "arrays",
+"at": "and the probe came out",
+"in": 10
 },
 {
 "clip": "cmegif",
 "at": "And in the pictures",
-"in": 3.6,
+"in": 5.2,
 "grade": {
 "tint": "gold",
-"exposure": 0.8
+"exposure": 2.1
 },
-"speed": 0.7,
-"smooth": true,
+"speed": 0.55,
 "move": [
 [
-0.5,
-0.5,
-1.0
+0.62,
+0.6,
+1.25
 ],
 [
-0.55,
-0.5,
-1.1
+0.66,
+0.6,
+1.4
 ]
 ]
 },
@@ -2168,42 +2419,72 @@
 ]
 },
 {
-"clip": "phoenix",
+"clip": "decade",
 "at": "Scientists had predicted",
-"in": 70
+"in": 84,
+"speed": 1,
+"move": [
+[
+0.5,
+0.45,
+1.3
+],
+[
+0.5,
+0.45,
+1.45
+]
+]
 },
 {
 "clip": "cmegif",
 "at": "But new dust",
-"in": 8.2,
+"in": 8.8,
 "grade": {
 "tint": "gold",
 "contrast": 1.15
 },
-"speed": 0.6,
-"smooth": true,
+"speed": 0.45,
 "move": [
 [
 0.5,
-0.5,
-1.0
+0.55,
+1.1
 ],
 [
 0.5,
-0.55,
-1.12
+0.6,
+1.2
 ]
 ]
 },
 {
-"clip": "swing",
+"clip": "w8w",
 "at": "The road to",
-"in": 6
+"in": 2.1,
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+},
+"speed": 0.3,
+"smooth": true,
+"move": [
+[
+0.7,
+0.5,
+1.25
+],
+[
+0.7,
+0.5,
+1.34
+]
+]
 },
 {
 "clip": "appr",
 "at": "11",
-"in": 2
+"in": 0
 },
 {
 "clip": "whoosh",
@@ -2225,46 +2506,66 @@
 "text": [
 {
 "s": "6.1 million km",
-"pos": "bl",
+"pos": [
+0.335,
+0.74
+],
 "size": "num",
 "at": "+0.1"
+},
+{
+"s": "3.8 million miles",
+"pos": [
+0.222,
+0.87
+],
+"size": "l",
+"at": "three point eight"
 }
 ],
 "fx": "whip"
 },
 {
-"clip": "uturn",
+"clip": "meltart",
 "at": "Almost seven hundred",
-"in": 10,
-"grade": {
-"tint": "ember",
-"contrast": 1.15
-},
+"in": 139.5,
 "text": [
 {
 "s": "{} km/h",
 "size": "num",
-"pos": "bl",
-"at": "+0.1",
+"pos": [
+0.335,
+0.74
+],
+"at": "+0.05",
 "count": {
-"from": 0,
-"to": 690000,
-"dur": 1.6
+"from": 300000,
+"to": 692000,
+"dur": 0.55
 }
+},
+{
+"s": "430,000 mph",
+"pos": [
+0.187,
+0.87
+],
+"size": "l",
+"at": "+0.6"
 }
 ],
 "sfx": "whoosh_big",
-"speed": 3,
+"speed": 1.3,
 "move": [
 [
-0.45,
+0.5,
 0.5,
 1.0
 ],
 [
+0.45,
 0.5,
-0.5,
-1.15
+1.1
 ]
 ]
 },
@@ -2318,17 +2619,77 @@
 {
 "clip": "beacon",
 "at": "the team was",
-"in": 30
+"in": 31.3
 },
 {
 "clip": "beacon",
 "at": "b1",
-"in": 57
+"in": 56.6,
+"text": [
+{
+"s": "\"Yes, Nick.",
+"pos": [
+0.5,
+0.86
+],
+"size": "l",
+"at": "+0.15",
+"until": "+1.15"
+},
+{
+"s": "I believe we do have detection",
+"pos": [
+0.5,
+0.86
+],
+"size": "l",
+"at": "+1.25"
+}
+]
+},
+{
+"clip": "beacon",
+"at": "b1|+2.95",
+"in": 59.55,
+"text": [
+{
+"s": "of beacon tone one.\"",
+"pos": [
+0.5,
+0.86
+],
+"size": "l",
+"at": "+0.3"
+}
+],
+"speed": 1,
+"move": [
+[
+0.45,
+0.55,
+1.45
+],
+[
+0.5,
+0.55,
+1.55
+]
+]
+},
+{
+"clip": "beacon",
+"at": "b1|+5.0",
+"in": 61.6
+},
+{
+"clip": "beacon",
+"at": "b1|+9.3",
+"in": 69.6
 },
 {
 "clip": "beacon",
 "at": "12",
-"in": 73.5
+"in": 88.9
 },
 {
 "clip": "w22",
@@ -2359,9 +2720,17 @@
 "at": "Here several eruptions",
 "in": 2,
 "grade": {
-"tint": "ember",
+"tint": "gold",
 "contrast": 1.15
 },
+"text": [
+{
+"s": "Colour added",
+"pos": "bl",
+"size": "s",
+"at": "+0.2"
+}
+],
 "speed": 0.5,
 "smooth": true,
 "move": [
@@ -2380,7 +2749,7 @@
 {
 "clip": "uturn",
 "at": "And after one storm",
-"in": 2,
+"in": 2.6,
 "grade": {
 "tint": "gold",
 "contrast": 1.15
@@ -2388,12 +2757,12 @@
 "speed": 1.2,
 "move": [
 [
-0.4,
-0.5,
+0.35,
+0.55,
 1.0
 ],
 [
-0.35,
+0.45,
 0.5,
 1.15
 ]
@@ -2401,72 +2770,149 @@
 },
 {
 "clip": "uturn",
-"at": "Blobs of gas",
-"in": 20,
+"at": "the camera caught",
+"in": 27.37,
 "grade": {
 "tint": "gold",
 "contrast": 1.15
 },
-"speed": 1.2,
+"mark": [
+{
+"kind": "arrow",
+"x": 0.145,
+"y": 0.503,
+"r": 0.012,
+"from": 0,
+"at": "+0.4",
+"color": "white"
+}
+],
+"text": [
+{
+"s": "falling back",
+"pos": [
+0.455,
+0.505
+],
+"size": "m",
+"at": "+0.5"
+}
+],
+"speed": 0.72,
+"smooth": true,
 "move": [
 [
-0.35,
-0.45,
-1.3
+0.36,
+0.5,
+1.4
 ],
 [
 0.3,
-0.45,
-1.5
+0.5,
+1.65
 ]
 ]
 },
 {
+"draw": "inflow",
+"at": "Blobs of gas",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+],
+"sfx": "whoosh"
+},
+{
 "clip": "rain",
-"at": "The Sun does not",
+"at": "12b|-0.6",
 "in": 110,
+"text": [
+{
+"s": "Ultraviolet light, false colour",
+"pos": "bl",
+"size": "s",
+"at": "+0.2"
+}
+],
 "speed": 2
 },
 {
 "clip": "phoenix",
 "at": "And when that gas",
-"in": 95
+"in": 96.7
 },
 {
 "draw": "degrees",
-"at": "That can turn"
+"at": "That can turn",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+]
 },
 {
 "still": "gene0",
 "at": "Eugene Parker did not",
 "move": [
 [
-0.5,
-0.45,
-1.0
+0.455,
+0.505,
+3.05
 ],
 [
-0.47,
+0.455,
 0.5,
-1.35
+3.3
 ]
+],
+"text": [
+{
+"s": "Eugene Parker, 2018",
+"pos": "br",
+"size": "m",
+"at": "+0.1"
+}
 ]
 },
 {
-"still": "gene2",
+"still": "hit18c",
 "at": "But he had seen",
 "move": [
 [
-0.68,
-0.4,
-1.4
+0.36,
+0.42,
+1.25
 ],
 [
-0.6,
-0.5,
-1.05
+0.45,
+0.45,
+1.0
 ]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 0.8
+},
+"text": [
+{
+"s": "Picture from 2018",
+"pos": "bl",
+"size": "m",
+"at": "+0.2"
+}
 ]
+},
+{
+"clip": "alfven",
+"at": "from inside the wind",
+"in": 42,
+"speed": 1
 },
 {
 "still": "chip",
@@ -2486,9 +2932,9 @@
 "fx": "dissolve"
 },
 {
-"clip": "may24",
+"clip": "swing",
 "at": "On the first of December",
-"in": 3,
+"in": 0.5,
 "text": [
 {
 "s": "Pass 30",
@@ -2497,106 +2943,114 @@
 "at": "thirtieth"
 }
 ],
-"speed": 1,
+"speed": 1
+},
+{
+"draw": "orbitLoop",
+"at": "Every three months",
+"text": [
+{
+"s": "Drawing",
+"pos": "bl",
+"size": "s"
+}
+]
+},
+{
+"still": "day21b",
+"at": "takes a few more hits",
 "move": [
 [
-0.6,
-0.5,
-1.2
-],
-[
-0.55,
+0.4,
 0.5,
 1.3
+],
+[
+0.45,
+0.5,
+1.1
 ]
-]
-},
-{
-"clip": "swing",
-"at": "Every three months",
-"in": 3
-},
-{
-"clip": "uturn",
-"at": "takes a few more hits",
-"in": 22.5,
+],
 "grade": {
 "tint": "ember",
 "contrast": 1.15
+}
 },
-"speed": 0.9,
-"smooth": true,
+{
+"still": "curl21",
+"at": "and films its own",
 "move": [
 [
-0.5,
-0.5,
-1.0
+0.35,
+0.4,
+1.3
 ],
 [
-0.45,
+0.55,
 0.5,
 1.1
 ]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 0.7
+}
+},
+{
+"still": "fan18b",
+"at": "with the Milky Way",
+"move": [
+[
+0.62,
+0.5,
+1.7
+],
+[
+0.6,
+0.5,
+1.45
 ]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 1.5
+}
 },
 {
 "clip": "uturn",
-"at": "and films its own",
-"in": 4.7,
+"at": "end|+0.3",
+"in": 8.6,
 "grade": {
 "tint": "gold",
 "contrast": 1.15
 },
-"speed": 0.7,
-"smooth": true,
+"speed": 1,
 "move": [
 [
-0.5,
-0.4,
+0.45,
+0.55,
 1.0
 ],
 [
-0.55,
-0.4,
-1.1
-]
-]
-},
-{
-"clip": "w9w",
-"at": "with the Milky Way",
-"in": 2.4,
-"grade": {
-"tint": "gold",
-"contrast": 1.5,
-"exposure": -0.35
-},
-"speed": 0.25,
-"smooth": true,
-"move": [
-[
-0.65,
-0.45,
+0.38,
+0.6,
 1.15
-],
-[
-0.68,
-0.45,
-1.22
 ]
 ]
 },
 {
-"clip": "uturn",
-"at": "end",
-"in": 24,
+"clip": "w22",
+"at": "+5",
+"in": 2.4,
 "grade": {
 "tint": "gold",
 "contrast": 1.15
 },
 "credits": true,
 "fx": "dissolve",
-"speed": 0.7,
+"speed": 0.2,
 "smooth": true,
 "move": [
 [
@@ -2605,9 +3059,9 @@
 1.0
 ],
 [
-0.4,
 0.5,
-1.15
+0.5,
+1.12
 ]
 ]
 }

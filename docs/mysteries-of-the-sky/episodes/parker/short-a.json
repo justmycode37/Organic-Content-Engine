@@ -12,23 +12,23 @@
 "shots": [
 {
 "clip": "uturn",
-"in": 22.3,
+"in": 6.0,
 "at": "01",
 "speed": 1,
 "move": [
 [
-0.45,
 0.5,
-1.0
+0.45,
+1.05
 ],
 [
-0.5,
-0.5,
+0.55,
+0.45,
 1.1
 ]
 ],
 "grade": {
-"tint": "gold",
+"tint": "ember",
 "contrast": 1.15
 },
 "sfx": "boom",
@@ -70,10 +70,20 @@
 ]
 ],
 "grade": {
-"tint": "ember",
+"tint": "gold",
 "contrast": 1.15
 },
-"sfx": "whoosh_big"
+"sfx": "whoosh_big",
+"text": [
+{
+"s": "Colour added",
+"pos": [
+0.2,
+0.585
+],
+"size": "s"
+}
+]
 },
 {
 "clip": "pull",
@@ -113,30 +123,37 @@
 "sfx": "whoosh"
 },
 {
-"clip": "antglow",
-"in": 0,
+"clip": "meltart",
+"in": 139.5,
 "at": "On the way in",
-"speed": 1,
+"speed": 0.8,
+"smooth": true,
 "move": [
 [
-0.75,
-0.45,
+0.43,
+0.5,
 1.0
 ],
 [
-0.7,
-0.45,
-1.1
+0.39,
+0.5,
+1.0
 ]
 ]
-},
-{
-"at": "Most of the grains",
-"draw": "grain"
 },
 {
 "at": "But at that speed",
 "draw": "hit",
+"text": [
+{
+"s": "Drawing",
+"pos": [
+0.2,
+0.56
+],
+"size": "s"
+}
+],
 "sfx": [
 {
 "n": "boom",
@@ -182,7 +199,7 @@
 "grade": {
 "tint": "gold",
 "contrast": 1.15,
-"exposure": 0.7
+"exposure": 1.5
 }
 },
 {
@@ -210,18 +227,18 @@
 "at": "This picture was taken",
 "move": [
 [
-0.5,
-0.6,
-1.5
+0.35,
+0.42,
+1.25
 ],
 [
-0.3,
+0.33,
 0.42,
-1.0
+1.36
 ]
 ],
 "grade": {
-"tint": "ember",
+"tint": "gold",
 "contrast": 1.15
 },
 "sfx": "hit_orch",
@@ -232,8 +249,16 @@
 0.5,
 0.14
 ],
-"size": "m",
+"size": "l",
 "at": "+0.2"
+},
+{
+"s": "Colour added, brightness adjusted",
+"pos": [
+0.36,
+0.585
+],
+"size": "s"
 }
 ]
 },
@@ -243,18 +268,19 @@
 "move": [
 [
 0.35,
-0.45,
-1.0
+0.42,
+1.25
 ],
 [
-0.4,
-0.45,
-1.15
+0.33,
+0.42,
+1.36
 ]
 ],
 "grade": {
 "tint": "gold",
-"contrast": 1.15
+"contrast": 1.15,
+"exposure": 0.8
 },
 "text": [
 {
@@ -263,37 +289,22 @@
 0.5,
 0.14
 ],
-"size": "m",
+"size": "l",
 "at": "+0.2"
-}
-]
 },
 {
-"clip": "uturn",
-"in": 4.7,
-"at": "The probe has taken",
-"speed": 0.7,
-"smooth": true,
-"move": [
-[
-0.6,
-0.4,
-1.0
+"s": "Colour added, brightness adjusted",
+"pos": [
+0.36,
+0.585
 ],
-[
-0.65,
-0.4,
-1.1
-]
-],
-"grade": {
-"tint": "gold",
-"contrast": 1.15
+"size": "s"
 }
+]
 },
 {
 "still": "fan19b",
-"at": "hits like that",
+"at": "The probe has taken",
 "move": [
 [
 0.3,
@@ -301,15 +312,26 @@
 1.0
 ],
 [
-0.4,
 0.42,
-1.15
+0.42,
+1.25
 ]
 ],
 "grade": {
 "tint": "ember",
 "contrast": 1.15
+},
+"text": [
+{
+"s": "Only the bigger hits",
+"pos": [
+0.5,
+0.14
+],
+"size": "l",
+"at": "hits like that"
 }
+]
 },
 {
 "clip": "swing",
@@ -338,7 +360,7 @@
 [
 0.4,
 0.6,
-1.0
+1.05
 ],
 [
 0.5,
