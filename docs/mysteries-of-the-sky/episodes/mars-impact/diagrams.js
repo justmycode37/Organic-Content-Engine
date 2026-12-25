@@ -5,6 +5,7 @@ const SLOW = [2,-1,-3,-2,-1,0,3,3,0,-2,-2,0,-1,-1,1,1,-1,-1,2,4,0,-5,-6,-2,4,6,4
 const ROSE = '#ff6a55', ICE = '#a9e6ff', GOLD = '#ffd27a';
 const rad = Math.PI / 180, LANDER = [4.5, 135.62], CRATER = [35.1, 189.82];
 const stamp = (m) => { const s = Math.max(0, Math.round(m * 60)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const PW = 7.05; // minutes: the first wave arrives
 /** The clock: minutes since the hit over InSight's real recording. args: a, b (minutes), label, slow (show only the slow waves), span (two minutes to join). */
 export function clock(k) {
   const { c, W, H, args } = k, tall = H > W, s = tall ? 0.8 : 1;
@@ -16,13 +17,17 @@ export function clock(k) {
   k.line([[x0, y], [x1, y]], 'rgba(255,255,255,.18)', 2);
   c.save(); c.beginPath(); c.rect(0, 0, X(now), H); c.clip(); c.shadowColor = args.slow ? ICE : ROSE; c.shadowBlur = 22;
   if (args.slow) { c.strokeStyle = ICE; c.lineWidth = 5; c.lineJoin = 'round'; c.beginPath(); SLOW.forEach((v, i) => { const m = (i * 2 - 120) / 60; if (m <= m1) c.lineTo(X(m), y - (v / 100) * amp); }); c.stroke(); }
-  else { c.fillStyle = ROSE; c.beginPath(); HI.forEach((v, i) => { const m = (i * 4 - 118) / 60; if (m <= m1) c.lineTo(X(m), y - Math.max(v / 100, 0.012) * amp * 0.95); }); for (let i = LO.length - 1; i >= 0; i--) { const m = (i * 4 - 118) / 60; if (m <= m1) c.lineTo(X(m), y - Math.min(LO[i] / 100, -0.012) * amp * 0.95); } c.fill(); }
+  else for (const [lo, hi, col] of [[-9, PW, 'rgba(190,190,200,.42)'], [PW, 99, ROSE]]) { // before the first wave: only wind
+    c.fillStyle = col; c.shadowBlur = col === ROSE ? 22 : 0; c.beginPath();
+    HI.forEach((v, i) => { const m = (i * 4 - 118) / 60; if (m <= m1 && m >= lo - 0.07 && m <= hi) c.lineTo(X(m), y - Math.max(v / 100, 0.012) * amp * 0.95); });
+    for (let i = LO.length - 1; i >= 0; i--) { const m = (i * 4 - 118) / 60; if (m <= m1 && m >= lo - 0.07 && m <= hi) c.lineTo(X(m), y - Math.min(LO[i] / 100, -0.012) * amp * 0.95); } c.fill(); }
   c.restore();
-  k.line([[X(now), y - amp * 1.12], [X(now), y + amp * 1.12]], '#fff', 4); k.glow(X(now), y, 120 * s, args.slow ? ICE : ROSE, 0.55);
+  k.line([[X(now), y - amp * 1.12], [X(now), y + amp * 1.12]], '#fff', 4); k.glow(X(now), y, 120 * s, args.slow ? ICE : now < PW ? '#c8c8d2' : ROSE, 0.55);
+  if (!args.slow && !args.span) k.text('background wind', X(args.b <= 0 ? 4.2 : 2.9), y - amp * 0.42, { size: 40 * s, align: 'center', weight: 600, color: 'rgba(215,215,225,.8)', alpha: args.b <= 0 ? k.clamp(k.t * 2) : k.clamp((now - 3) * 1.5) });
   k.text(stamp(now), W * 0.05, tall ? H * 0.2 : H * 0.17, { size: 190 * s, weight: 850 });
   k.text('since the hit', W * 0.05 + (now >= 10 ? 600 : 490) * s, tall ? H * 0.2 + 38 : H * 0.17 + 46, { size: 46 * s, weight: 600, color: 'rgba(255,255,255,.75)' });
   if (args.span) { const [p, q] = args.span, u = k.out(k.t, run * 0.8, 0.5), yy = y - amp * 1.05; k.line([[X(p), yy], [k.mix(X(p), X(q), u), yy]], GOLD, 8); for (const m of [p, q]) k.line([[X(m), yy - 22], [X(m), yy + 22]], GOLD, 6, m === p ? 1 : u); }
-  if (lin) for (const [m, w] of [[7.1, 'first wave'], [12.75, 'second wave'], [20.9, 'surface wave']]) k.text(w, X(m), y - amp * 1.22, { size: 40 * s, align: 'center', weight: 700, color: GOLD, alpha: k.clamp((now - m) * 2) });
+  if (lin) for (const [m, w] of [[7.1, 'first wave'], [12.75, 'second wave'], [20.9, 'surface wave']]) k.text(w, X(m), y + amp * 1.06, { size: 40 * s, align: 'center', weight: 700, color: GOLD, alpha: k.clamp((now - m) * 2) });
   if (args.label) k.text(args.label, W * 0.95, tall ? H * 0.26 : H * 0.17, { size: 62 * s, weight: 800, align: 'right', color: args.slow ? ICE : GOLD, alpha: k.out(k.t, run * 0.85, 0.35) });
 }
 /** Cut through Mars: how each wave travels from the crater to InSight. args.phase 'deep' | 'second' | 'skin' | 'air' */
@@ -37,7 +42,7 @@ export function waves(k) {
   for (let i = 0; i < 3; i++) { const q = (k.t * 1.3 + i / 3) % 1; c.save(); c.globalAlpha = (1 - q) * 0.8; c.strokeStyle = col; c.lineWidth = 5; c.beginPath(); c.arc(h[0], h[1], 14 + q * 80, 0, k.tau); c.stroke(); c.restore(); } k.glow(h[0], h[1], 120, col, 0.7);
   k.ball(p0[0], p0[1], 15, ROSE, ROSE); k.ball(p1[0], p1[1], 15, '#fff', '#fff'); const z = tall ? 42 : 46;
   k.text('the hit', p0[0] + 34, p0[1] - (air ? -6 : 40), { size: z }); k.text('InSight', p1[0] - 34, p1[1] - (air ? -6 : 40), { size: z, align: 'right' });
-  if (args.label) k.text(args.label, W * 0.04, tall ? H * 0.16 : H * 0.09, { size: tall ? 54 : 60, weight: 800, color: col }); if (args.core) k.text('core', cx, cy - R * 0.2, { size: 36, align: 'center', color: 'rgba(40,10,4,.8)', weight: 700 });
+  if (args.label) args.label.split('|').forEach((t, i) => k.text(t, W * 0.04, (tall ? H * 0.16 : H * 0.1) + i * 62, { size: i ? 46 : 72, weight: i ? 650 : 800, color: col })); if (args.core) k.text('core', cx, cy - R * 0.2, { size: 36, align: 'center', color: 'rgba(40,10,4,.8)', weight: 700 });
 }
 const go = ([la, lo], d, az) => { const f = la * rad, D = d * rad, A = az * rad, p = Math.asin(Math.sin(f) * Math.cos(D) + Math.cos(f) * Math.sin(D) * Math.cos(A)); return [p / rad, lo + Math.atan2(Math.sin(A) * Math.sin(D) * Math.cos(f), Math.cos(D) - Math.sin(f) * Math.sin(p)) / rad]; };
 /** Real map of Mars; the distance sweeps out from InSight, then the direction cuts a patch. args.found: also show the crater. */
@@ -49,12 +54,12 @@ export function patch(k) {
   if (d > 1) { c.save(); c.globalAlpha = 0.9 - 0.55 * on; k.line(ring(d, -40, 150), GOLD, 6, 1, [18, 14]); c.restore(); }
   if (on > 0) { c.save(); const p = [...ring(53.7, 31, 31 + 27 * on), ...ring(65.7, 31, 31 + 27 * on).reverse()]; c.beginPath(); p.forEach((q) => c.lineTo(...q)); c.closePath(); c.globalAlpha = on; c.fillStyle = 'rgba(255,90,70,.42)'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 5; c.stroke(); c.restore(); }
   k.glow(L[0], L[1], 90, '#ffffff', 0.5); k.ball(L[0], L[1], 14, '#fff', '#fff'); k.text('InSight', L[0], L[1] + 52, { size: 46, align: 'center' });
-  if (!args.found && d > 10) { const q = go(LANDER, d * 0.5, 72); k.text('2,100 miles', X(q[1]), Y(q[0]) + 10, { size: 50, align: 'center', color: GOLD, alpha: k.clamp(d / 40) * (1 - on) }); }
+  if (!args.found && d > 10) { const q = go(LANDER, d * 0.5, 72); ['first estimate:', '2,100 miles / 3,400 km'].forEach((t, n) => k.text(t, X(q[1]), Y(q[0]) - 20 + n * 56, { size: n ? 50 : 40, align: 'center', color: GOLD, alpha: k.clamp(d / 40) * (1 - on) })); }
   if (args.found) { const q = [X(CRATER[1]), Y(CRATER[0])], u = k.out(k.t, 0.5, 0.5); k.glow(...q, 160 * u, ROSE, 0.8); c.save(); c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.arc(...q, 34 + 60 * (1 - u), 0, k.tau); c.globalAlpha = u; c.stroke(); c.restore(); k.text('the hole', q[0], q[1] - 74, { size: 52, align: 'center', alpha: u }); }
 }
 /** Side view of the best-fitting computer model: a low rock, ten feet of dirt, broken ice. Vertical scale stretched. */
 export function slab(k) {
-  const { c, W, H } = k, tall = H > W, g = tall ? H * 0.36 : H * 0.42, px = tall ? 13 : 17, hx = W * 0.56, t1 = Math.min(k.cue('punches through'), k.dur * 0.45), t2 = Math.min(k.cue('goes right through'), k.dur * 0.75), hit = k.t - t1;
+  const { c, W, H } = k, tall = H > W, g = tall ? H * 0.36 : H * 0.42, px = tall ? 13 : 17, hx = W * 0.56, t1 = Math.min(k.cue(k.args.hit || 'punches through'), k.dur * 0.45), t2 = Math.min(k.cue('goes right through'), k.dur * 0.75), hit = k.t - t1;
   const sky = c.createLinearGradient(0, 0, 0, g); sky.addColorStop(0, '#1a0f14'); sky.addColorStop(1, '#c98a5e'); c.fillStyle = sky; c.fillRect(0, 0, W, H); c.save(); if (hit > 0) c.translate(10 * Math.exp(-hit * 2) * Math.sin(k.t * 70), 10 * Math.exp(-hit * 2) * Math.sin(k.t * 57));
   const soil = c.createLinearGradient(0, g, 0, H); soil.addColorStop(0, '#a9532c'); soil.addColorStop(1, '#3a170c'); c.fillStyle = soil; c.fillRect(-20, g, W + 40, H - g);
   const d1 = 3.2 * px * 1.6, d2 = 11 * px * 1.6; let x = -40, n = 0; while (x < W + 40) { const w = 110 + 190 * k.hash(n), y0 = g + d1 + 10 * k.hash(n + 5), y1 = g + d2 - 26 * k.hash(n + 8); if (k.hash(n + 2) > 0.16) { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, '#f2fbff'); q.addColorStop(1, '#7fb9d8'); c.fillStyle = q; c.beginPath(); c.roundRect(x, y0, w - 12, y1 - y0, 14); c.fill(); } x += w; n++; }
@@ -63,7 +68,7 @@ export function slab(k) {
   if (dep > 2) { c.fillStyle = '#24100b'; c.beginPath(); c.moveTo(hx - wid, g - 2); c.bezierCurveTo(hx - wid * 0.7, g + dep * 1.15, hx + wid * 0.7, g + dep * 1.15, hx + wid, g - 2); c.fill(); k.glow(hx, g + dep * 0.4, wid * 1.6, '#ff9a50', 0.8 * Math.exp(-hit * 0.7)); }
   if (hit <= 0) { const u = k.clamp(1 + hit / Math.min(1.8, t1 + 0.01)), l = W * 0.62 * (1 - u), rx = hx - l, ry = g - l * Math.tan(20 * rad); c.save(); c.globalAlpha = 0.9; const q = c.createLinearGradient(rx - 420, ry - 420 * Math.tan(20 * rad), rx, ry); q.addColorStop(0, 'rgba(255,190,110,0)'); q.addColorStop(1, 'rgba(255,235,190,.95)'); c.strokeStyle = q; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.moveTo(rx - 420, ry - 420 * Math.tan(20 * rad)); c.lineTo(rx, ry); c.stroke(); c.restore(); k.glow(rx, ry, 130, '#ffd9a0', 1); k.ball(rx, ry, 24, '#6b4433', '#20100b'); }
   else for (let i = 0; i < 170; i++) { const ice = i % 5 < 2, st = ice ? t2 - 0.35 : t1, q = k.t - st - 0.12 * k.hash(i + 2); if (q < 0) continue; const an = (-90 + (k.hash(i) - 0.42) * 110) * rad, v = (420 + 900 * k.hash(i + 4)) * (tall ? 0.8 : 1), bx = hx + Math.cos(an) * v * q, by = Math.min(g - 4 - 5 * k.hash(i + 6), g + Math.sin(an) * v * q + 420 * q * q), z = ice ? 10 + 24 * k.hash(i + 9) : 5 + 12 * k.hash(i + 9); c.fillStyle = ice ? '#eaf8ff' : '#8a4526'; c.save(); c.translate(bx, by); c.rotate(i + q * 3); c.fillRect(-z / 2, -z / 2, z, z * 0.8); c.restore(); }
-  c.restore(); const a = k.out(k.t, 0.3, 0.5), z = tall ? 40 : 44, lx = W * 0.04; k.text('10 feet of dirt', lx, g + d1 * 0.5, { size: z, alpha: a }); k.text('ice, about 25 feet', lx, g + d2 + 44, { size: z, alpha: a, color: ICE, weight: 800 });
+  c.restore(); const a = k.out(k.t, 0.3, 0.5), z = tall ? 40 : 44, lx = W * 0.04; k.text('10 ft / 3 m of dirt', lx, g + d1 * 0.5, { size: z, alpha: a }); k.text('ice, about 25 ft / 8 m', lx, g + d2 + 44, { size: z, alpha: a, color: ICE, weight: 800 });
 }
 /** A rock enters the thin air as a fireball. args.n 1 or 3 (it breaks up), args.label. Real Mars ground below. */
 export function streak(k) {
@@ -78,3 +83,6 @@ export function streak(k) {
   const s2 = c.createLinearGradient(0, hy, 0, H); s2.addColorStop(0, '#8c4526'); s2.addColorStop(1, '#2a100a'); c.fillStyle = s2; c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= 60; i++) c.lineTo((i / 60) * W, hy + 14 * Math.sin(i * 0.5) + 10 * k.hash(i)); c.lineTo(W, H); c.fill();
   if (args.label) k.text(args.label, W * 0.05, tall ? H * 0.16 : H * 0.9, { size: tall ? 62 : 72, weight: 800, alpha: k.out(k.t, 0.3, 0.4) });
 }
+
+/** InSight's late picture, slowly going dark. */
+export function dim(k) { k.pic('lastimg', 0, 0, k.W, k.H, 1.28 + 0.05 * k.t, 0.48, 0.47); k.c.fillStyle = `rgba(0,0,0,${0.74 * k.ease(k.t, 0.2, Math.max(1, k.dur - 0.3))})`; k.c.fillRect(0, 0, k.W, k.H); }

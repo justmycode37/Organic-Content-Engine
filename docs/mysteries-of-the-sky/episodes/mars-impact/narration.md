@@ -1,4 +1,4 @@
-# Something Hit Mars on Christmas Eve. NASA Felt It, Then Found the Crater
+# Something Hit Mars on Christmas Eve. Then NASA Found the Crater
 
 ## 01 · Seven weeks late
 
@@ -46,4 +46,4 @@ In May twenty twenty-two, InSight felt the big one. Magnitude four point seven. 
 
 ## 12 · Christmas Eve again
 
-By then, the dust was winning. When InSight landed, its panels made five thousand watt-hours a day. Now they made five hundred. The team even tried pouring sand on the lander, so the wind would blow the grains across the panels and knock the dust off. It helped a little. In December twenty twenty-two, InSight sent this. It is the last picture. The seismometer is still sitting there, under its lid. A few days later, the lander stopped answering. It had felt more than thirteen hundred quakes. But the orbiter kept flying. On the twenty-fourth of December twenty twenty-four, three years to the day, it passed over the hole again. The same hole. The same boulders. The white was gone. Every year, a few hundred rocks still hit Mars hard enough to leave a hole you could park a bus in. One like this comes every few decades. So there will be another Christmas Eve. The camera may find the hole. But this time, there will be nothing down there to feel it.
+By then, the dust was winning. When InSight landed, its panels made five thousand watt-hours a day. Now they made five hundred. The team even tried pouring sand on the lander, so the wind would blow the grains across the panels and knock the dust off. It helped a little. In December twenty twenty-two, InSight sent this. The seismometer is still sitting there, under its lid. A few days later, the lander stopped answering. It had felt more than thirteen hundred quakes. But the orbiter kept flying. On the twenty-fourth of December twenty twenty-four, three years to the day, it passed over the hole again. The same hole. The same boulders. The white was gone. One like this comes every few decades. So there will be another Christmas Eve. The camera may find the hole. But this time, there will be nothing down there to feel it.

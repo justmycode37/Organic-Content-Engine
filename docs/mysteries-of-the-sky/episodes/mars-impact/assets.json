@@ -131,21 +131,9 @@
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25286"
  },
- "marciweek": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia11/pia11418/PIA11418.mov",
-  "credit": "NASA/JPL-Caltech/MSSS",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA11418",
-  "crop": [
-   0,
-   0,
-   1,
-   0.89
-  ]
- },
  "phx1": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia10/pia10910/PIA10910.tif",
-  "credit": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M",
+  "credit": "NASA/JPL-Caltech/University of Arizona/Texas A&M",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA10910"
  },
@@ -154,12 +142,6 @@
   "credit": "NASA/JPL-Caltech/PSI",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26045"
- },
- "sonif": {
-  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25582/PIA25582.mp4",
-  "credit": "NASA/JPL-Caltech/CNES/Imperial College London",
-  "license": "PD",
-  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25582"
  },
  "sonifwav": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25582/PIA25582.wav",
@@ -176,13 +158,12 @@
   "from": 0,
   "to": 900
  },
- "landcov": {
-  "url": "https://archive.org/download/CoverageInSightMarsLanding/NASA%20TV%20Coverage%20InSight%20Mars%20Landing.mp4",
-  "credit": "NASA TV",
+ "touchdown": {
+  "url": "src:touchdown.mp3",
+  "kind": "audio",
+  "credit": "NASA/JPL-Caltech",
   "license": "PD",
-  "page": "https://archive.org/details/CoverageInSightMarsLanding",
-  "from": 2900,
-  "to": 3900
+  "page": "https://images.nasa.gov/details/JPL-20181220-MARSf-0001-Mars%20Report%20December%202018"
  },
  "descent": {
   "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars/JPL-20210222-M2020f-0001-Perseverance%20Rover%E2%80%99s%20Descent%20and%20Touchdown%20on%20Mars~orig.mp4",
@@ -254,12 +235,6 @@
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26636",
   "art": true
  },
- "deck": {
-  "url": "https://images-assets.nasa.gov/image/PIA19664/PIA19664~orig.jpg",
-  "credit": "NASA/JPL-Caltech/Lockheed Martin",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/PIA19664"
- },
  "bench": {
   "url": "https://images-assets.nasa.gov/image/PIA21846/PIA21846~orig.jpg",
   "credit": "NASA/JPL-Caltech/CNES/IPGP",
@@ -294,13 +269,6 @@
   "page": "https://images.nasa.gov/details/NHQ201811260016",
   "max": 5000
  },
- "five": {
-  "url": "https://images-assets.nasa.gov/image/NHQ201811260031/NHQ201811260031~large.jpg",
-  "credit": "NASA/Bill Ingalls",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/NHQ201811260031",
-  "max": 5000
- },
  "liftoff": {
   "url": "https://archive.org/download/nasa_tv-InSight_Mars_Mission_s_Road_to_Launch_-_Countdown_to_T-Zero/InSight_Mars_Mission_s_Road_to_Launch_-_Countdown_to_T-Zero.HD.mov",
   "license": "PD",
@@ -331,19 +299,6 @@
    0.93
   ]
  },
- "bolt2": {
-  "url": "https://images-assets.nasa.gov/image/KSC-20140329-PH-NAS01_0001/KSC-20140329-PH-NAS01_0001~orig.jpg",
-  "credit": "NASA",
-  "license": "PD",
-  "page": "https://images.nasa.gov/details/KSC-20140329-PH-NAS01_0001",
-  "max": 5000,
-  "crop": [
-   0,
-   0,
-   1,
-   0.92
-  ]
- },
  "perseid": {
   "url": "https://images-assets.nasa.gov/image/NHQ202108110001/NHQ202108110001~orig.jpg",
   "credit": "NASA/Bill Ingalls",
@@ -368,7 +323,7 @@
  },
  "crack": {
   "url": "https://images-assets.nasa.gov/image/PIA21063/PIA21063~orig.jpg",
-  "credit": "NASA/JPL-Caltech/Univ. of Arizona",
+  "credit": "NASA/JPL-Caltech/University of Arizona",
   "license": "PD",
   "page": "https://images.nasa.gov/details/PIA21063",
   "max": 5000
@@ -423,7 +378,7 @@
  },
  "phxA": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia10/pia10910/PIA10910_fig1.tif",
-  "credit": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M",
+  "credit": "NASA/JPL-Caltech/University of Arizona/Texas A&M",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA10910",
   "crop": [
@@ -435,7 +390,7 @@
  },
  "phxB": {
   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia10/pia10910/PIA10910_fig1.tif",
-  "credit": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M",
+  "credit": "NASA/JPL-Caltech/University of Arizona/Texas A&M",
   "license": "PD",
   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA10910",
   "crop": [
@@ -443,6 +398,109 @@
    0.137,
    0.984,
    0.87
+  ]
+ },
+ "k_impact": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Recent_Impact_Site_on_Mars_%2848706699767%29.webm",
+  "credit": "NASA/JPL/University of Arizona/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Recent_Impact_Site_on_Mars_%2848706699767%29.webm"
+ },
+ "k_amaz": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Pits_and_Channels_in_Amazonis_Planitia_on_Mars_%2847721843542%29.webm",
+  "credit": "NASA/JPL/University of Arizona/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pits_and_Channels_in_Amazonis_Planitia_on_Mars_%2847721843542%29.webm"
+ },
+ "k_pole": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/North_Polar_Crater_on_Mars_%2848809840408%29.webm",
+  "credit": "NASA/JPL/University of Arizona/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:North_Polar_Crater_on_Mars_%2848809840408%29.webm"
+ },
+ "k_graben": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Graben_with_Gullied_Walls_on_Mars_%2848207203251%29.webm",
+  "credit": "NASA/JPL/University of Arizona/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Graben_with_Gullied_Walls_on_Mars_%2848207203251%29.webm"
+ },
+ "k_vic": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Victoria_Crater_in_Meridiani_Planum%2C_Mars_%2833766920368%29.webm",
+  "credit": "NASA/JPL/University of Arizona/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Victoria_Crater_in_Meridiani_Planum%2C_Mars_%2833766920368%29.webm"
+ },
+ "k_arsia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Relatively_Dust_Free_Lavas_from_Arsia_Mons_on_Mars_%2832694417817%29.webm",
+  "credit": "NASA/JPL/University of Arizona/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Relatively_Dust_Free_Lavas_from_Arsia_Mons_on_Mars_%2832694417817%29.webm"
+ },
+ "storms": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Storms_over_Caribbean_and_South_America.ogv",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://commons.wikimedia.org/wiki/File:Storms_over_Caribbean_and_South_America.ogv"
+ },
+ "devil2": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07253/PIA07253.mov",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA07253"
+ },
+ "mclouds": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24661/PIA24661.gif",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA24661"
+ },
+ "tzero": {
+  "url": "https://archive.org/download/nasa_tv-NASA_s_InSight_Mars_Mission_-_Countdown_to_T-Zero/NASA_s_InSight_Mars_Mission_-_Countdown_to_T-Zero.HD.mov",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_s_InSight_Mars_Mission_-_Countdown_to_T-Zero"
+ },
+ "lander": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/downloadable_items/4/42007_InSight_animation_v04_20120517-1280.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://science.nasa.gov/resource/animation-of-the-insight-spacecraft-lander",
+  "art": true
+ },
+ "panelanim": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/mars/downloadable_items/4/42414_insight_solar_panel_movie.mp4",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://science.nasa.gov/resource/animation-of-solar-panel-deployment",
+  "art": true
+ },
+ "mroanim": {
+  "url": "https://archive.org/download/nasa_tv-NASA_s_InSight_and_Mars_Reconnaissance_Orbiter_Team_Up_to_Make_Science_Discovery_Oct._27_2/NASA_s_InSight_and_Mars_Reconnaissance_Orbiter_Team_Up_to_Make_Science_Discovery_Oct._27_2.HD.mov",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_s_InSight_and_Mars_Reconnaissance_Orbiter_Team_Up_to_Make_Science_Discovery_Oct._27_2",
+  "from": 573.2,
+  "to": 586,
+  "crop": [
+   0,
+   0,
+   0.865,
+   0.9
+  ],
+  "art": true
+ },
+ "party": {
+  "url": "https://images-assets.nasa.gov/video/JPL-20181220-MARSf-0001-Mars%20Report%20December%202018/JPL-20181220-MARSf-0001-Mars%20Report%20December%202018~orig.mp4",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://images.nasa.gov/details/JPL-20181220-MARSf-0001-Mars%20Report%20December%202018",
+  "from": 8.5,
+  "to": 19,
+  "crop": [
+   0,
+   0,
+   1,
+   0.68
   ]
  }
 }

@@ -57,7 +57,7 @@ Checked 2026-12-24 at the page named. "Own calculation" = derived from the sourc
 | Water for drinking, air and fuel; landing near the equator | NASA briefing 27 Oct 2022 |
 | No white left on 24 Dec 2024 | Own reading of HiRISE ESP_086303_2155 |
 
-**About ice1, ice2, ice3, ice5:** cut at full resolution from HiRISE ESP_073077, 073578, 076677 and 086303 (uahirise.org, public domain), aligned to each other and brought to the same colour balance as 5 Dec 2022, so that they can be compared. Nothing was painted or removed. The seasons and sun heights differ, so the pictures show the trend; the 60 % is the published measurement.
+**About ice1, ice2, ice3, ice5:** cut at full resolution from HiRISE ESP_073077, 073578, 076677 and 086303 (uahirise.org, public domain), aligned to each other. All four go through one identical colour setting, computed from the colour bands in a way that does not depend on each picture's own stretch: the ground looks brown, ice pale blue-white. Enhanced colour, marked on screen as "enhanced color, ice looks blue". Nothing was painted or removed. The seasons and sun heights differ, so the pictures show the trend; the 60 % is the published measurement.
 
 ## The quake without a hole (chapter 11, Short c)
 
@@ -72,3 +72,7 @@ Checked 2026-12-24 at the page named. "Own calculation" = derived from the sourc
 - Descent footage is Perseverance's landing camera (2021), used as a moving view of Mars from above, and labelled when it stands for the fall. InSight's own landing was not filmed.
 - The seismometer drawing of the rays (`waves`) is schematic; the `slab` drawing stretches heights.
 - Lightning, meteor, comet, launch and control room pictures are real and show what they are; the control room is JPL on landing day, 26 Nov 2018.
+- 3D views (`k_impact`, `k_amaz`, `k_pole`, `k_graben`, `k_vic`, `k_arsia`): Kevin M. Gill, rendered from HiRISE pictures and height data, CC BY 2.0 (file pages on Wikimedia Commons, see `assets.json`). They are real ground, but not the crater of this film; labelled where a viewer could mix them up.
+- `mroanim` is NASA's orbiter animation, cut from the briefing of 27 Oct 2022; `lander`, `panelanim` and `touch` are NASA animations. All carry the label "Artist's impression".
+- Dust devil: Spirit rover, PIA07253. Clouds: Curiosity rover, PIA24661. Lightning from above: International Space Station. InSight before launch: NASA, "Countdown to T-Zero".
+- The words "Touchdown confirmed" are NASA mission audio, taken from JPL's own video "NASA Mars Report: December 2018" (https://images.nasa.gov/details/JPL-20181220-MARSf-0001-Mars%20Report%20December%202018, 0:10 to 0:16, public domain). The music under it was removed with a voice separation tool (`touchdown.mp3`); the words and the cheers are unchanged.
