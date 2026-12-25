@@ -4,7 +4,7 @@ NASA is about to crash into this comet. These are the last pictures from the pro
 
 ## 02 · The bullet
 
-The comet is called Tempel 1. It's a dark lump of ice and dust, about six kilometres across. Four miles. Comets are leftovers from the time when the planets formed, and that old stuff should still be in there, frozen. But the Sun has cooked the outside. You have to get under the skin. Michael A'Hearn, an astronomer in Maryland, chose the bluntest way there is. Throw something at it. The something was a probe about a metre wide, with a nose made of copper. No explosives. At that speed it didn't need any. The crash alone would hit like almost five tons of TNT. In January two thousand five it left Florida, bolted to a second ship. That one only had to let go, step aside, and film.
+The comet is called Tempel 1. It's a dark lump of ice and dust, about six kilometres across. Four miles. Comets are leftovers from the time when the planets formed, and that old stuff should still be in there, frozen. But the Sun has cooked the outside. You have to get under the skin. Throw something at it. The something was a probe about a metre wide, with a nose made of copper. No explosives. At that speed it didn't need any. The crash alone would hit like almost five tons of TNT. In January two thousand five it left Florida, bolted to a second ship. That one only had to let go, step aside, and film.
 
 ## 03 · One, two or three
 
