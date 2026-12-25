@@ -16,7 +16,8 @@
   "03": 0
  },
  "shots": [
-  {"compare": ["m100_a", "m100_b"], "wipe": "+1.0", "moves": [[[0.42, 0.55, 1.45], [0.5, 0.5, 1.0]], [[0.42, 0.55, 1.45], [0.5, 0.5, 1.0]]], "text": [{"s": "BEFORE", "pos": [0.5, 0.2], "size": "xl", "until": "+1.1"}, {"s": "AFTER", "pos": [0.5, 0.2], "size": "xl", "color": "accent", "at": "+1.45"}], "sfx": ["whoosh_big", {"n": "shimmer", "at": "+1.0"}]},
+  {"clip": "hi", "in": 154, "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.15]], "text": [{"s": "BEFORE AND AFTER", "pos": [0.5, 0.2], "size": "l"}], "sfx": "whoosh_big"},
+  {"at": "pictures were", "compare": ["m100_a", "m100_b"], "wipe": "+0.6", "moves": [[[0.42, 0.55, 1.45], [0.5, 0.5, 1.0]], [[0.42, 0.55, 1.45], [0.5, 0.5, 1.0]]], "text": [{"s": "BEFORE", "pos": [0.5, 0.2], "size": "xl", "until": "+0.65"}, {"s": "AFTER", "pos": [0.5, 0.2], "size": "xl", "color": "accent", "at": "+0.8"}], "sfx": {"n": "shimmer", "at": "+0.6"}},
   {"at": "Same galaxy", "still": "hst_near", "move": [[0.55, 0.5, 1.0], [0.54, 0.52, 1.15]], "text": [{"s": "SAME TELESCOPE", "pos": [0.5, 0.15], "size": "l"}, {"s": "SAME BAD MIRROR", "pos": [0.5, 0.215], "size": "l", "color": "accent"}]},
   {"at": "Same bad mirror", "still": "mirror2", "move": [[0.35, 0.42, 1.0], [0.6, 0.42, 1.15]]},
   {"at": "This is before", "still": "m100_a", "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.12]], "text": {"s": "BEFORE", "pos": [0.5, 0.2], "size": "xl"}, "sfx": "sub_drop"},

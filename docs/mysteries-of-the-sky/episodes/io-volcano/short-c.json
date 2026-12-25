@@ -13,27 +13,38 @@
    "clip": "plume_nh",
    "move": [
     [
-     0.44,
-     0.3,
-     1.0
+     0.5,
+     0.5,
+     1.2
     ],
     [
+     0.46,
      0.42,
-     0.24,
-     1.4
+     1.5
     ]
    ],
+   "fit": "contain",
    "loop": true,
    "speed": 0.8,
    "smooth": true,
-   "text": {
-    "s": "SHE WAS LOOKING\nFOR A STAR",
-    "pos": [
-     0.5,
-     0.5
-    ],
-    "size": "l"
-   },
+   "text": [
+    {
+     "s": "SHE WAS LOOKING\nFOR A STAR",
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "size": "l"
+    },
+    {
+     "s": "ANOTHER IO VOLCANO, 2007",
+     "pos": [
+      0.5,
+      0.58
+     ],
+     "size": "m"
+    }
+   ],
    "sfx": "impact_deep"
   },
   {
@@ -84,47 +95,48 @@
   },
   {
    "at": "has just passed Jupiter",
-   "clip": "blue",
+   "clip": "jup79",
    "move": [
     [
-     0.5,
+     0.52,
      0.5,
      1.0
     ],
     [
-     0.5,
+     0.52,
      0.5,
      1.15
     ]
    ],
-   "loop": true,
-   "speed": 0.12,
-   "smooth": true,
-   "in": 0.42
+   "in": 5.5,
+   "grade": {
+    "sat": 0.3,
+    "exposure": 0.3,
+    "temp": 0.18
+   }
   },
   {
    "at": "and Linda Morabito",
-   "still": "frame_dim",
+   "still": "linda",
    "move": [
     [
-     0.29,
-     0.5,
-     1.0
+     0.37,
+     0.52,
+     1.15
     ],
     [
-     0.24,
-     0.52,
-     1.7
+     0.38,
+     0.55,
+     1.4
     ]
    ],
    "text": {
     "s": "LINDA MORABITO",
     "pos": [
      0.5,
-     0.17
+     0.56
     ],
-    "size": "m",
-    "at": "+0.2"
+    "size": "l"
    }
   },
   {
@@ -165,7 +177,7 @@
   },
   {
    "at": "to work out where",
-   "clip": "m_voy",
+   "clip": "voy_cgi",
    "move": [
     [
      0.5,
@@ -175,24 +187,27 @@
     [
      0.5,
      0.5,
-     1.15
+     1.1
     ]
    ],
-   "in": 15
+   "in": 8,
+   "grade": {
+    "exposure": 0.6
+   }
   },
   {
    "at": "One is too dim",
    "still": "frame_up",
    "move": [
     [
-     0.4,
-     0.3,
-     1.2
+     0.55,
+     0.25,
+     1.7
     ],
     [
-     0.38,
-     0.35,
-     1.7
+     0.45,
+     0.25,
+     2.0
     ]
    ],
    "grade": {
@@ -262,13 +277,16 @@
    "loop": true,
    "speed": 0.6,
    "smooth": true,
+   "grade": {
+    "exposure": -0.8
+   },
    "text": {
     "s": "ANOTHER MOON?",
     "pos": [
      0.5,
      0.17
     ],
-    "size": "m"
+    "size": "l"
    }
   },
   {
@@ -286,6 +304,9 @@
      1.5
     ]
    ],
+   "grade": {
+    "exposure": -0.7
+   },
    "text": {
     "s": "NO",
     "pos": [
@@ -311,13 +332,16 @@
      1.4
     ]
    ],
+   "grade": {
+    "exposure": -0.6
+   },
    "text": {
     "s": "CAMERA FAULT?",
     "pos": [
      0.5,
      0.17
     ],
-    "size": "m"
+    "size": "l"
    }
   },
   {
@@ -406,8 +430,8 @@
      1.1
     ]
    ],
-   "in": 1.0,
-   "speed": 1.0
+   "in": 1.5,
+   "speed": 0.6
   },
   {
    "at": "volcanoes all over",
@@ -461,14 +485,14 @@
    "still": "frame_up",
    "move": [
     [
-     0.6,
-     0.38,
-     1.4
+     0.27,
+     0.47,
+     1.5
     ],
     [
-     0.29,
-     0.5,
-     1.0
+     0.22,
+     0.52,
+     2.0
     ]
    ],
    "grade": {

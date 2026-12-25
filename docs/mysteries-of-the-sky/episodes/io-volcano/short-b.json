@@ -10,26 +10,57 @@
  ],
  "shots": [
   {
+   "clip": "m_voy3",
+   "in": 30.4,
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.12
+    ]
+   ],
+   "text": {
+    "s": "FIND THE\nVOLCANO",
+    "pos": [
+     0.5,
+     0.145
+    ],
+    "size": "l"
+   },
+   "sfx": {
+    "n": "whoosh_big"
+   }
+  },
+  {
    "draw": "contrast",
    "args": {
     "knob": false,
     "start": 99,
     "over": 1,
-    "fx0": 0.34,
+    "fx0": 0.36,
     "fx": 0.31,
     "fy": 0.5,
     "z0": 1.0,
-    "z1": 1.3
+    "z1": 1.45
    },
    "text": {
     "s": "FIND THE\nVOLCANO",
     "pos": [
      0.5,
-     0.17
+     0.145
     ],
     "size": "l"
    },
-   "sfx": "whoosh"
+   "sfx": {
+    "n": "boom_soft",
+    "gain": -3
+   },
+   "at": "photo of a"
   },
   {
    "at": "Now turn up",
@@ -41,16 +72,17 @@
     "fx0": 0.31,
     "fx": 0.27,
     "fy": 0.42,
-    "z0": 1.3,
-    "z1": 1.6
+    "z0": 1.45,
+    "z1": 1.7
    },
    "text": {
-    "s": "FIND THE\nVOLCANO",
+    "s": "CONTRAST UP",
     "pos": [
      0.5,
-     0.17
+     0.14
     ],
-    "size": "l"
+    "size": "l",
+    "color": "accent"
    },
    "sfx": {
     "n": "riser",
@@ -108,16 +140,20 @@
    ],
    "loop": true,
    "speed": 0.8,
-   "smooth": true
+   "smooth": true,
+   "text": {
+    "s": "ANOTHER IO VOLCANO, 2007",
+    "pos": [
+     0.5,
+     0.58
+    ],
+    "size": "m"
+   }
   },
   {
    "at": "Mount Everest",
    "draw": "tall",
-   "args": {
-    "images": [
-     "disc4"
-    ]
-   },
+   "args": {},
    "sfx": {
     "n": "boom_soft",
     "at": "two hundred"
@@ -148,18 +184,35 @@
    }
   },
   {
-   "at": "and it was hiding",
-   "draw": "contrast",
-   "args": {
-    "knob": false,
-    "start": 99,
-    "over": 1,
-    "fx0": 0.29,
-    "fx": 0.33,
-    "fy": 0.5,
-    "z0": 1.3,
-    "z1": 1.0
+   "at": "And that bright",
+   "still": "disc1",
+   "move": [
+    [
+     0.36,
+     0.52,
+     1.1
+    ],
+    [
+     0.334,
+     0.57,
+     1.9
+    ]
+   ],
+   "mark": {
+    "kind": "ring",
+    "x": 0.334,
+    "y": 0.583,
+    "r": 0.03,
+    "at": "white dot"
+   },
+   "sfx": {
+    "n": "boom_soft",
+    "at": "second one"
    }
   }
+ ],
+ "bed": [
+  -12.5,
+  -3.5
  ]
 }
