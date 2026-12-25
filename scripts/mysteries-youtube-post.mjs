@@ -5,6 +5,7 @@
 // POST_AT schedules the post instead of publishing now (e.g. after YouTube's daily upload limit).
 // YT_DESC_FILE uses that text file as the description verbatim (e.g. the episode's youtube.md description).
 // YT_TITLE overrides the episode title (the narration's first heading) for YouTube packaging.
+// YT_TAGS (comma separated) or "tags" in the .json sets the video tags.
 // The description is built from the episode's narration (opening) and source ledger.
 // A receipt is written next to the video; an existing receipt prevents a second post.
 import { execFileSync } from 'node:child_process';
@@ -24,7 +25,7 @@ if (existsSync(receipt)) {
 }
 
 async function call(path, init = {}) {
-  const r = await fetch(api + path, { ...init, headers: { ...init.headers, Authorization: key }, signal: AbortSignal.timeout(600000) });
+  const r = await fetch(api + path, { ...init, headers: { ...init.headers, Authorization: key }, signal: AbortSignal.timeout(path === '/upload' ? 3600000 : 600000) });
   const text = await r.text();
   if (!r.ok) throw new Error(`Postiz ${path} failed (${r.status}): ${text.slice(0, 300)}`);
   return JSON.parse(text);
@@ -52,6 +53,7 @@ const links = [];
 for (const [, label, url] of sources.matchAll(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g))
   if (!links.some((l) => l.url === url)) links.push({ label: label.replace(/\s+/g, ' ').trim(), url });
 const descFile = process.env.YT_DESC_FILE?.trim();
+const tags = (short?.tags ?? process.env.YT_TAGS?.split(',') ?? []).map((t) => t.trim()).filter(Boolean).slice(0, 12);
 const description = short ? short.description : descFile ? (await readFile(descFile, 'utf8')).trim()
   .replace(/>\s?(?=[\d~≈])/g, 'over ').replace(/<\s?(?=[\d~≈])/g, 'under ').replace(/->/g, '→').replace(/[<>]/g, '').slice(0, 4900) : [
   hook,
@@ -99,6 +101,7 @@ const result = await call('/posts', {
           selfDeclaredMadeForKids: 'no',
           made_with_ai: true,
           ...(thumb ? { thumbnail: thumb } : {}),
+          ...(tags.length ? { tags: tags.map((t) => ({ value: t, label: t })) } : {}),
         },
       },
     ],

@@ -1,0 +1,28 @@
+{
+ "format": "short",
+ "title": "NASA Felt a Rock Hit Mars on Christmas Eve",
+ "accent": "#ff6a55",
+ "tail": 0.05,
+ "music": [{"file": "s", "at": 0}],
+ "shots": [
+  {"clip": "flyover", "in": 24, "speed": 1.3, "grade": {"exposure": 0.1, "contrast": 1.22, "sat": 0.84}, "move": [[0.7, 0.48, 1.0], [0.7, 0.48, 1.25]], "text": [{"s": "SOMETHING HIT MARS", "pos": [0.5, 0.2], "size": "l"}, {"s": "3D view from orbiter pictures", "pos": [0.5, 0.26], "size": "m"}], "sfx": [{"n": "riser", "at": "Mars", "gain": -1}]},
+  {"at": "and a NASA", "still": "ctx", "move": [[0.465, 0.45, 2.6], [0.465, 0.46, 1.0]], "ease": "out", "fx": "flash", "shake": 22, "grade": {"tint": "mars", "contrast": 1.25}, "sfx": ["boom"]},
+  {"at": "robot two thousand", "still": "selfie1", "move": [[0.53, 0.38, 1.35], [0.53, 0.36, 1.6]], "grade": {"exposure": 0.12, "contrast": 1.16, "sat": 1.25}, "shake": 8, "text": [{"s": "2,000 miles", "pos": [0.5, 0.145], "size": "l"}, {"s": "3,200 km away", "pos": [0.5, 0.2], "size": "l"}], "sfx": [{"n": "sub_drop", "gain": -2}]},
+  {"at": "ground shake", "still": "shield", "move": [[0.45, 0.45, 1.14], [0.45, 0.42, 1.4]], "shake": 16, "grade": {"exposure": 0.25, "contrast": 1.15, "sat": 1.2}, "sfx": [{"n": "taiko", "gain": -4}]},
+  {"at": "It shook for", "still": "debris", "move": [[0.4, 0.3, 1.05], [0.62, 0.36, 1.35]], "shake": 9, "shakefall": 0.05, "sfx": [{"n": "heartbeat", "gain": -3}]},
+  {"at": "Nobody knew", "still": "tense", "move": [[0.42, 0.4, 1.05], [0.46, 0.38, 1.35]], "grade": {"contrast": 1.15, "sat": 1.1}, "text": {"s": "InSight team, landing day 2018", "pos": [0.5, 0.13], "size": "m"}},
+  {"at": "Seven weeks", "clip": "mroanim", "in": 4.4, "speed": 0.9, "fx": "whip", "sfx": ["whoosh"]},
+  {"at": "found the hole", "still": "ctx", "move": [[0.465, 0.46, 3.0], [0.465, 0.46, 1.0]], "ease": "out", "grade": {"tint": "mars", "contrast": 1.25}, "sfx": [{"n": "hit_orch", "gain": -2}]},
+  {"at": "It is wider", "clip": "flyover", "in": 25.2, "speed": 0.9, "grade": {"exposure": 0.1, "contrast": 1.22, "sat": 0.84}, "move": [[0.7, 0.48, 1.0], [0.71, 0.45, 1.4]], "text": [{"s": "492 ft / 150 m wide", "pos": [0.5, 0.2], "size": "l", "at": "football", "until": "seventy"}, {"s": "70 ft / 21 m deep", "pos": [0.5, 0.2], "size": "l", "at": "seventy|+0.1"}]},
+  {"at": "And look", "still": "ice1", "move": [[0.62, 0.4, 1.1], [0.7, 0.3, 1.7], [0.8, 0.285, 2.1]], "ease": "soft", "grade": {"contrast": 1.15, "sat": 1.05}, "text": {"s": "enhanced color, ice looks blue", "pos": [0.5, 0.145], "size": "m"}, "mark": [{"x": 0.704, "y": 0.28, "r": 0.06, "at": "white", "until": "as big as"}], "sfx": [{"n": "pop", "at": "white", "gain": -5}]},
+  {"at": "The rock had", "draw": "slab", "args": {"hit": "punched through"}, "text": {"s": "Drawing", "pos": [0.5, 0.13], "size": "m"}, "sfx": [{"n": "boom", "at": "punched through", "gain": -2}]},
+  {"at": "thrown out ice", "still": "ice1", "move": [[0.88, 0.434, 2.6], [0.86, 0.434, 1.7]], "ease": "out", "fx": "flash", "grade": {"contrast": 1.15, "sat": 1.05}, "text": {"s": "ICE", "pos": [0.5, 0.24], "size": "num", "color": "#a9e6ff", "at": "ice"}, "sfx": ["hit_orch"]},
+  {"at": "Frozen water", "still": "phx1", "move": [[0.5, 0.4, 1.0], [0.5, 0.38, 1.3]], "grade": {"exposure": -0.5, "contrast": 1.2, "sat": 1.15}, "text": [{"s": "Mars ice up close", "pos": [0.5, 0.145], "size": "l"}, {"s": "Phoenix lander, 2008", "pos": [0.5, 0.195], "size": "m"}]},
+  {"at": "Nobody had ever", "still": "ice1", "move": [[0.52, 0.29, 1.9], [0.56, 0.34, 1.3]], "grade": {"contrast": 1.15, "sat": 1.05}},
+  {"at": "this close to", "globe": "viking", "lon": 184, "lat": 12, "spin": 1, "r": [0.26, 0.32], "pos": [0.5, 0.4], "rim": "#ff8a5c", "grade": {"contrast": 1.15, "sat": 1.1}, "mark": [{"kind": "dot", "x": 0.543, "y": 0.296, "r": 0.014, "text": "35° north", "side": "t", "at": "+0.2"}], "sfx": [{"n": "pop", "at": "+0.2", "gain": -6}]},
+  {"at": "The rock is gone", "clip": "flyover", "in": 14, "grade": {"exposure": 0.1, "contrast": 1.22, "sat": 0.84}, "move": [[0.66, 0.42, 1.0], [0.66, 0.42, 1.2]]},
+  {"at": "The robot is", "still": "lastimg", "move": [[0.46, 0.45, 1.14], [0.46, 0.42, 1.4]], "grade": {"contrast": 1.1}, "sfx": [{"n": "powerdown", "gain": -3}]},
+  {"at": "But the hole", "still": "ctx", "move": [[0.465, 0.46, 1.0], [0.465, 0.46, 1.9]], "grade": {"tint": "mars", "contrast": 1.25}},
+  {"at": "because on", "clip": "flyover", "in": 30, "grade": {"exposure": 0.1, "contrast": 1.22, "sat": 0.84}, "move": [[0.66, 0.48, 1.0], [0.66, 0.48, 1.2]], "sfx": [{"n": "riser_str", "at": "twenty-one", "gain": -4}]}
+ ]
+}

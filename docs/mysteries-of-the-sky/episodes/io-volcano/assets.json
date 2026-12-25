@@ -1,0 +1,692 @@
+{
+ "plume_nh": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia09/pia09665/PIA09665.mp4",
+  "credit": "NASA/Johns Hopkins APL/SwRI",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA09665"
+ },
+ "io_spin": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030700/a030706/io_in_motion_grid_4096x2304.mp4",
+  "credit": "NASA/JPL/USGS",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/30706",
+  "max": 2560
+ },
+ "blue": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02855/PIA02855.gif",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02855"
+ },
+ "redspot": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02259/PIA02259.gif",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02259"
+ },
+ "plumemon": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia01/pia01073/PIA01073.gif",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA01073"
+ },
+ "erupt373": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00373/PIA00373.jpg",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00373"
+ },
+ "erupt374": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00374/PIA00374.jpg",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00374"
+ },
+ "pele": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00323/PIA00323.jpg",
+  "credit": "NASA/JPL/USGS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00323"
+ },
+ "heart": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00010/PIA00010.jpg",
+  "credit": "NASA/JPL/USGS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00010"
+ },
+ "loki_v": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00320/PIA00320.jpg",
+  "credit": "NASA/JPL/USGS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00320"
+ },
+ "io5m": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00378/PIA00378.jpg",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00378"
+ },
+ "io_front": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00371/PIA00371.jpg",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00371"
+ },
+ "newyear": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02879/PIA02879.jpg",
+  "credit": "NASA/JPL/University of Arizona",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02879"
+ },
+ "io_full": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02308/PIA02308.jpg",
+  "credit": "NASA/JPL/University of Arizona",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02308"
+ },
+ "tv_plume": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia09/pia09248/PIA09248.jpg",
+  "credit": "NASA/Johns Hopkins APL/SwRI",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA09248"
+ },
+ "hot27": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26527/PIA26527.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/ASI/INAF/JIRAM",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26527"
+ },
+ "north": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26484/PIA26484.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, Gerald Eichstädt",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26484",
+  "note": "Page credits Gerald Eichstädt; no CC BY on the page."
+ },
+ "interior": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26483/PIA26483.jpg",
+  "credit": "NASA/Caltech-JPL/SwRI",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26483",
+  "art": true
+ },
+ "prom": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26235/PIA26235.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26235"
+ },
+ "cres": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02254/PIA02254.jpg",
+  "credit": "NASA/JPL/University of Arizona",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02254"
+ },
+ "south": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25697/PIA25697.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, Gerald Eichstädt/Thomas Thomopoulos",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25697"
+ },
+ "iomap": {
+  "url": "https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif",
+  "credit": "USGS/NASA/JPL",
+  "license": "PD",
+  "page": "https://astrogeology.usgs.gov/search/map/io_galileo_ssi_voyager_color_merged_global_mosaic_1km",
+  "kind": "map",
+  "max": 9000
+ },
+ "disc0": {
+  "url": "src:disc-0.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00379"
+ },
+ "disc1": {
+  "url": "src:disc-1.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00379"
+ },
+ "disc2": {
+  "url": "src:disc-2.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00379"
+ },
+ "disc3": {
+  "url": "src:disc-3.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00379"
+ },
+ "disc4": {
+  "url": "src:disc-4.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA00379"
+ },
+ "frame_up": {
+  "url": "src:frame-up.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/"
+ },
+ "frame_dim": {
+  "url": "src:frame-dim.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/"
+ },
+ "approach": {
+  "url": "src:approach.gif",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/"
+ },
+ "flyover": {
+  "url": "src:flyover.gif",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/"
+ },
+ "nav1": {
+  "url": "https://opus.pds-rings.seti.org/holdings/previews/VGISS_5xxx/VGISS_5115/DATA/C16300XX/C1630020_full.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/",
+  "crop": [
+   0.035,
+   0.035,
+   0.965,
+   0.965
+  ]
+ },
+ "nav2": {
+  "url": "https://opus.pds-rings.seti.org/holdings/previews/VGISS_5xxx/VGISS_5114/DATA/C16252XX/C1625202_full.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/",
+  "crop": [
+   0.035,
+   0.035,
+   0.965,
+   0.965
+  ]
+ },
+ "nav3": {
+  "url": "https://opus.pds-rings.seti.org/holdings/previews/VGISS_5xxx/VGISS_5111/DATA/C16057XX/C1605751_full.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/",
+  "crop": [
+   0.035,
+   0.035,
+   0.965,
+   0.965
+  ]
+ },
+ "empty": {
+  "url": "https://opus.pds-rings.seti.org/holdings/previews/VGISS_5xxx/VGISS_5118/DATA/C16481XX/C1648105_full.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/",
+  "crop": [
+   0.035,
+   0.035,
+   0.965,
+   0.965
+  ]
+ },
+ "io800": {
+  "url": "https://opus.pds-rings.seti.org/holdings/previews/VGISS_5xxx/VGISS_5116/DATA/C16368XX/C1636836_full.jpg",
+  "credit": "NASA/JPL, Voyager 1",
+  "license": "PD",
+  "page": "https://pds-rings.seti.org/voyager/",
+  "crop": [
+   0.035,
+   0.035,
+   0.965,
+   0.965
+  ]
+ },
+ "m_hold": {
+  "url": "https://archive.org/download/Jupiter-ClearerPictureEpisode10/Cmp-241_jupiterAClearerPicture_ep10.mp4",
+  "credit": "NASA, 1979 videotape",
+  "license": "PD",
+  "page": "https://archive.org/details/JourneyThroughTheSolarSystemEpisode10Jupiter-AClearerPicture_998",
+  "deinterlace": true,
+  "from": 1118.5,
+  "to": 1141.5,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ]
+ },
+ "m_zoom": {
+  "url": "https://archive.org/download/Jupiter-ClearerPictureEpisode10/Cmp-241_jupiterAClearerPicture_ep10.mp4",
+  "credit": "NASA, 1979 videotape",
+  "license": "PD",
+  "page": "https://archive.org/details/JourneyThroughTheSolarSystemEpisode10Jupiter-AClearerPicture_998",
+  "deinterlace": true,
+  "from": 1139,
+  "to": 1160,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "rotate": 180
+ },
+ "m_plume": {
+  "url": "https://archive.org/download/Jupiter-ClearerPictureEpisode10/Cmp-241_jupiterAClearerPicture_ep10.mp4",
+  "credit": "NASA, 1979 videotape",
+  "license": "PD",
+  "page": "https://archive.org/details/JourneyThroughTheSolarSystemEpisode10Jupiter-AClearerPicture_998",
+  "deinterlace": true,
+  "from": 1222,
+  "to": 1253,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ]
+ },
+ "m_io": {
+  "url": "https://archive.org/download/Jupiter-ClearerPictureEpisode10/Cmp-241_jupiterAClearerPicture_ep10.mp4",
+  "credit": "NASA, 1979 videotape",
+  "license": "PD",
+  "page": "https://archive.org/details/JourneyThroughTheSolarSystemEpisode10Jupiter-AClearerPicture_998",
+  "deinterlace": true,
+  "from": 1028,
+  "to": 1112,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ]
+ },
+ "m_voy": {
+  "url": "https://archive.org/download/Jupiter-ClearerPictureEpisode10/Cmp-241_jupiterAClearerPicture_ep10.mp4",
+  "credit": "NASA, 1979 videotape",
+  "license": "PD",
+  "page": "https://archive.org/details/JourneyThroughTheSolarSystemEpisode10Jupiter-AClearerPicture_998",
+  "deinterlace": true,
+  "from": 1318,
+  "to": 1348,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "art": true
+ },
+ "m_voy3": {
+  "url": "https://archive.org/download/Jupiter-ClearerPictureEpisode10/Cmp-241_jupiterAClearerPicture_ep10.mp4",
+  "credit": "NASA, 1979 videotape",
+  "license": "PD",
+  "page": "https://archive.org/details/JourneyThroughTheSolarSystemEpisode10Jupiter-AClearerPicture_998",
+  "deinterlace": true,
+  "from": 1584,
+  "to": 1642,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "art": true
+ },
+ "ir_erupt": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26594/PIA26594.mp4",
+  "credit": "NASA/JPL/SwRI/ASI - JIRAM Team (A.M.)",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26594",
+  "from": 3.4,
+  "to": 12.2,
+  "crop": [
+   0.18,
+   0.14,
+   0.82,
+   0.82
+  ]
+ },
+ "loki_anim": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26293/PIA26293.mp4",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26293",
+  "art": true,
+  "from": 1.8,
+  "to": 18.4
+ },
+ "steeple": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26294/PIA26294.mp4",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26294",
+  "art": true,
+  "from": 1.5,
+  "to": 13.8
+ },
+ "juno_io": {
+  "url": "https://archive.org/download/nasa_tv-NASA_s_Juno_Spacecraft_Flies_Past_Io_and_Jupiter_With_Music_by_Vangelis/NASA_s_Juno_Spacecraft_Flies_Past_Io_and_Jupiter_With_Music_by_Vangelis.HD.mov",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, Koji Kuramura/Gerald Eichstädt",
+  "license": "PD",
+  "page": "https://archive.org/details/nasa_tv-NASA_s_Juno_Spacecraft_Flies_Past_Io_and_Jupiter_With_Music_by_Vangelis",
+  "from": 2.5,
+  "to": 36.5,
+  "art": true,
+  "note": "Animation rendered from JunoCam images. Credit line on the NASA TV page: Animation: Koji Kuramura and Gerald Eichstädt; NASA/JPL-Caltech/SwRI/MSSS. The page marks nothing as copyright protected and states no CC licence; used under NASA media guidelines https://www.nasa.gov/nasa-brand-center/images-and-media/ . Its music (Vangelis) is never used."
+ },
+ "io_erupts": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011400/a011455/IO_Eruption-540-MASTER_high.mp4",
+  "credit": "NASA/Goddard",
+  "license": "PD",
+  "page": "https://svs.gsfc.nasa.gov/11455",
+  "from": 13,
+  "to": 28
+ },
+ "fountain1": {
+  "url": "https://usgs-ocapsv2-public-output-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/video/DSC_7557_converted/MP4/DSC_7557_converted.mp4",
+  "credit": "USGS",
+  "license": "PD",
+  "page": "https://www.usgs.gov/media/videos/june-1-2026-video-episode-48-lava-fountain-summit-kilauea",
+  "to": 30
+ },
+ "fountain3": {
+  "url": "https://usgs-ocapsv2-public-output-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/video/multimediaFile-4629/MP4/multimediaFile-4629.mp4",
+  "credit": "USGS",
+  "license": "PD",
+  "page": "https://www.usgs.gov/media/videos/april-24-2026-video-highlights-episode-45-lava-fountaining-kilauea-summit",
+  "to": 50
+ },
+ "lake_over": {
+  "url": "https://usgs-ocapsv2-public-output-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/video/multimediaFile-3006/MP4/multimediaFile-3006.mp4",
+  "credit": "USGS",
+  "license": "PD",
+  "page": "https://www.usgs.gov/media/videos/crustal-overturning-halema-uma-u-lava-lake",
+  "to": 67,
+  "from": 19
+ },
+ "lake_spat": {
+  "url": "https://usgs-ocapsv2-public-output-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/video/multimediaFile-1808/MP4/multimediaFile-1808.mp4",
+  "credit": "USGS",
+  "license": "PD",
+  "page": "https://www.usgs.gov/media/videos/spattering-kilaueas-summit-lava-lake-5",
+  "to": 63,
+  "from": 18.5,
+  "crop": [
+   0,
+   0,
+   1,
+   0.9
+  ]
+ },
+ "lake_spat2": {
+  "url": "https://usgs-ocapsv2-public-output-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/video/multimediaFile-1602/MP4/multimediaFile-1602.mp4",
+  "credit": "USGS",
+  "license": "PD",
+  "page": "https://www.usgs.gov/media/videos/lava-lake-spattering-0",
+  "to": 52,
+  "from": 14,
+  "crop": [
+   0,
+   0,
+   1,
+   0.9
+  ]
+ },
+ "chors": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26371/PIA26371.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/ASI/INAF/JIRAM/MSSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26371",
+  "crop": [
+   0.188,
+   0.15,
+   0.712,
+   0.74
+  ]
+ },
+ "tv99": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02545/PIA02545.jpg",
+  "credit": "NASA/JPL/University of Arizona",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02545",
+  "crop": [
+   0,
+   0,
+   0.66,
+   0.86
+  ]
+ },
+ "tv00": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02584/PIA02584.jpg",
+  "credit": "NASA/JPL/University of Arizona",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA02584",
+  "crop": [
+   0.512,
+   0.265,
+   0.982,
+   0.88
+  ]
+ },
+ "jupio": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25726/PIA25726.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, Alain Mirón Velázquez",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25726",
+  "crop": [
+   0,
+   0,
+   1,
+   0.93
+  ]
+ },
+ "twoplumes": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26340/PIA26340.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, Andrea Luck",
+  "license": "CC BY 3.0",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26340"
+ },
+ "south_oct": {
+  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26526/figures/PIA26526_figA_thumb.jpg?w=3300",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, Jason Perry",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26526",
+  "crop": [
+   0.335,
+   0.02,
+   0.665,
+   0.862
+  ],
+  "kind": "still",
+  "note": "Figure A, without NASA's arrows. Page credits Jason Perry; no CC BY on the page."
+ },
+ "south_dec": {
+  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26526/figures/PIA26526_figA_thumb.jpg?w=3300",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, Jason Perry",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA26526",
+  "crop": [
+   0.665,
+   0.02,
+   0.995,
+   0.862
+  ],
+  "kind": "still",
+  "note": "Figure A, without NASA's arrows. Page credits Jason Perry; no CC BY on the page."
+ },
+ "dish": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia17/pia17790/PIA17790.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA17790"
+ },
+ "voyager": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia21/pia21477/PIA21477.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA21477"
+ },
+ "europa": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia19/pia19048/PIA19048.jpg",
+  "credit": "NASA/JPL-Caltech/SETI Institute",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA19048"
+ },
+ "ir22": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25698/PIA25698.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/ASI/INAF/JIRAM",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25698"
+ },
+ "irvis": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia25/pia25888/PIA25888.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/ASI/INAF/JIRAM/MSSS",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA25888"
+ },
+ "juno_art": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia13/pia13746/PIA13746.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA13746",
+  "art": true
+ },
+ "pj58": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Io_-_PJ58-26_%2853561837970%29.png",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Io_-_PJ58-26_(53561837970).png"
+ },
+ "pj58b": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Io_-_PJ58-29_%2853540283121%29.png",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Io_-_PJ58-29_(53540283121).png"
+ },
+ "family": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Io%2C_Europa_and_Jupiter_-_PJ58_-_true_colors_%2853517414766%29.jpg",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Io,_Europa_and_Jupiter_-_PJ58_-_true_colors_(53517414766).jpg"
+ },
+ "night": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg",
+  "kind": "map",
+  "credit": "NASA Earth Observatory",
+  "license": "PD",
+  "page": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
+ },
+ "jup": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia04/pia04866/PIA04866.jpg",
+  "credit": "NASA/JPL/Space Science Institute",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA04866"
+ },
+ "jup79": {
+  "url": "https://archive.org/download/25_years_of_progress_11_planetary_discoveries/25_years_of_progress_11_planetary_discoveries.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://archive.org/details/25_years_of_progress_11_planetary_discoveries",
+  "from": 84.2,
+  "to": 94.4,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "deinterlace": true,
+  "note": "archive.org names NASA as creator (1983). The page carries no licence statement; NASA production, US government work."
+ },
+ "team79": {
+  "url": "https://archive.org/download/25_years_of_progress_11_planetary_discoveries/25_years_of_progress_11_planetary_discoveries.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://archive.org/details/25_years_of_progress_11_planetary_discoveries",
+  "from": 100.6,
+  "to": 107.0,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "deinterlace": true,
+  "note": "archive.org names NASA as creator (1983). The page carries no licence statement; NASA production, US government work."
+ },
+ "moons79": {
+  "url": "https://archive.org/download/25_years_of_progress_11_planetary_discoveries/25_years_of_progress_11_planetary_discoveries.mp4",
+  "credit": "NASA",
+  "license": "PD",
+  "page": "https://archive.org/details/25_years_of_progress_11_planetary_discoveries",
+  "from": 116,
+  "to": 125.8,
+  "crop": [
+   0.02,
+   0.02,
+   0.98,
+   0.98
+  ],
+  "deinterlace": true,
+  "art": true,
+  "note": "archive.org names NASA as creator (1983). The page carries no licence statement; NASA production, US government work."
+ },
+ "voy_cgi": {
+  "url": "https://archive.org/download/journey20110428-1280-i/journey20110428-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/journey20110428-1280-i",
+  "from": 92.5,
+  "to": 106.5,
+  "art": true
+ },
+ "dsn_air": {
+  "url": "https://archive.org/download/DSN20101101-1280-i/DSN20101101-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/DSN20101101-1280-i",
+  "from": 3.2,
+  "to": 8.2
+ },
+ "dsn_dusk": {
+  "url": "https://archive.org/download/DSN20101101-1280-i/DSN20101101-1280-i.m4v",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://archive.org/details/DSN20101101-1280-i",
+  "from": 97.5,
+  "to": 105.5
+ },
+ "linda": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Linda-Morabito-Voyager.png",
+  "kind": "still",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://commons.wikimedia.org/wiki/File:Linda-Morabito-Voyager.png",
+  "note": "Commons tag PD-USGov-NASA, author NASA, made at JPL; Commons names skyatnightmagazine.com (credit there: NASA) as its source. No NASA-hosted copy found."
+ },
+ "navteam": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Voyager_navigation_team.png",
+  "kind": "still",
+  "credit": "NASA/JPL",
+  "license": "PD",
+  "page": "https://commons.wikimedia.org/wiki/File:Voyager_navigation_team.png",
+  "note": "Commons tag PD-USGov-NASA, author NASA, made at JPL; Commons names skyatnightmagazine.com (credit there: NASA) as its source. No NASA-hosted copy found."
+ },
+ "uranus": {
+  "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia18/pia18182/PIA18182.jpg",
+  "credit": "NASA/JPL-Caltech",
+  "license": "PD",
+  "page": "https://photojournal.jpl.nasa.gov/catalog/PIA18182"
+ }
+}

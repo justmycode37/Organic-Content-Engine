@@ -1,0 +1,294 @@
+{
+ "title": "One Flight Broke All Four Blades on Mars",
+ "format": "short",
+ "accent": "#ff5a4f",
+ "tail": 2.0,
+ "music": [
+  {
+   "file": "s",
+   "at": 0,
+   "gain": 3
+  }
+ ],
+ "shots": [
+  {
+   "clip": "shadow",
+   "in": 0.3,
+   "move": [
+    [
+     0.42,
+     0.5,
+     1.0
+    ],
+    [
+     0.47,
+     0.55,
+     1.2
+    ]
+   ],
+   "sfx": "hit_orch",
+   "grade": {
+    "exposure": -0.4,
+    "contrast": 1.12
+   },
+   "text": [
+    {
+     "s": "ALL FOUR BLADES",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    },
+    {
+     "s": "SNAPPED ON MARS",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.225
+     ]
+    }
+   ]
+  },
+  {
+   "at": "with its tip",
+   "still": "blade",
+   "move": [
+    [
+     0.72,
+     0.45,
+     1.15
+    ],
+    [
+     0.74,
+     0.4,
+     1.5
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.75,
+     "y": 0.4,
+     "r": 0.1,
+     "at": "+0.2"
+    }
+   ],
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "One flight earlier",
+   "still": "blade71",
+   "move": [
+    [
+     0.56,
+     0.45,
+     1.05
+    ],
+    [
+     0.52,
+     0.35,
+     1.25
+    ]
+   ],
+   "fx": "whip",
+   "sfx": "whoosh",
+   "text": [
+    {
+     "s": "FLIGHT 71",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Look again",
+   "compare": [
+    "blade71",
+    "blade"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.545,
+      0.32,
+      1.9
+     ],
+     [
+      0.56,
+      0.32,
+      1.9001
+     ]
+    ],
+    [
+     [
+      0.725,
+      0.56,
+      1.9
+     ],
+     [
+      0.74,
+      0.56,
+      1.9001
+     ]
+    ]
+   ],
+   "sfx": "whoosh",
+   "text": [
+    {
+     "s": "BEFORE",
+     "size": "l",
+     "pos": [
+      0.8,
+      0.09
+     ]
+    },
+    {
+     "s": "AFTER",
+     "size": "l",
+     "pos": [
+      0.8,
+      0.55
+     ]
+    }
+   ],
+   "grades": [
+    {
+     "exposure": -0.2
+    },
+    {}
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.684,
+     "y": 0.381,
+     "r": 0.045,
+     "at": "+0.2"
+    },
+    {
+     "kind": "ring",
+     "x": 0.746,
+     "y": 0.928,
+     "r": 0.045,
+     "at": "+0.2"
+    }
+   ]
+  },
+  {
+   "at": "broke at the",
+   "clip": "shadow",
+   "in": 5.2,
+   "speed": 0.8,
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.05
+    ],
+    [
+     0.55,
+     0.5,
+     1.2
+    ]
+   ],
+   "sfx": "taiko"
+  },
+  {
+   "at": "And the strange part",
+   "still": "nav72c",
+   "move": [
+    [
+     0.45,
+     0.35,
+     1.1
+    ],
+    [
+     0.52,
+     0.38,
+     1.35
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.51,
+     "y": 0.39,
+     "r": 0.09,
+     "at": "+0.3"
+    }
+   ]
+  },
+  {
+   "at": "the ground most likely",
+   "still": "blade",
+   "move": [
+    [
+     0.6,
+     0.3,
+     1.5
+    ],
+    [
+     0.55,
+     0.26,
+     1.75
+    ]
+   ],
+   "sfx": "sub_drop",
+   "text": [
+    {
+     "s": "NO STRIKE MARK",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "A foot dug in",
+   "draw": "trip",
+   "args": {
+    "a": "trip",
+    "images": [
+     "heli"
+    ]
+   }
+  },
+  {
+   "at": "the spin did",
+   "draw": "trip",
+   "args": {
+    "a": "snap",
+    "tipped": 1,
+    "bend": "the spin did",
+    "images": [
+     "heli"
+    ]
+   },
+   "sfx": "glass_break"
+  },
+  {
+   "at": "end|+0.35",
+   "still": "blade",
+   "move": [
+    [
+     0.74,
+     0.42,
+     1.9
+    ],
+    [
+     0.7,
+     0.45,
+     1.2
+    ]
+   ],
+   "sfx": "boom_soft"
+  }
+ ]
+}

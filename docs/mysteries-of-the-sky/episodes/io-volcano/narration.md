@@ -1,0 +1,49 @@
+# She Checked a Voyager Photo. A Volcano Was Erupting in Space
+
+## 01 · The bump
+
+This is a volcano, erupting on a moon of Jupiter. These are real pictures, and the plume is three hundred and thirty kilometres high, or two hundred miles. The first person to find one of these wasn't looking for a volcano. In March nineteen seventy-nine, a NASA engineer named Linda Morabito was searching a spoiled photo for a star. Instead, she found a bump on the edge of a moon. That bump proved that other worlds can erupt. But it left a question that stayed open for forty-five years: where is all that lava coming from? To find out, a spacecraft had to fly so close that it could feel the moon bend.
+
+## 02 · Four leftover pictures
+
+Monday, the fifth of March. After a year and a half in space, Voyager One flies past Jupiter. It sends home thousands of pictures, and some of them show this: Io, a moon about the size of ours, in yellow, orange and black. It has no craters, as if something had wiped them away. By Friday, the excitement is over. Linda Morabito thinks about staying in bed. For more than a month, she has hardly slept. Her job isn't to study moons. It's to steer. Voyager's navigators photograph a moon in front of the stars, and the stars tell them where the spacecraft is. But stars are faint. So these pictures are overexposed on purpose, and the moon comes out as a burnt white shape. That morning, a tape with four of them is lying on her desk. Voyager took them the day before, looking back over its shoulder from four and a half million kilometres away. The flyby is over. These pictures hardly matter any more.
+
+## 03 · The second star
+
+The first picture is empty. The camera missed. The second one shows Io, as a crescent. Steve Synnott, who works at the next desk, looks at it with her, and they agree that it's essentially useless. He leaves the room. She does the job anyway. Two faint stars should be in this picture. She finds the first one, but it's in the wrong place. So she goes looking for the second. It's too dim to see, and she turns up the contrast. And next to Io, something appears. Look at the edge of the moon. A pale, round shape is peeking out from behind it. What's that, she asks herself. It looks like another moon, hiding behind the first one. She fetches Synnott. He says: "Jesus, what's that?" And the second star? She has never been able to remember it.
+
+## 04 · Four suspects
+
+So what is it? Suspect one: another moon. At that distance, it would have to be a thousand kilometres across. Telescopes on Earth would have found it long ago. Suspect two: the wrong moment. They check, and the camera did fire early, by thirty-eight seconds. That explains the misplaced star. It doesn't explain the bump. Suspect three: the camera. It does have a known blemish, a small ring. But that ring is dark, and this thing is bright. A camera expert, Peter Kupferman, comes down to look. "Oh my God," he says, and moves right up to the screen. Then they measure it. The dark part of the bump is just as bright as the night side of Io. Both are lit by the same faint glow: sunlight, bouncing off Jupiter. So it's real, and it's out there. That leaves suspect four: Io itself. Morabito had already said it, as a joke. "Then it's an Io flare." The trouble was the size. This thing stood about two hundred and sixty kilometres tall. That's nearly thirty times the height of Mount Everest.
+
+## 05 · The artist upstairs
+
+If it came out of Io, it came out of somewhere. Morabito and Kupferman try to calculate the spot. But there is no finished map of Io. Upstairs, at that very moment, an artist from the US Geological Survey is painting the first one by hand. So they work out a position, run up the stairs, and ask her: is there anything here? Then they run back down, change the numbers, and come up again. After a while, the artist wants to know where they're getting these places from. Every time, they land near the same mark: a huge stain, in the shape of a heart. Morabito knows that heart. She had seen it on television five days earlier, and it had brought her to tears. On Monday morning, the phone rings. It's Kupferman. "You'd better get up here! They've found volcanoes all over the place!" The bump was a volcano, the first one ever seen erupting beyond Earth. Today, it's called Pele.
+
+## 06 · Hiding in plain sight
+
+Now that they know what to look for, it's everywhere. This picture was taken twelve hours before Voyager's closest pass. See the dark fountain near the edge? That's another eruption. It had been in the files all week, and nobody had noticed. Even Morabito's own photo was hiding a second one. Look at the line between day and night. That bright spot is the top of a plume, so tall that it catches the sunrise. In the end, Voyager One's pictures showed nine of them. And it was the ugly picture that gave them away. Next to a sunlit moon, an eruption cloud is faint, like a star. You see it best when you spoil the picture of the moon. Twenty-eight years later, another spacecraft, New Horizons, did that on purpose. A day later, it filmed a plume in motion: five pictures, in eight minutes. It moves like a fountain, and it falls back like one.
+
+## 07 · One week earlier
+
+But a few people had seen this coming. Exactly one week before that Friday, three researchers had published a calculation. Io circles Jupiter every forty-two and a half hours. Its neighbour, Europa, keeps that orbit from ever becoming a perfect circle. So Io swings closer to Jupiter, and away again, by about three and a half thousand kilometres. Each time, the giant planet squeezes it, and lets go. Bend a paper clip back and forth, and it gets hot. Io never stops being bent. One might speculate, they wrote, that "widespread and recurrent surface volcanism would occur." Seven days later, it was on a screen in California. And that seemed to answer the lava question, too. If Io has melted inside, its volcanoes simply sit on top of an ocean of magma. In two thousand eleven, data from the Galileo spacecraft pointed to exactly that: a molten layer around the whole moon, more than fifty kilometres thick.
+
+## 08 · The lakes
+
+Then a spacecraft called Juno went to look. This is Io in infrared: every bright spot is heat from a volcano. Many of them are lakes of lava. The biggest one, Loki, is two hundred kilometres long. From above, you'd hardly know what it is. At another, smaller lake, most of the surface is a crust, and the top of that crust is about forty degrees below zero. Only a thin ring still glows, where the crust breaks against the shore. We know this from Hawaii. This is a real lava lake on Earth, and here, it's a rare sight. On Io, in the area Juno mapped best, lakes like this cover about three percent of the ground. That's a lot of lava to feed. It should take an ocean.
+
+## 09 · The moon that wouldn't bend
+
+There is a way to check, and you don't have to drill. A thin shell floating on liquid bends easily. A ball of solid rock hardly bends at all. So the question is: how far does Io give way when Jupiter pulls? And a moon that changes its shape also changes its gravity, just a little. In December twenty twenty-three, and again in February, Juno flew past only fifteen hundred kilometres above the volcanoes, about nine hundred miles. All the while, it kept sending a radio signal to Earth. Whenever Io's gravity tugged at the spacecraft, the pitch of that signal shifted, and the big antennas on Earth picked it up. A year later, the result was published. If there were an ocean of magma fifty kilometres down, Io would have to bend at least six times more than it does. There is no such ocean. Under all that fire, Io is mostly solid.
+
+## 10 · Where the lava comes from
+
+So where does the lava come from? Out of the rock itself. The constant squeezing melts a little of it, here and there, like water in a sponge. That melt is lighter than the rock around it. So it rises, gathers in chambers, and breaks through to the surface. It escapes before it can ever fill an ocean. Each volcano, the Juno team concluded, is probably fed by its own chamber. That could have been the end of the story. But fifteen days after the paper came out, Juno turned its infrared camera to the south of Io.
+
+## 11 · The night the south lit up
+
+The twenty-seventh of December, twenty twenty-four. Two months earlier, nothing was glowing here. Now it's so bright that it blinds the detector. The glowing area is bigger than West Virginia. Take every power plant on Earth, and add them all together. This was about six times as much. It was the most powerful eruption ever recorded on Io. And it wasn't alone. Other volcanoes, about two hundred kilometres away, had flared up as well, apparently at the same time. But others in the region hadn't changed at all. So there is no shallow ocean under the whole moon. But the chambers aren't all separate, either. Some of them seem to be connected, deep under the ground, across hundreds of kilometres. One pulse from below, and several volcanoes go off together. It's a bit like Hawaii, the researchers say, only on a much larger scale.
+
+## 12 · The ugly picture
+
+Not everything is settled. There could still be a layer of liquid rock very deep down, though the team says it couldn't be what feeds the volcanoes. And nobody knows how far those chambers reach. But the same squeezing that melts rock inside Io also keeps water liquid under the ice of Europa, the moon next door. A world doesn't need to be near the Sun to be hot inside. We learned that from a spoiled photo, on a day when a tired engineer nearly stayed in bed. Some people call it a lucky accident. Linda Morabito doesn't. She examined every one of those pictures, she says, in the regular manner. And then she borrows a line from the man who discovered Uranus. "It was that day the volcanic plume's turn to be discovered."

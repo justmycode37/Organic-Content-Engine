@@ -1,0 +1,3 @@
+## 01 · Two switches
+
+NASA's probe had just slammed into Jupiter, and its parachute didn't open. Ten seconds late. Thirty. Fifty-three seconds late, it finally opened, and the mission was saved. The reason was tiny. Two switches that feel the braking had been cross-wired. You'd think nobody makes that mistake twice. Nine years later, another NASA capsule came home, carrying pieces of the solar wind. Its braking switches had been put in backwards. And this time, the parachute never opened at all. It hit the Utah desert at a hundred and ninety-three miles an hour. Some of the samples survived. A NASA safety briefing lists both mistakes in one table.

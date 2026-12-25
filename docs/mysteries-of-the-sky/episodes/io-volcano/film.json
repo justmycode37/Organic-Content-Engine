@@ -1,0 +1,3185 @@
+{
+ "title": "She Checked a Voyager Photo. A Volcano Was Erupting in Space",
+ "accent": "#ff6a3c",
+ "tail": 13,
+ "pauses": {
+  "01": 1.4,
+  "02": 0.7,
+  "03": 0.7,
+  "b1": 0.7,
+  "04": 0.7,
+  "05": 0.7,
+  "b2": 1.3,
+  "06": 2.6,
+  "07": 0.9,
+  "08": 2.2,
+  "09": 1.4,
+  "10": 1.6,
+  "11": 1.3
+ },
+ "order": [
+  "01",
+  "02",
+  "03",
+  "b1",
+  "04",
+  "05",
+  "b2",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12"
+ ],
+ "bites": {
+  "b1": {
+   "clip": "m_hold",
+   "in": 11.62,
+   "out": 21.15,
+   "say": "Rodney Mills: She was trying to fit the circle of Io into a computer program, and it wouldn't fit, because it had a funny-looking bump on one side of it.",
+   "gain": 0
+  },
+  "b2": {
+   "clip": "m_zoom",
+   "in": 9.95,
+   "out": 14.48,
+   "say": "Rodney Mills: So we finally concluded: hey, we have a volcano, an active volcano.",
+   "gain": 0
+  }
+ },
+ "music": [
+  {
+   "file": "a",
+   "at": 0
+  },
+  {
+   "file": "b",
+   "at": "04"
+  },
+  {
+   "file": "c",
+   "at": "07"
+  },
+  {
+   "file": "d",
+   "at": "11"
+  },
+  {
+   "file": "a",
+   "at": "12",
+   "gain": -1
+  }
+ ],
+ "credits": [
+  "She Checked a Voyager Photo. A Volcano Was Erupting in Space",
+  "Narration: AI voice",
+  "Image processing: Jason Perry, Gerald Eichstädt",
+  "Animation from JunoCam images: Koji Kuramura, Gerald Eichstädt"
+ ],
+ "shots": [
+  {
+   "clip": "plume_nh",
+   "move": [
+    [
+     0.5,
+     0.33,
+     1.25
+    ],
+    [
+     0.5,
+     0.24,
+     1.95
+    ]
+   ],
+   "loop": true,
+   "speed": 0.8,
+   "smooth": true,
+   "sfx": [
+    {
+     "n": "impact_deep",
+     "gain": 0
+    },
+    {
+     "n": "rumble",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "These are",
+   "still": "pj58b",
+   "move": [
+    [
+     0.72,
+     0.42,
+     1.5
+    ],
+    [
+     0.74,
+     0.4,
+     1.8
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "pictures and the",
+   "still": "heart",
+   "move": [
+    [
+     0.35,
+     0.35,
+     1.0
+    ],
+    [
+     0.2,
+     0.33,
+     1.35
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "the plume is",
+   "clip": "io_erupts",
+   "move": [
+    [
+     0.47,
+     0.3,
+     1.5
+    ],
+    [
+     0.47,
+     0.24,
+     1.9
+    ]
+   ],
+   "text": {
+    "s": "330 KM HIGH",
+    "pos": "br",
+    "size": "l",
+    "at": "three hundred"
+   },
+   "sfx": {
+    "n": "boom_soft",
+    "gain": 0,
+    "at": "three hundred"
+   }
+  },
+  {
+   "at": "or two hundred",
+   "still": "tv_plume",
+   "move": [
+    [
+     0.47,
+     0.25,
+     1.1
+    ],
+    [
+     0.45,
+     0.18,
+     1.5
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "wasn't looking",
+   "clip": "m_voy3",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 30
+  },
+  {
+   "at": "In March nineteen seventy-nine",
+   "still": "linda",
+   "move": [
+    [
+     0.42,
+     0.37,
+     1.0
+    ],
+    [
+     0.4,
+     0.37,
+     1.2
+    ]
+   ],
+   "text": {
+    "s": "LINDA MORABITO\nNAVIGATION ENGINEER",
+    "pos": [
+     0.78,
+     0.62
+    ],
+    "size": "m",
+    "at": "NASA engineer"
+   }
+  },
+  {
+   "at": "was searching a spoiled",
+   "still": "frame_up",
+   "move": [
+    [
+     0.35,
+     0.5,
+     1.0
+    ],
+    [
+     0.24,
+     0.54,
+     1.5
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "Instead, she found",
+   "draw": "contrast",
+   "args": {
+    "start": -0.1,
+    "over": 1.8,
+    "knob": false,
+    "z0": 1.4,
+    "z1": 2.1,
+    "fx": 0.27,
+    "fy": 0.4,
+    "ring": "a bump"
+   },
+   "sfx": [
+    {
+     "n": "riser",
+     "gain": -4,
+     "at": "a bump"
+    },
+    {
+     "n": "boom_soft",
+     "gain": 0,
+     "at": "a bump"
+    }
+   ]
+  },
+  {
+   "at": "That bump proved",
+   "clip": "io_erupts",
+   "move": [
+    [
+     0.47,
+     0.45,
+     1.0
+    ],
+    [
+     0.47,
+     0.32,
+     1.5
+    ]
+   ],
+   "in": 5
+  },
+  {
+   "at": "But it left a question",
+   "still": "io_full",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.55,
+     1.5
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": -0.35
+   }
+  },
+  {
+   "at": "where is all that lava",
+   "clip": "lake_spat",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.55,
+     0.5,
+     1.3
+    ]
+   ],
+   "in": 3,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   },
+   "sfx": "lava"
+  },
+  {
+   "at": "To find out",
+   "still": "pj58b",
+   "move": [
+    [
+     0.62,
+     0.5,
+     1.0
+    ],
+    [
+     0.72,
+     0.42,
+     1.6
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "so close that it",
+   "still": "pj58",
+   "move": [
+    [
+     0.4,
+     0.35,
+     1.1
+    ],
+    [
+     0.6,
+     0.3,
+     1.5
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "at": "02",
+   "clip": "jup79",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 4.6,
+   "grade": {
+    "sat": 0.3,
+    "exposure": 0.3,
+    "temp": 0.18
+   },
+   "text": {
+    "s": "VOYAGER 1",
+    "pos": "bl",
+    "size": "m"
+   },
+   "sfx": "whoosh_big",
+   "fx": "dip"
+  },
+  {
+   "at": "Voyager One flies",
+   "clip": "m_voy",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "in": 15
+  },
+  {
+   "at": "It sends home thousands",
+   "clip": "flyover",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.08
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "camera_film",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "at": "show this",
+   "clip": "approach",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 1.2,
+   "fit": "contain",
+   "sfx": {
+    "n": "riser",
+    "gain": -6,
+    "at": "Io, a moon"
+   }
+  },
+  {
+   "at": "a moon about the size",
+   "clip": "m_io",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "in": 20,
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "It has no craters",
+   "clip": "m_io",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 64,
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "By Friday",
+   "still": "jupio",
+   "move": [
+    [
+     0.6,
+     0.45,
+     1.0
+    ],
+    [
+     0.4,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Linda Morabito thinks",
+   "still": "navteam",
+   "move": [
+    [
+     0.5,
+     0.42,
+     1.0
+    ],
+    [
+     0.5,
+     0.43,
+     1.1
+    ]
+   ],
+   "text": {
+    "s": "NAVIGATION TEAM, JPL",
+    "pos": "tr",
+    "size": "s"
+   }
+  },
+  {
+   "at": "Her job",
+   "clip": "voy_cgi",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "in": 7.4,
+   "grade": {
+    "exposure": 0.6
+   }
+  },
+  {
+   "at": "Voyager's navigators",
+   "still": "nav3",
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.0
+    ],
+    [
+     0.45,
+     0.75,
+     1.7
+    ]
+   ],
+   "mark": {
+    "kind": "ring",
+    "x": 0.433,
+    "y": 0.83,
+    "r": 0.045,
+    "at": "a moon"
+   },
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "But stars are faint",
+   "still": "nav2",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     0.4,
+     0.35,
+     1.6
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "and the moon comes out",
+   "still": "nav1",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.1
+    ],
+    [
+     0.52,
+     0.45,
+     2.4
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "That morning, a tape",
+   "still": "navteam",
+   "move": [
+    [
+     0.22,
+     0.6,
+     2.3
+    ],
+    [
+     0.24,
+     0.58,
+     2.0
+    ]
+   ]
+  },
+  {
+   "at": "Voyager took them",
+   "clip": "m_voy3",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "in": 35.4
+  },
+  {
+   "at": "The flyby is over",
+   "still": "cres",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "03",
+   "still": "empty",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "fx": "dip"
+  },
+  {
+   "at": "The second one shows",
+   "still": "frame_dim",
+   "move": [
+    [
+     0.35,
+     0.52,
+     1.6
+    ],
+    [
+     0.25,
+     0.55,
+     2.5
+    ]
+   ],
+   "grade": {
+    "exposure": 0.7
+   }
+  },
+  {
+   "at": "Steve Synnott",
+   "still": "navteam",
+   "move": [
+    [
+     0.5,
+     0.42,
+     1.06
+    ],
+    [
+     0.52,
+     0.42,
+     1.0
+    ]
+   ],
+   "text": {
+    "s": "STEVE SYNNOTT, FRONT RIGHT",
+    "pos": "tr",
+    "size": "s"
+   }
+  },
+  {
+   "at": "He leaves the room",
+   "still": "frame_dim",
+   "move": [
+    [
+     0.25,
+     0.55,
+     2.4
+    ],
+    [
+     0.35,
+     0.5,
+     1.3
+    ]
+   ],
+   "grade": {
+    "exposure": 0.8
+   }
+  },
+  {
+   "at": "Two faint stars",
+   "draw": "stars"
+  },
+  {
+   "at": "It's too dim",
+   "draw": "contrast",
+   "args": {
+    "start": 1.2,
+    "over": 4.2,
+    "z0": 1.05,
+    "z1": 1.5,
+    "fx": 0.33,
+    "fy": 0.44
+   },
+   "sfx": [
+    {
+     "n": "server_hum",
+     "gain": -8
+    },
+    {
+     "n": "riser_str",
+     "gain": -3,
+     "at": "something appears"
+    }
+   ]
+  },
+  {
+   "at": "Look at the edge",
+   "draw": "contrast",
+   "args": {
+    "start": -9,
+    "over": 1,
+    "knob": false,
+    "z0": 1.6,
+    "z1": 2.7,
+    "fx": 0.255,
+    "fy": 0.38,
+    "ring": "A pale"
+   },
+   "sfx": {
+    "n": "braam_soft",
+    "gain": 0,
+    "at": "A pale"
+   }
+  },
+  {
+   "at": "What's that",
+   "clip": "m_zoom",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 1
+  },
+  {
+   "at": "He says",
+   "still": "disc4",
+   "move": [
+    [
+     0.27,
+     0.38,
+     2.4
+    ],
+    [
+     0.26,
+     0.36,
+     3.0
+    ]
+   ]
+  },
+  {
+   "at": "And the second star",
+   "still": "linda",
+   "move": [
+    [
+     0.4,
+     0.38,
+     1.35
+    ],
+    [
+     0.4,
+     0.37,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "b1",
+   "clip": "m_hold",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.03
+    ],
+    [
+     0.5,
+     0.5,
+     1.12
+    ]
+   ],
+   "in": 11.62,
+   "text": {
+    "s": "VOYAGER PROGRAM MANAGER\nRODNEY MILLS, 1979",
+    "pos": "tr",
+    "size": "s"
+   }
+  },
+  {
+   "at": "b1|4.12",
+   "clip": "m_zoom",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.03
+    ],
+    [
+     0.45,
+     0.45,
+     1.2
+    ]
+   ],
+   "in": 12,
+   "mark": {
+    "kind": "ring",
+    "x": 0.27,
+    "y": 0.33,
+    "r": 0.07,
+    "at": "b1|7.6"
+   }
+  },
+  {
+   "at": "Suspect one",
+   "clip": "redspot",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "loop": true,
+   "speed": 0.6,
+   "smooth": true,
+   "text": {
+    "s": "1 · ANOTHER MOON?",
+    "pos": "tl",
+    "size": "m"
+   },
+   "sfx": "taiko"
+  },
+  {
+   "at": "At that distance",
+   "clip": "moons79",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.02
+    ],
+    [
+     0.55,
+     0.45,
+     1.12
+    ]
+   ],
+   "in": 0,
+   "grade": {
+    "exposure": 0.3,
+    "sat": 0.35,
+    "temp": 0.12
+   }
+  },
+  {
+   "at": "Telescopes on Earth",
+   "still": "io_front",
+   "move": [
+    [
+     0.55,
+     0.4,
+     1.0
+    ],
+    [
+     0.54,
+     0.35,
+     1.5
+    ]
+   ],
+   "text": {
+    "s": "1 · ANOTHER MOON?  NO",
+    "pos": "tl",
+    "size": "m",
+    "at": "long ago"
+   },
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "Suspect two",
+   "clip": "m_voy",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 8,
+   "text": {
+    "s": "2 · THE WRONG MOMENT?",
+    "pos": "tr",
+    "size": "m"
+   }
+  },
+  {
+   "at": "That explains",
+   "still": "frame_up",
+   "move": [
+    [
+     0.3,
+     0.34,
+     1.3
+    ],
+    [
+     0.25,
+     0.42,
+     1.6
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.5
+   },
+   "mark": {
+    "kind": "ring",
+    "x": 0.2925,
+    "y": 0.238,
+    "r": 0.03,
+    "at": "misplaced star",
+    "until": "It doesn't"
+   },
+   "text": {
+    "s": "2 · THE WRONG MOMENT?  NO",
+    "pos": "tl",
+    "size": "m",
+    "at": "It doesn't",
+    "color": "accent"
+   }
+  },
+  {
+   "at": "Suspect three",
+   "clip": "voy_cgi",
+   "move": [
+    [
+     0.42,
+     0.42,
+     1.5
+    ],
+    [
+     0.45,
+     0.4,
+     1.9
+    ]
+   ],
+   "in": 5.6,
+   "speed": 0.9,
+   "grade": {
+    "exposure": 0.6
+   },
+   "text": {
+    "s": "3 · THE CAMERA?",
+    "pos": "bl",
+    "size": "m"
+   }
+  },
+  {
+   "at": "a small ring",
+   "still": "empty",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.1
+    ],
+    [
+     0.6,
+     0.6,
+     1.5
+    ]
+   ],
+   "text": {
+    "s": "3 · THE CAMERA?",
+    "pos": "tl",
+    "size": "m"
+   }
+  },
+  {
+   "at": "and this thing is bright",
+   "still": "disc3",
+   "move": [
+    [
+     0.3,
+     0.4,
+     1.8
+    ],
+    [
+     0.27,
+     0.37,
+     2.4
+    ]
+   ],
+   "text": {
+    "s": "3 · THE CAMERA?  NO",
+    "pos": "tl",
+    "size": "m",
+    "color": "accent"
+   }
+  },
+  {
+   "at": "A camera expert",
+   "clip": "team79",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.02
+    ],
+    [
+     0.5,
+     0.45,
+     1.15
+    ]
+   ],
+   "in": 2.35,
+   "speed": 0.52,
+   "smooth": true,
+   "text": {
+    "s": "ARCHIVE FILM",
+    "pos": "tl",
+    "size": "s"
+   }
+  },
+  {
+   "at": "Then they measure",
+   "still": "disc4",
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.6
+    ],
+    [
+     0.36,
+     0.45,
+     1.9
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.256,
+     "y": 0.385,
+     "r": 0.04,
+     "at": "the bump",
+     "until": "Both are"
+    },
+    {
+     "kind": "ring",
+     "x": 0.47,
+     "y": 0.5,
+     "r": 0.09,
+     "at": "night side",
+     "until": "Both are"
+    }
+   ]
+  },
+  {
+   "at": "Both are lit",
+   "clip": "juno_io",
+   "move": [
+    [
+     0.75,
+     0.5,
+     1.25
+    ],
+    [
+     0.7,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 25,
+   "text": {
+    "s": "ANIMATION FROM JUNOCAM IMAGES",
+    "pos": "tl",
+    "size": "s"
+   }
+  },
+  {
+   "at": "So it's real",
+   "still": "disc2",
+   "move": [
+    [
+     0.42,
+     0.5,
+     1.1
+    ],
+    [
+     0.3,
+     0.4,
+     1.9
+    ]
+   ],
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "That leaves suspect four",
+   "clip": "io_spin",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.35
+    ]
+   ],
+   "in": 10.8,
+   "speed": 0.9,
+   "text": {
+    "s": "4 · IO",
+    "pos": "tl",
+    "size": "m"
+   },
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "Morabito had already",
+   "still": "heart",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.0
+    ],
+    [
+     0.3,
+     0.45,
+     1.3
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "The trouble was",
+   "still": "pele",
+   "move": [
+    [
+     0.75,
+     0.25,
+     1.3
+    ],
+    [
+     0.8,
+     0.2,
+     1.8
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "This thing stood",
+   "draw": "tall",
+   "args": {
+    "plume": "This thing",
+    "ev": "nearly thirty"
+   },
+   "sfx": {
+    "n": "boom_soft",
+    "gain": 0,
+    "at": "two hundred and sixty"
+   }
+  },
+  {
+   "at": "05",
+   "globe": "iomap",
+   "lon": 170,
+   "lat": -10,
+   "spin": 14,
+   "r": [
+    0.6,
+    0.8
+   ],
+   "sun": [
+    -40,
+    15
+   ],
+   "rim": "#ffb070",
+   "sfx": "whoosh_big",
+   "fx": "dip"
+  },
+  {
+   "at": "try to calculate",
+   "still": "disc4",
+   "move": [
+    [
+     0.3,
+     0.4,
+     1.6
+    ],
+    [
+     0.27,
+     0.37,
+     2.2
+    ]
+   ],
+   "mark": {
+    "kind": "arrow",
+    "x": 0.3,
+    "y": 0.4,
+    "r": 0.05,
+    "from": 200,
+    "at": "+0.6"
+   }
+  },
+  {
+   "at": "But there is no finished",
+   "clip": "flyover",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 3
+  },
+  {
+   "at": "an artist",
+   "still": "iomap",
+   "move": [
+    [
+     0.2,
+     0.4,
+     1.6
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   },
+   "text": {
+    "s": "USGS MAP OF IO, MODERN VERSION\nFIRST ONE PAINTED BY PATRICIA BRIDGES",
+    "pos": "bl",
+    "size": "s",
+    "at": "+0.4"
+   }
+  },
+  {
+   "at": "So they work out",
+   "still": "io_front",
+   "move": [
+    [
+     0.5,
+     0.42,
+     1.3
+    ],
+    [
+     0.54,
+     0.36,
+     1.9
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "run up the stairs",
+   "still": "iomap",
+   "move": [
+    [
+     0.66,
+     0.52,
+     2.2
+    ],
+    [
+     0.79,
+     0.6,
+     3.0
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   },
+   "mark": {
+    "kind": "ring",
+    "x": 0.79,
+    "y": 0.603,
+    "r": 0.05,
+    "at": "is there anything"
+   }
+  },
+  {
+   "at": "Then they run back",
+   "still": "navteam",
+   "move": [
+    [
+     0.3,
+     0.74,
+     2.0
+    ],
+    [
+     0.36,
+     0.74,
+     1.75
+    ]
+   ]
+  },
+  {
+   "at": "After a while",
+   "still": "pele",
+   "move": [
+    [
+     0.62,
+     0.42,
+     1.9
+    ],
+    [
+     0.7,
+     0.42,
+     1.7
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "Every time",
+   "globe": "iomap",
+   "lon": 99,
+   "lat": -16,
+   "spin": 2,
+   "r": [
+    0.75,
+    1.1
+   ],
+   "sun": [
+    -25,
+    10
+   ],
+   "rim": "#ffb070"
+  },
+  {
+   "at": "a huge stain",
+   "draw": "stain",
+   "sfx": {
+    "n": "boom_soft",
+    "gain": 0,
+    "at": "shape of a heart"
+   }
+  },
+  {
+   "at": "Morabito knows that heart",
+   "clip": "m_io",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.45,
+     0.55,
+     1.3
+    ]
+   ],
+   "in": 34,
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   },
+   "text": {
+    "s": "1979 VIDEOTAPE",
+    "pos": "tr",
+    "size": "s"
+   }
+  },
+  {
+   "at": "On Monday morning",
+   "clip": "team79",
+   "move": [
+    [
+     0.45,
+     0.35,
+     1.02
+    ],
+    [
+     0.45,
+     0.35,
+     1.1
+    ]
+   ],
+   "in": 0,
+   "speed": 0.44,
+   "smooth": true,
+   "text": {
+    "s": "ARCHIVE FILM",
+    "pos": "tl",
+    "size": "s"
+   }
+  },
+  {
+   "at": "They've found volcanoes",
+   "still": "loki_v",
+   "move": [
+    [
+     0.46,
+     0.58,
+     1.95
+    ],
+    [
+     0.5,
+     0.68,
+     2.2
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "The bump was a volcano",
+   "still": "disc3",
+   "move": [
+    [
+     0.27,
+     0.37,
+     2.6
+    ],
+    [
+     0.4,
+     0.46,
+     1.2
+    ]
+   ],
+   "sfx": "braam_soft"
+  },
+  {
+   "at": "Today, it's called Pele",
+   "still": "pele",
+   "move": [
+    [
+     0.78,
+     0.2,
+     1.7
+    ],
+    [
+     0.72,
+     0.28,
+     1.2
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   },
+   "sfx": "boom"
+  },
+  {
+   "at": "b2",
+   "clip": "m_zoom",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 9.95
+  },
+  {
+   "at": "06",
+   "clip": "approach",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 1.6,
+   "speed": 0.6,
+   "fit": "contain",
+   "fx": "dip"
+  },
+  {
+   "at": "This picture was taken",
+   "still": "erupt373",
+   "move": [
+    [
+     0.6,
+     0.6,
+     1.0
+    ],
+    [
+     0.5,
+     0.55,
+     1.2
+    ],
+    [
+     0.47,
+     0.5,
+     1.4
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   },
+   "text": {
+    "s": "4 MARCH 1979",
+    "pos": "tl",
+    "size": "m",
+    "until": "See the dark"
+   },
+   "mark": {
+    "kind": "ring",
+    "x": 0.485,
+    "y": 0.51,
+    "r": 0.09,
+    "at": "dark fountain"
+   }
+  },
+  {
+   "at": "That's another eruption",
+   "still": "erupt374",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.4,
+     0.48,
+     1.2
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   }
+  },
+  {
+   "at": "It had been in the files",
+   "still": "heart",
+   "move": [
+    [
+     0.35,
+     0.4,
+     1.0
+    ],
+    [
+     0.15,
+     0.34,
+     1.55
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "Even Morabito's",
+   "still": "disc2",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.1
+    ],
+    [
+     0.38,
+     0.5,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "Look at the line",
+   "still": "disc1",
+   "move": [
+    [
+     0.4,
+     0.52,
+     1.6
+    ],
+    [
+     0.335,
+     0.58,
+     2.5
+    ]
+   ],
+   "mark": {
+    "kind": "ring",
+    "x": 0.334,
+    "y": 0.583,
+    "r": 0.022,
+    "at": "That bright spot"
+   }
+  },
+  {
+   "at": "In the end",
+   "clip": "m_plume",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.05
+    ],
+    [
+     0.5,
+     0.45,
+     1.3
+    ]
+   ],
+   "in": 24.2
+  },
+  {
+   "at": "And it was the ugly",
+   "draw": "contrast",
+   "args": {
+    "start": 0.3,
+    "over": 3.4,
+    "z0": 1.2,
+    "z1": 1.45,
+    "fx": 0.36,
+    "fy": 0.45
+   }
+  },
+  {
+   "at": "Next to a sunlit",
+   "clip": "m_plume",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 6
+  },
+  {
+   "at": "You see it best",
+   "still": "disc4",
+   "move": [
+    [
+     0.36,
+     0.45,
+     1.3
+    ],
+    [
+     0.28,
+     0.38,
+     2.0
+    ]
+   ]
+  },
+  {
+   "at": "Twenty-eight years",
+   "still": "tv_plume",
+   "move": [
+    [
+     0.47,
+     0.35,
+     1.02
+    ],
+    [
+     0.45,
+     0.22,
+     1.4
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": 0.15
+   },
+   "text": {
+    "s": "NEW HORIZONS, 2007",
+    "pos": "tr",
+    "size": "m"
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "at": "A day later",
+   "clip": "plume_nh",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.1
+    ],
+    [
+     0.5,
+     0.28,
+     1.6
+    ]
+   ],
+   "loop": true,
+   "speed": 0.7,
+   "smooth": true
+  },
+  {
+   "at": "It moves like",
+   "clip": "fountain1",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.1
+    ],
+    [
+     0.5,
+     0.45,
+     1.2
+    ]
+   ],
+   "in": 12,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   }
+  },
+  {
+   "at": "and it falls back",
+   "clip": "plume_nh",
+   "move": [
+    [
+     0.5,
+     0.26,
+     1.55
+    ],
+    [
+     0.5,
+     0.2,
+     2.0
+    ]
+   ],
+   "loop": true,
+   "speed": 0.7,
+   "smooth": true,
+   "sfx": "rumble"
+  },
+  {
+   "at": "07",
+   "clip": "fountain3",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.12
+    ]
+   ],
+   "in": 19,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   },
+   "fx": "dip",
+   "sfx": "lava"
+  },
+  {
+   "at": "Exactly one week",
+   "clip": "jup79",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.05
+    ],
+    [
+     0.5,
+     0.45,
+     1.15
+    ]
+   ],
+   "in": 0,
+   "grade": {
+    "sat": 0.3,
+    "exposure": 0.3,
+    "temp": 0.18
+   },
+   "text": {
+    "s": "2 MARCH 1979",
+    "pos": "br",
+    "size": "m"
+   }
+  },
+  {
+   "at": "Io circles Jupiter",
+   "still": "io5m",
+   "move": [
+    [
+     0.25,
+     0.5,
+     1.15
+    ],
+    [
+     0.55,
+     0.32,
+     1.6
+    ]
+   ],
+   "grade": {
+    "tint": "ember",
+    "contrast": 1.05
+   }
+  },
+  {
+   "at": "Its neighbour",
+   "clip": "moons79",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.02
+    ],
+    [
+     0.55,
+     0.45,
+     1.12
+    ]
+   ],
+   "in": 3.4,
+   "grade": {
+    "exposure": 0.3,
+    "sat": 0.35,
+    "temp": 0.12
+   }
+  },
+  {
+   "at": "So Io swings",
+   "draw": "orbit",
+   "sfx": "whoosh"
+  },
+  {
+   "at": "Bend a paper clip",
+   "draw": "clipwire",
+   "sfx": {
+    "n": "metal_groan",
+    "gain": -3
+   }
+  },
+  {
+   "at": "One might speculate",
+   "clip": "io_erupts",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.25
+    ]
+   ],
+   "in": 9.6
+  },
+  {
+   "at": "Seven days later",
+   "clip": "m_zoom",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "in": 10,
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "And that seemed to answer",
+   "clip": "io_spin",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.12
+    ]
+   ],
+   "in": 3
+  },
+  {
+   "at": "its volcanoes simply",
+   "draw": "ocean",
+   "args": {
+    "word": "ocean of magma"
+   },
+   "sfx": "lava"
+  },
+  {
+   "at": "In two thousand eleven",
+   "still": "io_full",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.45,
+     1.5
+    ]
+   ],
+   "grade": {
+    "contrast": 1.12,
+    "exposure": -0.35
+   }
+  },
+  {
+   "at": "a molten layer",
+   "still": "tv00",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.1
+    ],
+    [
+     0.2,
+     0.3,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "08",
+   "still": "juno_art",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.55,
+     0.55,
+     1.35
+    ]
+   ],
+   "fx": "dip"
+  },
+  {
+   "at": "This is Io in infrared",
+   "still": "ir22",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.45,
+     1.5
+    ]
+   ],
+   "grade": "none"
+  },
+  {
+   "at": "Many of them",
+   "still": "irvis",
+   "move": [
+    [
+     0.755,
+     0.4,
+     1.9
+    ],
+    [
+     0.76,
+     0.55,
+     2.2
+    ]
+   ],
+   "grade": "none"
+  },
+  {
+   "at": "The biggest one",
+   "clip": "loki_anim",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ],
+   "in": 1.5,
+   "text": {
+    "s": "LOKI · 200 KM",
+    "pos": "bl",
+    "size": "m",
+    "at": "two hundred kilometres"
+   },
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "From above, you'd",
+   "still": "loki_v",
+   "move": [
+    [
+     0.52,
+     0.7,
+     2.0
+    ],
+    [
+     0.55,
+     0.74,
+     2.7
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "At another",
+   "still": "chors",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.42,
+     1.15
+    ]
+   ],
+   "grade": "none",
+   "text": [
+    {
+     "s": "CHORS PATERA · 50 KM · INFRARED",
+     "pos": "tl",
+     "size": "s"
+    },
+    {
+     "s": "ABOUT −40 °C",
+     "pos": "c",
+     "size": "l",
+     "at": "about forty degrees"
+    }
+   ]
+  },
+  {
+   "at": "Only a thin ring",
+   "clip": "lake_over",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.12
+    ]
+   ],
+   "in": 8.85,
+   "text": {
+    "s": "HAWAII, EARTH · 20× SPEED",
+    "pos": "tl",
+    "size": "s"
+   }
+  },
+  {
+   "at": "This is a real lava",
+   "clip": "lake_spat2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 8,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   },
+   "sfx": "lava"
+  },
+  {
+   "at": "On Io, in the area",
+   "still": "pj58b",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.1
+    ],
+    [
+     0.7,
+     0.45,
+     1.7
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "That's a lot of lava",
+   "clip": "fountain3",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 33,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   },
+   "sfx": {
+    "n": "riser",
+    "gain": -5,
+    "at": "an ocean"
+   }
+  },
+  {
+   "at": "09",
+   "still": "south",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.35,
+     0.5,
+     1.5
+    ]
+   ],
+   "grade": {
+    "contrast": 1.1
+   },
+   "fx": "dip"
+  },
+  {
+   "at": "A thin shell",
+   "draw": "bend",
+   "sfx": [
+    "metal_groan"
+   ]
+  },
+  {
+   "at": "So the question is",
+   "still": "newyear",
+   "move": [
+    [
+     0.2,
+     0.45,
+     1.9
+    ],
+    [
+     0.35,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "And a moon that changes",
+   "clip": "io_spin",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "in": 8
+  },
+  {
+   "at": "In December twenty",
+   "still": "juno_art",
+   "move": [
+    [
+     0.55,
+     0.4,
+     2.0
+    ],
+    [
+     0.55,
+     0.42,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "and again in February",
+   "still": "pj58b",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.7,
+     0.4,
+     1.6
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "above the volcanoes",
+   "still": "pj58",
+   "move": [
+    [
+     0.35,
+     0.3,
+     1.4
+    ],
+    [
+     0.6,
+     0.32,
+     1.7
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   },
+   "text": {
+    "s": "1,500 KM ABOVE IO",
+    "pos": "bl",
+    "size": "m"
+   },
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "All the while",
+   "draw": "signal",
+   "sfx": [
+    {
+     "n": "beep_telemetry",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "at": "and the big antennas",
+   "clip": "dsn_air",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ],
+   "grade": {
+    "exposure": -0.35
+   }
+  },
+  {
+   "at": "A year later",
+   "clip": "dsn_dusk",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "in": 1.6,
+   "grade": {
+    "exposure": 0.4
+   }
+  },
+  {
+   "at": "If there were an ocean",
+   "draw": "bend",
+   "args": {
+    "both": true
+   },
+   "sfx": [
+    {
+     "n": "boom_soft",
+     "gain": 0,
+     "at": "six times"
+    },
+    {
+     "n": "boom",
+     "gain": 0,
+     "at": "There is no such"
+    }
+   ]
+  },
+  {
+   "at": "Io is mostly solid",
+   "still": "north",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     0.5,
+     0.4,
+     1.25
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "10",
+   "clip": "fountain1",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.2
+    ]
+   ],
+   "in": 3,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   },
+   "fx": "dip"
+  },
+  {
+   "at": "Out of the rock itself",
+   "still": "interior",
+   "move": [
+    [
+     0.4,
+     0.6,
+     1.3
+    ],
+    [
+     0.36,
+     0.62,
+     2.4
+    ]
+   ],
+   "sfx": "metal_groan"
+  },
+  {
+   "at": "That melt is lighter",
+   "draw": "chambers",
+   "sfx": {
+    "n": "lava",
+    "gain": 0,
+    "at": "breaks through"
+   }
+  },
+  {
+   "at": "It escapes before",
+   "clip": "lake_spat",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "in": 27,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   }
+  },
+  {
+   "at": "Each volcano, the Juno",
+   "still": "tv99",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.4,
+     0.35,
+     1.6
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "That could have been",
+   "still": "prom",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.35
+    ]
+   ],
+   "grade": {
+    "sat": 1.2
+   }
+  },
+  {
+   "at": "But fifteen days after",
+   "still": "south",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.3,
+     0.8,
+     1.8
+    ]
+   ],
+   "grade": {
+    "contrast": 1.1
+   },
+   "sfx": {
+    "n": "riser",
+    "gain": -4,
+    "at": "south of Io"
+   }
+  },
+  {
+   "at": "11",
+   "clip": "ir_erupt",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.5,
+     1.3
+    ]
+   ],
+   "speed": 0.6,
+   "smooth": true,
+   "grade": "none",
+   "text": {
+    "s": "27 DECEMBER 2024",
+    "pos": "tl",
+    "size": "m"
+   },
+   "sfx": "impact_deep",
+   "fx": "flash"
+  },
+  {
+   "at": "Two months earlier",
+   "draw": "october"
+  },
+  {
+   "at": "Now it's so bright",
+   "clip": "ir_erupt",
+   "move": [
+    [
+     0.56,
+     0.45,
+     1.3
+    ],
+    [
+     0.6,
+     0.48,
+     2.0
+    ]
+   ],
+   "in": 4.4,
+   "speed": 0.5,
+   "smooth": true,
+   "grade": "none",
+   "sfx": {
+    "n": "braam_soft",
+    "gain": 0
+   }
+  },
+  {
+   "at": "The glowing area",
+   "still": "hot27",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.2
+    ],
+    [
+     0.59,
+     0.48,
+     2.4
+    ]
+   ],
+   "grade": "none",
+   "text": {
+    "s": "65,000 KM²",
+    "pos": "bl",
+    "size": "l",
+    "at": "bigger than"
+   },
+   "sfx": "boom_soft"
+  },
+  {
+   "at": "Take every power plant",
+   "globe": "night",
+   "lon": -60,
+   "lat": 25,
+   "spin": 11,
+   "r": [
+    0.7,
+    0.9
+   ],
+   "sun": [
+    -60,
+    20
+   ],
+   "rim": "#5c8cff",
+   "grade": {
+    "exposure": 1.0,
+    "contrast": 1.1,
+    "sat": 1.3
+   }
+  },
+  {
+   "at": "This was about six",
+   "still": "hot27",
+   "move": [
+    [
+     0.59,
+     0.48,
+     1.6
+    ],
+    [
+     0.59,
+     0.48,
+     3.2
+    ]
+   ],
+   "grade": "none",
+   "text": {
+    "s": "× 6",
+    "pos": "br",
+    "size": "num"
+   },
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "at": "It was the most powerful",
+   "compare": [
+    "south_oct",
+    "south_dec"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.62,
+      0.58,
+      1.05
+     ],
+     [
+      0.68,
+      0.66,
+      1.5
+     ]
+    ],
+    [
+     [
+      0.62,
+      0.58,
+      1.05
+     ],
+     [
+      0.68,
+      0.66,
+      1.5
+     ]
+    ]
+   ],
+   "text": [
+    {
+     "s": "OCTOBER · VISIBLE LIGHT",
+     "pos": "tl",
+     "size": "s"
+    },
+    {
+     "s": "DECEMBER · NEW DARK GROUND",
+     "pos": "tr",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "And it wasn't alone",
+   "still": "hot27",
+   "move": [
+    [
+     0.59,
+     0.48,
+     2.4
+    ],
+    [
+     0.58,
+     0.5,
+     1.8
+    ]
+   ],
+   "grade": "none",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.608,
+     "y": 0.385,
+     "r": 0.022,
+     "at": "Other volcanoes"
+    },
+    {
+     "kind": "ring",
+     "x": 0.622,
+     "y": 0.523,
+     "r": 0.022,
+     "at": "two hundred"
+    }
+   ]
+  },
+  {
+   "at": "But others in the region",
+   "clip": "ir_erupt",
+   "move": [
+    [
+     0.36,
+     0.42,
+     2.0
+    ],
+    [
+     0.4,
+     0.35,
+     1.6
+    ]
+   ],
+   "in": 3,
+   "grade": "none"
+  },
+  {
+   "at": "So there is no shallow",
+   "clip": "io_spin",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.35
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ],
+   "in": 5.6
+  },
+  {
+   "at": "Some of them seem",
+   "draw": "chambers",
+   "args": {
+    "link": true
+   },
+   "sfx": [
+    {
+     "n": "riser",
+     "gain": -5,
+     "at": "One pulse"
+    },
+    {
+     "n": "impact_deep",
+     "gain": 0,
+     "at": "go off together"
+    }
+   ]
+  },
+  {
+   "at": "It's a bit like Hawaii",
+   "clip": "fountain3",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "in": 0.3,
+   "speed": 0.85,
+   "smooth": true,
+   "text": {
+    "s": "HAWAII, EARTH",
+    "pos": "tl",
+    "size": "s"
+   }
+  },
+  {
+   "at": "12",
+   "clip": "plumemon",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "grade": {
+    "exposure": 0.5
+   },
+   "loop": true,
+   "speed": 0.6,
+   "smooth": true,
+   "fx": "dip"
+  },
+  {
+   "at": "There could still be",
+   "still": "interior",
+   "move": [
+    [
+     0.42,
+     0.62,
+     2.2
+    ],
+    [
+     0.42,
+     0.64,
+     3.4
+    ]
+   ]
+  },
+  {
+   "at": "though the team says",
+   "still": "ir22",
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.6
+    ],
+    [
+     0.4,
+     0.5,
+     1.1
+    ]
+   ],
+   "grade": "none"
+  },
+  {
+   "at": "And nobody knows",
+   "still": "twoplumes",
+   "move": [
+    [
+     0.4,
+     0.4,
+     1.0
+    ],
+    [
+     0.35,
+     0.38,
+     1.6
+    ]
+   ],
+   "grade": {
+    "exposure": 0.4,
+    "sat": 1.2
+   }
+  },
+  {
+   "at": "But the same squeezing",
+   "still": "family",
+   "move": [
+    [
+     0.55,
+     0.55,
+     1.05
+    ],
+    [
+     0.78,
+     0.65,
+     1.7
+    ]
+   ]
+  },
+  {
+   "at": "under the ice of Europa",
+   "still": "europa",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     0.5,
+     0.3,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "A world doesn't need",
+   "still": "north",
+   "move": [
+    [
+     0.55,
+     0.45,
+     1.5
+    ],
+    [
+     0.5,
+     0.4,
+     1.0
+    ]
+   ],
+   "grade": {
+    "sat": 1.35,
+    "contrast": 1.15
+   }
+  },
+  {
+   "at": "We learned that from",
+   "draw": "contrast",
+   "args": {
+    "start": 0.5,
+    "over": 4.5,
+    "knob": false,
+    "z0": 1.9,
+    "z1": 1.3,
+    "fx": 0.36,
+    "fy": 0.46
+   }
+  },
+  {
+   "at": "Some people call it",
+   "clip": "voy_cgi",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ],
+   "in": 10.1,
+   "grade": {
+    "exposure": 0.6
+   }
+  },
+  {
+   "at": "Linda Morabito doesn't",
+   "still": "linda",
+   "move": [
+    [
+     0.4,
+     0.37,
+     1.15
+    ],
+    [
+     0.45,
+     0.42,
+     1.0
+    ],
+    [
+     0.72,
+     0.81,
+     1.35
+    ]
+   ],
+   "text": {
+    "s": "LINDA MORABITO",
+    "pos": "tr",
+    "size": "s",
+    "until": "And then she"
+   }
+  },
+  {
+   "at": "the man who discovered",
+   "still": "uranus",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "It was that day",
+   "clip": "plume_nh",
+   "move": [
+    [
+     0.5,
+     0.45,
+     1.05
+    ],
+    [
+     0.5,
+     0.25,
+     1.8
+    ]
+   ],
+   "loop": true,
+   "speed": 0.6,
+   "smooth": true
+  },
+  {
+   "at": "end|+0.5",
+   "clip": "juno_io",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.08
+    ]
+   ],
+   "in": 8,
+   "credits": true,
+   "fx": "dissolve",
+   "text": {
+    "s": "ANIMATION FROM JUNOCAM IMAGES",
+    "pos": "tl",
+    "size": "s"
+   }
+  }
+ ]
+}

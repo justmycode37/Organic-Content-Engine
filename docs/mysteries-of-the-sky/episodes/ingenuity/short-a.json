@@ -1,0 +1,402 @@
+{
+ "title": "The Mars Helicopter May Have Followed Its Own Shadow",
+ "format": "short",
+ "accent": "#ff5a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "reel",
+   "in": 228.1,
+   "move": [
+    [
+     0.57,
+     0.62,
+     1.25
+    ],
+    [
+     0.54,
+     0.62,
+     1.7
+    ]
+   ],
+   "sfx": "hit_orch",
+   "grade": {
+    "exposure": -0.45
+   },
+   "text": [
+    {
+     "s": "MARS HELICOPTER",
+     "size": "m",
+     "pos": [
+      0.5,
+      0.125
+     ]
+    },
+    {
+     "s": "DID ITS SHADOW",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.175
+     ]
+    },
+    {
+     "s": "FOOL IT?",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.23
+     ]
+    }
+   ]
+  },
+  {
+   "at": "fooled by",
+   "still": "airfield64",
+   "move": [
+    [
+     0.25,
+     0.72,
+     1.6
+    ],
+    [
+     0.185,
+     0.79,
+     2.4
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.17,
+     "y": 0.785,
+     "r": 0.045,
+     "at": "+0.1"
+    }
+   ],
+   "sfx": "stab_str",
+   "text": [
+    {
+     "s": "Photo: flight 64",
+     "size": "s",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "It steered with",
+   "clip": "f25",
+   "in": 15.5,
+   "speed": 1,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.12
+    ]
+   ],
+   "sfx": "whoosh",
+   "text": [
+    {
+     "s": "Footage: flight 25",
+     "size": "s",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "following pebbles",
+   "draw": "pebbles",
+   "args": {
+    "go": "feel which way",
+    "heli": "it was drifting",
+    "images": [
+     "shadow1"
+    ]
+   }
+  },
+  {
+   "at": "Then it flew out",
+   "still": "ripples70",
+   "move": [
+    [
+     0.35,
+     0.5,
+     1.05
+    ],
+    [
+     0.65,
+     0.55,
+     1.15
+    ]
+   ],
+   "ease": "linear",
+   "fx": "whip",
+   "sfx": [
+    {
+     "n": "whoosh"
+    },
+    {
+     "n": "powerdown",
+     "at": "No pebbles"
+    }
+   ]
+  },
+  {
+   "at": "This is a real frame",
+   "still": "dots1",
+   "move": [
+    [
+     0.6,
+     0.4,
+     1.0
+    ],
+    [
+     0.72,
+     0.45,
+     1.25
+    ]
+   ],
+   "sfx": "scanner",
+   "text": [
+    {
+     "s": "FLIGHT 70",
+     "size": "m",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Red is what",
+   "still": "dots3",
+   "move": [
+    [
+     0.8,
+     0.45,
+     1.3
+    ],
+    [
+     0.75,
+     0.6,
+     1.15
+    ]
+   ],
+   "sfx": "error_beep"
+  },
+  {
+   "at": "Green is what",
+   "still": "dots5",
+   "move": [
+    [
+     0.27,
+     0.3,
+     1.5
+    ],
+    [
+     0.36,
+     0.3,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "And that green knot",
+   "still": "dots2",
+   "move": [
+    [
+     0.42,
+     0.82,
+     1.9
+    ],
+    [
+     0.425,
+     0.8,
+     3.0
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.425,
+     "y": 0.75,
+     "r": 0.05,
+     "at": "+0.2"
+    }
+   ],
+   "sfx": "riser"
+  },
+  {
+   "at": "That's the helicopter's",
+   "still": "dots4",
+   "move": [
+    [
+     0.42,
+     0.8,
+     3.0
+    ],
+    [
+     0.42,
+     0.8,
+     2.3
+    ]
+   ],
+   "fx": "flash",
+   "sfx": "boom_soft",
+   "text": [
+    {
+     "s": "ITS OWN SHADOW",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "color": "#ffffff"
+    }
+   ],
+   "grade": {
+    "exposure": -0.7
+   }
+  },
+  {
+   "at": "Follow something",
+   "clip": "f6nav",
+   "in": 0,
+   "speed": 1,
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.1
+    ],
+    [
+     0.55,
+     0.6,
+     1.25
+    ]
+   ],
+   "text": [
+    {
+     "s": "Footage: flight 6",
+     "size": "s",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Two flights later",
+   "draw": "trip",
+   "args": {
+    "a": "skid",
+    "hit": "slammed down",
+    "from": 0.3,
+    "images": [
+     "heli"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "boom",
+     "at": "slammed"
+    }
+   ]
+  },
+  {
+   "at": "all four blades",
+   "still": "blade",
+   "move": [
+    [
+     0.7,
+     0.5,
+     1.05
+    ],
+    [
+     0.74,
+     0.4,
+     1.4
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.75,
+     "y": 0.4,
+     "r": 0.1,
+     "at": "+0.2"
+    }
+   ],
+   "sfx": "glass_break"
+  },
+  {
+   "at": "NASA can't prove",
+   "clip": "shadow",
+   "in": 0,
+   "speed": 0.9
+  },
+  {
+   "at": "But their advice",
+   "still": "skytrio",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.42,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "learn to ignore",
+   "clip": "reel",
+   "in": 226.75,
+   "move": [
+    [
+     0.56,
+     0.63,
+     1.35
+    ],
+    [
+     0.53,
+     0.63,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "Footage: an earlier flight",
+     "size": "s",
+     "pos": [
+      0.5,
+      0.17
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+## 01 · x
+
+There's a broken helicopter on Mars with one job left. It was built to fly five times. It flew seventy-two. Then it came down hard on a ridge of sand, and the blades snapped. It could never fly again, but its computer still worked. So before the rover drove away, engineers sent one last set of orders. Wake up every morning. Take the temperature. Take one picture. Save it. The last we heard, it was still healthy. Then the rover moved out of range, and the line went quiet. Its memory has room for about twenty years. So maybe, this morning, it took another picture. And it will keep them all, until somebody comes to get them.

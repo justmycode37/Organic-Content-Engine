@@ -1,0 +1,471 @@
+{
+ "title": "Two Crossed Wires Nearly Killed NASA's Jupiter Probe",
+ "format": "short",
+ "accent": "#ff9a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "credits": [],
+ "shots": [
+  {
+   "clip": "fireball",
+   "in": 2.3,
+   "speed": 0.8,
+   "move": [
+    [
+     0.42,
+     0.5,
+     1
+    ],
+    [
+     0.5,
+     0.5,
+     1.06
+    ]
+   ],
+   "text": [
+    {
+     "s": "THE PARACHUTE",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "size": "l",
+     "until": "Ten seconds"
+    },
+    {
+     "s": "DIDN'T OPEN",
+     "pos": [
+      0.5,
+      0.56
+     ],
+     "size": "xl",
+     "color": "#F2332B",
+     "until": "Ten seconds"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "at": "and its parachute didn't",
+   "clip": "chute1",
+   "in": 0,
+   "speed": 0.8,
+   "move": [
+    [
+     0.53,
+     0.55,
+     1.35
+    ],
+    [
+     0.53,
+     0.55,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "THE PARACHUTE",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "size": "l"
+    },
+    {
+     "s": "DIDN'T OPEN",
+     "pos": [
+      0.5,
+      0.56
+     ],
+     "size": "xl",
+     "color": "#F2332B"
+    }
+   ]
+  },
+  {
+   "at": "Ten seconds late",
+   "clip": "plunge",
+   "in": 6,
+   "speed": 2,
+   "text": [
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 0,
+      "to": 10,
+      "dur": 0.5
+     },
+     "size": "num",
+     "pos": [
+      0.5,
+      0.42
+     ],
+     "until": "Thirty"
+    },
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 10,
+      "to": 30,
+      "dur": 0.5
+     },
+     "size": "num",
+     "pos": [
+      0.5,
+      0.42
+     ],
+     "at": "Thirty"
+    },
+    {
+     "s": "Simulation · Enhanced image by Gerald Eichstädt / Justin\nCowart based on images provided courtesy of\nNASA/JPL-Caltech/SwRI/MSSS",
+     "pos": [
+      0.42,
+      0.6
+     ],
+     "size": "s"
+    }
+   ],
+   "sfx": "heartbeat",
+   "nocredit": true
+  },
+  {
+   "at": "Fifty-three seconds late",
+   "clip": "vortex",
+   "in": 11,
+   "speed": 1.6,
+   "text": [
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 30,
+      "to": 53,
+      "dur": 0.6
+     },
+     "size": "num",
+     "pos": [
+      0.5,
+      0.42
+     ]
+    },
+    {
+     "s": "Image data: NASA/JPL-Caltech/SwRI/MSSS\nImage processing: Gerald Eichstädt",
+     "pos": [
+      0.42,
+      0.612
+     ],
+     "size": "s"
+    }
+   ],
+   "nocredit": true
+  },
+  {
+   "at": "it finally opened",
+   "clip": "chute2",
+   "in": 6.6,
+   "grade": {
+    "exposure": 0.8
+   },
+   "move": [
+    [
+     0.44,
+     0.5,
+     1
+    ],
+    [
+     0.44,
+     0.5,
+     1
+    ]
+   ],
+   "sfx": "parachute"
+  },
+  {
+   "at": "and the mission was",
+   "clip": "cheer1",
+   "in": 0.3
+  },
+  {
+   "at": "The reason was tiny",
+   "still": "module",
+   "move": [
+    [
+     0.3,
+     0.3,
+     1.08
+    ],
+    [
+     0.33,
+     0.2,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "Two switches that",
+   "still": "model82",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.2
+    ],
+    [
+     0.5,
+     0.5,
+     1.7
+    ]
+   ],
+   "text": [
+    {
+     "s": "CROSS-WIRED",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "l",
+     "at": "cross-wired"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "zap",
+     "at": "cross-wired"
+    }
+   ]
+  },
+  {
+   "at": "You'd think nobody",
+   "clip": "control",
+   "in": 0.4
+  },
+  {
+   "at": "Nine years later",
+   "still": "gencap1",
+   "move": [
+    [
+     0.58,
+     0.55,
+     1.0
+    ],
+    [
+     0.6,
+     0.55,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "GENESIS",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "The capsule before launch, 2001",
+     "pos": [
+      0.5,
+      0.21
+     ],
+     "size": "s"
+    }
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "capsule came home",
+   "clip": "genplan",
+   "in": 0.5,
+   "fit": "contain",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.7
+    ]
+   ],
+   "text": [
+    {
+     "s": "THE PLAN",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "NASA animation of the landing",
+     "pos": [
+      0.5,
+      0.21
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "carrying pieces of",
+   "still": "genarr",
+   "move": [
+    [
+     0.62,
+     0.5,
+     1.0
+    ],
+    [
+     0.62,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Its braking switches",
+   "still": "gencap2",
+   "move": [
+    [
+     0.86,
+     0.4,
+     1.05
+    ],
+    [
+     0.86,
+     0.4,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "BACKWARDS",
+     "pos": [
+      0.5,
+      0.52
+     ],
+     "size": "xl",
+     "at": "backwards",
+     "color": "#F2332B"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "zap",
+     "at": "backwards"
+    }
+   ]
+  },
+  {
+   "at": "the parachute never opened",
+   "still": "gendes",
+   "fit": "contain",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.7
+    ],
+    [
+     0.55,
+     0.5,
+     1.95
+    ]
+   ],
+   "sfx": "impact_deep",
+   "shake": 6
+  },
+  {
+   "at": "It hit the Utah",
+   "still": "genclose",
+   "fit": "contain",
+   "move": [
+    [
+     0.62,
+     0.45,
+     1.75
+    ],
+    [
+     0.62,
+     0.45,
+     2.0
+    ]
+   ],
+   "text": [
+    {
+     "s": "193 MPH",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "xl",
+     "at": "a hundred and ninety-three"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "boom",
+     "at": "a hundred and ninety-three"
+    }
+   ]
+  },
+  {
+   "at": "Some of the samples",
+   "still": "genfrag",
+   "move": [
+    [
+     0.45,
+     0.45,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "A NASA safety briefing",
+   "compare": [
+    "model82",
+    "genside"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.6,
+      0.4,
+      1.05
+     ],
+     [
+      0.6,
+      0.4,
+      1.2
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.45,
+      1.02
+     ],
+     [
+      0.5,
+      0.45,
+      1.12
+     ]
+    ]
+   ]
+  }
+ ]
+}

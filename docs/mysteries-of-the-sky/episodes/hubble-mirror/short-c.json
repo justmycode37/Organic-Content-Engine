@@ -1,0 +1,32 @@
+{
+ "format": "short",
+ "title": "She Let Go of Hubble's Broken Wing. It Flapped",
+ "accent": "#ff5a4f",
+ "tail": 0.35,
+ "music": [
+  {
+   "file": "s",
+   "at": 0,
+   "until": "end|+1.8"
+  }
+ ],
+ "shots": [
+  {"clip": "hi", "in": 175.5, "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.25]], "text": [{"s": "SHE LET GO OF", "pos": [0.5, 0.15], "size": "l"}, {"s": "HUBBLE'S WING", "pos": [0.5, 0.215], "size": "l", "color": "accent"}], "sfx": "whoosh_big"},
+  {"at": "and let it go", "clip": "nohands", "in": 340, "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.15]]},
+  {"at": "It was a solar", "clip": "golden", "in": 20},
+  {"at": "It should have rolled", "clip": "dep_array", "in": 60},
+  {"at": "But its frame was", "clip": "bent", "in": 256, "sfx": "metal_groan"},
+  {"at": "and it jammed", "clip": "panel", "in": 14},
+  {"at": "In sunlight it would", "clip": "bent", "in": 350, "sfx": "zap"},
+  {"at": "So Kathryn Thornton", "clip": "nohands", "in": 14},
+  {"at": "on the end of", "clip": "panel", "in": 30},
+  {"at": "She held on", "clip": "hi", "in": 165.2, "move": [[0.46, 0.62, 1.5], [0.45, 0.6, 1.8]]},
+  {"at": "Then she opened", "clip": "hi", "in": 170.7, "move": [[0.45, 0.62, 1.9], [0.45, 0.45, 1.05]], "sfx": [{"n": "snap", "at": "+1.2"}]},
+  {"at": "Then the shuttle fired", "clip": "nohands", "in": 207, "sfx": "thruster"},
+  {"at": "The gas hit", "clip": "nohands", "in": 248, "fx": "flash"},
+  {"at": "like a giant bird", "clip": "hi", "in": 183, "sfx": "riser_str"},
+  {"at": "The other wing", "clip": "rolled", "in": 19.5, "move": [[0.45, 0.5, 1.0], [0.45, 0.5, 1.08]]},
+  {"at": "up perfectly", "clip": "rolled", "in": 30, "move": [[0.45, 0.55, 1.0], [0.45, 0.55, 1.1]], "sfx": "snap"},
+  {"at": "went home in", "clip": "hi", "in": 144.5},
+  {"at": "Only the broken one", "clip": "nohands", "in": 360, "grade": {"gamma": 1.4}, "sfx": "boom_soft"}
+ ]}

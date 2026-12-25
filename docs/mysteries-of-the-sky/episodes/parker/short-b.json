@@ -1,0 +1,247 @@
+{
+"title": "One Speck of Dust Hit This Spacecraft",
+"format": "short",
+"accent": "#ffb23e",
+"tail": 1.6,
+"music": [
+{
+"file": "s",
+"at": 0
+}
+],
+"shots": [
+{
+"at": "01",
+"compare": [
+"uturn",
+"whoosh"
+],
+"ins": [
+5.5,
+2.9
+],
+"wipe": "hit this",
+"grades": [
+{
+"tint": "gold",
+"contrast": 1.15
+},
+{}
+],
+"moves": [
+[
+[
+0.45,
+0.5,
+1.05
+],
+[
+0.5,
+0.5,
+1.1
+]
+],
+[
+[
+0.15,
+0.5,
+1.0
+],
+[
+0.5,
+0.5,
+1.0
+]
+]
+],
+"sfx": "boom",
+"text": [
+{
+"s": "ONE SPECK OF DUST",
+"pos": [
+0.5,
+0.14
+],
+"size": "l"
+},
+{
+"s": "HIT THIS SPACECRAFT",
+"pos": [
+0.5,
+0.195
+],
+"size": "l",
+"color": "#F2332B"
+},
+{
+"s": "Another pass, 2024",
+"pos": [
+0.27,
+0.585
+],
+"size": "s",
+"until": "hit this"
+}
+]
+},
+{
+"still": "hit18a",
+"at": "Here is the view",
+"move": [
+[
+0.35,
+0.42,
+1.25
+],
+[
+0.33,
+0.42,
+1.36
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 0.8
+},
+"text": [
+{
+"s": "8 MINUTES BEFORE",
+"pos": [
+0.5,
+0.14
+],
+"size": "l"
+},
+{
+"s": "Colour added, brightness adjusted",
+"pos": [
+0.36,
+0.585
+],
+"size": "s"
+}
+],
+"sfx": "clock_tick"
+},
+{
+"still": "hit18b",
+"at": "And here it is",
+"move": [
+[
+0.35,
+0.42,
+1.25
+],
+[
+0.33,
+0.42,
+1.36
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"fx": "flash",
+"text": [
+{
+"s": "10 SECONDS AFTER",
+"pos": [
+0.5,
+0.14
+],
+"size": "l"
+},
+{
+"s": "Colour added, brightness adjusted",
+"pos": [
+0.36,
+0.585
+],
+"size": "s"
+}
+],
+"sfx": "hit_orch"
+},
+{
+"still": "hit18b",
+"at": "Every line",
+"move": [
+[
+0.62,
+0.6,
+1.5
+],
+[
+0.5,
+0.55,
+1.75
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"text": [
+{
+"s": "CHIPS OF THE",
+"pos": [
+0.5,
+0.14
+],
+"size": "l"
+},
+{
+"s": "SPACECRAFT",
+"pos": [
+0.5,
+0.195
+],
+"size": "l",
+"color": "#F2332B"
+}
+]
+},
+{
+"still": "hit18c",
+"at": "Eight minutes later",
+"move": [
+[
+0.35,
+0.42,
+1.25
+],
+[
+0.33,
+0.42,
+1.36
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 0.8
+},
+"text": [
+{
+"s": "8 MINUTES LATER",
+"pos": [
+0.5,
+0.14
+],
+"size": "l"
+},
+{
+"s": "Colour added, brightness adjusted",
+"pos": [
+0.36,
+0.585
+],
+"size": "s"
+}
+],
+"sfx": "clock_tick"
+}
+]
+}

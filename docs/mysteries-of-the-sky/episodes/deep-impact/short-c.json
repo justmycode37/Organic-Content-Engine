@@ -1,0 +1,475 @@
+{
+ "format": "short",
+ "accent": "#ff5a4f",
+ "music": [
+  {
+   "file": "s",
+   "at": 0,
+   "gain": -3
+  }
+ ],
+ "shots": [
+  {
+   "clip": "nx3",
+   "in": 8.9,
+   "grade": {
+    "exposure": 0.35
+   },
+   "move": [
+    [
+     0.62,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     1.08
+    ]
+   ],
+   "text": [
+    {
+     "s": "IT HAD TO BE LATE",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    },
+    {
+     "s": "IT HAD TO BE LATE",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    },
+    {
+     "s": "IT HAD TO BE LATE",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    }
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "at": "or it would miss",
+   "clip": "flashhri",
+   "in": 1.75,
+   "speed": 0.8,
+   "smooth": true,
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.12
+    ],
+    [
+     0.55,
+     0.55,
+     1.3
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "boom_soft",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "at": "in a comet",
+   "still": "alive",
+   "move": [
+    [
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     0.56,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "It was called Stardust",
+   "still": "nextart",
+   "move": [
+    [
+     0.5,
+     0.62,
+     1.2
+    ],
+    [
+     0.5,
+     0.55,
+     1.0
+    ]
+   ],
+   "text": [
+    {
+     "s": "STARDUST",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "m"
+    },
+    {
+     "s": "STARDUST",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "m"
+    },
+    {
+     "s": "STARDUST",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "No second try",
+   "still": "sd_build",
+   "move": [
+    [
+     0.5,
+     0.3,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "But the comet turns",
+   "clip": "swoop",
+   "in": 7.7,
+   "speed": 0.5,
+   "grade": {
+    "exposure": 0.3
+   },
+   "move": [
+    [
+     0.5,
+     0.505,
+     1.4
+    ],
+    [
+     0.48,
+     0.5,
+     1.25
+    ]
+   ],
+   "text": [
+    {
+     "s": "1 turn = 41 hours",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "m"
+    },
+    {
+     "s": "1 turn = 41 hours",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "m"
+    },
+    {
+     "s": "1 turn = 41 hours",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "and it doesn't keep",
+   "still": "four3",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Every trip past",
+   "clip": "coma",
+   "in": 2.0,
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "So astronomers",
+   "clip": "kpno",
+   "in": 2.5,
+   "speed": 1.3,
+   "grade": {
+    "exposure": 0.9
+   },
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "thirteen years",
+   "draw": "curve",
+   "args": {}
+  },
+  {
+   "at": "which side would",
+   "still": "four2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "a year ahead",
+   "still": "four4",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "The answer",
+   "draw": "turn",
+   "args": {
+    "images": [
+     "t11"
+    ]
+   },
+   "sfx": [
+    {
+     "n": "error_beep",
+     "at": "too early",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "Stardust fired",
+   "clip": "nx",
+   "in": 7.0,
+   "grade": {
+    "exposure": 0.35
+   },
+   "move": [
+    [
+     0.62,
+     0.5,
+     1.0
+    ],
+    [
+     0.62,
+     0.5,
+     1.08
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "thruster",
+     "at": "fired its engine"
+    }
+   ]
+  },
+  {
+   "at": "just to be late",
+   "still": "sd_room",
+   "move": [
+    [
+     0.55,
+     0.4,
+     1.0
+    ],
+    [
+     0.45,
+     0.4,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "Eight hours and",
+   "draw": "turn",
+   "args": {
+    "late": true,
+    "images": [
+     "t11"
+    ]
+   },
+   "text": [
+    {
+     "s": "+ 8 h 20 min",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l",
+     "color": "accent"
+    },
+    {
+     "s": "+ 8 h 20 min",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l",
+     "color": "accent"
+    },
+    {
+     "s": "+ 8 h 20 min",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l",
+     "color": "accent"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "clock_tick",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "at": "A year later",
+   "clip": "dotc",
+   "in": 3.1,
+   "move": [
+    [
+     0.4,
+     0.45,
+     1.3
+    ],
+    [
+     0.38,
+     0.45,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "took seventy-two",
+   "still": "t11",
+   "move": [
+    [
+     0.45,
+     0.45,
+     1.0
+    ],
+    [
+     0.4,
+     0.42,
+     1.4
+    ]
+   ],
+   "grade": {
+    "contrast": 1.15
+   },
+   "sfx": [
+    {
+     "n": "shutter",
+     "at": 0
+    },
+    {
+     "n": "shutter",
+     "at": 0.4
+    },
+    {
+     "n": "shutter",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "at": "there it was",
+   "still": "p11",
+   "move": [
+    [
+     0.455,
+     0.51,
+     1.45
+    ],
+    [
+     0.51,
+     0.55,
+     2.1
+    ]
+   ],
+   "sfx": "braam_soft",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.51,
+     "y": 0.55,
+     "r": 0.098,
+     "at": "The hole"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "title": "This NASA Probe Turned Into Gas Inside Jupiter",
+ "format": "short",
+ "accent": "#ff9a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "credits": [],
+ "shots": [
+  {
+   "clip": "fireball",
+   "in": 2.6,
+   "speed": 0.8,
+   "move": [
+    [
+     0.42,
+     0.5,
+     1
+    ],
+    [
+     0.5,
+     0.5,
+     1.06
+    ]
+   ],
+   "text": [
+    {
+     "s": "IT TURNED",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "INTO GAS",
+     "pos": [
+      0.5,
+      0.565
+     ],
+     "size": "xl",
+     "color": "#F2332B"
+    }
+   ],
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "so deep into Jupiter",
+   "clip": "fly22",
+   "in": 12,
+   "speed": 2,
+   "nocredit": true,
+   "text": [
+    {
+     "s": "Enhanced image by Gerald Eichstädt based on images\nprovided courtesy of NASA/JPL-Caltech/SwRI/MSSS",
+     "pos": [
+      0.42,
+      0.612
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "In nineteen ninety-five",
+   "clip": "probeshop",
+   "in": 0.3,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "it hit the planet",
+   "clip": "streak2",
+   "in": 5,
+   "move": [
+    [
+     0.36,
+     0.5,
+     1
+    ],
+    [
+     0.36,
+     0.5,
+     1.08
+    ]
+   ]
+  },
+  {
+   "at": "at a hundred and six",
+   "clip": "fireball2",
+   "in": 0.2,
+   "speed": 0.5,
+   "smooth": true,
+   "sfx": "boom",
+   "text": [
+    {
+     "s": "106,000 MPH",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "size": "xl",
+     "at": "+0.1"
+    }
+   ]
+  },
+  {
+   "at": "The air around it",
+   "clip": "orion",
+   "in": 2.6,
+   "move": [
+    [
+     0.37,
+     0.4,
+     1
+    ],
+    [
+     0.37,
+     0.4,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "Real plasma around Orion, 2022",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "as the surface of",
+   "clip": "sun",
+   "in": 2,
+   "move": [
+    [
+     0.55,
+     0.5,
+     1
+    ],
+    [
+     0.55,
+     0.5,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "THE SUN",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "and it lived",
+   "clip": "chute1",
+   "in": 0.2
+  },
+  {
+   "at": "Then it hung",
+   "clip": "chute2",
+   "in": 6.7,
+   "speed": 0.8,
+   "grade": {
+    "exposure": 0.8
+   },
+   "move": [
+    [
+     0.44,
+     0.5,
+     1
+    ],
+    [
+     0.44,
+     0.5,
+     1
+    ]
+   ],
+   "sfx": "parachute"
+  },
+  {
+   "at": "for fifty-eight minutes",
+   "clip": "descent2",
+   "in": 1.5,
+   "text": [
+    {
+     "s": "58 MINUTES",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "at": "until the heat killed",
+   "clip": "fade2",
+   "in": 3.1,
+   "speed": 0.9,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.8
+   },
+   "sfx": "signal_lost"
+  },
+  {
+   "at": "But Jupiter has no",
+   "clip": "juno27",
+   "in": 66,
+   "speed": 2
+  },
+  {
+   "at": "so it just kept",
+   "clip": "plunge",
+   "in": 8,
+   "speed": 2,
+   "nocredit": true,
+   "text": [
+    {
+     "s": "Simulation · Enhanced image by Gerald Eichstädt / Justin\nCowart based on images provided courtesy of\nNASA/JPL-Caltech/SwRI/MSSS",
+     "pos": [
+      0.42,
+      0.6
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "The parachute melted",
+   "clip": "chute3",
+   "in": 0.3,
+   "speed": 0.8,
+   "move": [
+    [
+     0.47,
+     0.5,
+     1
+    ],
+    [
+     0.47,
+     0.5,
+     1
+    ]
+   ],
+   "grade": {
+    "temp": 0.3
+   },
+   "sfx": "lava"
+  },
+  {
+   "at": "Hours later, the aluminum",
+   "still": "atjpl",
+   "move": [
+    [
+     0.12,
+     0.48,
+     1.7
+    ],
+    [
+     0.16,
+     0.42,
+     2.1
+    ]
+   ],
+   "grade": {
+    "temp": 0.4,
+    "contrast": 1.1
+   }
+  },
+  {
+   "at": "Then the titanium",
+   "draw": "melt",
+   "sfx": "riser"
+  },
+  {
+   "at": "By the next morning",
+   "clip": "plunge",
+   "in": 36,
+   "speed": 1.6,
+   "text": [
+    {
+     "s": "NOTHING SOLID LEFT",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "l",
+     "at": "nothing solid"
+    },
+    {
+     "s": "Simulation · Enhanced image by Gerald Eichstädt / Justin\nCowart based on images provided courtesy of\nNASA/JPL-Caltech/SwRI/MSSS",
+     "pos": [
+      0.42,
+      0.6
+     ],
+     "size": "s"
+    }
+   ],
+   "nocredit": true
+  },
+  {
+   "at": "And it's still in",
+   "clip": "vortex",
+   "in": 9,
+   "speed": 1.5,
+   "nocredit": true,
+   "text": [
+    {
+     "s": "Image data: NASA/JPL-Caltech/SwRI/MSSS\nImage processing: Gerald Eichstädt",
+     "pos": [
+      0.42,
+      0.612
+     ],
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "floating around",
+   "clip": "juno27",
+   "in": 90,
+   "speed": 1.5
+  }
+ ]
+}

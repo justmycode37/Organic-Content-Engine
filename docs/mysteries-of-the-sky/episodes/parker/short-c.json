@@ -1,0 +1,495 @@
+{
+"title": "They Called His Sun Theory Utter Nonsense",
+"format": "short",
+"accent": "#ffb23e",
+"tail": 1,
+"music": [
+{
+"file": "s",
+"at": 0
+}
+],
+"shots": [
+{
+"at": "01",
+"compare": [
+"uturn",
+"gene2"
+],
+"ins": [
+2.2,
+0
+],
+"wipe": "utter nonsense",
+"grades": [
+{
+"tint": "gold",
+"contrast": 1.15
+},
+{}
+],
+"moves": [
+[
+[
+0.4,
+0.5,
+1.05
+],
+[
+0.45,
+0.5,
+1.1
+]
+],
+[
+[
+0.65,
+0.42,
+1.2
+],
+[
+0.655,
+0.41,
+1.3
+]
+]
+],
+"sfx": "boom",
+"text": [
+{
+"s": "HIS SUN THEORY?",
+"pos": [
+0.5,
+0.14
+],
+"size": "l"
+},
+{
+"s": "\"UTTER NONSENSE\"",
+"pos": [
+0.5,
+0.195
+],
+"size": "l",
+"color": "#F2332B"
+}
+]
+},
+{
+"clip": "swing",
+"in": 4,
+"at": "So NASA flew",
+"speed": 1,
+"move": [
+[
+0.35,
+0.45,
+1.0
+],
+[
+0.4,
+0.45,
+1.2
+]
+],
+"sfx": "whoosh_big"
+},
+{
+"clip": "uturn",
+"in": 24.1,
+"at": "into the Suns",
+"speed": 0.6,
+"smooth": true,
+"move": [
+[
+0.4,
+0.5,
+1.1
+],
+[
+0.45,
+0.5,
+1.2
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+}
+},
+{
+"clip": "decade",
+"in": 62,
+"at": "In nineteen fifty-eight",
+"speed": 1,
+"move": [
+[
+0.5,
+0.45,
+1.2
+],
+[
+0.5,
+0.45,
+1.3
+]
+],
+"text": [
+{
+"s": "Ultraviolet, false colour",
+"pos": [
+0.27,
+0.585
+],
+"size": "s"
+}
+]
+},
+{
+"still": "gene0",
+"at": "Eugene Parker said",
+"move": [
+[
+0.46,
+0.495,
+4.7
+],
+[
+0.46,
+0.495,
+4.9
+]
+],
+"text": [
+{
+"s": "EUGENE PARKER, 2018",
+"pos": [
+0.5,
+0.14
+],
+"size": "m",
+"at": "+0.05"
+}
+]
+},
+{
+"clip": "year5",
+"in": 85.7,
+"at": "must be blowing",
+"speed": 1,
+"move": [
+[
+0.5,
+0.5,
+1.0
+],
+[
+0.6,
+0.5,
+1.0
+]
+]
+},
+{
+"clip": "phoenix",
+"in": 29,
+"at": "faster than sound",
+"speed": 1,
+"move": [
+[
+0.45,
+0.45,
+1.1
+],
+[
+0.5,
+0.4,
+1.25
+]
+]
+},
+{
+"clip": "rain",
+"in": 118,
+"at": "A reviewer told him",
+"speed": 2,
+"move": [
+[
+0.5,
+0.5,
+1.0
+],
+[
+0.5,
+0.5,
+1.1
+]
+],
+"text": [
+{
+"s": "\"Go to the library\"",
+"pos": [
+0.5,
+0.14
+],
+"size": "l",
+"at": "+0"
+}
+],
+"sfx": "stab_str"
+},
+{
+"clip": "may24",
+"in": 5,
+"at": "and read up",
+"speed": 1,
+"move": [
+[
+0.88,
+0.62,
+1.8
+],
+[
+0.9,
+0.6,
+2.0
+]
+]
+},
+{
+"clip": "cme12",
+"in": 14,
+"at": "The editor found",
+"speed": 1,
+"move": [
+[
+0.5,
+0.5,
+1.0
+],
+[
+0.5,
+0.5,
+1.08
+]
+]
+},
+{
+"still": "mariner",
+"at": "Four years later",
+"move": [
+[
+0.45,
+0.5,
+1.0
+],
+[
+0.55,
+0.5,
+1.0
+]
+],
+"text": [
+{
+"s": "1962",
+"pos": [
+0.5,
+0.14
+],
+"size": "xl",
+"at": "+0.1"
+}
+]
+},
+{
+"clip": "swind",
+"in": 2.6,
+"at": "felt that wind",
+"speed": 1,
+"move": [
+[
+0.5,
+0.45,
+1.1
+],
+[
+0.62,
+0.4,
+1.3
+]
+]
+},
+{
+"still": "fire2",
+"at": "In twenty eighteen",
+"move": [
+[
+0.4,
+0.5,
+1.0
+],
+[
+0.4,
+0.45,
+1.15
+]
+],
+"text": [
+{
+"s": "2018",
+"pos": [
+0.5,
+0.14
+],
+"size": "xl",
+"at": "+0.1"
+}
+],
+"sfx": "riser"
+},
+{
+"clip": "pull",
+"in": 0,
+"at": "to see where",
+"speed": 1,
+"move": [
+[
+0.6,
+0.5,
+1.0
+],
+[
+0.5,
+0.5,
+1.0
+]
+]
+},
+{
+"still": "chip",
+"at": "They named it",
+"move": [
+[
+0.5,
+0.42,
+1.0
+],
+[
+0.5,
+0.46,
+1.06
+]
+]
+},
+{
+"still": "gene2",
+"at": "He was ninety-one",
+"move": [
+[
+0.65,
+0.42,
+1.15
+],
+[
+0.655,
+0.4,
+1.35
+]
+],
+"text": [
+{
+"s": "EUGENE PARKER, 2018",
+"pos": [
+0.5,
+0.14
+],
+"size": "m",
+"at": "+0.1"
+}
+]
+},
+{
+"clip": "w22",
+"in": 0.2,
+"at": "And this is what",
+"speed": 0.6,
+"smooth": true,
+"move": [
+[
+0.4,
+0.55,
+1.0
+],
+[
+0.45,
+0.55,
+1.15
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"text": [
+{
+"s": "Colour added",
+"pos": [
+0.2,
+0.585
+],
+"size": "s"
+}
+],
+"sfx": "boom_soft"
+},
+{
+"clip": "uturn",
+"in": 14.95,
+"at": "That is his wind",
+"speed": 0.55,
+"smooth": true,
+"move": [
+[
+0.4,
+0.3,
+1.2
+],
+[
+0.4,
+0.42,
+1.1
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"text": [
+{
+"s": "Colour added",
+"pos": [
+0.2,
+0.585
+],
+"size": "s"
+}
+]
+},
+{
+"still": "gene2",
+"at": "Utter nonsense",
+"move": [
+[
+0.655,
+0.4,
+1.4
+],
+[
+0.65,
+0.42,
+1.15
+]
+]
+}
+]
+}

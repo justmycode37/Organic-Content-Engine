@@ -1,0 +1,265 @@
+{
+ "title": "Same Hole in Jupiter, Seen Two Ways",
+ "format": "short",
+ "accent": "#ff9a4f",
+ "tail": 0.6,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "credits": [],
+ "shots": [
+  {
+   "clip": "juno27",
+   "in": 33,
+   "speed": 2.5,
+   "text": [
+    {
+     "s": "A HOLE IN",
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "JUPITER",
+     "pos": [
+      0.5,
+      0.215
+     ],
+     "size": "xl"
+    }
+   ],
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "in Jupiter's clouds|-0.3",
+   "draw": "pair",
+   "args": {
+    "z0": 1,
+    "z1": 2.7,
+    "hold": 0.15,
+    "by": 1.4,
+    "ring": 0.1,
+    "images": [
+     "hstvis",
+     "gemir"
+    ]
+   },
+   "nocredit": true,
+   "sfx": [
+    {
+     "n": "shutter",
+     "at": "+0.2"
+    }
+   ]
+  },
+  {
+   "at": "In normal light",
+   "draw": "pair",
+   "args": {
+    "one": "vis",
+    "z0": 1.7,
+    "z1": 3.1,
+    "ring": 0.3,
+    "word": [
+     "DARK",
+     "dark"
+    ],
+    "images": [
+     "hstvis"
+    ]
+   },
+   "nocredit": true,
+   "sfx": "shutter"
+  },
+  {
+   "at": "In infrared",
+   "draw": "pair",
+   "args": {
+    "one": "ir",
+    "z0": 1.7,
+    "z1": 3.1,
+    "ring": 0.3,
+    "word": [
+     "GLOWING",
+     "glows"
+    ],
+    "images": [
+     "gemir"
+    ]
+   },
+   "nocredit": true,
+   "sfx": "scanner"
+  },
+  {
+   "at": "because heat from deep",
+   "clip": "plunge",
+   "in": 39,
+   "speed": 1.6,
+   "text": [
+    {
+     "s": "HEAT FROM BELOW",
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "size": "l",
+     "at": "+0.2"
+    },
+    {
+     "s": "Simulation · Enhanced image by Gerald Eichstädt / Justin\nCowart based on images provided courtesy of\nNASA/JPL-Caltech/SwRI/MSSS",
+     "pos": [
+      0.42,
+      0.6
+     ],
+     "size": "s"
+    }
+   ],
+   "nocredit": true
+  },
+  {
+   "at": "NASA has dropped one",
+   "clip": "fireball2",
+   "in": 0.2,
+   "speed": 0.42,
+   "smooth": true,
+   "sfx": "boom",
+   "text": [
+    {
+     "s": "DECEMBER 1995",
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "size": "l",
+     "at": "+0.2"
+    }
+   ]
+  },
+  {
+   "at": "It came down at",
+   "still": "site95",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.25
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.5,
+     "y": 0.507,
+     "r": 0.05,
+     "at": "+0.3"
+    }
+   ],
+   "text": [
+    {
+     "s": "THE PROBE",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "xl",
+     "at": "+0.2"
+    },
+    {
+     "s": "CAME DOWN HERE",
+     "pos": [
+      0.5,
+      0.215
+     ],
+     "size": "l",
+     "at": "+0.2"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "at": "and found far less",
+   "clip": "fade2",
+   "in": 3.1,
+   "speed": 0.9,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.8
+   },
+   "text": [
+    {
+     "s": "FAR LESS WATER",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "l",
+     "at": "far less"
+    },
+    {
+     "s": "THAN EXPECTED",
+     "pos": [
+      0.5,
+      0.185
+     ],
+     "size": "l",
+     "at": "far less"
+    }
+   ],
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "It had hit one",
+   "still": "sahara1",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.2
+    ],
+    [
+     0.4,
+     0.5,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "ONE OF THE",
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "size": "l",
+     "at": "driest spots"
+    },
+    {
+     "s": "DRIEST SPOTS",
+     "pos": [
+      0.5,
+      0.205
+     ],
+     "size": "xl",
+     "at": "driest spots"
+    },
+    {
+     "s": "To compare: the Sahara, on Earth",
+     "pos": [
+      0.5,
+      0.27
+     ],
+     "size": "m"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "format": "short",
+ "title": "Two Mars Rocks, One We Can't Reach",
+ "accent": "#ff5a45",
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "tail": 0.9,
+ "shots": [
+  {
+   "compare": [
+    "alh",
+    "sapphire"
+   ],
+   "split": true,
+   "moves": [
+    [
+     [
+      0.36,
+      0.42,
+      1.5
+     ],
+     [
+      0.46,
+      0.44,
+      2.1
+     ]
+    ],
+    [
+     [
+      0.4,
+      0.5,
+      1.1
+     ],
+     [
+      0.56,
+      0.5,
+      1.5
+     ]
+    ]
+   ],
+   "grades": [
+    {
+     "exposure": -0.1
+    },
+    {
+     "exposure": -0.45
+    }
+   ],
+   "text": [
+    {
+     "s": "2 ROCKS FROM MARS",
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "size": "l"
+    },
+    {
+     "s": "ONE IS OUT OF REACH",
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "size": "l"
+    },
+    {
+     "s": "ON EARTH",
+     "pos": [
+      0.5,
+      0.44
+     ],
+     "size": "l"
+    },
+    {
+     "s": "ON MARS",
+     "pos": [
+      0.5,
+      0.56
+     ],
+     "size": "l"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "at": "question life",
+   "still": "worm",
+   "move": [
+    [
+     0.46,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.46,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "LIFE?",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "xl",
+     "at": "+0|-0.4"
+    }
+   ]
+  },
+  {
+   "at": "This one fell",
+   "clip": "icefly",
+   "in": 34,
+   "text": [
+    {
+     "s": "ROCK 1",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "FELL TO EARTH",
+     "pos": [
+      0.5,
+      0.19
+     ],
+     "size": "l"
+    }
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "at": "Scientists tested it",
+   "still": "alhcarb",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.15
+    ]
+   ],
+   "grade": {
+    "exposure": 0.4
+   },
+   "sfx": "clock_tick",
+   "text": [
+    {
+     "s": "25 YEARS OF TESTS",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "and explained its",
+   "still": "globules",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.55,
+     1.15
+    ]
+   ],
+   "grade": {
+    "exposure": 0.4
+   },
+   "text": [
+    {
+     "s": "NO LIFE NEEDED",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "This one has pale",
+   "still": "spots",
+   "move": [
+    [
+     0.42,
+     0.42,
+     1.0
+    ],
+    [
+     0.36,
+     0.38,
+     1.35
+    ]
+   ],
+   "grade": {
+    "exposure": -0.45
+   },
+   "text": [
+    {
+     "s": "ROCK 2",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "STILL ON MARS",
+     "pos": [
+      0.5,
+      0.19
+     ],
+     "size": "l"
+    }
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "at": "It could be life",
+   "still": "bactube",
+   "move": [
+    [
+     0.56,
+     0.46,
+     1.0
+    ],
+    [
+     0.575,
+     0.455,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "LIFE?",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "Microbes in rust, on Earth",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "size": "m"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "at": "It could be chemistry",
+   "still": "halos",
+   "move": [
+    [
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "grade": {
+    "exposure": -0.5
+   },
+   "text": [
+    {
+     "s": "CHEMISTRY?",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "size": "xl"
+    },
+    {
+     "s": "Another Mars rock, Gale crater",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "size": "m"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "at": "It is still",
+   "clip": "selfie_devil",
+   "loop": true,
+   "move": [
+    [
+     0.72,
+     0.5,
+     1.1
+    ],
+    [
+     0.72,
+     0.5,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Its flight home",
+   "clip": "a_launch",
+   "in": 2,
+   "move": [
+    [
+     0.6,
+     0.5,
+     1.0
+    ],
+    [
+     0.66,
+     0.5,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "RIDE HOME",
+     "pos": [
+      0.5,
+      0.12
+     ],
+     "size": "l"
+    },
+    {
+     "s": "CANCELLED",
+     "pos": [
+      0.5,
+      0.19
+     ],
+     "size": "xl",
+     "color": "accent"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "at": "One rock we could",
+   "still": "alh",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.3
+    ],
+    [
+     0.5,
+     0.55,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "CHECKED",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "at": "One we can't",
+   "clip": "sapphire",
+   "speed": 0.45,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.35
+    ],
+    [
+     0.5,
+     0.5,
+     1.1
+    ]
+   ],
+   "grade": {
+    "exposure": -0.4
+   },
+   "text": [
+    {
+     "s": "OUT OF REACH",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "size": "l"
+    }
+   ],
+   "sfx": "sub_drop"
+  }
+ ]
+}

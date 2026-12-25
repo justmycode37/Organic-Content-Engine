@@ -66,14 +66,16 @@ def push(m, slug):
 
 
 def job(m, slug, cmd, lane):
-    """Runs detached on the machine, so a dropped connection never kills it. lane: heavy (one at a time) or light."""
-    i = hashlib.sha1(f'{time.time()}{slug}{cmd}'.encode()).hexdigest()[:10]; d = f'{R}/_jobs/{i}'; slots = dict(heavy=1, light=2, fetch=4)[lane]
+    """Runs detached on the machine, so a dropped connection never kills it. lane: heavy (films, one at a time), short (Shorts, one at a time beside a film), light or fetch."""
+    i = hashlib.sha1(f'{time.time()}{slug}{cmd}'.encode()).hexdigest()[:10]; d = f'{R}/_jobs/{i}'; slots = dict(heavy=1, short=1, light=2, fetch=4)[lane]
     env = f'export SKY_LIB={R}/_lib SKY_FONT={R}/_lib/fonts/Archivo.ttf CHROME={R}/_lib/chrome PATH=$PATH:/usr/local/bin:/tools/node/bin'
-    pick = f'while :; do for s in $(seq {slots}); do exec 9>/tmp/{lane}.$s; flock -n 9 && break 2; done; sleep 2; done'
+    pick = (f'q=/tmp/{lane}.q; mkdir -p $q; t=$q/$(date +%s%N).$$; touch $t; while :; do for f in $q/*; do kill -0 ${{f##*.}} 2>/dev/null || rm -f $f; done; '  # first come, first served
+            f'if ls $q | head -{slots} | grep -q "[.]$$\\$"; then for s in $(seq {slots}); do exec 9>/tmp/{lane}.$s; flock -n 9 && break 2; done; fi; sleep 2; done; rm -f $t')
     script = f'echo $$ > {d}/pid; {env}; {pick}; echo started > {d}/state; cd {R}; {cmd} > {d}/log 2>&1; echo $? > {d}/rc'
     ssh(m, f"mkdir -p {d}; cat > {d}/run.sh <<'E_O_F'\n{script}\nE_O_F\nsetsid nohup bash {d}/run.sh </dev/null >/dev/null 2>&1 &"); t0 = time.time(); told = False; gone = 0
     while True:
-        r = ssh(m, f'for i in $(seq 25); do [ -s {d}/rc ] && break; sleep 1; done; cat {d}/state 2>/dev/null; [ -s {d}/rc ] && echo RC $(cat {d}/rc) || kill -0 $(cat {d}/pid) 2>/dev/null || echo GONE; true', t=90).stdout
+        time.sleep(2 if time.time() - t0 < 20 else 12)  # wait here: a session held open on the machine blocks the others (10 at most)
+        r = ssh(m, f'cat {d}/state 2>/dev/null; [ -s {d}/rc ] && echo RC $(cat {d}/rc) || kill -0 $(cat {d}/pid) 2>/dev/null || echo GONE; true', t=90).stdout
         if 'RC ' in r: break
         if 'GONE' in r:
             gone += 1
@@ -105,7 +107,7 @@ def main():
     if c in ('stills', 'render', 'frames', 'check', 'heard', 'final'):
         unit = rest[0]; o = L / 'out' / unit; o.mkdir(parents=True, exist_ok=True); args = ' '.join(rest[1:])
         if c == 'final': (o / 'film.mp4').unlink(missing_ok=True); rsync(m, f'{E}/out/{unit}/film.mp4', f'{o}/', up=False, strict=True); print(o / 'film.mp4', f'{(o / "film.mp4").stat().st_size / 1e6:.0f} MB'); return
-        rc = job(m, slug, f'python3 {R}/engine/heard.py {E} {unit} {args}' if c == 'heard' else f'{py} {c} {E} {unit} {args}', 'heavy' if c == 'render' else 'light')
+        rc = job(m, slug, f'python3 {R}/engine/heard.py {E} {unit} {args}' if c == 'heard' else f'{py} {c} {E} {unit} {args}', ('heavy' if unit == 'film' else 'short') if c == 'render' else 'light')
         if c == 'heard': ssh(m, f'mkdir -p {E}/heard/{unit}'); rsync(m, f'{E}/heard/{unit}/', f'{L}/voice/{unit}/', '--ignore-existing', up=False); ssh(m, f'rm -rf {E}/heard/{unit}')
         if c in ('stills', 'frames', 'render') and not rc:
             if c == 'stills': [p.unlink() for p in o.glob('stills-*.jpg')]

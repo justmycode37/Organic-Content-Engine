@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2, numpy as np
 sys.path.insert(0, str(Path(__file__).parent)); from skyfilm import signature
 from PIL import Image; Image.MAX_IMAGE_PIXELS = None
-EP = Path(sys.argv[1]); only = set(sys.argv[2:]); A = json.loads((EP / 'src/assets.json').read_text()); UA = 'Mozilla/5.0 (compatible; MysteriesOfTheSky/1.0; educational video)'
+EP = Path(sys.argv[1]); only = set(sys.argv[2:]); A = json.loads((EP / 'src/assets.json').read_text()); UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'
 for d in ('raw', 'assets', 'look'): (EP / d).mkdir(exist_ok=True)
 GPU = bool(shutil.which('nvidia-smi'))
 @contextlib.contextmanager
@@ -46,17 +46,19 @@ def one(i):
         c = a.get('crop')  # [left, top, right, bottom] as fractions: cuts off burned-in labels and logos
         if kind == 'clip':
             cut = ['-ss', str(a['from'])] if a.get('from') else []; dur = ['-t', str(a['to'] - a.get('from', 0))] if a.get('to') else []; vf = ['yadif'] if a.get('deinterlace') else []
+            vf.append('scale=trunc(iw*sar/2)*2:ih,setsar=1')   # tape and DVD pictures have non-square pixels
             if c: vf.append(f'crop=iw*{c[2] - c[0]:.5f}:ih*{c[3] - c[1]:.5f}:iw*{c[0]:.5f}:ih*{c[1]:.5f}')
             if a.get('rotate'): vf.append({90: 'transpose=1', -90: 'transpose=2', 180: 'hflip,vflip'}[a['rotate']])
             space, h = (run('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_space,height', '-of', 'csv=p=0:nk=0', raw).strip().split('\n')[0].split(',') + ['', ''])[:2]; d = dict(x.split('=') for x in (space, h) if '=' in x)
             tag = 'in_color_matrix=bt709:' if d.get('color_space', 'unknown') == 'unknown' and int(d.get('height', 0)) >= 720 else ''   # untagged HD is bt709; ffmpeg would guess bt601
-            m = a.get('max', 1920); vf.append(f"scale='min({m},iw)':-2:{tag}out_color_matrix=bt709:out_range=tv,setsar=1"); tmp = dst.with_suffix('.part.mp4')
+            m = a.get('max', 1920); vf.append(f"scale='trunc(min({m},iw)/2)*2':-2:{tag}out_color_matrix=bt709:out_range=tv,setsar=1"); tmp = dst.with_suffix('.part.mp4')
             color = ['-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ac', '2']
             with slot():
                 try:
                     if not GPU: raise RuntimeError
                     run('ffmpeg', '-v', 'error', '-y', '-hwaccel', 'cuda', '-threads', '2', *cut, '-i', raw, *dur, '-vf', ','.join(vf), '-c:v', 'h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '17', '-b:v', '0', '-g', '15', *color, tmp)
                 except Exception: run('ffmpeg', '-v', 'error', '-y', *cut, '-i', raw, *dur, '-vf', ','.join(vf), '-c:v', 'libx264', '-threads', '4', '-preset', 'veryfast', '-crf', '15', '-g', '15', *color, tmp)
+            if not run('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-read_intervals', '%+#1', '-of', 'csv=p=0', tmp).strip(): tmp.unlink(); raise RuntimeError(f'{i}: the cut has no picture (start it a little earlier: a key frame is missing)')
             tmp.rename(dst)
             v = run('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,avg_frame_rate:format=duration', '-of', 'csv=p=0', dst).split(); au = run('ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0', dst).strip()
             sheet(dst, EP / 'look' / f'{i}.jpg'); msg = f'{i}: clip {" ".join(v)} s {"with sound" if au else "silent"}'

@@ -1,0 +1,220 @@
+{
+ "format": "short",
+ "title": "This Dot Is a Rock Hitting the Moon",
+ "accent": "#ff5a4f",
+ "tail": 0.7,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "flash13",
+   "in": 0.24,
+   "speed": 0.12,
+   "smooth": true,
+   "shake": 8,
+   "ease": "out",
+   "fit": "contain",
+   "move": [
+    [
+     0.68,
+     0.5,
+     1.75
+    ],
+    [
+     0.66,
+     0.48,
+     1.55
+    ]
+   ],
+   "text": [
+    {
+     "s": "A ROCK HIT\nTHE MOON",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.19
+     ]
+    },
+    {
+     "s": "17 MARCH 2013",
+     "size": "m",
+     "pos": [
+      0.5,
+      0.29
+     ]
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.793,
+     "y": 0.675,
+     "r": 0.04
+    }
+   ],
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "at": "It was only",
+   "clip": "impact13",
+   "in": 4.9,
+   "speed": 0.6,
+   "text": [
+    {
+     "s": "ABOUT 1 FOOT / 30 CM",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "at": "wide",
+   "still": "cr_before",
+   "move": [
+    [
+     0.49,
+     0.49,
+     1.8
+    ],
+    [
+     0.49,
+     0.49,
+     1.9
+    ]
+   ],
+   "fit": "contain",
+   "text": [
+    {
+     "s": "BEFORE",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.25
+     ]
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.488,
+     "y": 0.49,
+     "r": 0.06
+    }
+   ]
+  },
+  {
+   "at": "And this is after",
+   "still": "cr_after",
+   "move": [
+    [
+     0.49,
+     0.49,
+     1.8
+    ],
+    [
+     0.488,
+     0.49,
+     2.0
+    ]
+   ],
+   "fit": "contain",
+   "text": [
+    {
+     "s": "AFTER",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.25
+     ],
+     "color": "accent"
+    }
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "fx": "flash",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.488,
+     "y": 0.49,
+     "r": 0.06
+    }
+   ]
+  },
+  {
+   "at": "sixty feet",
+   "still": "cr_after",
+   "move": [
+    [
+     0.488,
+     0.49,
+     2.6
+    ],
+    [
+     0.488,
+     0.49,
+     2.9
+    ]
+   ],
+   "fit": "contain",
+   "text": [
+    {
+     "s": "18 M / 60 FT",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.22
+     ]
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.488,
+     "y": 0.49,
+     "r": 0.05
+    }
+   ]
+  },
+  {
+   "at": "And the flash was",
+   "clip": "impact13",
+   "in": 5.3,
+   "speed": 0.4
+  },
+  {
+   "at": "you could have seen",
+   "clip": "flash13",
+   "in": 0.24,
+   "speed": 0.08,
+   "smooth": true,
+   "shake": 5,
+   "fit": "contain",
+   "move": [
+    [
+     0.66,
+     0.48,
+     1.55
+    ],
+    [
+     0.7,
+     0.55,
+     1.9
+    ]
+   ],
+   "sfx": [
+    "hit_orch"
+   ]
+  }
+ ]
+}

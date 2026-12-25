@@ -1,0 +1,286 @@
+{
+ "format": "short",
+ "title": "Astronauts Watched Rocks Smash Into the Moon",
+ "accent": "#ff5a4f",
+ "tail": 0.7,
+ "music": [
+  {
+   "file": "s",
+   "at": 0
+  }
+ ],
+ "shots": [
+  {
+   "clip": "hit",
+   "in": 5.0,
+   "speed": 0.5,
+   "smooth": true,
+   "move": [
+    [
+     0.56,
+     0.6,
+     1.0
+    ],
+    [
+     0.56,
+     0.6,
+     1.12
+    ]
+   ],
+   "text": [
+    {
+     "s": "ROCKS HIT\nTHE MOON",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.185
+     ]
+    }
+   ],
+   "sfx": [
+    "hit_orch"
+   ]
+  },
+  {
+   "at": "smash",
+   "clip": "mo",
+   "in": 66.72,
+   "speed": 1.2,
+   "shake": 6,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.52,
+     0.55,
+     1.25
+    ]
+   ]
+  },
+  {
+   "at": "In April",
+   "clip": "earthset_v",
+   "in": 8,
+   "speed": 4,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "and then the Sun",
+   "clip": "feclin",
+   "in": 1.8,
+   "speed": 1.4,
+   "move": [
+    [
+     0.8,
+     0.5,
+     1.0
+    ],
+    [
+     0.8,
+     0.5,
+     1.2
+    ]
+   ],
+   "sfx": [
+    {
+     "n": "sub_drop",
+     "at": "Sun went out"
+    }
+   ]
+  },
+  {
+   "at": "In the dark",
+   "draw": "flash",
+   "args": {
+    "f": [
+     [
+      1,
+      "flashed."
+     ],
+     [
+      2,
+      "flashed again"
+     ]
+    ],
+    "z": [
+     1.5,
+     1.7
+    ],
+    "at": [
+     0.41,
+     0.53
+    ],
+    "hold": 0.6,
+    "ring": true
+   },
+   "sfx": [
+    {
+     "n": "hit_orch",
+     "at": "flashed."
+    },
+    {
+     "n": "hit_orch",
+     "at": "flashed again",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "at": "They counted five",
+   "still": "st_annot",
+   "move": [
+    [
+     0.5,
+     0.68,
+     1.12
+    ],
+    [
+     0.5,
+     0.68,
+     1.2
+    ]
+   ],
+   "fit": "contain",
+   "grade": {
+    "exposure": 1.1,
+    "gamma": 1.25
+   },
+   "text": [
+    {
+     "s": "5 FLASHES",
+     "size": "xl",
+     "pos": [
+      0.5,
+      0.165
+     ]
+    }
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": "Every one was",
+   "draw": "stone"
+  },
+  {
+   "at": "landing at",
+   "clip": "ev_small",
+   "in": 3,
+   "speed": 1.5,
+   "grade": {
+    "exposure": -0.6
+   },
+   "text": [
+    {
+     "s": "{} MPH",
+     "size": "l",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "count": {
+      "from": 0,
+      "to": 45000,
+      "dur": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "at": "The Moon has no air",
+   "still": "st_limb",
+   "move": [
+    [
+     0.4,
+     0.55,
+     1.05
+    ],
+    [
+     0.52,
+     0.42,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "It hits",
+   "clip": "hit",
+   "in": 4.6,
+   "speed": 0.55,
+   "smooth": true,
+   "move": [
+    [
+     0.56,
+     0.6,
+     1.1
+    ],
+    [
+     0.56,
+     0.6,
+     1.25
+    ]
+   ],
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "at": "The same kind",
+   "still": "st_blue",
+   "move": [
+    [
+     0.45,
+     0.42,
+     1.0
+    ],
+    [
+     0.5,
+     0.45,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "You call it",
+   "still": "st_meteor",
+   "move": [
+    [
+     0.55,
+     0.5,
+     1.1
+    ],
+    [
+     0.555,
+     0.49,
+     2.0
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.554,
+     "y": 0.489,
+     "r": 0.02
+    }
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  }
+ ]
+}

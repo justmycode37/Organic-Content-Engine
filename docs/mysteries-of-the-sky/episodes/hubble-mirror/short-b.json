@@ -1,0 +1,32 @@
+{
+ "format": "short",
+ "title": "Hubble's Blurry Galaxy, Before and After the Fix",
+ "accent": "#ff5a4f",
+ "tail": 2.5,
+ "music": [
+  {
+   "file": "s",
+   "at": 0,
+   "until": "end|+3.9"
+  }
+ ],
+ "pauses": {
+  "01": 1.3,
+  "02": 1.3,
+  "03": 0
+ },
+ "shots": [
+  {"clip": "hi", "in": 154, "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.15]], "text": [{"s": "BEFORE AND AFTER", "pos": [0.5, 0.2], "size": "l"}], "sfx": "whoosh_big"},
+  {"at": "pictures were", "compare": ["m100_a", "m100_b"], "wipe": "+0.6", "moves": [[[0.42, 0.55, 1.45], [0.5, 0.5, 1.0]], [[0.42, 0.55, 1.45], [0.5, 0.5, 1.0]]], "text": [{"s": "BEFORE", "pos": [0.5, 0.2], "size": "xl", "until": "+0.65"}, {"s": "AFTER", "pos": [0.5, 0.2], "size": "xl", "color": "accent", "at": "+0.8"}], "sfx": {"n": "shimmer", "at": "+0.6"}},
+  {"at": "Same galaxy", "still": "hst_near", "move": [[0.55, 0.5, 1.0], [0.54, 0.52, 1.15]], "text": [{"s": "SAME TELESCOPE", "pos": [0.5, 0.15], "size": "l"}, {"s": "SAME BAD MIRROR", "pos": [0.5, 0.215], "size": "l", "color": "accent"}]},
+  {"at": "Same bad mirror", "still": "mirror2", "move": [[0.35, 0.42, 1.0], [0.6, 0.42, 1.15]]},
+  {"at": "This is before", "still": "m100_a", "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.12]], "text": {"s": "BEFORE", "pos": [0.5, 0.2], "size": "xl"}, "sfx": "sub_drop"},
+  {"at": "And this is after", "still": "m100_b", "move": [[0.5, 0.5, 1.12], [0.5, 0.5, 1.25]], "fx": "flash", "text": {"s": "AFTER", "pos": [0.5, 0.2], "size": "xl", "color": "accent"}, "sfx": "hit_orch"},
+  {"at": "Nobody could repair", "clip": "hi", "in": 38},
+  {"at": "so astronauts brought", "clip": "camera", "in": 335, "text": {"s": "NEW CAMERA", "pos": [0.5, 0.2], "size": "xl"}},
+  {"at": "wrong in exactly", "clip": "camera", "in": 214, "text": {"s": "WRONG THE OTHER WAY", "pos": [0.5, 0.2], "size": "l"}},
+  {"at": "The two mistakes", "compare": ["star_a", "star_b"], "wipe": "+0.7", "grades": [{"contrast": 1.25, "tint": "ice"}, {"contrast": 1.25, "tint": "ice"}], "text": [{"s": "ONE STAR", "pos": [0.5, 0.12], "size": "l"}, {"s": "BEFORE", "pos": [0.5, 0.18], "size": "l", "until": "+0.8"}, {"s": "AFTER", "pos": [0.5, 0.18], "size": "l", "color": "accent", "at": "+1.1"}], "fit": "contain", "moves": [[[0.5, 0.5, 1.0], [0.5, 0.5, 1.08]], [[0.5, 0.5, 1.0], [0.5, 0.5, 1.08]]], "sfx": "shimmer"},
+  {"at": "Now it could", "still": "m100_b", "move": [[0.32, 0.72, 1.5], [0.28, 0.72, 2.3]]},
+  {"at": "fiftysix million", "still": "m100_b", "move": [[0.5, 0.5, 1.7], [0.5, 0.5, 1.05]]},
+  {"at": "Look at it", "compare": ["m100_a", "m100_b"], "wipe": "+1.2", "moves": [[[0.5, 0.5, 1.0], [0.5, 0.5, 1.1]], [[0.5, 0.5, 1.0], [0.5, 0.5, 1.1]]], "sfx": [{"n": "riser", "at": "+1.2"}, {"n": "shimmer", "at": "+1.2"}], "text": [{"s": "BEFORE", "pos": [0.5, 0.2], "size": "xl", "until": "+1.2"}, {"s": "AFTER", "pos": [0.5, 0.2], "size": "xl", "color": "accent", "at": "+1.5"}]}
+ ]}

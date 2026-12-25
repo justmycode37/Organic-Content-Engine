@@ -1,0 +1,2186 @@
+{
+ "title": "NASA Dropped a Probe Into Jupiter. It Lasted 58 Minutes",
+ "accent": "#ff9a4f",
+ "tail": 12,
+ "pauses": {
+  "01": 1.0,
+  "02": 0.7,
+  "03": 0.7,
+  "04": 0.8,
+  "05": 3.0,
+  "05b": 2.6,
+  "06": 2.6,
+  "06b": 0.9,
+  "07": 1.8,
+  "08": 1.0,
+  "09": 3.5,
+  "09b": 2.5,
+  "10": 1.2,
+  "11": 2.6,
+  "11b": 1.2,
+  "12": 1.2
+ },
+ "music": [
+  {
+   "file": "a",
+   "at": 0
+  },
+  {
+   "file": "b",
+   "at": "05"
+  },
+  {
+   "file": "c",
+   "at": "08"
+  },
+  {
+   "file": "d",
+   "at": "11"
+  }
+ ],
+ "credits": [
+  "NASA Dropped a Probe Into Jupiter",
+  "Narration: AI voice",
+  "Pictures and footage below"
+ ],
+ "shots": [
+  {
+   "clip": "fly22",
+   "in": 11.8,
+   "speed": 1.6,
+   "sfx": "whoosh_big"
+  },
+  {
+   "at": "a probe into Jupiter|-0.1",
+   "clip": "fireball2",
+   "in": 0.1,
+   "sfx": [
+    {
+     "n": "riser",
+     "at": "+1.4",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "at": "and for fifty-eight",
+   "clip": "chute2",
+   "in": 6.5,
+   "grade": {
+    "exposure": 0.8
+   },
+   "sfx": "boom"
+  },
+  {
+   "at": "it kept talking",
+   "clip": "descent2",
+   "in": 1.5,
+   "text": [
+    {
+     "s": "58 MINUTES",
+     "pos": "bl",
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "at": "There was no ground",
+   "clip": "juno27",
+   "in": 10,
+   "speed": 1.5
+  },
+  {
+   "at": "There was only gas",
+   "clip": "dive",
+   "in": 2,
+   "speed": 1.3
+  },
+  {
+   "at": "The probe called out",
+   "clip": "probeshop",
+   "in": 0.3,
+   "grade": {
+    "contrast": 1.1,
+    "sat": 1.1
+   }
+  },
+  {
+   "at": "until the heat killed",
+   "clip": "fade2",
+   "in": 3.2,
+   "speed": 0.9,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.8
+   },
+   "sfx": "powerdown"
+  },
+  {
+   "at": "Then scientists read",
+   "clip": "screens",
+   "in": 0,
+   "speed": 0.42,
+   "smooth": true
+  },
+  {
+   "at": "something enormous was missing",
+   "clip": "vortex",
+   "in": 9.2,
+   "speed": 1.4,
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "The thick clouds",
+   "still": "neb",
+   "move": [
+    [
+     0.35,
+     0.4,
+     1.15
+    ],
+    [
+     0.6,
+     0.55,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "Neither was the water",
+   "still": "pj25691",
+   "move": [
+    [
+     0.6,
+     0.6,
+     1.5
+    ],
+    [
+     0.4,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "So where on Jupiter",
+   "globe": "jmap",
+   "lon": 30,
+   "lat": 6,
+   "spin": 22,
+   "r": [
+    0.42,
+    0.62
+   ]
+  },
+  {
+   "at": "And what became of it",
+   "clip": "descent2",
+   "in": 5.2
+  },
+  {
+   "at": "02",
+   "clip": "probeshop",
+   "in": 1.8
+  },
+  {
+   "at": "about the size of",
+   "still": "module",
+   "move": [
+    [
+     0.38,
+     0.4,
+     1.0
+    ],
+    [
+     0.36,
+     0.24,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "339 KG",
+     "pos": "br",
+     "size": "l",
+     "at": "three hundred and thirty-nine"
+    }
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "and nearly half of",
+   "still": "atjpl",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.3
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "The team at NASA's",
+   "still": "tunnel",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.5,
+     0.5,
+     1.3
+    ]
+   ],
+   "sfx": "server_hum"
+  },
+  {
+   "at": "Until then, we had",
+   "clip": "jet",
+   "in": 1.95,
+   "speed": 0.54,
+   "smooth": true
+  },
+  {
+   "at": "Below them, scientists",
+   "still": "vis299",
+   "move": [
+    [
+     0.5,
+     0.6,
+     1.0
+    ],
+    [
+     0.3,
+     0.7,
+     1.3
+    ]
+   ]
+  },
+  {
+   "at": "Ammonia clouds first",
+   "draw": "layers",
+   "args": {
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   }
+  },
+  {
+   "at": "That last one was",
+   "still": "pj26595",
+   "move": [
+    [
+     0.3,
+     0.4,
+     1.2
+    ],
+    [
+     0.55,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "Jupiter holds more",
+   "clip": "orbjup",
+   "in": 0,
+   "speed": 0.86
+  },
+  {
+   "at": "So if you know",
+   "globe": "jmap",
+   "lon": 200,
+   "lat": 0,
+   "spin": 14,
+   "r": [
+    0.3,
+    0.42
+   ]
+  },
+  {
+   "at": "how all the planets",
+   "globe": "earthmap",
+   "lon": 20,
+   "lat": 15,
+   "spin": 14,
+   "r": [
+    0.34,
+    0.42
+   ]
+  },
+  {
+   "at": "Scientists compare it",
+   "clip": "sun",
+   "in": 0.2,
+   "speed": 0.9,
+   "text": [
+    {
+     "s": "OXYGEN: THE MAIN PART OF WATER",
+     "pos": "bl",
+     "size": "m",
+     "at": "oxygen, the main"
+    }
+   ]
+  },
+  {
+   "at": "The bet was",
+   "clip": "fly22",
+   "in": 16,
+   "speed": 1.2,
+   "text": [
+    {
+     "s": "THE BET: 2× THE SUN'S SHARE",
+     "pos": "bl",
+     "size": "l",
+     "at": "at least twice"
+    }
+   ]
+  },
+  {
+   "at": "03",
+   "clip": "ignite",
+   "in": 2.6,
+   "speed": 0.65,
+   "sfx": "boom"
+  },
+  {
+   "at": "inside the shuttle",
+   "clip": "liftoff",
+   "in": 0.2,
+   "sfx": "rumble"
+  },
+  {
+   "at": "bolted to a bigger",
+   "clip": "deploy",
+   "in": 0.2,
+   "speed": 0.76
+  },
+  {
+   "at": "let it go",
+   "clip": "away",
+   "in": 1
+  },
+  {
+   "at": "But on the way",
+   "still": "ksc1",
+   "move": [
+    [
+     0.5,
+     0.35,
+     1.05
+    ],
+    [
+     0.5,
+     0.2,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "ANTENNA JAMMED",
+     "pos": "bl",
+     "size": "l",
+     "at": "antenna jammed"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "error_beep",
+     "at": "antenna jammed"
+    }
+   ]
+  },
+  {
+   "at": "It was supposed to open",
+   "still": "ksc2",
+   "move": [
+    [
+     0.5,
+     0.33,
+     1.5
+    ],
+    [
+     0.5,
+     0.42,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "From then on, the ship",
+   "still": "earthmoon",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.05
+    ]
+   ],
+   "text": [
+    {
+     "s": "Earth, photographed by Galileo",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "In July nineteen",
+   "clip": "orbiter",
+   "in": 1.1,
+   "speed": 0.88,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.6
+   },
+   "text": [
+    {
+     "s": "81,000,000 KM TO GO",
+     "pos": "bl",
+     "size": "l",
+     "at": "eighty-one million"
+    }
+   ]
+  },
+  {
+   "at": "it let the probe go",
+   "clip": "sep1",
+   "in": 2,
+   "sfx": "snap"
+  },
+  {
+   "at": "For five months",
+   "clip": "farfall",
+   "in": 0
+  },
+  {
+   "at": "And it had to hit",
+   "draw": "angle"
+  },
+  {
+   "at": "and it would burn up",
+   "clip": "fireball2",
+   "in": 0.2,
+   "speed": 0.8,
+   "sfx": "boom"
+  },
+  {
+   "at": "04",
+   "clip": "orbiter",
+   "in": 1.6,
+   "speed": 0.95,
+   "grade": {
+    "exposure": 0.6
+   }
+  },
+  {
+   "at": "Galileo stored its data",
+   "clip": "tapepic",
+   "in": 0.1,
+   "speed": 0.72,
+   "smooth": true,
+   "sfx": "tape_reel"
+  },
+  {
+   "at": "And the tape was stuck",
+   "clip": "tapespin",
+   "in": 0,
+   "speed": 0.65,
+   "smooth": true,
+   "shake": 5,
+   "sfx": [
+    {
+     "n": "error_beep"
+    },
+    {
+     "n": "tape_reel",
+     "at": "+0.3"
+    }
+   ],
+   "text": [
+    {
+     "s": "STUCK · 15 HOURS",
+     "pos": "bl",
+     "size": "l",
+     "at": "fifteen hours"
+    }
+   ]
+  },
+  {
+   "at": "Engineers got it moving",
+   "clip": "team",
+   "in": 1.65,
+   "speed": 0.66,
+   "smooth": true
+  },
+  {
+   "at": "So project manager Bill",
+   "clip": "control2",
+   "in": 4
+  },
+  {
+   "at": "Galileo was about",
+   "still": "io",
+   "move": [
+    [
+     0.5,
+     0.5,
+     0.85
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "text": [
+    {
+     "s": "IO",
+     "pos": "br",
+     "size": "l",
+     "at": "+0.3"
+    }
+   ]
+  },
+  {
+   "at": "O'Neil gave up",
+   "still": "io",
+   "move": [
+    [
+     0.45,
+     0.4,
+     1.8
+    ],
+    [
+     0.45,
+     0.4,
+     2.2
+    ]
+   ],
+   "fx": "dip",
+   "sfx": "powerdown"
+  },
+  {
+   "at": "But a moon can be",
+   "clip": "grsfly",
+   "in": 0.2
+  },
+  {
+   "at": "05",
+   "clip": "jupcg",
+   "in": 0,
+   "speed": 0.9,
+   "smooth": true,
+   "text": [
+    {
+     "s": "7 DECEMBER 1995",
+     "pos": "bl",
+     "size": "l",
+     "until": "Six hours"
+    }
+   ],
+   "sfx": "braam_soft"
+  },
+  {
+   "at": "Six hours out",
+   "clip": "sep2",
+   "in": 4,
+   "sfx": "poweron"
+  },
+  {
+   "at": "Jupiter's gravity",
+   "clip": "streak2",
+   "in": 1.5,
+   "sfx": [
+    {
+     "n": "riser",
+     "at": "+3.5",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "at": "forty-seven kilometers",
+   "clip": "fireball",
+   "in": 1.3,
+   "speed": 0.63,
+   "smooth": true,
+   "sfx": "boom",
+   "text": [
+    {
+     "s": "{} km/s",
+     "count": {
+      "from": 0,
+      "to": 47,
+      "dur": 1.1
+     },
+     "size": "num",
+     "pos": "bl",
+     "until": "a hundred and six"
+    },
+    {
+     "s": "106,000 MPH",
+     "pos": "bl",
+     "size": "num",
+     "at": "a hundred and six"
+    }
+   ]
+  },
+  {
+   "at": "05b|-2.9",
+   "clip": "fireball2",
+   "in": 0,
+   "shake": 5,
+   "sfx": [
+    {
+     "n": "impact_deep"
+    }
+   ]
+  },
+  {
+   "at": "New York to Los",
+   "globe": "earthmap",
+   "lon": -93,
+   "lat": 37,
+   "sun": [
+    12,
+    18
+   ],
+   "spin": -4,
+   "r": [
+    0.95,
+    1.05
+   ],
+   "pos": [
+    0.5,
+    0.5
+   ],
+   "text": [
+    {
+     "s": "NEW YORK → LOS ANGELES",
+     "pos": "bl",
+     "size": "m"
+    },
+    {
+     "s": "UNDER 90 s",
+     "pos": "br",
+     "size": "xl",
+     "at": "under ninety"
+    }
+   ]
+  },
+  {
+   "at": "The gas around",
+   "clip": "orion",
+   "in": 2.2,
+   "text": [
+    {
+     "s": "Real plasma around NASA's Orion, 2022",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "fourteen thousand degrees",
+   "clip": "fireball",
+   "in": 2.9,
+   "speed": 0.7,
+   "smooth": true,
+   "move": [
+    [
+     0.45,
+     0.35,
+     1.0
+    ],
+    [
+     0.45,
+     0.35,
+     1.12
+    ]
+   ],
+   "text": [
+    {
+     "s": "14,000 °C",
+     "pos": "bl",
+     "size": "num",
+     "at": "+0.1"
+    }
+   ]
+  },
+  {
+   "at": "more than twice",
+   "clip": "sun",
+   "in": 1.2,
+   "text": [
+    {
+     "s": "THE SUN",
+     "pos": "br",
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "at": "The shield is made",
+   "clip": "arcjet",
+   "in": 6,
+   "speed": 0.38,
+   "smooth": true,
+   "sfx": "lava",
+   "text": [
+    {
+     "s": "Heat shield test on Earth",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "until more than half",
+   "clip": "streak3",
+   "in": 0.1,
+   "speed": 0.95
+  },
+  {
+   "at": "Then comes the braking",
+   "clip": "fireball2",
+   "in": 0.6,
+   "speed": 0.6,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.15
+    ]
+   ],
+   "smooth": true,
+   "shake": 6,
+   "sfx": "hit_orch",
+   "text": [
+    {
+     "s": "230 g",
+     "pos": "bl",
+     "size": "num",
+     "at": "Two hundred and thirty"
+    }
+   ]
+  },
+  {
+   "at": "Under that load",
+   "still": "freeflight",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.62,
+     0.42,
+     1.4
+    ]
+   ],
+   "text": [
+    {
+     "s": "NASA test tunnel, 1979",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "No probe had ever",
+   "still": "tunnel",
+   "move": [
+    [
+     0.3,
+     0.5,
+     1.8
+    ],
+    [
+     0.4,
+     0.5,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "And this one survives",
+   "clip": "chute1",
+   "in": 0,
+   "speed": 0.62,
+   "smooth": true,
+   "move": [
+    [
+     0.52,
+     0.6,
+     1.6
+    ],
+    [
+     0.52,
+     0.56,
+     1.6
+    ]
+   ]
+  },
+  {
+   "at": "But the parachute doesn't",
+   "clip": "plunge",
+   "in": 5,
+   "speed": 1.6,
+   "sfx": "sub_drop",
+   "text": [
+    {
+     "s": "NO PARACHUTE",
+     "pos": "bl",
+     "size": "xl",
+     "at": "+0.5",
+     "color": "#F2332B"
+    }
+   ]
+  },
+  {
+   "at": "06",
+   "clip": "vortex",
+   "in": 9.6,
+   "speed": 1.2,
+   "text": [
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 0,
+      "to": 10,
+      "dur": 0.6
+     },
+     "size": "num",
+     "pos": "br",
+     "until": "Twenty"
+    },
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 10,
+      "to": 20,
+      "dur": 0.5
+     },
+     "size": "num",
+     "pos": "br",
+     "at": "Twenty"
+    }
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "at": "The probe is falling",
+   "clip": "plunge",
+   "in": 12,
+   "speed": 1.6
+  },
+  {
+   "at": "and its instruments",
+   "clip": "probeshop",
+   "in": 0.7
+  },
+  {
+   "at": "Thirty. Forty.",
+   "clip": "vortex",
+   "in": 14,
+   "speed": 1.2,
+   "sfx": "clock_tick",
+   "text": [
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 20,
+      "to": 30,
+      "dur": 0.4
+     },
+     "size": "num",
+     "pos": "br",
+     "until": "Forty"
+    },
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 30,
+      "to": 40,
+      "dur": 0.4
+     },
+     "size": "num",
+     "pos": "br",
+     "at": "Forty",
+     "until": "fifty-three"
+    },
+    {
+     "s": "+{} s",
+     "count": {
+      "from": 40,
+      "to": 53,
+      "dur": 0.5
+     },
+     "size": "num",
+     "pos": "br",
+     "at": "fifty-three"
+    }
+   ]
+  },
+  {
+   "at": "the parachute opens",
+   "clip": "marsopen",
+   "in": 1.6,
+   "sfx": "parachute",
+   "text": [
+    {
+     "s": "Real parachute opening on Mars, 2021",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "At the time, nobody",
+   "clip": "fish204",
+   "in": 0.5
+  },
+  {
+   "at": "NASA engineers later",
+   "still": "display82",
+   "move": [
+    [
+     0.5,
+     0.55,
+     1.35
+    ],
+    [
+     0.5,
+     0.55,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "two switches, made",
+   "still": "model82",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.05
+    ],
+    [
+     0.62,
+     0.35,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "CROSS-WIRED",
+     "pos": "bl",
+     "size": "xl",
+     "at": "wired the wrong",
+     "color": "#F2332B"
+    }
+   ],
+   "sfx": [
+    {
+     "n": "zap",
+     "at": "wired the wrong"
+    }
+   ]
+  },
+  {
+   "at": "That mistake cost",
+   "clip": "oldchute1",
+   "in": 0,
+   "speed": 0.52,
+   "smooth": true
+  },
+  {
+   "at": "But the big parachute",
+   "clip": "marschute",
+   "in": 2.5,
+   "speed": 1.5,
+   "text": [
+    {
+     "s": "Mars parachute test, 2018",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "and the burned shield",
+   "clip": "marsshield",
+   "in": 0.2,
+   "text": [
+    {
+     "s": "Real heat shield falling, Mars 2021",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "The probe starts to talk",
+   "clip": "descent1",
+   "in": 0.1,
+   "sfx": "beep_telemetry"
+  },
+  {
+   "at": "And two hundred",
+   "clip": "orbiter",
+   "in": 1.0,
+   "speed": 0.88,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.9
+   }
+  },
+  {
+   "at": "07",
+   "clip": "control2",
+   "in": 0,
+   "speed": 0.95
+  },
+  {
+   "at": "With its main antenna",
+   "still": "ksc1",
+   "move": [
+    [
+     0.5,
+     0.2,
+     1.5
+    ],
+    [
+     0.5,
+     0.15,
+     1.75
+    ]
+   ]
+  },
+  {
+   "at": "It can send little",
+   "clip": "fish202",
+   "in": 0.4
+  },
+  {
+   "at": "And even that needs",
+   "still": "earthmoon",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.42,
+     0.5,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "52 LIGHT-MINUTES",
+     "pos": "bl",
+     "size": "l",
+     "at": "fifty-two minutes"
+    }
+   ]
+  },
+  {
+   "at": "So the team stares",
+   "clip": "control",
+   "in": 0,
+   "speed": 0.78,
+   "smooth": true
+  },
+  {
+   "at": "A few minutes after three",
+   "clip": "fish206",
+   "in": 0.5,
+   "sfx": [
+    {
+     "n": "riser_str",
+     "at": "it comes"
+    }
+   ]
+  },
+  {
+   "at": "Grown engineers cheer",
+   "clip": "cheer1",
+   "in": 0.2,
+   "speed": 0.66,
+   "smooth": true,
+   "sfx": "notify"
+  },
+  {
+   "at": "Except that this",
+   "clip": "descent2",
+   "in": 4,
+   "fx": "dip",
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "By the time Earth",
+   "globe": "earthmap",
+   "lon": -120,
+   "lat": 30,
+   "spin": 12,
+   "r": [
+    0.4,
+    0.55
+   ]
+  },
+  {
+   "at": "While they are shaking",
+   "clip": "shake",
+   "in": 0,
+   "speed": 0.78,
+   "smooth": true
+  },
+  {
+   "at": "the probe is sending",
+   "clip": "fade1",
+   "in": 0.1,
+   "speed": 0.68,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.8
+   },
+   "sfx": "signal_lost"
+  },
+  {
+   "at": "08",
+   "clip": "chute3",
+   "in": 0.2
+  },
+  {
+   "at": "One bar, the same",
+   "draw": "descent",
+   "args": {
+    "p": [
+     0.7,
+     1,
+     1.06
+    ],
+    "T": [
+     -125,
+     -107,
+     -104
+    ],
+    "hit": 0.4,
+    "then": "right here",
+    "ghosts": [
+     [
+      1.0,
+      "AMMONIA CLOUDS"
+     ]
+    ],
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   },
+   "sfx": "wind_mars"
+  },
+  {
+   "at": "The probe finds",
+   "clip": "oldchute2",
+   "in": 1
+  },
+  {
+   "at": "A little lower",
+   "draw": "descent",
+   "args": {
+    "p": [
+     1.06,
+     1.6,
+     2.1
+    ],
+    "T": [
+     -104,
+     -80,
+     -66
+    ],
+    "hit": "thin haze",
+    "then": "thin haze",
+    "ghosts": [
+     [
+      1.6,
+      "ONE THIN HAZE"
+     ]
+    ],
+    "thin": true,
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   }
+  },
+  {
+   "at": "Five bar",
+   "draw": "descent",
+   "args": {
+    "p": [
+     3.6,
+     5,
+     5.3
+    ],
+    "T": [
+     -30,
+     0,
+     5
+    ],
+    "hit": 0.35,
+    "then": "the prize",
+    "ghosts": [
+     [
+      5.0,
+      "WATER CLOUDS"
+     ]
+    ],
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   },
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "The probe falls straight",
+   "clip": "descent2",
+   "in": 0.2
+  },
+  {
+   "at": "Something else is strange",
+   "clip": "juno27",
+   "in": 27,
+   "speed": 2.2,
+   "sfx": "wind_mars",
+   "text": [
+    {
+     "s": "400+ MPH",
+     "pos": "bl",
+     "size": "num",
+     "at": "four hundred"
+    }
+   ]
+  },
+  {
+   "at": "Sunlight can't be",
+   "clip": "grsrot",
+   "in": 0,
+   "speed": 2,
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "And then the radio",
+   "clip": "grsdark",
+   "in": 0,
+   "sfx": "radio_static"
+  },
+  {
+   "at": "Lightning.",
+   "clip": "dive",
+   "in": 30,
+   "sfx": "zap"
+  },
+  {
+   "at": "But it's about one",
+   "still": "lightning",
+   "move": [
+    [
+     0.6,
+     0.25,
+     1.05
+    ],
+    [
+     0.74,
+     0.2,
+     1.3
+    ]
+   ],
+   "text": [
+    {
+     "s": "REAL LIGHTNING ON JUPITER · JUNO",
+     "pos": "bl",
+     "size": "m",
+     "at": "+0.4"
+    }
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.866,
+     "y": 0.125,
+     "r": 0.05,
+     "at": "+0.5"
+    }
+   ]
+  },
+  {
+   "at": "09",
+   "draw": "descent",
+   "args": {
+    "p": [
+     10.5,
+     12,
+     12.5
+    ],
+    "T": [
+     70,
+     84,
+     88
+    ],
+    "hit": 0.4,
+    "then": "and climbing",
+    "ghosts": [],
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   },
+   "sfx": "metal_groan"
+  },
+  {
+   "at": "The probe was never",
+   "clip": "descent1",
+   "in": 1.5,
+   "speed": 0.38,
+   "smooth": true
+  },
+  {
+   "at": "Twenty bar",
+   "draw": "descent",
+   "args": {
+    "p": [
+     18.5,
+     20,
+     20.4
+    ],
+    "T": [
+     140,
+     150,
+     151
+    ],
+    "hit": 0.4,
+    "then": "boiling water",
+    "ghosts": [],
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   },
+   "sfx": "metal_groan"
+  },
+  {
+   "at": "The signal gets",
+   "clip": "fade1",
+   "in": 3.7,
+   "grade": {
+    "exposure": 0.8
+   },
+   "sfx": "heartbeat"
+  },
+  {
+   "at": "And at twenty-two bar",
+   "clip": "plunge",
+   "in": 40,
+   "speed": 1.3,
+   "grade": {
+    "exposure": -0.35
+   },
+   "text": [
+    {
+     "s": "22 BAR · 153 °C",
+     "pos": "bl",
+     "size": "xl",
+     "at": "twenty-two bar"
+    }
+   ]
+  },
+  {
+   "at": "the probe goes silent",
+   "clip": "fade2",
+   "in": 3,
+   "speed": 0.58,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.8
+   },
+   "sfx": "signal_lost"
+  },
+  {
+   "at": "It hadn't hit",
+   "clip": "dive",
+   "in": 22,
+   "fx": "dissolve",
+   "speed": 0.8
+  },
+  {
+   "at": "It got too hot",
+   "still": "vis299",
+   "move": [
+    [
+     0.45,
+     0.75,
+     1.9
+    ],
+    [
+     0.5,
+     0.7,
+     1.5
+    ]
+   ],
+   "grade": {
+    "temp": 0.25
+   }
+  },
+  {
+   "at": "10",
+   "clip": "press3",
+   "in": 0,
+   "speed": 0.6,
+   "smooth": true
+  },
+  {
+   "at": "Three layers of cloud",
+   "draw": "met",
+   "args": {
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   }
+  },
+  {
+   "at": "And the water?",
+   "still": "pj25691",
+   "move": [
+    [
+     0.3,
+     0.5,
+     1.2
+    ],
+    [
+     0.3,
+     0.5,
+     1.5
+    ]
+   ],
+   "text": [
+    {
+     "s": "ABOUT 1× THE SUN'S SHARE",
+     "pos": "bl",
+     "size": "l",
+     "at": "Sun's share"
+    }
+   ]
+  },
+  {
+   "at": "By spring, even",
+   "clip": "fade1",
+   "in": 0.2,
+   "grade": {
+    "exposure": 0.8
+   },
+   "text": [
+    {
+     "s": "LATER: EVEN LESS",
+     "pos": "bl",
+     "size": "l",
+     "at": "even less",
+     "color": "#F2332B"
+    }
+   ]
+  },
+  {
+   "at": "The bet was at",
+   "still": "pj25011",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.3
+    ],
+    [
+     0.45,
+     0.5,
+     1.1
+    ]
+   ],
+   "text": [
+    {
+     "s": "THE BET: AT LEAST 2×",
+     "pos": "bl",
+     "size": "l",
+     "at": "least twice"
+    }
+   ]
+  },
+  {
+   "at": "If that was true",
+   "still": "vis299",
+   "move": [
+    [
+     0.7,
+     0.3,
+     1.5
+    ],
+    [
+     0.7,
+     0.3,
+     1.15
+    ]
+   ]
+  },
+  {
+   "at": "Reporters got a",
+   "clip": "press",
+   "in": 0.45,
+   "speed": 1.0
+  },
+  {
+   "at": "Where is the water",
+   "clip": "fly22",
+   "in": 11.5,
+   "speed": 0.8,
+   "text": [
+    {
+     "s": "WHERE IS THE WATER?",
+     "pos": "c",
+     "size": "xl"
+    }
+   ],
+   "sfx": "stab_str"
+  },
+  {
+   "at": "But the numbers came",
+   "still": "hst95",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.3,
+     0.45,
+     1.9
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.252,
+     "y": 0.446,
+     "r": 0.045,
+     "at": "one spot"
+    }
+   ]
+  },
+  {
+   "at": "So somebody had to",
+   "clip": "fish206",
+   "in": 7.25,
+   "speed": 0.44,
+   "smooth": true
+  },
+  {
+   "at": "11",
+   "draw": "pair",
+   "args": {
+    "one": "ir",
+    "z0": 0.56,
+    "z1": 0.62,
+    "hold": 0.1,
+    "by": 6,
+    "ring": 99,
+    "images": [
+     "gemir",
+     "hstvis"
+    ]
+   },
+   "nocredit": true,
+   "sfx": "scanner"
+  },
+  {
+   "at": "Clouds look dark",
+   "still": "gemir",
+   "move": [
+    [
+     0.5,
+     0.52,
+     1.0
+    ],
+    [
+     0.4,
+     0.66,
+     1.35
+    ]
+   ]
+  },
+  {
+   "at": "But look at these",
+   "still": "gem19",
+   "move": [
+    [
+     0.5,
+     0.43,
+     1.1
+    ],
+    [
+     0.5,
+     0.43,
+     1.45
+    ]
+   ],
+   "sfx": "riser",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.35,
+     "y": 0.42,
+     "r": 0.05,
+     "at": "these bright"
+    },
+    {
+     "kind": "ring",
+     "x": 0.652,
+     "y": 0.416,
+     "r": 0.05,
+     "at": "bright patches"
+    },
+    {
+     "kind": "ring",
+     "x": 0.857,
+     "y": 0.427,
+     "r": 0.05,
+     "at": "patches"
+    }
+   ]
+  },
+  {
+   "at": "There, the clouds have",
+   "still": "gemir",
+   "move": [
+    [
+     0.607,
+     0.44,
+     1.7
+    ],
+    [
+     0.607,
+     0.42,
+     2.3
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.607,
+     "y": 0.418,
+     "r": 0.1,
+     "at": "a hole"
+    }
+   ]
+  },
+  {
+   "at": "Astronomers call them",
+   "still": "gem19",
+   "move": [
+    [
+     0.8,
+     0.43,
+     1.7
+    ],
+    [
+     0.8,
+     0.43,
+     1.9
+    ]
+   ],
+   "text": [
+    {
+     "s": "HOT SPOTS",
+     "pos": "bl",
+     "size": "xl",
+     "at": "hot spots"
+    }
+   ]
+  },
+  {
+   "at": "They cover less",
+   "globe": "jmap",
+   "lon": 330,
+   "lat": 8,
+   "spin": 12,
+   "r": [
+    0.45,
+    0.7
+   ],
+   "text": [
+    {
+     "s": "LESS THAN 1 %",
+     "pos": "bl",
+     "size": "l",
+     "at": "+0.4"
+    }
+   ]
+  },
+  {
+   "at": "And NASA's one probe",
+   "still": "site95",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     1.18
+    ]
+   ],
+   "sfx": "boom",
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.5,
+     "y": 0.507,
+     "r": 0.035,
+     "at": "+0.3"
+    }
+   ],
+   "text": [
+    {
+     "s": "THE PROBE CAME DOWN HERE",
+     "pos": "bl",
+     "size": "l",
+     "at": "+0.4"
+    },
+    {
+     "s": "Hubble, two months before",
+     "pos": "tl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "This is the same kind",
+   "still": "vis300",
+   "move": [
+    [
+     0.45,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.5,
+     1.25
+    ]
+   ],
+   "mark": [
+    {
+     "kind": "ring",
+     "x": 0.52,
+     "y": 0.52,
+     "r": 0.12,
+     "at": "+1.2"
+    }
+   ],
+   "text": [
+    {
+     "s": "REAL HOT SPOT · JUNO, 2020",
+     "pos": "bl",
+     "size": "m",
+     "at": "+0.4"
+    }
+   ],
+   "sfx": "shutter"
+  },
+  {
+   "at": "To our eyes",
+   "draw": "pair",
+   "args": {
+    "z0": 1,
+    "z1": 2.6,
+    "hold": 0.2,
+    "by": 2.2,
+    "ring": 1.0,
+    "images": [
+     "hstvis",
+     "gemir"
+    ]
+   },
+   "nocredit": true
+  },
+  {
+   "at": "Air sinks here",
+   "draw": "sinking",
+   "args": {
+    "images": [
+     "nebc",
+     "pj25691"
+    ]
+   }
+  },
+  {
+   "at": "One scientist called",
+   "clip": "grsrot",
+   "in": 3,
+   "speed": 1.5,
+   "smooth": true,
+   "move": [
+    [
+     0.45,
+     0.55,
+     1.05
+    ],
+    [
+     0.55,
+     0.55,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "Imagine someone out",
+   "globe": "earthmap",
+   "lon": -25,
+   "lat": 18,
+   "spin": 7,
+   "r": [
+    0.36,
+    0.8
+   ]
+  },
+  {
+   "at": "It lands in the desert",
+   "still": "sahara1",
+   "move": [
+    [
+     0.75,
+     0.4,
+     1.9
+    ],
+    [
+     0.8,
+     0.35,
+     2.3
+    ]
+   ]
+  },
+  {
+   "at": "this planet has no",
+   "still": "sahara2",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.5
+    ],
+    [
+     0.5,
+     0.5,
+     1.2
+    ]
+   ],
+   "text": [
+    {
+     "s": "“NO WATER”",
+     "pos": "c",
+     "size": "xl"
+    }
+   ],
+   "sfx": "stab_str"
+  },
+  {
+   "at": "12",
+   "clip": "juno27",
+   "in": 50,
+   "speed": 1.3
+  },
+  {
+   "at": "Juno has no probe",
+   "clip": "skim",
+   "in": 1.4,
+   "speed": 0.8,
+   "smooth": true
+  },
+  {
+   "at": "the faint glow of",
+   "clip": "mwr",
+   "in": 22,
+   "speed": 1.2,
+   "text": [
+    {
+     "s": "Jupiter in microwaves, seen by Juno",
+     "pos": "bl",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "at": "In twenty twenty",
+   "still": "neb",
+   "move": [
+    [
+     0.6,
+     0.6,
+     1.4
+    ],
+    [
+     0.6,
+     0.6,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "Almost three times",
+   "clip": "vortex",
+   "in": 5.4,
+   "text": [
+    {
+     "s": "ALMOST 3× THE SUN'S SHARE",
+     "pos": "bl",
+     "size": "l"
+    }
+   ],
+   "sfx": "hit_orch"
+  },
+  {
+   "at": "And the old probe",
+   "clip": "oldchute3",
+   "in": 0.1,
+   "speed": 0.9
+  },
+  {
+   "at": "In its last minutes",
+   "draw": "rising"
+  },
+  {
+   "at": "It was falling toward",
+   "clip": "dive",
+   "in": 32
+  },
+  {
+   "at": "That turned out",
+   "still": "pj25011",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "at": "So far down",
+   "clip": "plunge",
+   "in": 37,
+   "speed": 1.2,
+   "grade": {
+    "exposure": -0.2
+   }
+  },
+  {
+   "at": "It isn't.",
+   "still": "pj26595",
+   "move": [
+    [
+     0.7,
+     0.6,
+     1.6
+    ],
+    [
+     0.7,
+     0.6,
+     1.9
+    ]
+   ],
+   "sfx": "sub_drop"
+  },
+  {
+   "at": "And how much water",
+   "clip": "fly22",
+   "in": 32,
+   "speed": 1.2
+  },
+  {
+   "at": "13",
+   "clip": "fade2",
+   "in": 3,
+   "speed": 0.6,
+   "smooth": true,
+   "grade": {
+    "exposure": 0.8
+   }
+  },
+  {
+   "at": "The parachute melted",
+   "clip": "chute3",
+   "in": 1,
+   "grade": {
+    "temp": 0.25,
+    "exposure": -0.3
+   }
+  },
+  {
+   "at": "A few hours down",
+   "still": "atjpl",
+   "move": [
+    [
+     0.17,
+     0.48,
+     2.62
+    ],
+    [
+     0.18,
+     0.42,
+     2.75
+    ]
+   ],
+   "grade": {
+    "temp": 0.4,
+    "contrast": 1.05
+   }
+  },
+  {
+   "at": "The shell was titanium",
+   "still": "module",
+   "move": [
+    [
+     0.36,
+     0.2,
+     1.9
+    ],
+    [
+     0.35,
+     0.2,
+     2.05
+    ]
+   ],
+   "grade": {
+    "temp": 0.4
+   }
+  },
+  {
+   "at": "Then it melted",
+   "draw": "melt",
+   "sfx": "lava"
+  },
+  {
+   "at": "In two thousand and three",
+   "clip": "orbiter",
+   "in": 1.75,
+   "grade": {
+    "exposure": 0.6
+   }
+  },
+  {
+   "at": "so that it could never",
+   "still": "europa",
+   "move": [
+    [
+     0.5,
+     0.5,
+     1.1
+    ],
+    [
+     0.5,
+     0.5,
+     1.35
+    ]
+   ],
+   "text": [
+    {
+     "s": "EUROPA",
+     "pos": "bl",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "at": "No one has dropped",
+   "clip": "skim",
+   "in": 2.2,
+   "speed": 0.6,
+   "smooth": true
+  },
+  {
+   "at": "So the probe is",
+   "still": "neb",
+   "move": [
+    [
+     0.35,
+     0.5,
+     1.5
+    ],
+    [
+     0.6,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "at": "somewhere under those stripes",
+   "globe": "jmap",
+   "lon": 100,
+   "lat": 4,
+   "spin": 20,
+   "r": [
+    0.6,
+    0.45
+   ]
+  },
+  {
+   "at": "end",
+   "clip": "juno27",
+   "in": 106,
+   "credits": true,
+   "fx": "dissolve",
+   "speed": 0.8
+  }
+ ]
+}

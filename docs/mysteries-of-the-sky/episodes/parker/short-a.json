@@ -1,0 +1,377 @@
+{
+"title": "NASA's Sun Probe Filmed Pieces of Itself",
+"format": "short",
+"accent": "#ffb23e",
+"tail": 1,
+"music": [
+{
+"file": "s",
+"at": 0
+}
+],
+"shots": [
+{
+"clip": "uturn",
+"in": 6.0,
+"at": "01",
+"speed": 1,
+"move": [
+[
+0.5,
+0.45,
+1.05
+],
+[
+0.55,
+0.45,
+1.1
+]
+],
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+},
+"sfx": "boom",
+"text": [
+{
+"s": "PIECES OF A",
+"pos": [
+0.5,
+0.14
+],
+"size": "l",
+"until": "filmed by"
+},
+{
+"s": "SPACECRAFT",
+"pos": [
+0.5,
+0.195
+],
+"size": "l",
+"color": "#F2332B",
+"until": "filmed by"
+}
+]
+},
+{
+"still": "hit18b",
+"at": "filmed by the spacecraft",
+"move": [
+[
+0.35,
+0.42,
+1.0
+],
+[
+0.3,
+0.42,
+1.3
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"sfx": "whoosh_big",
+"text": [
+{
+"s": "Colour added",
+"pos": [
+0.2,
+0.585
+],
+"size": "s"
+}
+]
+},
+{
+"clip": "pull",
+"in": 0,
+"at": "Its called",
+"speed": 1,
+"move": [
+[
+0.6,
+0.5,
+1.0
+],
+[
+0.5,
+0.5,
+1.0
+]
+]
+},
+{
+"clip": "whoosh",
+"in": 4.6,
+"at": "faster than anything",
+"speed": 1,
+"move": [
+[
+0.35,
+0.5,
+1.0
+],
+[
+0.7,
+0.5,
+1.0
+]
+],
+"sfx": "whoosh"
+},
+{
+"clip": "meltart",
+"in": 139.5,
+"at": "On the way in",
+"speed": 0.8,
+"smooth": true,
+"move": [
+[
+0.43,
+0.5,
+1.0
+],
+[
+0.39,
+0.5,
+1.0
+]
+]
+},
+{
+"at": "But at that speed",
+"draw": "hit",
+"text": [
+{
+"s": "Drawing",
+"pos": [
+0.2,
+0.56
+],
+"size": "s"
+}
+],
+"sfx": [
+{
+"n": "boom",
+"at": "tiny explosion"
+}
+]
+},
+{
+"still": "fan18",
+"at": "It knocks off",
+"move": [
+[
+0.3,
+0.5,
+1.0
+],
+[
+0.55,
+0.5,
+1.2
+]
+],
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+}
+},
+{
+"still": "curl21",
+"at": "and they drift past",
+"move": [
+[
+0.7,
+0.4,
+1.2
+],
+[
+0.55,
+0.55,
+1.0
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 1.5
+}
+},
+{
+"still": "bend18",
+"at": "glittering",
+"move": [
+[
+0.65,
+0.6,
+1.3
+],
+[
+0.5,
+0.6,
+1.1
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+}
+},
+{
+"still": "hit18b",
+"at": "This picture was taken",
+"move": [
+[
+0.35,
+0.42,
+1.25
+],
+[
+0.33,
+0.42,
+1.36
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15
+},
+"sfx": "hit_orch",
+"text": [
+{
+"s": "10 s after a hit",
+"pos": [
+0.5,
+0.14
+],
+"size": "l",
+"at": "+0.2"
+},
+{
+"s": "Colour added, brightness adjusted",
+"pos": [
+0.36,
+0.585
+],
+"size": "s"
+}
+]
+},
+{
+"still": "hit18c",
+"at": "Eight minutes later",
+"move": [
+[
+0.35,
+0.42,
+1.25
+],
+[
+0.33,
+0.42,
+1.36
+]
+],
+"grade": {
+"tint": "gold",
+"contrast": 1.15,
+"exposure": 0.8
+},
+"text": [
+{
+"s": "8 minutes later",
+"pos": [
+0.5,
+0.14
+],
+"size": "l",
+"at": "+0.2"
+},
+{
+"s": "Colour added, brightness adjusted",
+"pos": [
+0.36,
+0.585
+],
+"size": "s"
+}
+]
+},
+{
+"still": "fan19b",
+"at": "The probe has taken",
+"move": [
+[
+0.3,
+0.42,
+1.0
+],
+[
+0.42,
+0.42,
+1.25
+]
+],
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+},
+"text": [
+{
+"s": "Only the bigger hits",
+"pos": [
+0.5,
+0.14
+],
+"size": "l",
+"at": "hits like that"
+}
+]
+},
+{
+"clip": "swing",
+"in": 5,
+"at": "It is still flying",
+"speed": 1,
+"move": [
+[
+0.4,
+0.45,
+1.0
+],
+[
+0.45,
+0.45,
+1.2
+]
+]
+},
+{
+"clip": "uturn",
+"in": 22.7,
+"at": "And it keeps",
+"speed": 1,
+"move": [
+[
+0.4,
+0.6,
+1.05
+],
+[
+0.5,
+0.6,
+1.1
+]
+],
+"grade": {
+"tint": "ember",
+"contrast": 1.15
+}
+}
+]
+}

@@ -1,0 +1,24 @@
+{
+ "format": "short",
+ "title": "This Spacecraft Was Sinking Into an Asteroid",
+ "accent": "#ffb547",
+ "tail": 0.6,
+ "music": [{"file": "s", "at": 0}],
+ "shots": [
+  {"clip": "tag", "in": 4.9, "speed": 0.53, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.46, 0.52, 1.0], [0.46, 0.54, 1.2]], "text": [{"s": "SINKING INTO", "pos": [0.5, 0.17], "size": "xl", "until": "It is real"}, {"s": "AN ASTEROID", "pos": [0.5, 0.245], "size": "xl", "color": "accent", "until": "It is real"}], "sfx": [{"n": "impact_deep", "at": "+1.7"}], "smooth": true},
+  {"at": "It is real", "clip": "tag", "in": 5.85, "speed": 0.31, "smooth": true, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.45, 0.45, 1.5], [0.45, 0.47, 1.75]], "shake": 2, "sfx": {"n": "rumble", "gain": -3}, "text": {"s": "OCTOBER 2020", "pos": [0.5, 0.17], "size": "l", "at": "from October"}},
+  {"at": "The plan was", "clip": "tagsamanim", "in": 9.25, "grade": {"contrast": 1.05, "exposure": 0.9, "sat": 1.1}, "move": [[0.5, 0.5, 1], [0.5, 0.5, 1.15]]},
+  {"at": "But there was", "clip": "tagnav", "in": 30, "speed": 0.8, "smooth": true, "grade": {"contrast": 1.15, "exposure": 0.45}},
+  {"at": "The stones on Bennu", "clip": "nft", "in": 1.6, "speed": 0.4, "smooth": true, "grade": {"contrast": 1.15, "exposure": 0.45}},
+  {"at": "that the arm", "clip": "tag", "in": 5.7, "speed": 0.45, "smooth": true, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.46, 0.53, 1.3], [0.46, 0.56, 1.55]], "text": {"s": "~{} cm deep", "count": {"from": 0, "to": 50, "dur": 1.0}, "size": "num", "pos": [0.5, 0.17], "at": "+0.2"}, "sfx": {"n": "rumble"}},
+  {"at": "Scientists compare", "clip": "tagpov", "in": 18, "grade": {"contrast": 1.1, "exposure": 0.45}},
+  {"at": "And it was still", "clip": "bennu4k", "in": 6.5, "grade": {"contrast": 1.08, "sat": 1.18}, "shake": 3},
+  {"at": "when the engines", "clip": "bennu4k", "in": 12, "grade": {"contrast": 1.08, "sat": 1.18}, "sfx": "thruster"},
+  {"at": "If they had", "clip": "tagnav", "in": 37, "speed": 0.8, "grade": {"contrast": 1.2, "exposure": 1.4}, "sfx": {"n": "sub_drop", "at": "swallowed"}},
+  {"at": "Instead this", "clip": "tag", "in": 6.95, "speed": 0.45, "smooth": true, "grade": {"contrast": 1.12, "exposure": 0.12}, "fx": "flash", "move": [[0.5, 0.4, 1], [0.5, 0.5, 1.2]], "sfx": ["boom", {"n": "debris", "at": "flying rock"}]},
+  {"at": "and a hole", "still": "siteafter", "move": [[0.445, 0.42, 1], [0.445, 0.42, 1.12]], "mark": {"kind": "ring", "x": 0.448, "y": 0.41, "r": 0.075}, "grade": {"contrast": 1.4, "exposure": -0.2}, "text": {"s": "8 m wide", "pos": [0.5, 0.17], "size": "xl", "at": "eight metres", "color": "accent"}},
+  {"at": "That was one", "clip": "tag", "in": 5.0, "speed": 0.9, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.46, 0.5, 1.2], [0.46, 0.53, 1.4]]},
+  {"at": "So what does", "clip": "bennu4k", "in": 19.6, "grade": {"contrast": 1.08, "sat": 1.18}},
+  {"at": "when an asteroid", "clip": "tag", "in": 2.6, "grade": {"contrast": 1.12, "exposure": 0.12}, "move": [[0.46, 0.5, 1.0], [0.46, 0.52, 1.0]]}
+ ]
+}
