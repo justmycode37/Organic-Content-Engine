@@ -1,3 +1,4 @@
+import {reserveStories} from './hedgy-reserve.ts';
 import {z} from 'zod';
 import {HEDGY_POLICY,HEDGY_SERIES,HEDGY_SERIES_IDS,HEDGY_TOPIC} from './hedgy-policy.ts';
 import {normalizeNarration,parseEditorialJson,reviewHedgyCopy,reviewHedgyScenes,reviewHedgyStory} from './hedgy-editorial.ts';
@@ -17,7 +18,7 @@ import {AppError} from './errors.ts';
 import {hedgyAstraCritic,hedgyClient,hedgyCritic,HEDGY_MODEL,HEDGY_EFFORT,HEDGY_CRITIC_MODEL,HEDGY_ASTRA_REVIEW} from './hedgy-model-client.ts';
 import type {ReelSubscription} from './reel-subscription.ts';
 import {HEDGY_MUSIC_STYLE,recentlyUsed,ideaSchema,ideaProblems,type HedgyHistoryEntry,type HedgyIdea} from './hedgy-ideas.ts';
-import {researchHedgyTopics,repeatedHedgyTopic,type HedgyResearchOptions} from './hedgy-research.ts';
+import {entryFor,researchHedgyTopics,repeatedHedgyTopic,type HedgyResearchOptions} from './hedgy-research.ts';
 import {HEDGY_CONCEPTS,type HedgyConcept} from './hedgy-ideas.ts';
 const ROLES=['hook','factual accuracy','narration','scene 1 animation','scene 2 animation','scene 3 animation','scene 4 animation','scene 5 animation','scene 6 animation','sound effects','music and pacing','captions and accessibility'];
 /** Story-level checks that keep the reel on its chosen idea instead of drifting back to library defaults. */
@@ -52,7 +53,7 @@ function contentIssues(spec:z.infer<typeof hedgyReelSchema>,idea:HedgyIdea){
  return issues;
 }
 /** Ideation → reviewed narration → production plan and specialists → assembly → post-copy review. */
-export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unknown)=>void|Promise<void>,history:HedgyHistoryEntry[]=[],subscription?:ReelSubscription,{astraReview=false,search,reserveTopic}:HedgyResearchOptions&{astraReview?:boolean}={}){
+export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unknown)=>void|Promise<void>,history:HedgyHistoryEntry[]=[],subscription?:ReelSubscription,{astraReview=false,search,reserveTopic,performance,spares,saveSpares}:HedgyResearchOptions&{astraReview?:boolean}={}){
  const key=typeof env.OPENAI_API_KEY==='string'?env.OPENAI_API_KEY.trim():'';
  if(!key&&!subscription)throw new AppError(503,'api_key_missing','Configure the server OPENAI_API_KEY');
  // A model or transport failure must never cost the post: a failed call returns no text, which every stage
@@ -84,21 +85,22 @@ export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unk
  // 1. Ideation: a concept this account has not covered, told through a new story world and a new score.
  const {items:usedItems,moods}=recentlyUsed(history);
  const focus=topic==='Simple finance and market explainers'?HEDGY_TOPIC:topic;
- // Every run ends in a post: when live topic research fails or finds nothing new, fall back to the
- // built-in concept list (least repeated first) and record the fallback instead of stopping.
+ const evidence=await performance?.().catch(()=>'')??'';
+ const backups:HedgyConcept[]=[...await spares?.().catch(()=>[])??[],...reserveStories,...HEDGY_CONCEPTS]
+  .map(c=>({...c,topic:'topic' in c&&c.topic||c.name}))
+  .filter(c=>!repeatedHedgyTopic(entryFor(c),history));
  let research:Awaited<ReturnType<typeof researchHedgyTopics>>,researchFallback:string|undefined;
  try{research=await researchHedgyTopics(strict,search,focus,history);}
  catch(error){
   if((error as AppError)?.code==='api_key_missing')throw error;
   researchFallback=`${(error as AppError)?.code??'error'}: ${String((error as Error)?.message??error).slice(0,240)}`;
   await Promise.resolve(onUsage?.({step:'topic-research',status:'degraded-to-fallback',code:(error as AppError)?.code})).catch(()=>{});
-  const builtIn=HEDGY_CONCEPTS.map(c=>({...c,topic:c.name}) as HedgyConcept);
-  const fresh=builtIn.filter(c=>!repeatedHedgyTopic({topic:c.topic,topicKey:c.id,title:c.name},history));
-  research={topics:fresh.length?fresh:builtIn,query:'',runId:'',results:[]} as unknown as typeof research;
+  if(!backups.length)throw new AppError(503,'hedgy_replenish','No unused Hedgy story remains. Retry fresh research.');
+  research={topics:backups,query:'',runId:'',results:[]};
  }
  const candidates=research.topics;
  const past=history.slice(0,12).map(h=>`- ${[h.title,h.concept,h.item&&`item ${h.item}`,h.setting,h.music&&`music ${h.music}`].filter(Boolean).join(' | ')}${h.summary?`: ${h.summary.slice(0,160)}`:''}`).join('\n')||'- none yet';
- const ideaPrompt=`${JSON.stringify(HEDGY_POLICY)}\nYou are the ideation lead for Hedgy’s animated story account (${focus}). Pitch recognizable situations with a specific puzzle, a chain of events and a surprising outcome we can show. Rotate story lanes, items and music.\nEarlier reels, newest first (do not resemble them):\n${past}\nChoose concept from exactly these ids: ${candidates.map(c=>`${c.id} (${c.lane}: ${c.name}; use ${c.heroItem}. ${c.reveal})`).join('; ')}.\nheroItem and supportingItems must be item ids from this list: ${SHOT_ITEMS.join(', ')}. ${usedItems.length?`heroItem must NOT be any of: ${usedItems.join(', ')}.`:''} Use a world that makes the opening situation immediately recognizable.\ncast: 1–3 actor ids (hedgy, clerk, customer, fox, owl, badger, raccoon, rabbit, mouse; the dedicated wildlife shot depicts its subject).\nangle: pitch the story in one sentence. Say what the viewer sees first, what makes it puzzling, what happens next, and what visible result explains it. music: one of ${moods.join(', ')}. musicBrief: a 1–3 sentence instrumental brief for THIS story within this style: ${HEDGY_MUSIC_STYLE} Name the sub-genre, lead instruments, BPM and energy arc (e.g. builds at the twist, hits on the concept reveal); it must differ from the earlier reels' music; no vocals.\nhook: open inside the situation with a specific need, choice or obstacle the first shot can show. If you ask a question, the payoff must answer that exact question.`;
+ const ideaPrompt=`${JSON.stringify(HEDGY_POLICY)}\nYou are the ideation lead for Hedgy’s animated story account (${focus}). Pitch recognizable situations with a specific puzzle, a chain of events and a surprising outcome we can show. Rotate story lanes, items, opening actions and music. ${evidence}\nEarlier reels, newest first (do not resemble them):\n${past}\nChoose concept from exactly these ids: ${candidates.map(c=>`${c.id} (${c.lane}: ${c.name}; use ${c.heroItem}. ${c.reveal})`).join('; ')}.\nheroItem and supportingItems must be item ids from this list: ${SHOT_ITEMS.join(', ')}. ${usedItems.length?`heroItem must NOT be any of: ${usedItems.join(', ')}.`:''} Use a world that makes the opening situation immediately recognizable.\ncast: 1–3 actor ids (hedgy, clerk, customer, fox, owl, badger, raccoon, rabbit, mouse; the dedicated wildlife shot depicts its subject).\nangle: pitch the story in one sentence. Say what the viewer sees first, what makes it puzzling, what happens next, and what visible result explains it. music: one of ${moods.join(', ')}. musicBrief: a 1–3 sentence instrumental brief for THIS story within this style: ${HEDGY_MUSIC_STYLE} Name the sub-genre, lead instruments, BPM and energy arc (e.g. builds at the twist, hits on the concept reveal); it must differ from the earlier reels' music; no vocals.\nhook: open inside the situation with a specific need, choice or obstacle the first shot can show. If you ask a question, the payoff must answer that exact question.`;
  let idea:HedgyIdea|undefined,problems:string[]=['no idea'],ideaPick:unknown;
  const viralIdea=`\nVIRAL BAR: this account must grow. Pitch the version of the concept with the strongest "wait, what?" factor for a broad audience: a counterintuitive result, a surprising behavior, or an ordinary object with an unexpected destination. The hook must make a stranger need the answer within 3 seconds, and the payoff must be a satisfying reveal people would send to a friend.`;
  const candidatesSchema=z.object({candidates:z.array(ideaSchema).min(3).max(3)}).strict();
@@ -111,7 +113,7 @@ export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unk
   if(!valid.length){problems=ideaProblems(parsedList.data.candidates[0]!,candidates,history);continue;}
   // A different model family picks the idea with the best chance to stop the scroll and be shared.
   const pickSchema=z.object({index:z.number().int().min(0),why:z.string().max(600),hook:z.string().max(160)}).strict();
-  const pickRaw=await critic('idea-pick',`You run a viral short-form explainer account (animated hedgehog cast, ~30 s story reels). Pick the ONE candidate most likely to stop the scroll, be understood on first watch and get shared. Prefer relatable stakes, a surprising mechanism, and a payoff you can show with simple props. The animation can ONLY use the shot library, items and places below: reject any candidate whose key moment (the action that makes the mechanism click) cannot be acted out by these shots, even if its premise is great. Also reject premises whose surprise evaporates once stated ("the bag is late because it took longer"): the twist must still feel non-obvious after the viewer hears the answer, and give them an insight worth retelling. Then write the strongest possible spoken opening line for it (max 12 words, a curiosity gap, no scene-setting).\nReturn JSON only: {"index":number,"why":string,"hook":string}\nCandidates: ${JSON.stringify(valid)}\n${describeShotCatalog()}\nPLACES: ${WORLDS.join(', ')}`,{name:'hedgy_idea_pick',schema:pickSchema});
+  const pickRaw=await critic('idea-pick',`You run a viral short-form explainer account (animated hedgehog cast, ~30 s story reels). ${evidence} Pick the ONE candidate most likely to stop the scroll, be understood on first watch and get shared. Prefer relatable stakes, a surprising mechanism, and a payoff you can show with simple props. The animation can ONLY use the shot library, items and places below: reject any candidate whose key moment (the action that makes the mechanism click) cannot be acted out by these shots, even if its premise is great. Also reject premises whose surprise evaporates once stated ("the bag is late because it took longer"): the twist must still feel non-obvious after the viewer hears the answer, and give them an insight worth retelling. Then write the strongest possible spoken opening line for it (max 12 words, a curiosity gap, no scene-setting).\nReturn JSON only: {"index":number,"why":string,"hook":string}\nCandidates: ${JSON.stringify(valid)}\n${describeShotCatalog()}\nPLACES: ${WORLDS.join(', ')}`,{name:'hedgy_idea_pick',schema:pickSchema});
   const pick=pickSchema.safeParse(parseEditorialJson(pickRaw));ideaPick=pick.data??pickRaw;
   const chosen=valid[pick.success?Math.min(valid.length-1,pick.data.index):0]!;
   idea=pick.success&&pick.data.hook.trim()?{...chosen,hook:pick.data.hook.trim().slice(0,160)}:chosen;problems=ideaProblems(idea,candidates,history);
@@ -124,12 +126,24 @@ export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unk
   const first=candidates.find(c=>!usedItems.includes(c.heroItem))??candidates[0]!;
   idea=fallbackIdea(first,moods[0]??'drive');
  }
- const concept=candidates.find(c=>c.id===idea.concept)!;
- // A reservation conflict (e.g. a fallback concept reused) is recorded, never a reason to skip the post.
- let reservationConflict:string|undefined;
- try{await reserveTopic?.({topic:concept.topic,title:concept.name,topicKey:concept.id,concept:concept.id});}
- catch(error){reservationConflict=String((error as Error)?.message??error).slice(0,240);}
- const ideaText=`CHOSEN IDEA (keep the topic, setting, items, cast and score): ${concept.lane} — "${concept.name}". Story: ${idea.angle} Setting: ${idea.setting}. Hero item: ${idea.heroItem}${idea.supportingItems.length?`; supporting items: ${idea.supportingItems.join(', ')}`:''}. Cast: ${idea.cast.join(', ')}. Proposed hook: ${idea.hook} Music: ${idea.music} — ${idea.musicBrief}
+ const preferred=candidates.find(c=>c.id===idea!.concept)!;
+ let concept:HedgyConcept|undefined,reservationConflict:string|undefined;
+ const tried=new Set<string>();
+ for(const candidate of [preferred,...candidates,...backups]){
+  if(tried.has(candidate.id))continue;
+  tried.add(candidate.id);
+  try{await reserveTopic?.(entryFor(candidate));}
+  catch(error){
+   if((error as AppError)?.code!=='hedgy_topic_repeat')throw error;
+   reservationConflict=candidate.id;continue;
+  }
+  concept=candidate;
+  if(candidate!==preferred)idea=fallbackIdea(candidate,moods[0]??'drive');
+  break;
+ }
+ if(!concept)throw new AppError(409,'hedgy_topic_repeat','All Hedgy candidates were taken. Retry research.');
+ if(research.runId)await saveSpares?.(candidates.filter(c=>!tried.has(c.id))).catch(()=>{});
+ const ideaText=`${evidence}\nCHOSEN IDEA (keep the topic, setting, items, cast and score): ${concept.lane} — "${concept.name}". Story: ${idea.angle} Setting: ${idea.setting}. Hero item: ${idea.heroItem}${idea.supportingItems.length?`; supporting items: ${idea.supportingItems.join(', ')}`:''}. Cast: ${idea.cast.join(', ')}. Proposed hook: ${idea.hook} Music: ${idea.music} — ${idea.musicBrief}
 Topic grounding: ${concept.beats.join(' ')} Source: ${concept.source}
 Visual approach: ${concept.reveal}
 Earlier reels to stay clear of: ${history.slice(0,6).map(h=>h.title).filter(Boolean).join('; ')||'none'}.`;
@@ -234,7 +248,7 @@ ${catalog}`,{name:'hedgy_reel',schema:hedgyReelSchema});
  }
  const copy=await reviewHedgyCopy(ask,editorial.narration,{title:result.spec.title,postCaption:result.spec.postCaption},review);
  const spec={...result.spec,...copy.copy};
- return {spec,provenance:{modelCalls,orchestrator:HEDGY_MODEL,effort:HEDGY_EFFORT,critic:astraReview?HEDGY_ASTRA_REVIEW:HEDGY_CRITIC_MODEL,ideaPick,specialist:HEDGY_MODEL,specialists:ROLES.length,idea:{...idea,conceptName:concept.name,topic:concept.topic,topicKey:concept.id,lane:concept.lane,source:concept.source,title:spec.title},topicResearch:{query:research.query,runId:research.runId,results:research.results},plan,contributions,editorial:{story:editorial.story,storyRounds:editorial.rounds,sceneRounds,unresolvedContinuity,storyboardDirection,storyboardFallback,ideaFallback,researchFallback,reservationConflict,modelFailure:degraded,storyUnresolved:'unresolved' in editorial?editorial.unresolved:false,copyUnresolved:'unresolved' in copy?copy.unresolved:false,copyRounds:copy.rounds}}};
+ return {spec,provenance:{modelCalls,orchestrator:HEDGY_MODEL,effort:HEDGY_EFFORT,critic:astraReview?HEDGY_ASTRA_REVIEW:HEDGY_CRITIC_MODEL,ideaPick,specialist:HEDGY_MODEL,specialists:ROLES.length,idea:{...idea,conceptName:concept.name,topic:concept.topic,topicKey:concept.id,lane:concept.lane,source:concept.source,title:spec.title},topicResearch:{openingEvidence:evidence,novelty:'novelty' in research?research.novelty:undefined,query:research.query,runId:research.runId,results:research.results},plan,contributions,editorial:{story:editorial.story,storyRounds:editorial.rounds,sceneRounds,unresolvedContinuity,storyboardDirection,storyboardFallback,ideaFallback,researchFallback,reservationConflict,modelFailure:degraded,storyUnresolved:'unresolved' in editorial?editorial.unresolved:false,copyUnresolved:'unresolved' in copy?copy.unresolved:false,copyRounds:copy.rounds}}};
 }
 
 import {reviewRenderedHedgy,repairFromVisualReview} from './hedgy-visual-review.ts';

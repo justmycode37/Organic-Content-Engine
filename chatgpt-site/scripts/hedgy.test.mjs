@@ -6,6 +6,7 @@ import {HEDGY_TOPIC,HEDGY_SERIES} from '../worker/hedgy-policy.ts';
 import {HEDGY_CONCEPTS} from '../worker/hedgy-ideas.ts';
 import {SHOT_NAMES,SHOT_ITEMS} from '../src/motion/shots/catalog.ts';
 import {isWorld} from '../src/motion/kit/world-ids.ts';
+const novelty={decisions:[{index:0,closest:'none',difference:'different cause and result',fresh:true}]};
 const query='how unusual physics explains everyday objects';
 const {id:seedId,tag:seedTag,source:seedSource,...seedDraft}=HEDGY_CONCEPTS[0];
 const seedTopic={...seedDraft,topic:'phantom traffic jam',sourceIndex:0};
@@ -46,7 +47,7 @@ function mockHedgy(t, respond = () => undefined) {
   await new Promise(resolve=>setTimeout(resolve,1));
   active--;
   const outputs = {
-   hedgy_topic_query:()=>({query}),hedgy_topic_research:()=>({topics:[seedTopic]}),
+   hedgy_novelty:()=>novelty,hedgy_topic_query:()=>({query}),hedgy_topic_research:()=>({topics:[seedTopic]}),
    hedgy_idea:() => idea(body.input),hedgy_ideas:() => ({candidates:[idea(body.input),idea(body.input),idea(body.input)]}),hedgy_idea_pick:() => ({index:0,why:'Relatable stakes.',hook:'Ever run out of lemons?'}),hedgy_viral_review:() => ({approved:true,score:92,findings:[]}),hedgy_storyboard_review:() => ({approved:true,score:90,findings:[]}),hedgy_story:() => story,hedgy_fact_review:() => approved,
    hedgy_listener_review:() => listener,hedgy_takeaway_review:() => approved,hedgy_reel:() => spec,hedgy_scene_review:() => continuity,hedgy_copy_review:() => approved,
   };
@@ -213,7 +214,7 @@ test('the three researched stories remain drawable when writing fails after rese
  t.mock.method(globalThis,'fetch',async (_url,init)=>{
   const format=JSON.parse(init.body).text?.format?.name;
   if(format==='hedgy_ideas')throw new Error('network down after topic research');
-  const text=JSON.stringify(format==='hedgy_topic_query'?{query}:{topics:[topic]});
+  const text=JSON.stringify(format==='hedgy_topic_query'?{query}:format==='hedgy_novelty'?novelty:{topics:[topic]});
   return Response.json({status:'completed',output:[{content:[{type:'output_text',text}]}]});
  });
  const expectedShots={
@@ -340,13 +341,14 @@ test('topic research rejects title-only legacy repeats and invented source refer
  const result=await researchHedgyTopics(async (step,prompt)=>{
   phases.push(step);
   assert.match(prompt,/phantom traffic jam happens/);
+  if(step==='topic-novelty-2')return JSON.stringify(novelty);
   if(step==='topic-query-1')return JSON.stringify({query});
   if(step==='topic-query-2')return JSON.stringify({query:'fresh evidence on the lives of shorebirds'});
   return JSON.stringify({topics:step==='topic-research-1'?[seedTopic,{...seedTopic,topic:'seabird flight formations',sourceIndex:99}]:[{...seedTopic,topic:'seabird flight formations',name:'How birds fly together'}]});
  },search,HEDGY_TOPIC,history);
  assert.equal(result.topics[0].topic,'seabird flight formations');
  assert.equal(result.topics[0].source,seedSource);
- assert.deepEqual(phases,['topic-query-1','topic-research-1','topic-query-2','topic-research-2']);
+ assert.deepEqual(phases,['topic-query-1','topic-research-1','topic-query-2','topic-research-2','topic-novelty-2']);
 });
 test('a covered topic falls back to built-in concepts instead of stopping the post',async t=>{
  mockHedgy(t,format=>format==='hedgy_topic_query'?{query}:undefined);
@@ -373,4 +375,60 @@ test('two concurrent attempts cannot reserve the same topic on the worker',async
 test('Hedgy cinematic sound design uses recorded Foley, never tuned synth tones',async()=>{
  const {designFor,SFX}=await import('./audio/sfx-design.mjs');
  for(const kind of Object.keys(SFX)){const d=designFor(kind,'cinematic');assert.equal(d.source,'eleven',kind);assert.ok(d.prompts.every(p=>/no musical note/.test(p)),kind);assert.equal(d.trim,true,kind);}
+});
+
+test('exhausted library and reservation races never revive a covered story',async t=>{
+ const {reserveStories}=await import('../worker/hedgy-reserve.ts');
+ const {entryFor,repeatedHedgyTopic}=await import('../worker/hedgy-research.ts');
+ const history=HEDGY_CONCEPTS.map(entryFor);
+ assert.ok(repeatedHedgyTopic({title:'Pufferfish courtship art under the waves'},history));
+ assert.ok(repeatedHedgyTopic({source:seedSource+'#another'},history));
+ t.mock.method(globalThis,'fetch',async()=>{throw Error('offline');});
+ const reserved=[];
+ const result=await generateHedgyReel({OPENAI_API_KEY:'test'},HEDGY_TOPIC,undefined,history,undefined,{
+  reserveTopic:async entry=>{reserved.push(entry);if(reserved.length===1)throw Object.assign(Error('taken'),{code:'hedgy_topic_repeat'});}
+ });
+ assert.equal(reserved.length,2);
+ assert.equal(result.provenance.idea.concept,reserved[1].concept);
+ assert.ok(!repeatedHedgyTopic(reserved[1],[...history,reserved[0]]));
+ for(const c of reserveStories){
+  const one=await generateHedgyReel({OPENAI_API_KEY:'test'},HEDGY_TOPIC,undefined,[...history,...reserveStories.filter(r=>r!==c).map(entryFor)]);
+  assert.equal(one.provenance.idea.concept,c.id);
+  assert.ok(parseReelSpec(one.spec).ok,c.id);
+  assert.ok(hedgyPostCaptionSchema.safeParse(one.spec.postCaption).success,c.id);
+ }
+ await assert.rejects(generateHedgyReel({OPENAI_API_KEY:'test'},HEDGY_TOPIC,undefined,[...history,...reserveStories.map(entryFor)]),e=>e.code==='hedgy_replenish');
+});
+
+test('novelty veto forces a new search, malformed siblings do not discard valid pitches',async()=>{
+ const {researchHedgyTopics}=await import('../worker/hedgy-research.ts');
+ const result=await researchHedgyTopics(async step=>{
+  if(step.startsWith('topic-query'))return JSON.stringify({query:query+step});
+  if(step.startsWith('topic-novelty'))return JSON.stringify({decisions:[{...novelty.decisions[0],fresh:step.endsWith('2')}]});
+  return JSON.stringify({topics:[{},seedTopic]});
+ },search,HEDGY_TOPIC,[{title:'The moon'}]);
+ assert.ok(result.query.endsWith('2'));
+ assert.equal(result.topics.length,1);
+});
+
+test('Instagram evidence filters other accounts, missing measurements and immature posts, and can reverse',async t=>{
+ const {hedgyPerformance,openingEvidence}=await import('./hedgy-performance.mjs');
+ const {mkdtemp,rm}=await import('node:fs/promises');
+ const {tmpdir}=await import('node:os');
+ const dir=await mkdtemp(tmpdir()+'/hedgy-stats-');
+ t.after(()=>rm(dir,{force:true,recursive:true}));
+ const now=Date.now(),posts=Array.from({length:12},(_,i)=>({id:String(i),state:'PUBLISHED',content:i%2?'Why now?':'A surprise',integration:{id:i===10?'other':'h'},publishDate:new Date(now-(i===11?0:3)*86400000).toISOString()}));
+ const client={integrations:async()=>[{id:'h',identifier:'instagram',profile:'explainedbyhedgy'}],request:async path=>{
+  if(path.startsWith('/posts?'))return {posts};
+  const i=Number(path.split('/').pop().split('?')[0]);
+  return [{label:'Views',total:i===9?'0':'100'},{label:'Skip Rate',total:i===8?null:i%2?'20':'40'}];
+ }};
+ assert.equal(await hedgyPerformance({},{client,dir,now}),'');
+ const report=await hedgyPerformance({},{client,dir,now});
+ assert.match(report,/Test a concrete question/);
+ assert.equal(report.match(/"count":4/g).length,2);
+ assert.match(openingEvidence(Array.from({length:8},(_,i)=>({views:10,skip:i%2?40:20,question:!!(i%2)}))),/without a question/);
+ const {calls}=mockHedgy(t);
+ await generateHedgyReel({OPENAI_API_KEY:'test'},HEDGY_TOPIC,undefined,[],undefined,{performance:async()=>report});
+ for(const name of ['hedgy_ideas','hedgy_idea_pick','hedgy_story'])assert.ok(calls.find(c=>c.text?.format?.name===name).input.includes(report));
 });

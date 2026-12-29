@@ -86,7 +86,7 @@ export const HEDGY_MOODS=['drive','tense'] as const;
 export const HEDGY_MUSIC_STYLE='Energetic, melodic electronic / experimental indie instrumental with strong rhythmic drive and a clearly audible melodic hook. Favor fast, percussive piano-like or slightly gritty electric-keyboard patterns, answering synth phrases, syncopated accents, moving warm bass and tight supporting drums. Roughly 90–120 BPM with brisk double-time melodic motion; vary the lead, rhythm and harmony between stories. Keep plenty of action and forward momentum, with slightly less cinematic drama: controlled builds, no huge trailer booms or aggressive industrial distortion. Leave space for narration. Never sparse slow solo piano, ambient meditation, sleepy lo-fi, cute whimsy or orchestral comedy; no vocals.';
 
 /** What a past reel used; built from stored provenance (or a title for older reels). */
-export interface HedgyHistoryEntry {title?:string;concept?:string;conceptName?:string;topic?:string;topicKey?:string;item?:string;music?:string;musicBrief?:string;setting?:string;summary?:string}
+export interface HedgyHistoryEntry {source?:string;lane?:string;title?:string;concept?:string;conceptName?:string;topic?:string;topicKey?:string;item?:string;music?:string;musicBrief?:string;setting?:string;summary?:string}
 
 export const ideaSchema=z.object({
  concept:z.string(),

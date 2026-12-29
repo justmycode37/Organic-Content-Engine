@@ -5,6 +5,7 @@ import {homedir,tmpdir} from 'node:os';
 import {delimiter,dirname,join} from 'node:path';
 import {parseEnv,promisify} from 'node:util';
 import {siteRequest,workerConfig} from './render-worker.mjs';
+import {hedgyPerformance} from './hedgy-performance.mjs';
 import {repeatedHedgyTopic} from '../worker/hedgy-research.ts';
 
 const exec=promisify(execFile);
@@ -17,8 +18,8 @@ export async function searchHedgyMonid(query,env=process.env){
  let run;
  try{
   const {stdout}=await exec(env.MONID_BIN?.trim()||'monid',[
-   'run','-p','tinyfish','-e','/free/search','--query',JSON.stringify(params),'-w','20','-j','-o',file,
-  ],{timeout:30000,maxBuffer:1024*1024,env:{...env,NO_COLOR:'1',PATH:[dirname(process.execPath),env.PATH].filter(Boolean).join(delimiter)}});
+   'run','-p','tinyfish','-e','/free/search','--query',JSON.stringify(params),'-w','45','-j','-o',file,
+  ],{timeout:55000,maxBuffer:1024*1024,env:{...env,NO_COLOR:'1',PATH:[dirname(process.execPath),env.PATH].filter(Boolean).join(delimiter)}});
   run=JSON.parse(stdout);
   if(run.status!=='COMPLETED'||typeof run.runId!=='string')throw failure('hedgy_research_unavailable','Monid did not complete the topic search.',{status:run.status,runId:run.runId});
   const data=JSON.parse(await readFile(file,'utf8'));
@@ -26,6 +27,20 @@ export async function searchHedgyMonid(query,env=process.env){
   const results=data.results.filter(item=>typeof item?.title==='string'&&typeof item?.snippet==='string'&&
    typeof item?.url==='string'&&item.url.length<=1000&&URL.canParse(item.url)&&new URL(item.url).protocol==='https:')
    .slice(0,10).map(({title,url,snippet})=>({title:title.slice(0,180),url,snippet:snippet.slice(0,700)}));
+  // Search snippets often stop before the explanation. Keep the snippet if reading fails.
+  if(results.length){
+   const pages=join(dir,'pages.json');
+   try{
+    await exec(env.MONID_BIN?.trim()||'monid',[
+     'run','-p','tinyfish','-e','/free/fetch','-i',JSON.stringify({urls:results.slice(0,4).map(r=>r.url),per_url_timeout_ms:15000}),
+     '-w','45','-j','-o',pages,
+    ],{timeout:55000,maxBuffer:1024*1024,env:{...env,NO_COLOR:'1',PATH:[dirname(process.execPath),env.PATH].filter(Boolean).join(delimiter)}});
+    for(const page of JSON.parse(await readFile(pages,'utf8')).results){
+     const hit=results.find(r=>r.url===page.url);
+     if(hit&&typeof page.text==='string'&&page.text.trim())hit.snippet+='\n'+page.text.slice(0,3500);
+    }
+   }catch{/* Search results remain usable on their own. */}
+  }
   return {runId:run.runId,results};
  }catch(error){
   if(error.code==='hedgy_research_unavailable')throw error;
@@ -57,7 +72,19 @@ export function hedgyTopicResearch(env=process.env,search=query=>searchHedgyMoni
    throw error;
   }finally{await rm(tmp,{force:true});}
  }
- return {history,search,reserveTopic};
+ const shelf=join(dir,'spares');
+ async function spares(){
+  const files=await readdir(shelf).catch(()=>[]);
+  return (await Promise.all(files.filter(f=>f.endsWith('.json')).map(f=>readFile(join(shelf,f),'utf8').then(JSON.parse).catch(()=>null)))).filter(Boolean);
+ }
+ async function saveSpares(topics){
+  await mkdir(shelf,{recursive:true,mode:0o700});
+  for(const c of topics){
+   const key=createHash('sha256').update(c.id).digest('hex');
+   await writeFile(join(shelf,key+'.json'),JSON.stringify(c),{flag:'wx',mode:0o600}).catch(e=>{if(e.code!=='EEXIST')throw e;});
+  }
+ }
+ return {history,search,reserveTopic,spares,saveSpares,performance:()=>hedgyPerformance(env)};
 }
 
 /** Manual runs use the same published history when the account worker is configured. */
