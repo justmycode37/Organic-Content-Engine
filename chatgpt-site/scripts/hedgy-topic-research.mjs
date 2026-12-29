@@ -84,7 +84,9 @@ export function hedgyTopicResearch(env=process.env,search=query=>searchHedgyMoni
    await writeFile(join(shelf,key+'.json'),JSON.stringify(c),{flag:'wx',mode:0o600}).catch(e=>{if(e.code!=='EEXIST')throw e;});
   }
  }
- return {history,search,reserveTopic,spares,saveSpares,performance:()=>hedgyPerformance(env)};
+ // An isolated ledger may use a local metrics fixture, never live account credentials.
+ const performance=env.HEDGY_TOPIC_LEDGER?.trim()?()=>hedgyPerformance({},{dir}):()=>hedgyPerformance(env);
+ return {history,search,reserveTopic,spares,saveSpares,performance};
 }
 
 /** Manual runs use the same published history when the account worker is configured. */

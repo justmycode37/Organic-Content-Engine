@@ -357,14 +357,17 @@ test('a covered topic falls back to built-in concepts instead of stopping the po
  assert.notEqual(result.provenance.idea.topicKey,'phantom-traffic-jam');
  assert.ok(result.spec.postCaption);
 });
-test('two concurrent attempts cannot reserve the same topic on the worker',async()=>{
+test('two concurrent attempts cannot reserve the same topic on the worker',async t=>{
  const {mkdtemp,rm}=await import('node:fs/promises');
  const {join}=await import('node:path');
  const {tmpdir}=await import('node:os');
  const {hedgyTopicResearch}=await import('./hedgy-topic-research.mjs');
  const dir=await mkdtemp(join(tmpdir(),'hedgy-topic-test-'));
  try {
-  const ledger=hedgyTopicResearch({HEDGY_TOPIC_LEDGER:dir});
+  const send=t.mock.method(globalThis,'fetch',async()=>{throw Error('no live requests');});
+  const ledger=hedgyTopicResearch({HEDGY_TOPIC_LEDGER:dir,POSTIZ_API_KEY:'test'});
+  assert.equal(await ledger.performance(),'');
+  assert.equal(send.mock.callCount(),0);
   const entry={title:'A jam that moves backward',topic:'phantom traffic jam',topicKey:'phantom-traffic-jam'};
   const results=await Promise.allSettled([ledger.reserveTopic(entry),ledger.reserveTopic(entry)]);
   assert.equal(results.filter(result=>result.status==='fulfilled').length,1);
