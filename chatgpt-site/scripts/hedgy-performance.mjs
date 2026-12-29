@@ -30,7 +30,8 @@ export async function hedgyPerformance(env=process.env,{dir=join(homedir(),'.oce
  const current=()=>Object.values(cache).filter(r=>now-r.at>=2*day&&now-r.at<=45*day);
  try{
   if(!client){
-   const key=env.POSTIZ_API_KEY||await readFile(join(dir,'hedgy-postiz.key'),'utf8');
+   const key=env.POSTIZ_API_KEY;
+   if(!key?.trim())return openingEvidence(current());
    client=new Postiz({POSTIZ_API_KEY:key.trim()},(url,init)=>fetch(url,{...init,signal:AbortSignal.timeout(5000)}));
   }
   const account=(await client.integrations()).find(i=>i.profile==='explainedbyhedgy'&&i.identifier.startsWith('instagram')&&!i.disabled);
