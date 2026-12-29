@@ -41,10 +41,14 @@ export async function hedgyPerformance(env=process.env,{dir=join(homedir(),'.oce
   const eligible=posts.filter(p=>p.integration?.id===account.id&&p.state==='PUBLISHED'&&p.content?.trim()&&
    now-Date.parse(p.publishDate)>=2*day&&now-Date.parse(p.publishDate)<=45*day)
    .sort((a,b)=>Date.parse(b.publishDate)-Date.parse(a.publishDate)).slice(0,24);
-  for(const post of eligible.filter(p=>!cache[p.id]||now-cache[p.id].checked>7*day).sort((a,b)=>(cache[a.id]?.checked??0)-(cache[b.id]?.checked??0)).slice(0,5)){
-   const metrics=await client.request('/analytics/post/'+encodeURIComponent(post.id)+'?date=30');
-   const metric=label=>{const value=metrics.find(m=>m.label===label)?.total;return value==null||String(value).trim()===''?null:Number(value);};
-   cache[post.id]={at:Date.parse(post.publishDate),checked:now,question:/^(how|why|what)\b/i.test(post.content.trim()),skip:metric('Skip Rate'),views:metric('Views')};
+  for(const post of eligible.filter(p=>!cache[p.id]||now-cache[p.id].checked>(cache[p.id].failed?day:7*day)).sort((a,b)=>(cache[a.id]?.checked??0)-(cache[b.id]?.checked??0)).slice(0,5)){
+   try{
+    const metrics=await client.request('/analytics/post/'+encodeURIComponent(post.id)+'?date=30');
+    const metric=label=>{const value=metrics.find(m=>m.label===label)?.total;return value==null||String(value).trim()===''?null:Number(value);};
+    cache[post.id]={at:Date.parse(post.publishDate),checked:now,question:/^(how|why|what)\b/i.test(post.content.trim()),skip:metric('Skip Rate'),views:metric('Views')};
+   }catch{
+    cache[post.id]={at:Date.parse(post.publishDate),...cache[post.id],checked:now,failed:true};
+   }
   }
   const next=Object.fromEntries(eligible.filter(p=>cache[p.id]).map(p=>[p.id,cache[p.id]]));
   if(eligible.length){

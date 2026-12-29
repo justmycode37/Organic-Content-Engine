@@ -18,7 +18,7 @@ import {AppError} from './errors.ts';
 import {hedgyAstraCritic,hedgyClient,hedgyCritic,HEDGY_MODEL,HEDGY_EFFORT,HEDGY_CRITIC_MODEL,HEDGY_ASTRA_REVIEW} from './hedgy-model-client.ts';
 import type {ReelSubscription} from './reel-subscription.ts';
 import {HEDGY_MUSIC_STYLE,recentlyUsed,ideaSchema,ideaProblems,type HedgyHistoryEntry,type HedgyIdea} from './hedgy-ideas.ts';
-import {entryFor,researchHedgyTopics,repeatedHedgyTopic,type HedgyResearchOptions} from './hedgy-research.ts';
+import {entryFor,screenSpares,researchHedgyTopics,repeatedHedgyTopic,type HedgyResearchOptions} from './hedgy-research.ts';
 import {HEDGY_CONCEPTS,type HedgyConcept} from './hedgy-ideas.ts';
 const ROLES=['hook','factual accuracy','narration','scene 1 animation','scene 2 animation','scene 3 animation','scene 4 animation','scene 5 animation','scene 6 animation','sound effects','music and pacing','captions and accessibility'];
 /** Story-level checks that keep the reel on its chosen idea instead of drifting back to library defaults. */
@@ -86,15 +86,20 @@ export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unk
  const {items:usedItems,moods}=recentlyUsed(history);
  const focus=topic==='Simple finance and market explainers'?HEDGY_TOPIC:topic;
  const evidence=await performance?.().catch(()=>'')??'';
- const backups:HedgyConcept[]=[...await spares?.().catch(()=>[])??[],...reserveStories,...HEDGY_CONCEPTS]
+ const prepared:HedgyConcept[]=[...reserveStories,...HEDGY_CONCEPTS]
   .map(c=>({...c,topic:'topic' in c&&c.topic||c.name}))
   .filter(c=>!repeatedHedgyTopic(entryFor(c),history));
+ async function freshBackups(){
+  const saved=await spares?.().catch(()=>[])??[];
+  return await screenSpares(ask,[...prepared,...saved],history).catch(()=>undefined)??prepared;
+ }
  let research:Awaited<ReturnType<typeof researchHedgyTopics>>,researchFallback:string|undefined;
  try{research=await researchHedgyTopics(strict,search,focus,history);}
  catch(error){
   if((error as AppError)?.code==='api_key_missing')throw error;
   researchFallback=`${(error as AppError)?.code??'error'}: ${String((error as Error)?.message??error).slice(0,240)}`;
   await Promise.resolve(onUsage?.({step:'topic-research',status:'degraded-to-fallback',code:(error as AppError)?.code})).catch(()=>{});
+  const backups=await freshBackups();
   if(!backups.length)throw new AppError(503,'hedgy_replenish','No unused Hedgy story remains. Retry fresh research.');
   research={topics:backups,query:'',runId:'',results:[]};
  }
@@ -129,7 +134,12 @@ export async function generateHedgyReel(env:Env,topic:string,onUsage?:(usage:unk
  const preferred=candidates.find(c=>c.id===idea!.concept)!;
  let concept:HedgyConcept|undefined,reservationConflict:string|undefined;
  const tried=new Set<string>();
- for(const candidate of [preferred,...candidates,...backups]){
+ async function* choices(){
+  yield preferred;
+  yield* candidates;
+  if(!researchFallback)yield* await freshBackups();
+ }
+ for await(const candidate of choices()){
   if(tried.has(candidate.id))continue;
   tried.add(candidate.id);
   try{await reserveTopic?.(entryFor(candidate));}

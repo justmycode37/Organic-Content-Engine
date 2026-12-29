@@ -421,7 +421,7 @@ test('Instagram evidence filters other accounts, missing measurements and immatu
  const client={integrations:async()=>[{id:'h',identifier:'instagram',profile:'explainedbyhedgy'}],request:async path=>{
   if(path.startsWith('/posts?'))return {posts};
   const i=Number(path.split('/').pop().split('?')[0]);
-  return [{label:'Views',total:i===9?'0':'100'},{label:'Skip Rate',total:i===8?null:i%2?'20':'40'}];
+  if(i===9)throw Error('one unavailable post');return [{label:'Views',total:i===9?'0':'100'},{label:'Skip Rate',total:i===8?null:i%2?'20':'40'}];
  }};
  assert.equal(await hedgyPerformance({},{client,dir,now}),'');
  const report=await hedgyPerformance({},{client,dir,now});
@@ -431,4 +431,26 @@ test('Instagram evidence filters other accounts, missing measurements and immatu
  const {calls}=mockHedgy(t);
  await generateHedgyReel({OPENAI_API_KEY:'test'},HEDGY_TOPIC,undefined,[],undefined,{performance:async()=>report});
  for(const name of ['hedgy_ideas','hedgy_idea_pick','hedgy_story'])assert.ok(calls.find(c=>c.text?.format?.name===name).input.includes(report));
+});
+
+test('saved spares are screened again against intervening stories and hosted sources',async()=>{
+ const {screenSpares}=await import('../worker/hedgy-research.ts');
+ const {reelHistory}=await import('../worker/services/account-automation.ts');
+ const previous=reelHistory({spec:'{}',provenance:JSON.stringify({idea:{source:seedSource,topic:'Another name'}})});
+ const fresh=await screenSpares(async(step,prompt)=>{
+  assert.equal(step,'spare-novelty');
+  assert.match(prompt,/Another name/);
+  assert.ok(!prompt.includes(seedSource));
+  return JSON.stringify({decisions:[{...novelty.decisions[0],fresh:false}]});
+ },HEDGY_CONCEPTS.slice(0,2),[previous]);
+ assert.deepEqual(fresh,[]);
+});
+
+test('fresh subjects and distinct publications survive deduplication',async()=>{
+ const {entryFor,repeatedHedgyTopic}=await import('../worker/hedgy-research.ts');
+ const history=HEDGY_CONCEPTS.map(entryFor);
+ for(const title of ['Why shoe sizes changed every season','How a horseshoe crab finds the ocean','Pineapple leaves turned into store-bought leather'])assert.equal(repeatedHedgyTopic({title},history),null);
+ const source=history.find(h=>h.item==='apple').source;
+ assert.equal(repeatedHedgyTopic({source:source+'1'},history),null);
+ assert.ok(repeatedHedgyTopic({source:source+'&utm_campaign=demo'},history));
 });
