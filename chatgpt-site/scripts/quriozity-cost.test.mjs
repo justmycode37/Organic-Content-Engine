@@ -20,6 +20,8 @@ test('Quriozity cost reports include one-hour Opus writes, Sol reasoning and sep
   assert.equal(modelCost({model,usage:{input_tokens:300000,output_tokens:50000,input_tokens_details:{cached_tokens:20000}}}),1.874);
   assert.equal(summarizeCosts([{model,step:'fact-check',usage:{input_tokens:100000,output_tokens:50000,input_tokens_details:{cached_tokens:20000}}}]).modelUsd,.662);
  }
+ assert.equal(modelCost({model:'gpt-6-luna',usage:{input_tokens:100000,output_tokens:50000,input_tokens_details:{cached_tokens:20000}}}).toFixed(4),'0.0332');
+ assert.equal(modelCost({model:'gpt-6-luna',usage:{input_tokens:300000,output_tokens:0}}).toFixed(4),'0.0600');
  assert.equal(audioCost({provider:'elevenlabs',status:200,endpoint:'/v1/text-to-speech/voice/with-timestamps',characters:1000}),.08);
  assert.equal(audioCost({provider:'elevenlabs',status:200,endpoint:'/v1/music',generatedSeconds:60}),.15);
  assert.equal(summarizeCosts([]).orientation.hardCutoff,false);
@@ -72,20 +74,11 @@ test('visual specialties share the same cache prefix while retaining independent
  assert.ok(calls.every(c=>c[4][0].base64==='actual'));
 });
 
-const stream=text=>[
- ['message_start',{type:'message_start',message:{id:'test',type:'message',role:'assistant',model:'claude-opus-5-5',content:[],stop_reason:null,stop_sequence:null,usage:{input_tokens:10,output_tokens:0}}}],
- ['content_block_start',{type:'content_block_start',index:0,content_block:{type:'text',text:''}}],
- ['content_block_delta',{type:'content_block_delta',index:0,delta:{type:'text_delta',text}}],
- ['content_block_stop',{type:'content_block_stop',index:0}],
- ['message_delta',{type:'message_delta',delta:{stop_reason:'end_turn',stop_sequence:null},usage:{output_tokens:5}}],
- ['message_stop',{type:'message_stop'}],
-].map(([event,data])=>`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`).join('');
-
 test('provider requests preserve cache prefixes, image evidence and native patch schemas without paid calls',async()=>{
  const original=globalThis.fetch,requests=[],usage=[];
  globalThis.fetch=async(url,init)=>{
   requests.push({url:String(url),body:JSON.parse(init.body)});
-  const data=String(url).includes('anthropic.com')?stream('{}'):`data: ${JSON.stringify({type:'response.completed',response:{status:'completed',output:[{content:[{type:'output_text',text:'{}'}]}]}})}\n\n`;
+  const data=`data: ${JSON.stringify({type:'response.completed',response:{status:'completed',output:[{content:[{type:'output_text',text:'{}'}]}]}})}\n\n`;
   return new Response(data,{headers:{'content-type':'text/event-stream'}});
  };
  try{
@@ -94,15 +87,12 @@ test('provider requests preserve cache prefixes, image evidence and native patch
   for(const input of ['First defect','Second defect'])assert.equal(await ask('visual-subject-review-repair',input,0,{name:'patch',schema:visualPatchSchema},images,{prefix}),'{}','Invalid structured output stays available to the local repair validator');
   await ask('visual-subject-review','Review',0,undefined,images,{prefix});
   assert.ok(opusOutputFormat({name:'patch',schema:visualPatchSchema}));
-  assert.deepEqual(requests[0].body.system,requests[1].body.system);
-  assert.deepEqual(requests[0].body.system[0].cache_control,{type:'ephemeral',ttl:'1h'});
-  assert.equal(requests[0].body.messages[0].content[0].text,'First defect');
-  assert.equal(requests[0].body.messages[0].content[1].source.data,'evidence');
-  assert.equal(requests[2].body.reasoning.effort,'medium');assert.equal(requests[2].body.input[0].content[0].text,prefix);
+  assert.deepEqual(requests[0].body.input[0],requests[1].body.input[0]);
+  assert.match(JSON.stringify(requests[0].body.input[1]),/First defect/);
+  assert.equal(requests[2].body.reasoning.effort,'xhigh');assert.equal(requests[2].body.input[0].content[0].text,prefix);
   assert.equal(requests[2].body.input[1].content[1].image_url,'data:image/png;base64,evidence');
   await ask('visual-realization','Different draft',0,{name:'open',schema:z.object({controls:z.record(z.string(),z.number())})},[],{prefix});
-  assert.match(requests[3].body.system[0].text,/matching this schema/);
-  assert.equal(requests[3].body.messages[0].content[0].text,'Different draft','Unstructured schema is cached once, not repeated in the dynamic suffix');
+  assert.equal(requests[3].body.text.format.name,'open');
   assert.equal(usage.length,4,'Even invalid structured proposals retain usage');
  }finally{globalThis.fetch=original;}
 });

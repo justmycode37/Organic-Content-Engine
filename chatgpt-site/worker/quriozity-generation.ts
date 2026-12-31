@@ -5,15 +5,15 @@ import {specSchema,specProblems} from '../src/quriozity/schema.ts';
 import type {QuriozitySpec} from '../src/quriozity/spec.ts';
 import {CAMERA_DIRECTION_RULES,cameraProblems,planCameras} from '../src/quriozity/camera-direction.ts';
 import {SHOT_TRANSITION_RULES,planTransitions,transitionList,transitionProblems} from '../src/quriozity/shot-transitions.ts';
-import {QURIOZITY_MODELS,QURIOZITY_CLIENT_CONTEXT,STAGE_REPAIR_LIMIT,SOL_STAGE_REPAIR_LIMIT,quriozityStepRole} from './quriozity-model-policy.ts';
-import {opusClient,routeQuriozityClients} from './quriozity-model-client.ts';
+import {usesOpusVisuals,QURIOZITY_MODELS,QURIOZITY_CLIENT_CONTEXT,STAGE_REPAIR_LIMIT,SOL_STAGE_REPAIR_LIMIT,quriozityStepRole} from './quriozity-model-policy.ts';
+import {routeQuriozityClients} from './quriozity-model-client.ts';
 import {tryReelSubscription,type ReelSubscription} from './reel-subscription.ts';
 import {solPrompt,type PromptContext} from './quriozity-prompt.ts';
 import {catalogContext,catalogIndex,specCatalogIds,type Catalog} from './quriozity-catalog-context.ts';
 import {repairVisuals,verdictSchema,authorSpec,type VisualVerdict} from './quriozity-quality.ts';
 export type {Catalog} from './quriozity-catalog-context.ts';
 
-/** Sol medium plans/reviews; Opus medium realizes and repairs visuals. */
+/** Luna xhigh plans, reviews, realizes and repairs. */
 export const MODEL=QURIOZITY_MODELS.generation.model,EFFORT=QURIOZITY_MODELS.generation.effort,REVIEW_MODEL=QURIOZITY_MODELS.review.model;
 export const REVIEW_EFFORT=(globalThis as {process?:{env?:Record<string,string|undefined>}}).process?.env?.QURIOZITY_REASONING_EFFORT||QURIOZITY_MODELS.review.effort;
 export {QURIOZITY_CLIENT_CONTEXT};
@@ -42,14 +42,15 @@ async function readStream(body:ReadableStream<Uint8Array>):Promise<Resp|undefine
 }
 
 /** No client-side output-token ceiling or request deadline: Sol decides how long it thinks. `max` is kept for call-site documentation only. */
-export function solClient(key:string,onUsage?:Usage,beforeRequest?:(step:string)=>Promise<unknown>,subscription?:ReelSubscription){
- return async function ask(step:string,input:string,_max:number,format?:{name:string;schema:z.ZodType},images:Img[]=[],context?:PromptContext){
-  const effort=quriozityStepRole(step)==='review'?REVIEW_EFFORT:QURIOZITY_MODELS.generation.effort;
-  let last='';
+export function solClient(key:string,onUsage?:Usage,beforeRequest?:(step:string)=>Promise<void|string>,subscription?:ReelSubscription){
+ return async function ask(requested:string,input:string,_max:number,format?:{name:string;schema:z.ZodType},images:Img[]=[],context?:PromptContext){
+  const effort=quriozityStepRole(requested)==='review'?REVIEW_EFFORT:QURIOZITY_MODELS.generation.effort;
+  let last='',step=requested;
   for(let attempt=0;attempt<6;attempt++){
-   await beforeRequest?.(step);
+   // The visual budget charges a repeated initial realization as its repair.
+   step=await beforeRequest?.(requested)||requested;
    if(subscription){
-    const text=await tryReelSubscription(subscription,{provider:'openai',step,model:REVIEW_MODEL,effort,input,format,images,prefix:context?.prefix,role:quriozityStepRole(step)},onUsage);
+    const text=await tryReelSubscription(subscription,{provider:'openai',step,model:REVIEW_MODEL,effort,input,format,images,prefix:context?.prefix,role:quriozityStepRole(step),...(usesOpusVisuals(step)?{noRetry:true}:{})},onUsage);
     if(text!==undefined)return text;
     if(!key)throw new Error('Codex usage is exhausted. Configure OPENAI_API_KEY for fallback.');
    }
@@ -74,10 +75,10 @@ export function solClient(key:string,onUsage?:Usage,beforeRequest?:(step:string)
  };
 }
 export type Ask=ReturnType<typeof solClient>;
-export function quriozityClient(env:{OPENAI_API_KEY?:string;ANTHROPIC_API_KEY?:string},onUsage?:Usage,beforeOpusRequest?:(step:string)=>Promise<void|string>,beforeSolRequest?:(step:string)=>Promise<unknown>,subscription?:ReelSubscription):Ask{
+export function quriozityClient(env:{OPENAI_API_KEY?:string;ANTHROPIC_API_KEY?:string},onUsage?:Usage,beforeOpusRequest?:(step:string)=>Promise<void|string>,beforeSolRequest?:(step:string)=>Promise<void|string>,subscription?:ReelSubscription):Ask{
  const key=env.OPENAI_API_KEY?.trim()??'';
  if(!key&&!subscription)throw new Error('Configure OPENAI_API_KEY for Quriozity reviews');
- return routeQuriozityClients(opusClient(env.ANTHROPIC_API_KEY??'',onUsage,beforeOpusRequest,subscription),solClient(key,onUsage,beforeSolRequest,subscription));
+ return routeQuriozityClients(solClient(key,onUsage,beforeOpusRequest,subscription),solClient(key,onUsage,beforeSolRequest,subscription));
 }
 const json=(t:string)=>{try{return JSON.parse(t)}catch{const m=/\{[\s\S]*\}/.exec(t);if(m)try{return JSON.parse(m[0])}catch{}return undefined}};
 

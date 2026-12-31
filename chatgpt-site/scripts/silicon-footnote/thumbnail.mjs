@@ -41,7 +41,7 @@ export async function prepareThumbnails(dir,{request=ask,reuseExisting=false}={}
   const {title,beats}=read(join(dir,'episode.json'));
   const story=JSON.stringify({title,beats:beats.map(({narration})=>narration)});
   for(let attempt=0;attempt<2;attempt++){
-   const result=await request({provider:'openai',model:'gpt-6.2-sol',effort:'medium',step:'thumbnail package',
+   const result=await request({provider:'openai',model:'gpt-6-luna',effort:'xhigh',step:'thumbnail package',
     format:{schema:packageSchema},input:packagingPrompt+'\nEpisode evidence: '+story+
      (attempt?'\nThe prior response was invalid. Return the complete object with both variants and all required fields.':'')});
    if(result.status!=='completed')throw Error('ChatGPT subscription unavailable for thumbnail planning: '+result.status);
@@ -58,7 +58,7 @@ export async function prepareThumbnails(dir,{request=ask,reuseExisting=false}={}
  for(const [index,variant] of variants.entries()){
   const id=ids[index],image=join(dir,`thumbnail-${id}-art.png`);
   if(!existsSync(image)){
-   const result=await request({provider:'openai',model:'gpt-6.2-sol',effort:'medium',
+   const result=await request({provider:'openai',model:'gpt-6-luna',effort:'xhigh',
     step:'thumbnail artwork',artwork:true,input:artPrompt(variant)});
    if(result.status!=='completed')throw Error('ChatGPT subscription unavailable for thumbnail artwork: '+result.status);
    writeFileSync(image+'.tmp',result.image);renameSync(image+'.tmp',image);

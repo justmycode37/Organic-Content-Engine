@@ -1,4 +1,4 @@
-// QURIOZITY producer: Sol medium plans/reviews; Opus medium realizes/repairs visuals.
+// QURIOZITY producer: Luna xhigh plans, reviews, realizes and repairs.
 //   node --env-file=.env.motion scripts/quriozity/produce.mjs <workdir> [--topic "Why we dream"] [--spec spec.json] [--history history.json]
 // Layers: explainer plan (golden thread) → script → fact check + coherence review → storyboard → storyboard review (worker/quriozity-generation.ts)
 //         → subject / composition / continuity / reference-style reviews → voice delivery + actual pacing review

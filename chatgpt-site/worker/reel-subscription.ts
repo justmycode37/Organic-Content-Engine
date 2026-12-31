@@ -11,6 +11,8 @@ export type ReelModelRequest = {
  images?:{mime:string;base64:string}[];
  prefix?:string;
  role?:string;
+ /** Send once: the attempt already consumed a durable allowance, or the caller has its own fallback. */
+ noRetry?:boolean;
 };
 
 export type ReelSubscription = (request:ReelModelRequest)=>Promise<

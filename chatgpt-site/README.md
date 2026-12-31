@@ -127,17 +127,15 @@ while another reel renders. Starts go into an exclusive queue; overlapping reels
 wait for the producer. It never creates a future job early. A start missed by
 more than 15 minutes after an outage is reported as failed instead of launching a
 surprise paid generation. Editing a plan cancels unstarted jobs. Normal Quriozity
-production uses Sol medium for planning and every review, with Opus medium only
-for visual realization/repairs. Each visual stage permits one Opus repair and
+production uses Luna xhigh for planning, visuals and every review. Each visual
+stage permits one repair and
 keeps the best reviewed candidate after that allowance, retaining unresolved
 findings. White paper, black ink and full-phrase captions with inverse word
 highlights are the normal format. Music uses a fixed background level without
 speech ducking or adaptive music gain. Voice review evaluates delivery and
-timing, not listened-to audio quality. Sign in to Codex with ChatGPT and Claude
-Code with Claude.ai as the macOS user who runs the account worker. Both brands
-use the Codex subscription for Sol, and Quriozity uses the Claude subscription
-for Opus. When a provider confirms its subscription quota is exhausted, the
-worker uses that provider's API key and retries the subscription after any
+timing, not listened-to audio quality. Sign in to Codex with ChatGPT as the
+macOS user who runs the account worker. Both brands use the Codex subscription.
+When it confirms its quota is exhausted, the worker uses `OPENAI_API_KEY` and retries the subscription after any
 reported reset time. Sign-in, model and transport failures surface as job
 errors. ElevenLabs uses its API key. Private job evidence distinguishes
 subscription and API usage.

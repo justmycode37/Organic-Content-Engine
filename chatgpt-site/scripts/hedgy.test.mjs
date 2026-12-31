@@ -57,7 +57,7 @@ function mockHedgy(t, respond = () => undefined) {
  return {calls,peak:()=>peak};
 }
 
-test('Sol xhigh reviews content and coordinates twelve Sol xhigh specialists',async t=>{
+test('Luna xhigh reviews content and coordinates twelve Luna xhigh specialists',async t=>{
  const {calls,peak}=mockHedgy(t);
  const result=await generateHedgyReel({OPENAI_API_KEY:'test'},'inventory risk');
  assert.equal(result.provenance.specialists,12);
@@ -71,14 +71,14 @@ test('Sol xhigh reviews content and coordinates twelve Sol xhigh specialists',as
  assert.equal(result.provenance.topicResearch.runId,'monid-fixture');
  assert.equal(result.spec.look,'viral');
  assert.equal(result.spec.series,HEDGY_SERIES);
- assert.ok(calls.every(call=>call.model==='gpt-6.2-sol'&&call.store===false&&call.reasoning.effort==='xhigh'));
+ assert.ok(calls.every(call=>call.model==='gpt-6-luna'&&call.store===false&&call.reasoning.effort==='xhigh'));
  assert.ok(peak()<=4);
  assert.equal(result.spec.musicBrief,result.provenance.idea.musicBrief);
  assert.equal(result.spec.postCaption,postCaption);
  assert.equal(parseReelSpec(result.spec).ok,true);
 });
 
-test('local Astra review mode leaves the script and storyboard with Sol',async t=>{
+test('local critic review mode leaves the script and storyboard with the writer',async t=>{
  const {calls}=mockHedgy(t);
  const reviews={
   'idea-pick':{index:0,why:'Relatable stakes.',hook:'Ever run out of lemons?'},
@@ -93,18 +93,18 @@ test('local Astra review mode leaves the script and storyboard with Sol',async t
  const seen=[];
  const subscription=async request=>{
   if(!Object.hasOwn(reviews,request.step)){
-   assert.equal(request.model,'gpt-6.2-sol');
+   assert.equal(request.model,'gpt-6-luna');
    assert.equal(request.effort,'xhigh');
    return {status:'subscription_exhausted'};
   }
   seen.push(request.step);
-  assert.equal(request.model,'gpt-6.2-astra');
-  assert.equal(request.effort,'high');
+  assert.equal(request.model,'gpt-6-luna');
+  assert.equal(request.effort,'xhigh');
   return {status:'completed',text:JSON.stringify(reviews[request.step])};
  };
  const result=await generateHedgyReel({OPENAI_API_KEY:'test'},'inventory risk',undefined,[],subscription,{astraReview:true});
  assert.deepEqual([...seen].sort(),Object.keys(reviews).sort());
- assert.equal(result.provenance.critic,'gpt-6.2-astra');
+ assert.equal(result.provenance.critic,'gpt-6-luna');
  assert.equal(result.provenance.editorial.unresolvedContinuity,false);
  assert.ok(calls.every(call=>['hedgy_topic_query','hedgy_topic_research','hedgy_ideas','hedgy_story','hedgy_reel',undefined].includes(call.text?.format?.name)));
 });
