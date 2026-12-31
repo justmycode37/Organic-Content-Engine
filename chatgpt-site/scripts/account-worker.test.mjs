@@ -106,6 +106,28 @@ test('Sol transport failures retry the identical request after the network retur
  assert.equal(waits.at(-1),'api.anthropic.com');
 });
 
+test('Opus can run through the T3 Antigravity provider: images become viewed files, one delegated task, polled to its answer',async()=>{
+ const calls=[],sleeps=[];let polls=0;
+ const t3={...env,OCE_CLAUDE_TRANSPORT:'antigravity',T3_ACP_MCP_NODE:'/t3',T3_ACP_MCP_ENTRYPOINT:'/bin.mjs',T3_ACP_MCP_ENDPOINT:'http://127.0.0.1:1/mcp',T3_ACP_MCP_AUTHORIZATION:'Bearer t3'};
+ const reply=structuredContent=>({exitCode:0,stdout:JSON.stringify({structuredContent,isError:false}),stderr:''});
+ const ask=createReelSubscription({env:t3,online:async()=>false,sleep:async ms=>{sleeps.push(ms);},run:async(bin,args,config)=>{
+  assert.equal(bin,'/t3');assert.deepEqual(args.slice(0,2),['/bin.mjs','acp-mcp-call']);
+  assert.equal(config.env.ELECTRON_RUN_AS_NODE,'1');assert.equal(config.env.T3_ACP_MCP_AUTHORIZATION,'Bearer t3');assert.equal(config.env.OPENAI_API_KEY,undefined);
+  const body=JSON.parse(args[3]);calls.push({tool:args[2],body});
+  if(args[2]==='delegate_task'){
+   assert.deepEqual(body.target,{providerInstanceId:'antigravity',model:'claude-opus-5-5',options:{thought_level:'high'}});
+   const image=body.task.match(/1\. (\S+image-1\.png)/)[1];
+   assert.equal(await readFile(image,'utf8'),'image');
+   return reply({taskId:'task-1',status:'running',workState:'working'});
+  }
+  return reply(++polls<2?{taskId:'task-1',status:'running',workState:'working'}:{taskId:'task-1',status:'completed',workState:'result_available',summary:'{"approved":true}'});
+ }});
+ const result=await ask({...claudeRequest,effort:'xhigh',images:[{mime:'image/png',base64:'aW1hZ2U='}]});
+ assert.deepEqual(result,{status:'completed',text:'{"approved":true}',requestId:'task-1',transport:'antigravity'});
+ assert.deepEqual(calls.map(c=>c.tool),['delegate_task','task_status','task_status']);
+ assert.equal(sleeps.length,2);
+});
+
 test('network wait polls DNS until it resolves and gives up after its bound',async()=>{
  let t=0,fails=3;const sleeps=[];
  const waited=await waitForNetwork('chatgpt.com',{resolve:async()=>{if(fails-->0)throw Error('ENOTFOUND');},sleep:async ms=>{sleeps.push(ms);t+=ms;},now:()=>t,stepMs:1000,limitMs:60000});

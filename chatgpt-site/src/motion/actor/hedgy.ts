@@ -258,6 +258,7 @@ function headSprite(expression: HedgyExpression, look: HedgyLook, blink: boolean
 
 // Limbs. Origin = joint (shoulder / hip) at the top centre.
 const ARM_LENGTH = 9;
+export const MAX_ARM_STRETCH = 1.25;
 function armSprite(rear: boolean): Sprite {
   return cached(`arm${rear ? 'R' : 'F'}`, () => {
     const g = new Grid(11, 18, 5, 3), base = SP.arm ?? S, fur = rear ? (base === S ? SD : QM) : base, w = SP.armWidth ?? 2.1;
@@ -526,7 +527,9 @@ function resolve(options: HedgyOptions): State {
     // swing the arm the short way round IN FRONT of the body (never back across the muzzle)
     let target = Math.atan2(vx, vy); if (target < -0.6) target += Math.PI * 2;
     rig.armF = lerp(rig.armF, target, reach);
-    rig.armFLen = lerp(rig.armFLen, clamp(Math.hypot(vx, vy) / (ARM_LENGTH + 1), 0.6, 1.9), reach);
+    // A paw stretches at most a little past its natural length; a far target is pointed at, never
+    // reached by a plank-long arm (reviewers read a 1.9x arm as a broken rig).
+    rig.armFLen = lerp(rig.armFLen, clamp(Math.hypot(vx, vy) / (ARM_LENGTH + 1), 0.6, MAX_ARM_STRETCH), reach);
   }
   const squash = clamp(options.squash ?? 1, 0.5, 1.5);
   rig.sy *= squash; rig.sx /= Math.sqrt(squash);

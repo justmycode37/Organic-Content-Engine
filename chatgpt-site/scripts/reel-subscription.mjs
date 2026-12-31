@@ -1,4 +1,5 @@
 import {execFile} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
 import {lookup} from 'node:dns/promises';
 import {access,mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {homedir,tmpdir} from 'node:os';
@@ -135,6 +136,57 @@ async function claudeRequest(request,settings,cwd,run){
  return claudeResult(await run(binary,args,{cwd,env,input}),request.model);
 }
 
+// Opus through T3 Code's Antigravity provider (OCE_CLAUDE_TRANSPORT=antigravity), e.g. while the
+// Claude Code plan window is exhausted. The model runs as one delegated T3 task: request images are
+// written to files it views first, and its final message is the answer.
+const ANTIGRAVITY_THOUGHT={low:'low',medium:'medium',high:'high',xhigh:'high',max:'high'};
+export const ANTIGRAVITY_POLL_MS=15000;
+function t3Env(settings){
+ const keep=['T3_ACP_MCP_ENDPOINT','T3_ACP_MCP_AUTHORIZATION'].filter(key=>settings[key]).map(key=>[key,settings[key]]);
+ return {...subscriptionEnv(settings),...Object.fromEntries(keep),ELECTRON_RUN_AS_NODE:'1'};
+}
+async function t3Call(tool,args,settings,cwd,run){
+ const binary=settings.T3_ACP_MCP_NODE;
+ if(!binary)throw new Error('The Antigravity transport needs T3 Code (T3_ACP_MCP_NODE is not set).');
+ const argv=[...(settings.T3_ACP_MCP_ENTRYPOINT?[settings.T3_ACP_MCP_ENTRYPOINT]:[]),'acp-mcp-call',tool,JSON.stringify(args)];
+ const {exitCode,stdout,stderr}=await run(binary,argv,{cwd,env:t3Env(settings),input:'',timeoutMs:120000});
+ const response=json(stdout.trim())??json(stdout.trim().split('\n').at(-1));
+ if(exitCode!==0||!response?.structuredContent||response.isError){
+  throw new Error(`T3 ${tool} failed: ${String(response?.content?.[0]?.text??stderr??'').slice(-400)}`);
+ }
+ return response.structuredContent;
+}
+async function antigravityRequest(request,settings,cwd,run,{sleep,now}){
+ const paths=[];
+ for(const [index,image] of (request.images??[]).entries()){
+  const extension={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif'}[image.mime];
+  if(!extension)throw new Error(`Unsupported review image type: ${image.mime}`);
+  const path=join(cwd,`image-${index+1}.${extension}`);
+  await writeFile(path,Buffer.from(image.base64,'base64'),{mode:0o600});
+  paths.push(path);
+ }
+ const task=['You are being used as a single model call inside a video production pipeline. Do not edit files, run commands or start subagents.',
+  paths.length&&`First view each of these ${paths.length} attached images with your file viewing tool, in order:\n${paths.map((p,i)=>`${i+1}. ${p}`).join('\n')}`,
+  'Then answer the request below. Your final message must contain only the answer itself, with no preamble or commentary.',
+  '--- REQUEST ---',promptFor(request)].filter(Boolean).join('\n\n');
+ let state=await t3Call('delegate_task',{task,title:`Reel ${request.step}`,role:'review',mode:'wait',timeoutMs:45000,
+  clientRequestId:`oce-${request.step}-${randomUUID()}`,
+  target:{providerInstanceId:'antigravity',model:request.model,options:{thought_level:ANTIGRAVITY_THOUGHT[request.effort]??'high'}}},settings,cwd,run);
+ const deadline=now()+timeout;
+ while(state.workState!=='result_available'&&!['failed','cancelled','interrupted'].includes(state.status)){
+  if(now()>deadline){
+   await t3Call('task_cancel',{taskId:state.taskId,reason:'reel model call timed out'},settings,cwd,run).catch(()=>{});
+   throw new Error(`Antigravity ${request.model} timed out at ${request.step}`);
+  }
+  await sleep(ANTIGRAVITY_POLL_MS);
+  state=await t3Call('task_status',{taskId:state.taskId},settings,cwd,run);
+ }
+ const text=state.summary;
+ if(state.status==='completed'&&typeof text==='string'&&text.trim())return {status:'completed',text,requestId:state.taskId,transport:'antigravity'};
+ if(/rate limit|usage limit|quota/i.test(String(text??'')))return quota();
+ throw new Error(`Antigravity ${request.model} did not complete ${request.step}: ${state.status} ${String(text??'').slice(0,300)}`);
+}
+
 /** After a wake from sleep DNS can lag; wait (bounded) instead of failing a model call immediately. */
 export async function waitForNetwork(host,{resolve=lookup,sleep=ms=>new Promise(r=>setTimeout(r,ms)),limitMs=15*60*1000,stepMs=15000,now=Date.now}={}){
  const until=now()+limitMs;
@@ -155,7 +207,8 @@ export function createReelSubscription({env=process.env,run=runCli,now=Date.now,
    await online(HOSTS[provider]??HOSTS.openai);
    const cwd=await mkdtemp(join(tmpdir(),'oce-reel-'));
    try{
-    const result=await (provider==='openai'?codexRequest:claudeRequest)(request,env,cwd,run);
+    const result=provider==='openai'?await codexRequest(request,env,cwd,run):
+     env.OCE_CLAUDE_TRANSPORT==='antigravity'?await antigravityRequest(request,env,cwd,run,{sleep,now}):await claudeRequest(request,env,cwd,run);
     if(result.status==='subscription_exhausted'&&Number.isFinite(result.resetAt))exhaustedUntil.set(provider,result.resetAt);
     return result;
    }catch(error){
