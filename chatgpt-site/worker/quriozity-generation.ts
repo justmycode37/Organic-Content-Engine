@@ -5,7 +5,7 @@ import {specSchema,specProblems} from '../src/quriozity/schema.ts';
 import type {QuriozitySpec} from '../src/quriozity/spec.ts';
 import {CAMERA_DIRECTION_RULES,cameraProblems,planCameras} from '../src/quriozity/camera-direction.ts';
 import {SHOT_TRANSITION_RULES,planTransitions,transitionList,transitionProblems} from '../src/quriozity/shot-transitions.ts';
-import {QURIOZITY_MODELS,QURIOZITY_CLIENT_CONTEXT,STAGE_REPAIR_LIMIT,SOL_STAGE_REPAIR_LIMIT,quriozityStepRole} from './quriozity-model-policy.ts';
+import {usesOpusVisuals,QURIOZITY_MODELS,QURIOZITY_CLIENT_CONTEXT,STAGE_REPAIR_LIMIT,SOL_STAGE_REPAIR_LIMIT,quriozityStepRole} from './quriozity-model-policy.ts';
 import {routeQuriozityClients} from './quriozity-model-client.ts';
 import {tryReelSubscription,type ReelSubscription} from './reel-subscription.ts';
 import {solPrompt,type PromptContext} from './quriozity-prompt.ts';
@@ -50,7 +50,7 @@ export function solClient(key:string,onUsage?:Usage,beforeRequest?:(step:string)
    // The visual budget charges a repeated initial realization as its repair.
    step=await beforeRequest?.(requested)||requested;
    if(subscription){
-    const text=await tryReelSubscription(subscription,{provider:'openai',step,model:REVIEW_MODEL,effort,input,format,images,prefix:context?.prefix,role:quriozityStepRole(step)},onUsage);
+    const text=await tryReelSubscription(subscription,{provider:'openai',step,model:REVIEW_MODEL,effort,input,format,images,prefix:context?.prefix,role:quriozityStepRole(step),...(usesOpusVisuals(step)?{noRetry:true}:{})},onUsage);
     if(text!==undefined)return text;
     if(!key)throw new Error('Codex usage is exhausted. Configure OPENAI_API_KEY for fallback.');
    }

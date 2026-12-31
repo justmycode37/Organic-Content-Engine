@@ -60,7 +60,7 @@ including invalid proposals, transport retries and interrupted requests. There i
 no shared total limit across the reel. Persist reservations before requests;
 restarts must not reset either provider's budget or repeat a free initial Opus
 realization. Sol-only planning stages receive at most three Sol repairs. Reviews
-always use Sol at medium. Each rendered visual stage may review its initial
+always use Luna at xhigh. Each rendered visual stage may review its initial
 version and at most one valid revision (two candidates). There are five rendered
 visual stages plus initial visual realization, for at most seven Opus requests
 per normal fresh reel if every repair is used. No Sol visual fallback follows.

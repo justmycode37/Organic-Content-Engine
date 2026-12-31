@@ -9,6 +9,7 @@ import {hedgyTopicResearch} from './hedgy-topic-research.mjs';
 import {runOnce,REEL_ATTEMPTS} from './account-worker.mjs';
 import {runAccountCommand} from './account-worker-evidence.mjs';
 import {hedgyClient,hedgyCritic,HEDGY_MODEL,HEDGY_EFFORT} from '../worker/hedgy-model-client.ts';
+import {quriozityClient} from '../worker/quriozity-generation.ts';
 import {createReelModels,createReelSubscription,waitForNetwork,anthropicApiFirst,API_FIRST_MODEL,extractJson} from './reel-subscription.mjs';
 import Anthropic from '@anthropic-ai/sdk';
 
@@ -301,6 +302,14 @@ test('reel models go to Codex even while a priority Anthropic key is configured'
  const ask=createReelModels({env:{OCE_CODEX_BIN:'codex',OCE_PRIORITY_ANTHROPIC_API_KEY:'test-only'},run,online:async()=>{}});
  assert.equal((await ask({provider:'openai',step:'script',model:HEDGY_MODEL,effort:HEDGY_EFFORT,input:'hi'})).text,'ok');
  assert.equal(calls.length,1);assert.ok(calls[0].includes('gpt-6-luna')&&calls[0].includes('model_reasoning_effort="xhigh"'));
+});
+
+test('budgeted visual requests are sent to Codex once; authoring requests keep transport retries',async()=>{
+ let runs=0;
+ const subscription=createReelSubscription({env:{OCE_CODEX_BIN:'codex'},run:async()=>{runs++;return {exitCode:1,stdout:'',stderr:'dropped'};},online:async()=>{},sleep:async()=>{},log:{error:()=>{}}});
+ const ask=quriozityClient({OPENAI_API_KEY:'test-only'},undefined,undefined,undefined,subscription);
+ for(const step of ['visual-realization','visual-subject-review-repair']){runs=0;await assert.rejects(ask(step,'x',0));assert.equal(runs,1,step);}
+ runs=0;await assert.rejects(ask('plan','x',0));assert.equal(runs,3);
 });
 
 test('the Hedgy frame critic uses Luna and still sees the frames on the API when Codex is exhausted',async t=>{

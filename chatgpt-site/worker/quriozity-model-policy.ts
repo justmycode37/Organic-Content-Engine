@@ -8,7 +8,7 @@ export const repairStage=(step:string)=>step.replace(/-repair$/,'');
 export const REEL_MODEL='gpt-6-luna',REEL_EFFORT='xhigh';
 const luna={model:REEL_MODEL,effort:REEL_EFFORT} as const;
 export const QURIOZITY_MODELS={generation:luna,visual:luna,review:luna} as const;
-/** The default until 2026-12-31. Reels already authored with it may still be completed. */
+/** The default until 2026-12-31. Reels fully produced with it may still be completed; a draft resumed on Luna is a mix and is rejected, so switch workers while Quriozity is idle. */
 export const PREVIOUS_QURIOZITY_MODELS={generation:{model:'gpt-6.2-sol',effort:'medium'},visual:{model:'claude-opus-5-5',effort:'medium'},review:{model:'gpt-6.2-sol',effort:'medium'}} as const;
 export function quriozityStepRole(step:string):'generation'|'review'{
  if(step.startsWith('voice-'))return 'review';

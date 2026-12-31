@@ -108,7 +108,7 @@ export function hedgyCritic(fallback:ReturnType<typeof hedgyClient>,onUsage?:Usa
  return async(step:string,input:string,format?:{name:string;schema:z.ZodType},images?:{mime:string;base64:string}[])=>{
   if(subscription){
    try{
-    const text=await tryReelSubscription(subscription,{provider:'openai',step,model:HEDGY_CRITIC_MODEL,effort:HEDGY_CRITIC_EFFORT,input,format,images,role:'critic'},onUsage);
+    const text=await tryReelSubscription(subscription,{provider:'openai',step,model:HEDGY_CRITIC_MODEL,effort:HEDGY_CRITIC_EFFORT,input,format,images,role:'critic',noRetry:true},onUsage);
     if(text!==undefined)return text;
    }catch(error){await onUsage?.({step,model:HEDGY_CRITIC_MODEL,status:'critic-fallback',reason:String((error as Error)?.message??error).slice(0,300)});}
   }

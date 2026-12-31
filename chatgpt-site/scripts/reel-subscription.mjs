@@ -166,7 +166,7 @@ export function createReelSubscription({env=process.env,run=runCli,now=Date.now,
   const {provider}=request;
   const resetAt=exhaustedUntil.get(provider);
   if(resetAt>now()/1000)return quota(resetAt);
-  const attempts=provider==='openai'&&!request.artwork?SOL_TRANSPORT_ATTEMPTS:1;
+  const attempts=provider==='openai'&&!request.artwork&&!request.noRetry?SOL_TRANSPORT_ATTEMPTS:1;
   for(let attempt=1;;attempt++){
    await online(HOSTS[provider]??HOSTS.openai);
    const cwd=await mkdtemp(join(tmpdir(),'oce-reel-'));
