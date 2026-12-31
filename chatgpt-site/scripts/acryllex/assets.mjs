@@ -43,9 +43,26 @@ export async function ensureAsset(entry,res='1k'){
 /** All assets a spec needs (plus the human rigs + clip sources when people appear). */
 export async function assetsForSpec(spec){
  const ids=new Set();
- const bodies=new Set(['human-xbot']);const HUMAN=/^(human|person|man|woman|child|people|scientist|engineer|worker|student|human-body)$/i;
- for(const s of spec.scenes??[])for(const o of s.objects??[]){ids.add(String(o.model));if(HUMAN.test(String(o.model))){const b=String(o.params?.body??'').toLowerCase(),f=String(o.params?.figure??(/woman/i.test(o.model)?'woman':'man')).toLowerCase();if(f!=='mannequin')bodies.add(b?`human-${b}`:f==='woman'?'human-megan':'human-brian');}}
+ const bodies=new Set(['human-xbot']);const PROFILES=new Map([
+  ...['human-male','anatomical-man','male-body','male-figure','man-anatomical'].map(id=>[id,'human-male']),
+  ...['human-female','anatomical-woman','female-body','female-figure','woman-anatomical'].map(id=>[id,'human-female']),
+ ]);const HUMAN=/^(human|person|man|woman|child|people|scientist|engineer|worker|student|human-body|human-male|anatomical-man|male-body|male-figure|man-anatomical|human-female|anatomical-woman|female-body|female-figure|woman-anatomical)$/i;
+ for(const s of spec.scenes??[])for(const o of s.objects??[]){
+  const model=String(o.model);ids.add(model);
+  if(!HUMAN.test(model))continue;
+  const profile=PROFILES.get(model.toLowerCase()),body=String(o.params?.body??'').toLowerCase();
+  if(profile&&!body&&String(o.params?.mesh??'anatomical')==='anatomical')continue;
+  const figure=String(o.params?.figure??(profile==='human-female'||/woman/i.test(model)?'woman':'man')).toLowerCase();
+  if(figure!=='mannequin')bodies.add(body?`human-${body}`:figure==='woman'?'human-megan':'human-brian');
+ }
  const out={};
+ for(const id of new Set([...ids].map(id=>PROFILES.get(id.toLowerCase())).filter(Boolean))){
+  const rel=`humans/${id}.glb`;
+  await mkdir(join(ASSET_DIR,'humans'),{recursive:true});
+  await copyFile(join(ROOT,'src/acryllex/assets',rel),join(ASSET_DIR,rel));
+  out[id]=rel;
+ }
+
  // imported exact meshes: model "mesh" with params.url (https .glb) or params.file (local .glb)
  for(const s of spec.scenes??[])for(const o of s.objects??[]){
   if(!/^(mesh|glb|gltf|import|scan|custom-model)$/i.test(String(o.model)))continue;
