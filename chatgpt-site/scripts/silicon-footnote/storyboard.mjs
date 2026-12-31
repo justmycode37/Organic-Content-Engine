@@ -7,7 +7,7 @@ import {createReelSubscription} from '../reel-subscription.mjs';
 
 const ask=createReelSubscription();
 async function author(step,input){
- const r=await ask({provider:'openai',model:'gpt-6.2-sol',effort:'medium',step,input});
+ const r=await ask({provider:'openai',model:'gpt-6-luna',effort:'xhigh',step,input});
  if(r.status!=='completed')throw Error('ChatGPT subscription '+r.status+' during '+step);
  return r.text.trim();
 }

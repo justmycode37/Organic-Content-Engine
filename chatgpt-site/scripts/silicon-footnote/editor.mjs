@@ -114,7 +114,7 @@ export function checkVideoCopy(plan,material){
 }
 const ask=createReelSubscription();
 async function generate(schema,input,webSearch=false){
- const result=await ask({provider:'openai',model:'gpt-6.2-sol',effort:'medium',input,step:webSearch?'source discovery':'episode script',webSearch,format:{schema}});
+ const result=await ask({provider:'openai',model:'gpt-6-luna',effort:'xhigh',input,step:webSearch?'source discovery':'episode script',webSearch,format:{schema}});
  if(result.status!=='completed')throw Error('ChatGPT subscription unavailable: '+result.status);
  return schema.parse(JSON.parse(result.text));
 }

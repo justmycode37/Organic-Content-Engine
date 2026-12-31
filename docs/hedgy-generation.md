@@ -98,7 +98,7 @@ Baseline reels scored 46 / 42 / 64 out of 100 from independent Opus (high), Neon
 - **Captions.** Large white word-pop captions sit low on the dimmed floor. The active word briefly grows. Spoken-number overlays use white too. Caption phrases are chunked at 4 words / 24 characters and also break at commas. Name plates that would land in the caption band are suppressed, and labels never split a word.
 - **Shots.** The new `versus` shot shows two option cards with prices, then the gap slams down as a large number. `handoff` keeps the item in the paws, and `present` keeps its tag clear of the actor. `smartphone` is an everyday phone (`phone` shows a stock chart).
 - **Generation checks.** Params must be ones the shot actually reads (`SHOT_CATALOG[].params`, built by `build-shot-catalog.mjs`). No shot may be used more than 3 times or 3 times in a row, and no shot may be repeated with identical params. The reel should have 8–14 quick shots across at least two worlds.
-- **Models.** Sol (xhigh) still writes and plans. Claude Opus 5.5 (high, through the local Claude subscription) is a second-family critic. It picks the most shareable of three Sol ideas, gates the story with a viral review (score ≥ 88, non-fatal after the last repair), and reviews the rendered contact sheets. When that frame review does not approve, Sol repairs the shot list once, the reel is rendered again, and `scripts/hedgy-finish.mjs` keeps the better-scored version. Every version, review and the selection reason are saved. A continuity review that never approves now keeps the last valid storyboard, marked `unresolvedContinuity`, instead of failing the reel.
+- **Models.** `gpt-6-luna` (xhigh) writes and plans. Separate `gpt-6-luna` (xhigh) critic requests pick the most shareable of three ideas, gate the story with a viral review (score ≥ 88, non-fatal after the last repair), and review the rendered contact sheets. When that frame review does not approve, Luna repairs the shot list once, the reel is rendered again, and `scripts/hedgy-finish.mjs` keeps the better-scored version. Every version, review and the selection reason are saved. A continuity review that never approves now keeps the last valid storyboard, marked `unresolvedContinuity`, instead of failing the reel.
 - **Sound and pace.** Viral specs keep the natural narration tempo (`MOTION_SPEECH_TEMPO=1` instead of 0.85). The SFX are thinned to story, primary and transition hits, with at most ~1.3 effects per second.
 
 Produce a reel locally with the account-worker path:
@@ -108,9 +108,8 @@ cd chatgpt-site
 node --env-file-if-exists=.env.hedgy --env-file-if-exists=.env.motion scripts/hedgy-local-reel.mjs ../artifacts/hedgy/<run> [history.json]
 ```
 
-For local evaluation while the Opus quota is exhausted, set
-`HEDGY_LOCAL_ASTRA_REVIEW=1` to run the pipeline's reviews with Astra (high)
-through the Codex subscription. Sol (xhigh) still writes and repairs the reel.
+For local evaluation, `HEDGY_LOCAL_ASTRA_REVIEW=1` sends all of the pipeline's
+reviews through the critic on the Codex subscription. It also uses Luna (xhigh).
 The account worker uses its usual model settings.
 
 For the local evaluation series, each numbered round produces a fresh topic.

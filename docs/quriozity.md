@@ -9,10 +9,11 @@ to a stranger with the sound off.
 
 ## Required review workflow
 
-Normal Quriozity production uses `gpt-6.2-sol` at `medium` for the story, script,
-storyboard plan, subject choices, composition, text, sound design and every review.
-`claude-opus-5-5` at `medium` is used ONLY for actual visual realization and rendered
-visual repairs. Opus executes Sol's selected subjects/layout/narration as physical
+> **Models (2026-12-31):** every step below runs on `gpt-6-luna` at `xhigh`. "Sol" and
+> "Opus" remain as names for the authoring/review role and the visual role, whose repair
+> budgets are separate.
+
+The visual role handles ONLY actual visual realization and rendered visual repairs. Opus executes Sol's selected subjects/layout/narration as physical
 geometry, materials and motion. There is no Sol visual repair fallback. Every reel
 still ends in a post: when the initial Opus realization and its one repair both fail
 (invalid output, killed CLI or transport error), Sol's reviewed storyboard renders as
@@ -22,7 +23,7 @@ as `reviewUnavailable`/unapproved and the current version continues; the voice
 delivery review falls back to the original words; the account worker retries a failed
 production up to three times from its cache. Normal production uses style `paper-ink`: white background, black fixed
 ink and black text; other colors are very rare and require an essential role.
-Hedgy is unaffected. The local producer needs `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`
+Hedgy is unaffected. The local producer needs `OPENAI_API_KEY`
 and `ELEVENLABS_API_KEY` in private runtime configuration. Loading defaults does
 not start generation. The CLI and account worker call the same `produce` function.
 The sequence is:
@@ -44,7 +45,7 @@ Initial visual realization has one Opus authoring call plus at most one repair;
 the five rendered review stages each permit one Opus repair. This gives at most
 **seven Opus API requests** on a normal fresh reel. Sol-only planning stages
 receive an initial authoring attempt and at most three Sol repairs.
-Reviews always use Sol at medium. Invalid proposals, transport retries and
+Invalid proposals, transport retries and
 interrupted repair requests consume the stage's allowance. Private reservations
 are saved before sending; restarting cannot reset them or buy another free
 initial Opus realization. Earlier usage and reservations are retained.
@@ -111,9 +112,8 @@ are rejected during authoring validation. Use separate positioned text items
 when a label needs a deliberate line break; whitespace in one item is reflowed.
 
 The raw onion reel was an isolated experiment and does not change this workflow.
-Visual realization and primary rendered visual repairs stay on Opus; Luna is not part of the
-normal production routing. The spending orientation is about $3 for Opus and $3
-for OpenAI models per reel, without a hard monetary cutoff or skipped reviews.
+The spending orientation is under $1 for
+OpenAI models per reel when billed to the API, without a hard monetary cutoff or skipped reviews.
 
 To reduce repeated token costs, planning uses a compact index of every catalogue
 id and alias. Storyboards and repairs receive full capability documentation only
@@ -125,16 +125,14 @@ unrelated fields; every accepted patch still gets fresh rendered review evidence
 Before/after specs and raw patch proposals remain in the existing review records.
 
 Reusable policy, capability and schema material precedes changing inputs in a
-separate request prefix. Sol uses explicit 30-minute cache breakpoints, leaving
-changing findings, specs and frame sheets outside cache writes. Opus uses a
-one-hour prefix cache so reuse can span rendering/review delays. Cache hits depend
+separate request prefix. Requests use explicit 30-minute cache breakpoints, leaving
+changing findings, specs and frame sheets outside cache writes. Cache hits depend
 on matching provider context and lifetime; no specific dollar saving is assumed.
 Actual provider cache-read/write token counts remain in `usage.jsonl`.
 
 ### Model and repair map
 
-Sol planning and reviews use `gpt-6.2-sol` at `medium`. Opus visual work uses
-`claude-opus-5-5` at `medium`. Luna is not used. Sol-only stages have at most
+Every role uses `gpt-6-luna` at `xhigh`. Sol-only stages have at most
 three repair API calls. Each visual stage has at most one Opus repair, with no
 shared reel cap and no Sol visual fallback. Reservations persist across restarts;
 these are maxima, not required rounds.
@@ -158,10 +156,9 @@ these are maxima, not required rounds.
 
 Each of the five rendered visual stages can review at most two candidates,
 for at most ten Sol rendered-visual reviews. Best-version selection never turns
-an unresolved verdict into approval. At 100k input and 16k output tokens per Opus
-request, all seven calls would cost about $5.04 before cache adjustments. A
-repair-heavy whole-pipeline scenario is about $9.80 at published Standard rates
-(see `scripts/quriozity/costs.mjs` for explicit assumptions); neither figure is a
+an unresolved verdict into approval. The cost
+report includes a repair-heavy whole-pipeline scenario at published Standard rates
+(see `scripts/quriozity/costs.mjs` for explicit assumptions); it is not a
 guaranteed dollar maximum. Actual recorded usage is reported in
 `cost-summary.json`, separately identifying estimated ElevenLabs charges and
 unmetered requests. No dollar cutoff is enforced.

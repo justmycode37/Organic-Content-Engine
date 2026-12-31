@@ -183,7 +183,8 @@ export function createReelSubscription({env=process.env,run=runCli,now=Date.now,
  };
 }
 
-// Hedgy and Quriozity spend the personal Anthropic API org's credits first: every
+// Optional, currently not wired in (every reel request runs on Luna through Codex; see createReelModels):
+// spends the personal Anthropic API org's credits first: every
 // text/review/visual request runs on Opus 5.5 medium. When the org is out of credits,
 // or the API rejects a request before any output was generated, the request continues
 // on the normal routing unchanged. A request that already generated (paid) output and
@@ -273,5 +274,5 @@ export function modelCallSummary(rows){
  return out;
 }
 
-/** Hedgy/Quriozity routing: priority Anthropic API credits first, then the normal subscription/API path. */
-export const createReelModels=({env=process.env,...options}={})=>anthropicApiFirst(createReelSubscription({env,...options}),{env,...(options.log?{log:options.log}:{})});
+/** Hedgy/Quriozity routing: Luna on the Codex subscription. Clients fall back to the OpenAI API when it is exhausted. */
+export const createReelModels=(options={})=>createReelSubscription(options);

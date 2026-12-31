@@ -1,10 +1,11 @@
 import {z} from 'zod';
 import {AppError} from './errors.ts';
+import {REEL_MODEL,REEL_EFFORT} from './quriozity-model-policy.ts';
 import {tryReelSubscription,type ReelSubscription} from './reel-subscription.ts';
 
 type ResponseData={id?:string;status?:string;usage?:unknown;incomplete_details?:{reason?:string};error?:unknown;output?:{content?:{type:string;text?:string}[]}[]};
 type Usage=(entry:unknown)=>void|Promise<void>;
-export const HEDGY_MODEL='gpt-6.2-sol',HEDGY_EFFORT='xhigh';
+export const HEDGY_MODEL=REEL_MODEL,HEDGY_EFFORT=REEL_EFFORT;
 
 /** Read a terminal Responses event, including events split across chunks or CRLF lines. */
 async function readResponse(response:Response):Promise<ResponseData>{
@@ -49,10 +50,10 @@ async function readResponse(response:Response):Promise<ResponseData>{
  * https://developers.openai.com/api/docs/guides/reasoning#allocating-space-for-reasoning
  */
 export function hedgyClient(key:string,onUsage?:Usage,subscription?:ReelSubscription){
- return async(step:string,input:string,format?:{name:string;schema:z.ZodType})=>{
+ return async(step:string,input:string,format?:{name:string;schema:z.ZodType},images?:{mime:string;base64:string}[])=>{
   const model=HEDGY_MODEL,effort=HEDGY_EFFORT;
   if(subscription){
-   const text=await tryReelSubscription(subscription,{provider:'openai',step,model,effort,input,format},onUsage);
+   const text=await tryReelSubscription(subscription,{provider:'openai',step,model,effort,input,format,...(images?.length?{images}:{})},onUsage);
    if(text!==undefined)return text;
    if(!key)throw new AppError(503,'api_key_missing','Codex usage is exhausted. Configure OPENAI_API_KEY for fallback.',{step});
   }
@@ -61,7 +62,7 @@ export function hedgyClient(key:string,onUsage?:Usage,subscription?:ReelSubscrip
   let requestId:string|null=null,responseDetails:Record<string,unknown>={};
   try{
    const response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},
-    body:JSON.stringify({model:HEDGY_MODEL,reasoning:{effort:HEDGY_EFFORT},input,store:false,stream:true,...(format?{text:{format:{type:'json_schema',name:format.name,schema:z.toJSONSchema(format.schema),strict:false}}}:{})})});
+    body:JSON.stringify({model:HEDGY_MODEL,reasoning:{effort:HEDGY_EFFORT},input:images?.length?[{role:'user',content:[{type:'input_text',text:input},...images.map(i=>({type:'input_image',image_url:`data:${i.mime};base64,${i.base64}`}))]}]:input,store:false,stream:true,...(format?{text:{format:{type:'json_schema',name:format.name,schema:z.toJSONSchema(format.schema),strict:false}}}:{})})});
    requestId=response.headers.get('x-request-id');
    if(!response.ok){
     // Keep structured provider diagnostics in private evidence, never in the public message.
@@ -86,33 +87,31 @@ export function hedgyClient(key:string,onUsage?:Usage,subscription?:ReelSubscrip
  };
 }
 
-export const HEDGY_CRITIC_MODEL='claude-opus-5-5',HEDGY_CRITIC_EFFORT='high';
-export const HEDGY_ASTRA_REVIEW='gpt-6.2-astra';
+export const HEDGY_CRITIC_MODEL=REEL_MODEL,HEDGY_CRITIC_EFFORT=REEL_EFFORT;
+export const HEDGY_ASTRA_REVIEW=REEL_MODEL;
 
 /** Optional local evaluation panel. Keep authorship on Sol and record the actual critic in usage. */
 export function hedgyAstraCritic(subscription:ReelSubscription|undefined,onUsage?:Usage){
  return async(step:string,input:string,format?:{name:string;schema:z.ZodType},images?:{mime:string;base64:string}[])=>{
   if(!subscription)throw new AppError(503,'critic_unavailable','Astra reviews need a Codex subscription',{step});
-  const text=await tryReelSubscription(subscription,{provider:'openai',step,model:HEDGY_ASTRA_REVIEW,effort:'high',input,format,images,role:'critic'},onUsage);
+  const text=await tryReelSubscription(subscription,{provider:'openai',step,model:HEDGY_ASTRA_REVIEW,effort:REEL_EFFORT,input,format,images,role:'critic'},onUsage);
   if(text===undefined)throw new AppError(503,'critic_unavailable','The Codex subscription exhausted its Astra review quota',{step});
   return text;
  };
 }
 /**
- * A second-opinion model for Hedgy reviews and choices. Reviews from a different
- * model family catch what the writer's own model accepts. Uses the local Claude
- * subscription; without one (or when it is exhausted) it falls back to the Sol client
+ * A separate critic call for Hedgy reviews and choices, on the Codex subscription. Without
+ * one (or when it is exhausted) it falls back to the writer's client, including for frames,
  * so production never stalls on the critic.
  */
 export function hedgyCritic(fallback:ReturnType<typeof hedgyClient>,onUsage?:Usage,subscription?:ReelSubscription){
  return async(step:string,input:string,format?:{name:string;schema:z.ZodType},images?:{mime:string;base64:string}[])=>{
   if(subscription){
    try{
-    const text=await tryReelSubscription(subscription,{provider:'anthropic',step,model:HEDGY_CRITIC_MODEL,effort:HEDGY_CRITIC_EFFORT,input,format,images,role:'critic'},onUsage);
+    const text=await tryReelSubscription(subscription,{provider:'openai',step,model:HEDGY_CRITIC_MODEL,effort:HEDGY_CRITIC_EFFORT,input,format,images,role:'critic'},onUsage);
     if(text!==undefined)return text;
    }catch(error){await onUsage?.({step,model:HEDGY_CRITIC_MODEL,status:'critic-fallback',reason:String((error as Error)?.message??error).slice(0,300)});}
   }
-  if(images?.length)throw new AppError(503,'critic_unavailable','The visual critic needs the Claude subscription to see frames',{step});
-  return fallback(`${step}-sol`,input,format);
+  return fallback(`${step}-sol`,input,format,images);
  };
 }

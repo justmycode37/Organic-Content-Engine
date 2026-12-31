@@ -8,8 +8,8 @@ import {HEDGY_CONCEPTS} from '../worker/hedgy-ideas.ts';
 import {hedgyTopicResearch} from './hedgy-topic-research.mjs';
 import {runOnce,REEL_ATTEMPTS} from './account-worker.mjs';
 import {runAccountCommand} from './account-worker-evidence.mjs';
-import {hedgyClient} from '../worker/hedgy-model-client.ts';
-import {createReelSubscription,waitForNetwork,anthropicApiFirst,API_FIRST_MODEL,extractJson} from './reel-subscription.mjs';
+import {hedgyClient,hedgyCritic,HEDGY_MODEL,HEDGY_EFFORT} from '../worker/hedgy-model-client.ts';
+import {createReelModels,createReelSubscription,waitForNetwork,anthropicApiFirst,API_FIRST_MODEL,extractJson} from './reel-subscription.mjs';
 import Anthropic from '@anthropic-ai/sdk';
 
 const job={id:'test-job',lease:'private-lease',account:{id:'hedgy',topic:'finance'},scheduledAt:'2026-11-16T11:15:00.000Z'};
@@ -39,7 +39,7 @@ test('Hedgy streams xhigh without truncating reasoning or automatically repeatin
  try{
   const result=await hedgyClient('test',entry=>events.push(entry))('idea-1','brief');
   assert.equal(result,'A café story.');assert.equal(calls.length,1);
-  const body=JSON.parse(calls[0].body);assert.equal(body.model,'gpt-6.2-sol');assert.equal(body.reasoning.effort,'xhigh');
+  const body=JSON.parse(calls[0].body);assert.equal(body.model,'gpt-6-luna');assert.equal(body.reasoning.effort,'xhigh');
   assert.equal(body.stream,true);assert.equal(body.store,false);assert.equal('max_output_tokens' in body,false);assert.equal('signal' in calls[0],false);
   assert.equal(events[0].status,'started');assert.equal(events.at(-1).responseId,'resp-test');assert.equal(events.at(-1).requestId,'req-test');
  }finally{globalThis.fetch=original;}
@@ -293,4 +293,22 @@ test('Hedgy/Quriozity requests use priority Anthropic API credits first and fall
  assert.equal((await ask(sol)).text,'{"ok":true}','rechecks credits later');
  assert.equal((await ask({...sol,artwork:true})).text,'fallback','image generation stays on Codex');
  assert.equal(anthropicApiFirst(fallback,{env:{}}),fallback,'no priority key keeps current routing');
+});
+
+test('reel models go to Codex even while a priority Anthropic key is configured',async()=>{
+ const calls=[];
+ const run=async(binary,args)=>{calls.push([binary,...args]);return {exitCode:0,stderr:'',stdout:['{"type":"item.completed","item":{"type":"agent_message","text":"ok"}}','{"type":"turn.completed","usage":{}}'].join('\n')};};
+ const ask=createReelModels({env:{OCE_CODEX_BIN:'codex',OCE_PRIORITY_ANTHROPIC_API_KEY:'test-only'},run,online:async()=>{}});
+ assert.equal((await ask({provider:'openai',step:'script',model:HEDGY_MODEL,effort:HEDGY_EFFORT,input:'hi'})).text,'ok');
+ assert.equal(calls.length,1);assert.ok(calls[0].includes('gpt-6-luna')&&calls[0].includes('model_reasoning_effort="xhigh"'));
+});
+
+test('the Hedgy frame critic uses Luna and still sees the frames on the API when Codex is exhausted',async t=>{
+ const original=globalThis.fetch,bodies=[],asked=[];t.after(()=>{globalThis.fetch=original;});
+ globalThis.fetch=async(_url,init)=>{bodies.push(JSON.parse(init.body));return Response.json({status:'completed',output:[{content:[{type:'output_text',text:'seen'}]}]});};
+ const subscription=async request=>{asked.push(request);return {status:'subscription_exhausted'};};
+ const critic=hedgyCritic(hedgyClient('test-only',undefined,subscription),undefined,subscription);
+ assert.equal(await critic('rendered-visual-review','Look',undefined,[{mime:'image/png',base64:'frame'}]),'seen');
+ assert.ok(asked.every(r=>r.provider==='openai'&&r.model==='gpt-6-luna'&&r.effort==='xhigh'&&r.images[0].base64==='frame'));
+ assert.equal(bodies[0].model,'gpt-6-luna');assert.equal(bodies[0].input[0].content[1].image_url,'data:image/png;base64,frame');
 });

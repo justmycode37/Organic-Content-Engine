@@ -263,7 +263,7 @@ ${catalog}`,{name:'hedgy_reel',schema:hedgyReelSchema});
 
 import {reviewRenderedHedgy,repairFromVisualReview} from './hedgy-visual-review.ts';
 import {fallbackIdea,fallbackStoryboard,fallbackCaption,sanitizeStoryboard,worldFor} from './hedgy-fallback.ts';
-/** After rendering: Opus reviews the actual frames; Sol repairs the shot list once when it is not approved. */
+/** After rendering: the critic reviews the actual frames; the writer repairs the shot list once when it is not approved. */
 export async function hedgyRenderedReview(env:Env,spec:z.infer<typeof hedgyReelSchema>,sheets:{mime:string;base64:string}[],timeline:string,onUsage?:(usage:unknown)=>void|Promise<void>,subscription?:ReelSubscription,{repair=true,astraReview=false}:{repair?:boolean;astraReview?:boolean}={}){
  const key=typeof env.OPENAI_API_KEY==='string'?env.OPENAI_API_KEY.trim():'';
  const ask=hedgyClient(key,onUsage,subscription),critic=astraReview?hedgyAstraCritic(subscription,onUsage):hedgyCritic(ask,onUsage,subscription);

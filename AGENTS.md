@@ -7,24 +7,18 @@ older document disagrees, the blueprint's dated owner decisions win.
 
 ## User model preference
 
-**Priority API credits (Hedgy and Quriozity):** every model request first runs on
-the Anthropic API of the owner's personal org (`OCE_PRIORITY_ANTHROPIC_API_KEY`)
-with `claude-opus-5-5` at `medium`, for writing, planning, reviews and visuals alike.
-Only when that org's credits are used up (or a request fails) does the request
-continue on the routing described below, unchanged. Codex image generation stays
-on Codex. Review counts, repair budgets and publishing rules are unaffected.
+**Owner decision, 2026-12-31:** every reel model request (Hedgy, Quriozity and Silicon
+Footnote) uses `gpt-6-luna` at `xhigh`, for writing, planning, storyboards, visual
+realization, repairs, critics and every review. Do not route reel work to Sol, Astra
+or Claude. Requests run on the Codex subscription first and use `OPENAI_API_KEY` when
+it is exhausted. Codex image generation stays on Codex. The setting is `REEL_MODEL` and
+`REEL_EFFORT` in `chatgpt-site/worker/quriozity-model-policy.ts`.
 
-For Quriozity, use `gpt-6.2-sol` at `medium` for story, script, storyboard,
-subject selection, composition, text, sound design and every review. Use
-`claude-opus-5-5` at `medium` ONLY for visual realization and rendered visual
-repairs: Opus executes Sol's plan as the actual geometry, materials and motion.
-Preserve Sol's narration and text. Allow one initial Opus visual realization
-and at most one Opus repair API call per visual stage, including realization.
-There is no reel-wide Opus call cap and no Sol fallback for visual repairs.
-Sol-only authoring stages get an initial attempt plus at most three Sol repairs.
-Do not assign visual realization to Luna. Aim for about $3 in Opus and $3 in
-OpenAI model costs per reel. This is guidance, not a hard cost cutoff, and never
-authorizes skipped reviews. These changes apply ONLY to Quriozity, never Hedgy.
+Review counts, repair budgets and publishing rules are unaffected. For Quriozity, visual
+realization still gets one initial request and one repair per visual stage, and preserves
+the storyboard's narration and text. Other authoring stages get an initial attempt plus at
+most three repairs. Older documents and code that say "Sol" or "Opus" for these stages mean
+the authoring/review role and the visual role; both run on Luna.
 
 Quriozity's normal output is white paper with black fixed ink and black text.
 Other colors are very rare and must be essential to the explanation. Future reels
@@ -36,7 +30,7 @@ blue-on-black recording still defines dot structure, density, typography and
 motion; compare its normalized ink coverage while respecting the new polarity.
 Source mattes may stay black/transparent internally. Legacy reference-recording
 studies retain their original colors; normal production uses style `paper-ink`.
-Hedgy uses `gpt-6.2-sol` at `xhigh` for writing and planning, plus `claude-opus-5-5` at `high` as a cross-model critic (idea pick, viral story review, rendered-frame review); see docs/hedgy-generation.md.
+See docs/hedgy-generation.md for Hedgy's writer and critic steps.
 Other coding work defaults
 to `gpt-6.1-sol` with `xhigh` reasoning. One-off experiments do not change these defaults.
 

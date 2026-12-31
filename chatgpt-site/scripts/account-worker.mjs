@@ -8,7 +8,7 @@ import {hedgyTopicResearch} from './hedgy-topic-research.mjs';
 import {createReelModels} from './reel-subscription.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url)), CACHE=process.env.OCE_ACCOUNT_CACHE||join(ROOT,'.account-cache');
-/** Quriozity: Sol medium plans/reviews; Opus medium realizes/repairs visuals. */
+/** Quriozity: Luna xhigh plans, reviews, realizes and repairs. */
 async function makeQuriozity(job,evidence){
  const cache=evidence.cache;
  const done=join(cache,'finished.mp4');
